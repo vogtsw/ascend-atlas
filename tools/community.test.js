@@ -1,0 +1,25 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {submission,report,task}=require('../assets/community.js');
+const issue=input=>({...submission(input),number:987654321,user:{login:'test-user'}});
+
+test('an Agent report on a different chip survives GitHub line endings',()=>{
+  const post=issue({type:'run',config:'vllm-061',chip:'910B',count:2,version:'test',
+    repository:'https://gitcode.com/example/bench',command:'demo',result:'line 1\nline 2'});
+  post.body=post.body.replaceAll('\n','\r\n');
+  const row=report(post);
+  assert.equal(row.hardware,'910B × 2');
+  assert.equal(row.result,'line 1\nline 2');
+  assert.equal(row.pending,true);
+  assert.equal(report({...post,body:post.body.replace('https://gitcode.com/example/bench','javascript:foo')}),undefined);
+});
+
+test('community tasks support known and new frameworks and reject misleading links',()=>{
+  const input={type:'task',project:'sglang',title:'Report',description:'Details',link:'https://gitcode.com/example/bench/issues/1'};
+  const post=issue(input);
+  assert.equal(task(post).name,'SGLang');
+  assert.equal(task(post).link,input.link);
+  assert.equal(task(issue({...input,project:'other',framework:'New'})).name,'New');
+  assert.throws(()=>issue({...input,link:'https://github.com.example.org/a/b'}));
+  assert.equal(task({...post,body:post.body.replace('gitcode.com','github.com@invalid.example')}),undefined);
+});

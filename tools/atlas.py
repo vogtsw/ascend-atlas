@@ -30,6 +30,8 @@ def url(link):
 
 def validate(d):
     date.fromisoformat(d["date"])
+    require(isinstance(d["chips"], list) and len(set(d["chips"])) == len(d["chips"])
+            and all(isinstance(c, str) and c.strip() for c in d["chips"]), "Invalid chip list")
     ids = set()
     for p in d["projects"]:
         strings(p, "id name group status summary detail")
@@ -69,7 +71,7 @@ def validate(d):
                     if "config" in r:
                         strings(r, "config chip repository")
                         model = configurations.get(r["config"])
-                        require(model and model["project"] == r["project"] and r["chip"] in model["chips"], r)
+                        require(model and model["project"] == r["project"] and len(r["chip"]) <= 40, r)
                         url(r["repository"])
                         if "issue" in r:
                             number = r["issue"]

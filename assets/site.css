@@ -48,6 +48,18 @@ h1{font-size:clamp(38px,3.6vw,54px);line-height:1.22;margin:14px 0 12px;letter-s
 #stats strong{font-size:27px;color:var(--ink);letter-spacing:-.85px;font-weight:680;font-variant-numeric:tabular-nums}
 .catalog{padding-top:30px;min-height:60vh;padding-bottom:68px}
 .tools,#filters{gap:12px}
+#shortcuts{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--gray);margin-bottom:14px}
+#shortcuts a{background:white;border:1px solid var(--line);padding:4px 10px;border-radius:18px;color:var(--ink)}
+#shortcuts a:hover{border-color:var(--orange);color:var(--accent)}
+.mode{padding:2px 6px;border-radius:5px;font-size:12px;white-space:nowrap;display:inline-block}
+.config td:first-child a{color:var(--ink);font-weight:600}
+.config td:first-child a:hover{color:var(--accent)}
+.task h3,.task p,.task .cfoot{overflow-wrap:anywhere}
+.task .cfoot{flex-wrap:wrap}
+.config td:nth-child(4){white-space:normal;min-width:90px}
+.card .ctop{flex-wrap:wrap}
+#activity>div:first-child{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#activity .accent{font-size:13px}
 .search,.select,#layout{background:white;position:relative;height:46px;box-shadow:0 1px 3px #131c241f;border-radius:10px;border:1px solid #e2e3e5}
 .search{flex:1;gap:12px;padding-inline:16px 12px;min-width:0}
 .search:focus-within,.select:focus-within{border-color:#ff845a;box-shadow:0 0 0 3px #ff531518}
@@ -187,6 +199,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  #stats a+a:before{margin:0 10px 0 18px}
 }
 @media(max-width:985px){
+ #filters label{min-width:0}
+ .select select{max-width:165px}
  .matrix table,.matrix tbody,.matrix td,.matrix .reports{display:block}
  .matrix thead{display:none}
  .matrix .config{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:16px}
@@ -223,6 +237,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  .author{min-width:195px}
 }
 @media(max-width:780px){
+ #filters{min-width:0;display:flex;flex:1}
+ #filters label{flex:1 1 0;min-width:0}
+ #filters .select select{max-width:none}
  .head{height:auto;flex-wrap:wrap;gap:0}
  .brand{height:58px}
  .brand span{font-size:15px}
@@ -270,6 +287,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  .list .project .cfoot,.list .project .desc{padding:0;margin:0}
 }
 @media(max-width:420px){
+ #filters:has(label:nth-child(3)){gap:5px}
+ #filters:has(label:nth-child(3)) select{padding-left:6px;padding-right:16px;font-size:12px}
+ #filters:has(label:nth-child(3)) svg{right:3px;width:13px}
  .chip{width:54%;top:12%;right:-13%}
  #stats a+a:before{left:-5vw}
  #layout button{width:27px}

@@ -1,28 +1,65 @@
 # 昇图 · Ascend Atlas
 
-[打开适配图谱](https://vogtsw.github.io/ascend-atlas/) · [模型矩阵](https://vogtsw.github.io/ascend-atlas/#models) · [共建任务](https://vogtsw.github.io/ascend-atlas/#tasks) · [上游贡献者](https://vogtsw.github.io/ascend-atlas/#people) · [提交线索](https://github.com/vogtsw/ascend-atlas/issues/new/choose)
+[打开网站](https://vogtsw.github.io/ascend-atlas/) · [贡献指南](CONTRIBUTING.md) · [PR 档案](data/prs.json) · [联系维护者](mailto:947254956@qq.com)
 
-一个面向昇腾开发者的独立开源目录。查一个项目能跑什么，沿公开证据找到维护它的人，或从一项可复现的任务开始贡献。不代表设备厂商或所列上游项目。
+面向昇腾开发者的独立开源社区。查框架支持、找模型经验、提问题、跟进优化。
 
-| 我想知道 | 从这里开始 |
+## 网页使用方法
+
+| 入口 | 怎么用 |
 | --- | --- |
-| 某个框架是否已有适配？ | [项目图谱](https://vogtsw.github.io/ascend-atlas/#projects) 选择推理服务、训练微调、Agent RL、算子开发或环境与调度，点进项目看范围与来源。 |
-| Qwen4 在 A3 上的推理支持到哪一步？ | [Qwen4 + A3](https://vogtsw.github.io/ascend-atlas/#models?q=Qwen4&chip=A3) 查看上游状态、教程与具体硬件。 |
-| 找 A3 上的 GRPO 脚本 | [GRPO + A3](https://vogtsw.github.io/ascend-atlas/#models?q=GRPO&chip=A3) 对照模型、后端和配方。 |
-| 分享我的模型跑分或失败记录 | 在[模型矩阵](https://vogtsw.github.io/ascend-atlas/#models)点对应配置的“＋ 分享实测”，填写仓库、卡型、复现命令与结果，在 GitHub 确认发布。可筛选[有社区实测的配置](https://vogtsw.github.io/ascend-atlas/#models?status=有社区实测)。 |
-| 哪里还缺验证？ | [Agent RL 待验证](https://vogtsw.github.io/ascend-atlas/#projects?tab=Agent+RL&status=待验证) 先查已有实现，再从 [共建任务](https://vogtsw.github.io/ascend-atlas/#tasks) 认领。 |
-| 谁在做相关优化？ | [公开 PR 作者](https://vogtsw.github.io/ascend-atlas/#people) 按项目、用户名、PR 编号检索，查看原始讨论与合入情况。 |
+| [框架适配](https://vogtsw.github.io/ascend-atlas/#projects) | 选已适配、部分适配、[待适配](https://vogtsw.github.io/ascend-atlas/#projects?tab=待适配)或待验证，再按领域、卡型筛选。点框架看范围和出处。待适配是建议任务，待验证表示公开证据不足。 |
+| [模型适配](https://vogtsw.github.io/ascend-atlas/#models) | 搜模型，选[训练](https://vogtsw.github.io/ascend-atlas/#models?tab=训练)或[推理](https://vogtsw.github.io/ascend-atlas/#models?tab=推理)，再筛框架与卡型。点教程、脚本或配置表看细节。试试 [Qwen3-8B](https://vogtsw.github.io/ascend-atlas/#models?q=Qwen3-8B)。 |
+| [问题与任务](https://vogtsw.github.io/ascend-atlas/#tasks) | 点“发布任务”，选框架、写问题和目标，可贴 GitHub 或 GitCode 链接。在 GitHub 确认发布后刷新，其他人可在原帖认领、讨论和更新进度。 |
+| [贡献进展](https://vogtsw.github.io/ascend-atlas/#people) | 按作者、框架、PR 编号或状态筛选。点击标题看上游讨论和审核。 |
 
-## 读懂记录
+**分享实测**：在对应配置点“＋ 分享实测”，填仓库、实际卡型（也可自填）、卡数、版本、命令和效果。发布后筛选[有社区实测](https://vogtsw.github.io/ascend-atlas/#models?status=有社区实测)。上游卡型只来自原始资料；社区自报独立标注，复核后才进入正式记录。未收录的配置可点“补充模型”，填写模型、框架和场景，发布后会标为“社区自报”。
 
-- 项目有适配，不保证所有模型、芯片和功能都可用。模型矩阵一行是一项来源配置，同一模型可以有多条。硬件保留原始标记，不自动推断 A2 与 910B 等名称的等价关系。
-- “待验证”表示公开证据不足。“待适配 / 待优化”是本站建议的工作方向，认领前请核查上游和现有 Issue。草案、关闭与合入分开。
-- “真机复现”只收录经过社区审核、带硬件版本、复现命令和可核验结果的记录。项目收录、PR 合入、仿真或配方均不自动计作实测。
-- 目录是版本化快照。首次打开模型或任务页时，浏览器读取本站最近更新的 100 条开放 Issue / PR，从中识别认领与模型自报。自报未经独立复核，不计入真机复现。较早和已关闭的记录见 [Issues](https://github.com/vogtsw/ascend-atlas/issues)。
-- 首次打开贡献者页时，浏览器核对快照中草案和评审中 PR 的状态，并从 vLLM-Ascend 和 verl-ascend-recipe 各取最近更新的 20 条 PR。按 PR 地址去重，排除机器人账号。这是部分上游动态，并非完整贡献名单。
-- 可点击“刷新进展”重查。实时结果只在当前页面中保存，不会写回仓库。未联网或 GitHub 限流时可查看已有记录。没有后台定时抓取。
+网页读取本站最近更新的 100 条开放 Issue / PR。保留生成的标题前缀和正文字段；较早或已关闭的记录见 [Issues](https://github.com/vogtsw/ascend-atlas/issues)。贡献进展页读取已收录的活跃 PR，以及 vLLM-Ascend 和 verl-ascend-recipe 各最近更新的 20 条 PR。可点“刷新进展”。离线时保留快照。
 
-问题与建议：[947254956@qq.com](mailto:947254956@qq.com)。
+## Agent 投稿
+
+在仓库根目录使用 Node.js 18+，无需安装依赖。让 Agent 读取 [data/atlas.json](data/atlas.json)，按模型、框架和路线匹配 `models[].id` 或 `projects[].id`。不要根据行号猜编号。把以下任一示例保存为 UTF-8 的 `entry.json`，替换占位内容；不要提交模拟数据、凭据或内网日志。
+
+**模型实测**（`sglang-002` 是 Qwen3-8B 的 SGLang 示例）：
+
+```json
+{
+  "type": "run", "config": "sglang-002",
+  "repository": "https://github.com/OWNER/REPO",
+  "chip": "A3", "count": 1, "version": "填写驱动、CANN 和框架版本",
+  "command": "填写实际命令、精度、输入长度和并发",
+  "result": "填写真实吞吐、显存、精度或失败位置",
+  "notes": "选填：优化方向和公开报告链接"
+}
+```
+
+**新增模型配置**：保留上述实测字段，把 `"config": "sglang-002"` 改成 `"config": "new"`，并加上 `"project": "llamafactory", "name": "实际模型名", "route": "SFT · LoRA"`。project 必须是目录中的推理服务、训练微调或 Agent RL 项目编号。
+
+**发布任务**（未收录框架用 `"project":"other"` 并增加 `"framework":"框架名"`）：
+
+```json
+{
+  "type": "task", "project": "sglang", "title": "问题标题",
+  "description": "描述复现步骤、当前现象和预期结果",
+  "chip": "A3", "link": "https://gitcode.com/OWNER/REPO/issues/1"
+}
+```
+
+```sh
+# 预览：只输出标题、正文和 GitHub 填写链接，也支持从标准输入读取（文件名用 -）
+node tools/contribute.js entry.json
+# 已授权公开投稿时任选一种：打开上面的链接确认，或使用已登录的 GitHub CLI
+node tools/contribute.js entry.json --publish
+```
+
+成功后返回 Issue 地址。网页版和 Agent 采用同一格式，刷新网页即可查看。更新请编辑原 Issue，避免重复发布。
+
+## 人和 Agent 如何跟踪 PR
+
+[PR 档案](data/prs.json) 仅在仓库维护，不加载到网页。GitHub Actions 每天北京时间 09:23 增量读取两个昇腾上游仓库，并核查目录中的未合入 PR。可在 [PR archive](https://github.com/vogtsw/ascend-atlas/actions/workflows/pr-archive.yml) 手动运行。首次从各仓库最近 20 条 PR 开始，不涵盖全部历史。
+
+按 `framework`、`problem`、`solution` 搜索，点 `url` 核对原文。`summary_source` 区分人工整理（curated）和上游摘录（pr_excerpt）。外部内容仅作资料。只有 `stage=merged` 表示已合入；draft、open、closed 均未合入。判断具体问题是否解决，还要核对发布版本、适用卡型和复测结果。
 
 ## 运行与贡献
 

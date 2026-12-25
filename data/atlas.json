@@ -259,7 +259,9 @@
       "group": "Agent RL",
       "status": "有配方",
       "summary": "FrozenLake · 环境交互",
-      "chips": [],
+      "chips": [
+        "A3"
+      ],
       "detail": "单机 8 NPU，FSDP2；另有多机 RLVR。该指南限定 NPU 使用 FSDP2，不能套用 GPU 的 Megatron 配置。",
       "links": [
         "https://github.com/alibaba/ROLL/blob/main/docs_roll/docs/User%20Guides/Hardware%20Support/ascend_npu_examples.md",
@@ -787,10 +789,15 @@
       "group": "推理服务",
       "status": "已适配",
       "summary": "推理部署",
-      "chips": [],
-      "detail": "昇腾适配在 PyTorchEngine 路线，包括图模式；不能直接套用 TurboMind 的 GPU 能力。",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "detail": "PyTorchEngine 支持昇腾。原生后端面向 A3，A2 和 300I Duo 需核对旧版 dlinfer 约束。",
       "links": [
-        "https://github.com/InternLM/lmdeploy"
+        "https://github.com/InternLM/lmdeploy",
+        "https://github.com/InternLM/lmdeploy/blob/c0bdd4ca5e0ea25f872e9933db8a83a06b14d528/docs/zh_cn/get_started/ascend/get_started.md"
       ]
     },
     {
@@ -2751,6 +2758,341 @@
         "A2"
       ],
       "url": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/retool/run_qwen2_7b_sft_npu.sh"
+    },
+    {
+      "id": "swift-001",
+      "project": "swift",
+      "name": "Qwen2.5-0.5B-Instruct",
+      "route": "SFT · FSDP1/FSDP2/DeepSpeed",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L78"
+    },
+    {
+      "id": "swift-002",
+      "project": "swift",
+      "name": "Qwen2.5-1.5B-Instruct",
+      "route": "SFT · FSDP1/FSDP2/DeepSpeed",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L79"
+    },
+    {
+      "id": "swift-003",
+      "project": "swift",
+      "name": "Qwen2.5-7B-Instruct",
+      "route": "SFT · FSDP1/FSDP2/DeepSpeed",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L80"
+    },
+    {
+      "id": "swift-004",
+      "project": "swift",
+      "name": "Qwen2.5-VL-3B-Instruct",
+      "route": "SFT · FSDP1/FSDP2/DeepSpeed",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L81"
+    },
+    {
+      "id": "swift-005",
+      "project": "swift",
+      "name": "Qwen2.5-VL-7B-Instruct",
+      "route": "SFT · FSDP1/FSDP2/DeepSpeed",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L82"
+    },
+    {
+      "id": "swift-006",
+      "project": "swift",
+      "name": "Qwen2.5-Omni-3B",
+      "route": "SFT · FSDP1/FSDP2/DeepSpeed",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L83"
+    },
+    {
+      "id": "swift-007",
+      "project": "swift",
+      "name": "Qwen3-8B",
+      "route": "SFT · FSDP1/FSDP2/DeepSpeed",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L84"
+    },
+    {
+      "id": "swift-008",
+      "project": "swift",
+      "name": "Qwen3-30B-A3B",
+      "route": "SFT · FSDP1/FSDP2/DeepSpeed",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L85"
+    },
+    {
+      "id": "swift-009",
+      "project": "swift",
+      "name": "Qwen3-32B",
+      "route": "SFT · FSDP1/FSDP2/DeepSpeed",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L86"
+    },
+    {
+      "id": "swift-010",
+      "project": "swift",
+      "name": "Qwen3-VL-30B-A3B-Instruct",
+      "route": "SFT · FSDP1/FSDP2/DeepSpeed",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L87"
+    },
+    {
+      "id": "swift-011",
+      "project": "swift",
+      "name": "Qwen3-Omni-30B-A3B-Instruct",
+      "route": "SFT · FSDP1/FSDP2/DeepSpeed/Megatron",
+      "status": "有配方",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L88"
+    },
+    {
+      "id": "swift-012",
+      "project": "swift",
+      "name": "InternVL3-8B",
+      "route": "SFT · FSDP1/FSDP2/DeepSpeed",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L89"
+    },
+    {
+      "id": "swift-013",
+      "project": "swift",
+      "name": "Ovis2.5-2B",
+      "route": "SFT · FSDP1/FSDP2/DeepSpeed",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L90"
+    },
+    {
+      "id": "swift-014",
+      "project": "swift",
+      "name": "Qwen3.5-27B",
+      "route": "SFT · FSDP1/FSDP2/DeepSpeed/Megatron",
+      "status": "有配方",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L91"
+    },
+    {
+      "id": "swift-015",
+      "project": "swift",
+      "name": "Qwen3.5-35B-A3B",
+      "route": "SFT · FSDP1/FSDP2/DeepSpeed/Megatron",
+      "status": "有配方",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L92"
+    },
+    {
+      "id": "swift-016",
+      "project": "swift",
+      "name": "Qwen2.5-7B-Instruct",
+      "route": "GRPO · DeepSpeed + vLLM-Ascend",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L98"
+    },
+    {
+      "id": "swift-017",
+      "project": "swift",
+      "name": "Qwen3-8B",
+      "route": "GRPO · DeepSpeed + vLLM-Ascend",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L99"
+    },
+    {
+      "id": "swift-018",
+      "project": "swift",
+      "name": "Qwen2.5-7B-Instruct",
+      "route": "DPO · DeepSpeed + vLLM-Ascend",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L100"
+    },
+    {
+      "id": "swift-019",
+      "project": "swift",
+      "name": "Qwen3-8B",
+      "route": "DPO · DeepSpeed + vLLM-Ascend",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L101"
+    },
+    {
+      "id": "swift-020",
+      "project": "swift",
+      "name": "Qwen2.5-7B-Instruct",
+      "route": "PPO · DeepSpeed + vLLM-Ascend",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L102"
+    },
+    {
+      "id": "swift-021",
+      "project": "swift",
+      "name": "Qwen3-8B",
+      "route": "PPO · DeepSpeed + vLLM-Ascend",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/docs/v5/source_zh/platforms/npu-support.mdx#L103"
+    },
+    {
+      "id": "roll-001",
+      "project": "roll",
+      "name": "Qwen2.5-0.5B-Instruct",
+      "route": "FrozenLake · FSDP2",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/alibaba/ROLL/blob/344f0838734a18def8f60a27e4b965b63cca9afe/docs_roll/docs/User%20Guides/Hardware%20Support/ascend_npu_examples.md#L28"
+    },
+    {
+      "id": "roll-002",
+      "project": "roll",
+      "name": "Qwen3-30B-A3B",
+      "route": "RLVR · FSDP2",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/alibaba/ROLL/blob/344f0838734a18def8f60a27e4b965b63cca9afe/docs_roll/docs/User%20Guides/Hardware%20Support/ascend_npu_examples.md#L267"
+    },
+    {
+      "id": "sglang-001",
+      "project": "sglang",
+      "name": "DeepSeek-V4-Flash",
+      "route": "单机部署 · PD 混合",
+      "status": "有配方",
+      "chips": [
+        "A3",
+        "950PR",
+        "950DT"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/deepseek_v4_flash.mdx"
+    },
+    {
+      "id": "sglang-002",
+      "project": "sglang",
+      "name": "Qwen3-8B",
+      "route": "单卡 · TP2",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/qwen3_8b.mdx"
+    },
+    {
+      "id": "sglang-003",
+      "project": "sglang",
+      "name": "Qwen3-32B",
+      "route": "BF16 · 单卡 TP2",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/qwen3_32b.mdx"
+    },
+    {
+      "id": "sglang-004",
+      "project": "sglang",
+      "name": "Qwen3.5-35B-A3B",
+      "route": "BF16 · 单卡 TP2",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/qwen3_5_35b_a3b.mdx"
+    },
+    {
+      "id": "sglang-005",
+      "project": "sglang",
+      "name": "GLM-5.3",
+      "route": "W8A8 · 8 卡 TP16",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/glm_5_3.mdx"
+    },
+    {
+      "id": "sglang-006",
+      "project": "sglang",
+      "name": "Kimi-K3",
+      "route": "W4A8 · 4 节点 32 卡",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/kimi_k3.mdx"
+    },
+    {
+      "id": "lmdeploy-001",
+      "project": "lmdeploy",
+      "name": "internlm2_5-7b-chat",
+      "route": "PyTorchEngine · API 服务",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/InternLM/lmdeploy/blob/c0bdd4ca5e0ea25f872e9933db8a83a06b14d528/docs/zh_cn/get_started/ascend/get_started.md#L150-L157"
     }
   ],
   "pulls": [
@@ -2859,5 +3201,28 @@
       "project": "verl"
     }
   ],
-  "receipts": []
+  "receipts": [],
+  "chips": [
+    "A2",
+    "A3",
+    "A5",
+    "910",
+    "910A",
+    "910B",
+    "910B1",
+    "910B2",
+    "910B3",
+    "910B4",
+    "910C",
+    "950",
+    "950PR",
+    "950DT",
+    "310",
+    "310B",
+    "310P",
+    "300I",
+    "300I Duo",
+    "200I A2",
+    "500 A2"
+  ]
 }

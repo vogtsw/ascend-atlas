@@ -1,6 +1,9 @@
 'use strict';
 // Live data is kept in memory. Never treat a public Issue as a reviewed receipt.
 const community = (() => {
+  const catalog = typeof window==='undefined' ? require('../data/atlas.json') : window.ATLAS;
+  const {projects,models,receipts}=catalog;
+  const find=id=>projects.find(p=>p.id===id);
   const atlas = 'vogtsw/ascend-atlas';
   const sources = {'vllm-project/vllm-ascend':'vllm', 'verl-project/verl-ascend-recipe':'verl'};
   async function get(path) {
@@ -21,13 +24,59 @@ const community = (() => {
         !/[\s\\<>"]/.test(link) && u.pathname.split('/').filter(Boolean).length >= 2;
     } catch { return false; }
   }
+  function taskLink(link) {
+    return repository(link) && ['github.com','gitcode.com'].includes(new URL(link).host);
+  }
+  function field(body,key) {
+    return body.split('\n').find(line=>line.startsWith('- '+key+'：'))?.slice(key.length+3).trim();
+  }
+  function task(item) {
+    if (item.pull_request || !valid(item)) return;
+    const match=/^\[社区任务:([a-z0-9-]+)\]\s*(.+)$/.exec(item.title);
+    if (!match) return;
+    const [,id,title]=match, body=(item.body||'').replace(/\r/g,'');
+    const project=find(id), name=project?.name||field(body,'框架');
+    const link=field(body,'链接'), chip=field(body,'卡型');
+    const description=body.split('\n### 问题与目标\n')[1]?.trim();
+    if ((!project && id!=='other') || !name || !description || (link && !taskLink(link))) return;
+    return {id,name:name.slice(0,70),group:project?.group||'其他',chips:chip?[chip.slice(0,40)]:[],
+      issue:item.number, by:item.user.login, link, task:{kind:'社区发布',title:title.slice(0,120),accept:description.slice(0,350)}};
+  }
+  function submission(input) {
+    const text=(key,max,required=true,multi=false)=>{
+      const value=String(input[key]??'').trim();
+      if ((required&&!value) || value.length>max || (!multi&&/[\r\n]/.test(value))) throw Error('请检查字段：'+key);
+      return value;
+    };
+    if(input.type==='task'){
+      const id=text('project',80), p=find(id);
+      if (!p && id!=='other') throw Error('请检查框架编号');
+      const name=p?.name||text('framework',70);
+      const link=text('link',350,false);
+      if(link&&!taskLink(link))throw Error('请使用 GitHub 或 GitCode 的 HTTPS 仓库、Issue 或 PR 链接');
+      return {title:'[社区任务:'+id+'] '+text('title',100),
+        body:['- 框架：'+name,'- 卡型：'+text('chip',40,false),'- 链接：'+link,'','### 问题与目标',text('description',1200,true,true)].join('\n')};
+    }
+    if (input.type!=='run') throw Error('type 应为 run 或 task');
+    let model=models.find(m=>m.id===input.config);
+    if(input.config==='new'){
+      const project=find(input.project);
+      if(!project||!['推理服务','训练微调','Agent RL'].includes(project.group))throw Error('请选择训练或推理框架');
+      model={id:'new',project:project.id,name:text('name',90),route:text('route',90)};
+    }
+    if(!model)throw Error('请检查配置编号 config');
+    const data={chip:text('chip',40),count:text('count',5),repository:text('repository',350),
+      version:text('version',160),command:text('command',500,true,true),result:text('result',500,true,true),notes:text('notes',350,false,true)};
+    if(!repository(data.repository)||!/^[1-9]\d{0,4}$/.test(data.count))throw Error('请检查 HTTPS 仓库链接和卡数');
+    return draft(model,data);
+  }
   function draft(model, data) {
     const title = '[模型实测:' + model.id + '] ' + model.name + ' · ' + data.chip + ' × ' + data.count;
     const body = [
       '- 模型：' + model.name,
       '- 框架：' + find(model.project).name,
       '- 路线：' + model.route,
-      '- 配置依据：' + model.url,
+      model.url?'- 配置依据：' + model.url:'- 框架编号：' + model.project,
       '- 代码仓库：' + data.repository,
       '- 卡型：' + data.chip,
       '- 卡数：' + data.count,
@@ -41,15 +90,20 @@ const community = (() => {
   function report(item) {
     if (item.pull_request || !valid(item) || receipts.some(r=>r.issue===item.number)) return;
     const config = /^\[模型实测:([a-z0-9-]+)\]/.exec(item.title)?.[1];
-    const model = models.find(m=>m.id===config);
-    if (!model) return;
+    let model = models.find(m=>m.id===config);
+    if (!model && config!=='new') return;
     const body = (item.body || '').replace(/\r/g,'');
     const field = key => body.split('\n').find(line=>line.startsWith('- '+key+'：'))?.slice(key.length+3).trim();
     const chip = field('卡型'), count = field('卡数'), code = field('代码仓库');
+    if(config==='new'){
+      const project=find(field('框架编号')),name=field('模型'),route=field('路线');
+      if(!project||!['推理服务','训练微调','Agent RL'].includes(project.group)||!name||!route||name.length>90||route.length>90)return;
+      model={id:'report-'+item.number,project:project.id,name,route,chips:[],url:code,status:'社区自报'};
+    }
     const result = body.split('\n### 实测结果\n')[1]?.split('\n### ')[0].trim();
-    if (!model.chips.includes(chip) || !/^[1-9]\d{0,4}$/.test(count) ||
+    if (!chip || chip.length>40 || !/^[1-9]\d{0,4}$/.test(count) ||
         !repository(code) || !result || !field('版本')) return;
-    return {config, project:model.project, by:item.user.login, chip, hardware:chip+' × '+count,
+    return {config:model.id, proposal:config==='new'?model:null, project:model.project, by:item.user.login, chip, hardware:chip+' × '+count,
       repository:code, version:field('版本').slice(0,160), result:result.slice(0,500),
       url:'https://github.com/'+atlas+'/issues/'+item.number, issue:item.number, pending:true};
   }
@@ -79,5 +133,6 @@ const community = (() => {
     if (!rows.length) throw Error('No updates');
     return {rows, partial:answers.some(a=>a.status==='rejected')};
   }
-  return {issues, report, repository, draft, progress};
+  return {issues, report, repository, submission, task, progress};
 })();
+if(typeof module!=='undefined')module.exports=community;

@@ -1,0 +1,33 @@
+name: PR archive
+on:
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/sync_prs.py', '.github/workflows/pr-archive.yml', 'data/atlas.json']
+permissions:
+  contents: write
+concurrency: pr-archive
+jobs:
+  archive:
+    if: github.repository == 'vogtsw/ascend-atlas' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Read public pull requests
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/sync_prs.py
+      - name: Update the archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/prs.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh upstream PR archive"
+            git push origin HEAD:main
+          fi
