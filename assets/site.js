@@ -26,10 +26,14 @@ const uniq = a => [...new Set(a)];
 const normalize = s => String(s).normalize('NFKC').toLowerCase().replace(/[\s._·/@+-]/g,'');
 const ext = (url,label,cls='') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${icon('out')}</a>`;
 const find = id => projects.find(p=>p.id===id);
-const suggested=projects.filter(p=>p.task);
-let tasks=suggested;
+const upstreamIssues=projects.flatMap(p=>p.links.filter(link=>/\/issues\/\d+$/.test(link)).map(link=>{
+ const number=link.split('/').pop();
+ return {...p,link,number,task:{kind:'上游 Issue',title:p.issueTitles?.[number]||p.summary,accept:p.detail}};
+}));
+const catalogTasks=[...upstreamIssues,...projects.filter(p=>p.task)];
+let tasks=catalogTasks;
 const statusNames={merged:'已合入',draft:'草案',closed:'关闭未合入',open:'评审中'};
-const colors={'已适配':'green','上游支持':'green','已合入':'green','有配方':'blue','实验性':'amber','仅功能支持':'amber','部分适配':'amber','待适配':'red','待验证':'gray','社区方案':'purple','草案':'gray','评审中':'amber','配套工具':'gray','待优化':'blue','已停维':'gray'};
+const colors={'已适配':'green','上游支持':'green','已合入':'green','有配方':'blue','实验性':'amber','仅功能支持':'amber','部分适配':'amber','待适配':'red','待验证':'gray','社区方案':'purple','草案':'gray','评审中':'amber','配套工具':'gray','上游 Issue':'blue','待优化':'blue','已停维':'gray'};
 const badge = text => `<span class="badge ${colors[text]||'gray'}">${esc(text)}</span>`;
 const chipList = (chips,limit=10) => chips.length ? chips.slice(0,limit).map(c=>`<span class="tag">${esc(c)}</span>`).join('')+(chips.length>limit?`<span class="more" title="${esc(chips.slice(limit).join(' / '))}">+${chips.length-limit}</span>`:'') : '<small>型号未标注</small>';
 const marks = {
@@ -98,7 +102,7 @@ function readRoute() {
  document.title=pages[page][0]+' · 昇图 Ascend Atlas';
  all('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+page));
  $('#q').value=state.q;
- $('#q').placeholder=({projects:'搜索框架、模型、技术关键词或贡献者…',models:'搜索模型、算法、仓库或作者…',tasks:'搜索框架或问题…',papers:'搜索论文标题、方向或编号…',people:'搜索上游作者、项目或 PR 编号…'})[page];
+ $('#q').placeholder=({projects:'搜索框架、模型、技术关键词或贡献者…',models:'搜索模型、算法、仓库或作者…',tasks:'搜索框架、问题或 Issue 编号…',papers:'搜索论文标题、方向或编号…',people:'搜索上游作者、项目或 PR 编号…'})[page];
  renderFilters(); render();
  if(['models','people','tasks','papers'].includes(page)&&!feed().message)syncFeed();
  if(find(state.id)) details(find(state.id)); else closePanel();
@@ -135,7 +139,7 @@ let pending=[];
 const records=m=>[...receipts,...pending].filter(r=>r.config===m.id&&(!state.chip||chipMatches(r.chip)));
 const modelWords=m=>[m.name,m.route,m.note,m.status,scene(m),m.chips,find(m.project).name,m.id,...records(m).flatMap(r=>[r.by,r.repository,r.hardware,r.result,r.version])];
 const projectWords=p=>[p.name,p.alias,p.id,p.summary,p.detail,p.group,p.chips,p.status,p.task?.kind,p.task?.title,p.task?.accept];
-const prWords=r=>[r.by,r.title,r.url.split('/').pop(),statusNames[r.stage],find(r.project).name];
+const prWords=r=>[r.by,r.title,'#'+r.url.split('/').pop(),statusNames[r.stage],find(r.project).name];
 const chipMatches=c=>c===state.chip||(state.chip==='950'&&c.startsWith('950'));
 const matchChip=item=>!state.chip||item.chips.some(chipMatches)||(item.route&&records(item).length>0);
 const byDate=(a,b)=>b.date.localeCompare(a.date);
@@ -150,7 +154,7 @@ function results(){
    const terms=modelQuery(w);
    return models.filter(m=>(!state.family||modelFamily(m)===state.family)&&(!state.framework||find(m.project).name===state.framework)&&matchChip(m)&&(state.status==='有社区实测'?records(m).length:checkStatus(m.status))&&matches(terms,...modelWords(m)));
  }
- if(page==='tasks')return tasks.filter(p=>checkStatus(p.group)&&matchChip(p)&&matches(w,...projectWords(p),p.by,p.link,p.issue));
+ if(page==='tasks')return tasks.filter(p=>checkStatus(p.group)&&matchChip(p)&&matches(w,...projectWords(p),p.by,p.link,p.issue?'#'+p.issue:'',p.number?'#'+p.number:''));
  return projects.filter(p=>(!state.group||p.group===state.group)&&matchChip(p)&&(
    matches(w,...projectWords(p))||
    models.some(m=>m.project===p.id&&matchChip(m)&&matches(w,...modelWords(m)))||
@@ -177,6 +181,9 @@ function projectCard(p){
  </button>`;
 }
 function taskCard(p) {
+ if(p.number)return `<article class="card task"><div class="ctop">${mark(p)}<button data-project="${p.id}">${esc(p.name)}</button>${badge(p.task.kind)}</div>
+ <h3><a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">${esc(p.task.title)}</a></h3><p>${esc(p.task.accept)}</p>
+ <div class="cfoot"><span>${esc(p.group)}</span>${ext(p.link,'查看 Issue #'+p.number,'accent')}</div></article>`;
  if(p.issue)return `<article class="card task"><div class="ctop">${mark(p)}${p.id==='other'?`<strong>${esc(p.name)}</strong>`:`<button data-project="${p.id}">${esc(p.name)}</button>`}${badge('社区发布')}</div>
  <h3>${esc(p.task.title)}</h3><p>${esc(p.task.accept)}</p>
  <div class="cfoot"><span>@${esc(p.by)} ${chipList(p.chips.slice(0,1))}</span>${p.link?ext(p.link,new URL(p.link).hostname==='github.com'?'GitHub':'GitCode'):''}${ext(repo+'/issues/'+p.issue,'讨论 / 认领 #'+p.issue,'accent')}</div></article>`;
@@ -196,7 +203,7 @@ async function syncFeed(){
    if(f===feeds.prs){
      const data=await community.progress();
      partial=data.partial;
-     const unique=new Map([...pulls,...(partial?latest:[]),...data.rows].map(r=>[r.url,r]));
+     const unique=new Map([...latest,...data.rows].map(r=>[r.url.toLowerCase(),r]));
      latest=[...unique.values()].sort(byDate);
      renderStats();
    }else{
@@ -209,14 +216,14 @@ async function syncFeed(){
      papers=[...indexed.values()];
      pending=issues.map(community.report).filter(Boolean);
      models=[...pending.map(r=>r.proposal).filter(Boolean),...window.ATLAS.models];
-     tasks=[...issues.map(community.task).filter(Boolean),...suggested];
+     tasks=[...issues.map(community.task).filter(Boolean),...catalogTasks];
      renderStats();
      renderFilters();
      openClaims=issues.filter(i=>/^\[Atlas-[a-z0-9-]+\]\s*认领/.test(i.title));
    }
    f.message=(partial?'部分同步':'已同步')+' · '+new Date().toLocaleTimeString('zh-CN');
  }catch{
-   f.message='GitHub 暂不可用，保留已有记录';
+   f.message=f===feeds.prs?'实时同步失败，保留 '+latest.length+' 条 PR':'本站 Issue 同步失败，保留已有记录';
  }finally{
    f.busy=false;
    if(feed()===f)render();
@@ -230,8 +237,8 @@ function renderActivity(){
  const actions={
    models:ext(repo+'/issues?q=is%3Aissue+%22模型实测%22+in%3Atitle','全部实测')+' <button class="accent" data-run="new">＋ 补充模型</button>',
    papers:'<button class="primary" data-paper>＋ 补充论文</button><button class="accent" data-correct>更正已有论文</button>',
-   people:ext(repo+'/pulls','本站 PR'),
-   tasks:'<button class="primary" data-task="">＋ 发布任务</button> '+ext(repo+'/issues','全部讨论')
+   people:ext('https://github.com/vllm-project/vllm-ascend/pulls','vLLM-Ascend PR')+' '+ext('https://github.com/verl-project/verl-ascend-recipe/pulls','verl 配方 PR')+' '+ext(repo+'/pulls','本站 PR'),
+   tasks:'<button class="primary" data-task="">＋ 发布任务</button> '+ext(repo+'/issues?q=is%3Aissue','本站 Issue（含已关闭）')
  };
  el.innerHTML=`<div>${actions[page]}</div><div class="refresh"><small role="status">${esc(f.message)}</small>
  <button class="outline" data-sync ${f.busy?'disabled':''}>刷新进展</button></div>`;
@@ -312,7 +319,7 @@ function render(){
  const matchesAll=results();
  const tabKey=p=>page==='projects'?coverage(p):page==='models'?scene(p):page==='tasks'?p.task.kind:statusNames[p.stage];
  const inTab=(p,t)=>!t||(page==='papers'?p.tags.includes(t):tabKey(p)===t);
- const categories={papers:paperTags,projects:['已适配','部分适配','待适配','待验证','有配方','社区方案','配套工具'],models:['训练','推理'],tasks:['社区发布','待适配','待优化','待验证'],people:Object.values(statusNames)}[page];
+ const categories={papers:paperTags,projects:['已适配','部分适配','待适配','待验证','有配方','社区方案','配套工具'],models:['训练','推理'],tasks:['上游 Issue','社区发布','待适配','待优化','待验证'],people:Object.values(statusNames)}[page];
  if(!categories.includes(state.tab))state.tab='';
  const items=matchesAll.filter(p=>inTab(p,state.tab));
  const filtering=state.q||state.status||state.chip||state.tab||state.framework||state.group||state.family;
@@ -320,7 +327,7 @@ function render(){
  if(page==='models')familyFilters();
  $('#tabs').innerHTML=['',...categories].map(t=>`<button aria-pressed="${t===state.tab}" data-tab="${esc(t)}">${esc(t||pages[page][2])} <span>${count(matchesAll.filter(p=>inTab(p,t)))}</span></button>`).join('');
  all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
- const note={papers:items.length+' 篇论文 · 最新在前',projects:'待适配为建议任务，待验证表示证据不足',models:modelCount(items)+' 个模型 · '+items.length+' 条配置',tasks:'社区问题可在原帖认领',people:uniq(items.map(r=>r.by)).length+' 位作者 · 上游公开 PR'}[page];
+ const note={papers:items.length+' 篇论文 · 最新在前',projects:'待适配为建议任务，待验证表示证据不足',models:count(items)+' 个模型 · '+items.length+' 条配置',tasks:'上游 Issue 可直接查看原帖，本站任务可认领',people:items.length+' 条上游 PR · '+uniq(items.map(r=>r.by)).length+' 位作者'}[page];
  const mCount=page==='projects'&&state.q.trim()?models.filter(m=>matchChip(m)&&matches(state.q.trim().split(/\s+/).map(normalize),...modelWords(m))).length:0;
  $('#summary').innerHTML=`<div>${filtering?`<span>${page==='models'?esc(note):'匹配 '+items.length+' 项'}</span><button class="accent" data-reset>清除筛选</button>`:esc(note)}${mCount?`<a class="accent" href="${esc(route('models',{q:state.q,chip:state.chip}))}">查看 ${mCount} 条模型配置 →</a>`:''}</div><span>快照 ${date}</span>`;
  $('#content').className=items.length&&['projects','tasks'].includes(page)?view:'';

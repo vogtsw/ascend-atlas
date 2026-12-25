@@ -10,7 +10,7 @@
 | --- | --- |
 | [框架适配](https://vogtsw.github.io/ascend-atlas/#projects) | 选已适配、部分适配、[待适配](https://vogtsw.github.io/ascend-atlas/#projects?tab=待适配)或待验证，再按领域、卡型筛选。点框架看范围和出处。待适配是建议任务，待验证表示公开证据不足。 |
 | [模型适配](https://vogtsw.github.io/ascend-atlas/#models) | 选 [DeepSeek](https://vogtsw.github.io/ascend-atlas/#models?family=DeepSeek)、[Kimi](https://vogtsw.github.io/ascend-atlas/#models?family=Kimi)、[Qwen](https://vogtsw.github.io/ascend-atlas/#models?family=Qwen) 或 [智谱 GLM](https://vogtsw.github.io/ascend-atlas/#models?family=GLM)，也可直接搜索型号。点开一行，分训练、推理查看框架、卡型、教程和实测。可再按框架、状态和卡型筛选。 |
-| [问题与任务](https://vogtsw.github.io/ascend-atlas/#tasks) | 点“发布任务”，选框架、写问题和目标，可贴 GitHub 或 GitCode 链接。在 GitHub 确认发布后刷新，其他人可在原帖认领、讨论和更新进度。 |
+| [问题与任务](https://vogtsw.github.io/ascend-atlas/#tasks) | 选[上游 Issue](https://vogtsw.github.io/ascend-atlas/#tasks?tab=上游%20Issue) 看框架原帖，或查看[本站 Issue（含已关闭）](https://github.com/vogtsw/ascend-atlas/issues?q=is%3Aissue)。点“发布任务”，选框架、写问题和目标，可贴 GitHub 或 GitCode 链接。在 GitHub 确认发布后刷新，其他人可在原帖认领、讨论和更新进度。 |
 | [贡献进展](https://vogtsw.github.io/ascend-atlas/#people) | 按作者、框架、PR 编号或状态筛选。点击标题看上游讨论和审核。 |
 | [学术进展](https://vogtsw.github.io/ascend-atlas/#papers) | 按首次公开日期倒序浏览昇腾论文，按年份或方向筛选。点标题看原文，点标签找同方向研究。支持补充论文和更正已有记录。 |
 
@@ -18,7 +18,7 @@
 
 **分享实测**：在对应配置点“＋ 分享实测”，填仓库、实际卡型（也可自填）、卡数、版本、命令和效果。发布后筛选[有社区实测](https://vogtsw.github.io/ascend-atlas/#models?status=有社区实测)。上游卡型只来自原始资料；社区自报独立标注，复核后才进入正式记录。同一模型可点“补充其他方案”，新模型点“补充模型”，填写模型、框架和场景，发布后会标为“社区自报”。
 
-网页读取本站最近更新的 100 条开放 Issue / PR。保留生成的标题前缀和正文字段；较早或已关闭的记录见 [Issues](https://github.com/vogtsw/ascend-atlas/issues)。贡献进展页读取已收录的活跃 PR，以及 vLLM-Ascend 和 verl-ascend-recipe 各最近更新的 20 条 PR。可点“刷新进展”。离线时保留快照。
+网页读取本站最近更新的 100 条开放 Issue / PR。保留生成的标题前缀和正文字段；较早或已关闭的记录见 [Issues](https://github.com/vogtsw/ascend-atlas/issues?q=is%3Aissue)。贡献进展页读取已收录的活跃 PR，以及 vLLM-Ascend 和 verl-ascend-recipe 各最近更新的 20 条 PR。可点“刷新进展”。实时同步失败时保留目录中的 PR 和本次浏览已读到的记录。
 
 ## Agent 投稿
 

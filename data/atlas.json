@@ -287,6 +287,9 @@
         "kind": "待验证",
         "title": "复现 SQL Agent 的 NPU 路径",
         "accept": "对照合入时和当前版本，分别报告样本采集、轨迹转换和训练更新的结果。"
+      },
+      "issueTitles": {
+        "108": "Does this project have plans to support Ascend NPU?"
       }
     },
     {
@@ -306,6 +309,9 @@
         "kind": "待验证",
         "title": "核验异步多轮回放",
         "accept": "固定 HCCL 和框架版本，记录多轮工具轨迹、掩码、换权与恢复行为。"
+      },
+      "issueTitles": {
+        "294": "Does RLLM support Ascend?"
       }
     },
     {
@@ -424,6 +430,9 @@
         "kind": "待适配",
         "title": "核实 Ray 与 vLLM 的 NPU 分配",
         "accept": "先确认旧分支和当前实现，再给出最小训练组、设备隔离和权重同步证据。"
+      },
+      "issueTitles": {
+        "914": "[RFC] [sub roadmap] [25Q2] Add Ascend NPU support for OpenRLHF"
       }
     },
     {
@@ -710,7 +719,10 @@
         "https://github.com/huggingface/trl/pull/4056",
         "https://github.com/huggingface/trl/blob/main/trl/generation/vllm_generation.py",
         "https://github.com/huggingface/trl/issues/4790"
-      ]
+      ],
+      "issueTitles": {
+        "4790": "The new version TRL (0.26.2) is compatible with vllm-ascend (0.11.0rc1), and 910B supports using vllm serve to start GRPO training"
+      }
     },
     {
       "id": "torchtune",
