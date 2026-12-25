@@ -161,6 +161,16 @@ a svg{width:15px;height:15px}
 .report a{color:var(--accent)}
 .report p{white-space:pre-wrap;margin:5px 0}
 .report summary{cursor:pointer}
+.issueRow{display:grid;grid-template-columns:86px minmax(0,1fr) auto;align-items:center;gap:16px;padding:15px 20px}
+.issueRow+.issueRow,.issueRow+.pager,.pager+.issueRow{border-top:1px solid var(--line)}
+.issueRow:hover{background:#fffbf9}
+.issueRow>div{overflow-wrap:anywhere}
+.issueRow .badge{justify-self:start}
+.issueRow div span,.issueRow small,.pager{font-size:12px;color:var(--gray)}
+.issueRow a{display:block;font-size:15px;font-weight:550;margin-top:4px}
+.pager{display:flex;align-items:center;justify-content:center;gap:16px;padding:12px}
+.pager button:disabled{opacity:.45;cursor:default}
+[data-filter="repository"]{max-width:235px;text-overflow:ellipsis}
 .pr{padding:20px;gap:24px}
 .pr+.pr{border-top:1px solid var(--line)}
 .author{gap:10px;min-width:230px;font-weight:600}
@@ -277,6 +287,14 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  .author{min-width:195px}
 }
 @media(max-width:780px){
+ .issueRow{grid-template-columns:auto 1fr;gap:8px;padding:14px}
+ .issueRow>div{grid-column:1/3;grid-row:2}
+ .issueRow small{text-align:right;font-size:11px}
+ .issueRow br{display:none}
+ .issueRow a{font-size:14px}
+ [data-page="tasks"] #filters label{flex:1}
+ [data-page="tasks"] #filters select{width:100%;text-overflow:ellipsis}
+
  .modelHead{display:none}
  .modelGroup:first-of-type{border:0}
  .modelGroup>summary{grid-template-columns:auto 1fr 18px;gap:9px 12px;padding:14px}

@@ -4,7 +4,7 @@ const {readFileSync}=require('node:fs');
 const {runInNewContext}=require('node:vm');
 
 // Exercise the offline first render of each route, before GitHub responds.
-test('navigation replaces task cards with PRs and papers even when no live feed is available',()=>{
+test('navigation replaces task cards with PRs and papers even when no live feed is available',async()=>{
   const elements=new Map();
   const select=key=>{
     if(!elements.has(key))elements.set(key,{replaceChildren(){}});
@@ -16,13 +16,16 @@ test('navigation replaces task cards with PRs and papers even when no live feed 
     addEventListener(key,fn){listeners[key]=fn}};
   const document={body:{dataset:{}},querySelector:select,querySelectorAll:()=>[],addEventListener(){}};
   const pending=()=>new Promise(()=>{});
+  const archive=require('../data/issues.json');
+  const fetch=async()=>({ok:true,json:async()=>archive});
   runInNewContext(readFileSync(require.resolve('../assets/site.js'),'utf8'),{
-    window,document,location,URLSearchParams,URL,community:{issues:pending,progress:pending}
+    window,document,location,URLSearchParams,URL,fetch,community:{issues:pending,progress:pending}
   });
   const content=()=>select('#content').innerHTML;
   const navigate=hash=>{location.hash=hash;listeners.hashchange()};
   assert.match(content(),/data-claims=/);
   navigate('#people');
+  await new Promise(resolve=>setImmediate(resolve));
   assert.match(content(),/class="pr"/);
   assert.doesNotMatch(content(),/class="card task"/);
   assert.doesNotMatch(select('#activity').innerHTML,/data-task=/);
@@ -31,7 +34,19 @@ test('navigation replaces task cards with PRs and papers even when no live feed 
   assert.doesNotMatch(content(),/class="pr"/);
   navigate('#models');
   assert.match(content(),/class="modelGroup"/);
-  navigate('#tasks?tab=上游%20Issue');
+  navigate('#models?q=DS%204.0');
+  assert.match(content(),/DeepSeek-V4-Flash/);
+  assert.doesNotMatch(content(),/DeepSeek-V4\.1-Flash/);
+  navigate('#models?q=DS%204.1');
+  assert.match(content(),/DeepSeek-V4\.1-Flash/);
+  assert.doesNotMatch(content(),/DeepSeek-V4-Flash/);
+  navigate('#tasks?tab=Issue&period=历史精选');
   assert.match(content(),/\/issues\/\d+/);
   assert.doesNotMatch(content(),/data-claims=/);
+  navigate('#tasks?tab=Issue');
+  assert.ok(content().includes(archive.records[0].url));
+  assert.ok(select('#summary').innerHTML.includes(archive.records.length+' 条 Issue'));
+  navigate('#tasks?tab=Issue&period=10%20月起新建&issueState=已关闭');
+  const recent=archive.records.filter(r=>r.created>=archive.start&&r.state==='closed');
+  assert.ok(select('#summary').innerHTML.includes(recent.length+' 条 Issue'));
 });

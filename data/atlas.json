@@ -1172,7 +1172,7 @@
       "id": "vllm-001",
       "project": "vllm",
       "name": "DeepSeek-V4-Flash",
-      "route": "单机 8 卡 · 96 GB / 卡",
+      "route": "0731 · 单机 8 卡 · 96 GB / 卡",
       "status": "上游支持",
       "chips": [
         "950DT"
@@ -1183,12 +1183,12 @@
       "id": "vllm-002",
       "project": "vllm",
       "name": "DeepSeek-V4-Pro",
-      "route": "文本生成",
+      "route": "0813 · 原始权重",
       "status": "上游支持",
       "chips": [
         "950DT"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-V4-Pro.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/DeepSeek-V4-Pro.md"
     },
     {
       "id": "vllm-003",
@@ -1240,18 +1240,18 @@
       "id": "vllm-007",
       "project": "vllm",
       "name": "Hy4",
-      "route": "文本生成",
+      "route": "FP8 · MTP · 多模态",
       "status": "实验性",
       "chips": [
         "950DT"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Hy4.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Hy4.md"
     },
     {
       "id": "vllm-008",
       "project": "vllm",
       "name": "DeepSeek-V4-Flash",
-      "route": "W8A8 · 单机 8 卡",
+      "route": "0731 · W8A8 · 单机 8 卡",
       "status": "上游支持",
       "chips": [
         "A2",
@@ -1263,13 +1263,14 @@
       "id": "vllm-009",
       "project": "vllm",
       "name": "DeepSeek-V4-Pro",
-      "route": "文本生成",
+      "route": "0813 · W4A8",
       "status": "上游支持",
       "chips": [
         "A2",
         "A3"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-V4-Pro.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/DeepSeek-V4-Pro.md",
+      "note": "A3 用 2 节点，A2 用 4 节点，每节点 8 卡。"
     },
     {
       "id": "vllm-010",
@@ -1384,36 +1385,39 @@
     {
       "id": "vllm-019",
       "project": "vllm",
-      "name": "Gemma4",
-      "route": "文本生成",
+      "name": "Gemma-4-31B-it",
+      "route": "BF16 · Dense",
       "status": "实验性",
       "chips": [
         "A2",
-        "A3"
+        "A3",
+        "950PR",
+        "950DT"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Gemma4.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Gemma4.md"
     },
     {
       "id": "vllm-020",
       "project": "vllm",
       "name": "Hy3-preview",
-      "route": "文本生成",
+      "route": "TP16 · EP · MTP",
       "status": "已停维",
       "chips": [
         "A3"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Hy3-preview.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Hy3-preview.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/Hy3-preview.md"
     },
     {
       "id": "vllm-021",
       "project": "vllm",
       "name": "Hy4-preview",
-      "route": "文本生成",
+      "route": "W8A8 · 文本生成",
       "status": "实验性",
       "chips": [
         "A3"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Hy4-preview.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Hy4-preview.md"
     },
     {
       "id": "vllm-022",
@@ -1430,14 +1434,15 @@
     {
       "id": "vllm-023",
       "project": "vllm",
-      "name": "MiniMax-M2.5/2.7",
-      "route": "文本生成",
+      "name": "MiniMax-M2.5",
+      "route": "W8A8 · QuaRot · 单节点",
       "status": "已停维",
       "chips": [
         "A2",
         "A3"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/MiniMax-M2.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/MiniMax-M2.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/MiniMax-M2.md"
     },
     {
       "id": "vllm-024",
@@ -1708,13 +1713,14 @@
       "id": "vllm-046",
       "project": "vllm",
       "name": "DeepSeek-V4.1-Flash",
-      "route": "多模态推理",
+      "route": "1214 · MXFP · 单节点 DP8",
       "status": "上游支持",
       "chips": [
         "950PR",
         "950DT"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-V4.1-Flash.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/DeepSeek-V4.1-Flash.md",
+      "note": "PD 分离需 2 节点，使用 deepseek_v4_fp8。"
     },
     {
       "id": "vllm-047",
@@ -1743,23 +1749,25 @@
       "id": "vllm-049",
       "project": "vllm",
       "name": "Hy4-Flash",
-      "route": "多模态推理",
+      "route": "FP8 · 多模态",
       "status": "上游支持",
       "chips": [
         "950DT"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/HY4-Flash.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/HY4-Flash.md",
+      "note": "PD 分离仍属实验性。"
     },
     {
       "id": "vllm-050",
       "project": "vllm",
       "name": "Hy4.1-Flash",
-      "route": "多模态推理",
+      "route": "W4A4 · BF16 Engram",
       "status": "上游支持",
       "chips": [
         "950DT"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/HY4.1-Flash.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/HY4.1-Flash.md",
+      "note": "仅验证了 950DT，A2、A3 尚未验证。"
     },
     {
       "id": "vllm-051",
@@ -1787,23 +1795,23 @@
       "id": "vllm-053",
       "project": "vllm",
       "name": "MiniMax-M3",
-      "route": "多模态推理",
+      "route": "MXFP8 · 单机 8 卡",
       "status": "上游支持",
       "chips": [
         "950DT"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/MiniMax-M3.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/MiniMax-M3.md"
     },
     {
       "id": "vllm-054",
       "project": "vllm",
       "name": "MiniMax-M3.1-Flash",
-      "route": "多模态推理",
+      "route": "W4A4 · 单节点或三节点 PD 分离",
       "status": "上游支持",
       "chips": [
         "950DT"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/MiniMax-M3.1-Flash.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/MiniMax-M3.1-Flash.md"
     },
     {
       "id": "vllm-055",
@@ -1910,13 +1918,14 @@
       "id": "vllm-064",
       "project": "vllm",
       "name": "DeepSeek-V4.1-Flash",
-      "route": "多模态推理",
+      "route": "1214 · W4A8 · DSpark",
       "status": "上游支持",
       "chips": [
         "A2",
         "A3"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-V4.1-Flash.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/DeepSeek-V4.1-Flash.md",
+      "note": "A3 单节点，A2 双节点；PD 分离均用 2 节点。"
     },
     {
       "id": "vllm-065",
@@ -1992,25 +2001,26 @@
       "id": "vllm-071",
       "project": "vllm",
       "name": "MiniMax-M3",
-      "route": "多模态推理",
+      "route": "W8A8 · 单节点",
       "status": "上游支持",
       "chips": [
         "A2",
         "A3"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/MiniMax-M3.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/MiniMax-M3.md"
     },
     {
       "id": "vllm-072",
       "project": "vllm",
       "name": "MiniMax-M3.1-Flash",
-      "route": "多模态推理",
+      "route": "W4A8 · 多模态",
       "status": "上游支持",
       "chips": [
         "A2",
         "A3"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/MiniMax-M3.1-Flash.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/MiniMax-M3.1-Flash.md",
+      "note": "A3 单节点，A2 双节点混部署或六节点 PD 分离。"
     },
     {
       "id": "vllm-073",
@@ -3057,7 +3067,7 @@
       "id": "sglang-001",
       "project": "sglang",
       "name": "DeepSeek-V4-Flash",
-      "route": "单机部署 · PD 混合",
+      "route": "0731 · 单机部署 · PD 混合",
       "status": "有配方",
       "chips": [
         "A3",
@@ -3957,7 +3967,7 @@
       "id": "sglang-ext-003",
       "project": "sglang",
       "name": "DeepSeek-V4-Pro",
-      "route": "W4A8 · 2 节点 TP32",
+      "route": "0813 · W4A8 · 2 节点 TP32",
       "status": "有配方",
       "chips": [
         "A3"
@@ -4551,6 +4561,577 @@
       ],
       "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen3.8-2.4T-A95B.md",
       "note": "A3 使用 4 节点 W8A8；A2 使用 8 节点 W4A8。"
+    },
+    {
+      "id": "vllm-dec-279",
+      "project": "vllm",
+      "name": "DeepSeek-V4-Pro",
+      "route": "W4A8 · MTP",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/DeepSeek-V4-Pro.md",
+      "note": "A3 用 2 节点，A2 用 4 节点。与 0813 权重分开配置。"
+    },
+    {
+      "id": "vllm-dec-280",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1017 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/DeepSeek-V4.1-Flash.md",
+      "note": "A3 单节点或双节点 PD 分离，A2 双节点或四节点 PD 分离。"
+    },
+    {
+      "id": "sglang-dec-281",
+      "project": "sglang",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1017 · W4A8 · DSpark",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d2f2828c11263e10e13169222cf6ef4ff02d87be/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/deepseek_v4.1_flash.mdx"
+    },
+    {
+      "id": "sglang-dec-282",
+      "project": "sglang",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1017 · 原始权重 · DSpark",
+      "status": "有配方",
+      "chips": [
+        "950PR",
+        "950DT"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d2f2828c11263e10e13169222cf6ef4ff02d87be/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/deepseek_v4.1_flash.mdx"
+    },
+    {
+      "id": "vllm-dec-283",
+      "project": "vllm",
+      "name": "MiniMax-M2.7",
+      "route": "W8A8 · QuaRot · 单节点",
+      "status": "已停维",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/MiniMax-M2.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/MiniMax-M2.md"
+    },
+    {
+      "id": "sglang-dec-284",
+      "project": "sglang",
+      "name": "MiniMax-M2.5",
+      "route": "W8A8 · QuaRot · 4 卡 8 die",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d2f2828c11263e10e13169222cf6ef4ff02d87be/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/minimax_m2_5.mdx"
+    },
+    {
+      "id": "vllm-dec-285",
+      "project": "vllm",
+      "name": "MiniMax-M3",
+      "route": "BF16 · 2 节点",
+      "status": "上游支持",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/MiniMax-M3.md"
+    },
+    {
+      "id": "verl-dec-286",
+      "project": "verl",
+      "name": "MiniMax-M3",
+      "route": "VeOmni · SFT · 专家裁剪",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/small_for_large/examples/MiniMax-M3/README.md",
+      "note": "8 卡验证使用裁剪至 8 个路由专家的模型，不是全量权重。"
+    },
+    {
+      "id": "vllm-dec-287",
+      "project": "vllm",
+      "name": "Hunyuan-A13B-Instruct",
+      "route": "单节点 · 4 NPU",
+      "status": "已停维",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Hunyuan-A13B-Instruct.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/Hunyuan-A13B-Instruct.md"
+    },
+    {
+      "id": "sglang-dec-288",
+      "project": "sglang",
+      "name": "Hy3",
+      "route": "BF16 · 单机 8 卡 TP16",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d2f2828c11263e10e13169222cf6ef4ff02d87be/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/hy3.mdx"
+    },
+    {
+      "id": "sglang-dec-289",
+      "project": "sglang",
+      "name": "MiMo-V2.5-Pro",
+      "route": "MXFP4 · 单机 PD 混合",
+      "status": "有配方",
+      "chips": [
+        "950PR",
+        "950DT"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d2f2828c11263e10e13169222cf6ef4ff02d87be/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/mimo_v2_5_pro.mdx"
+    },
+    {
+      "id": "sglang-dec-290",
+      "project": "sglang",
+      "name": "MiMo-V2-Flash",
+      "route": "W8A8 · 单机 8 卡",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d2f2828c11263e10e13169222cf6ef4ff02d87be/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/mimo_v2_flash.mdx"
+    },
+    {
+      "id": "vllm-dec-291",
+      "project": "vllm",
+      "name": "Gemma-4-26B-A4B-it",
+      "route": "BF16 · MoE",
+      "status": "实验性",
+      "chips": [
+        "A2",
+        "A3",
+        "950PR",
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Gemma4.md"
+    },
+    {
+      "id": "vllm-dec-292",
+      "project": "vllm",
+      "name": "Gemma-4-31B-it",
+      "route": "MXFP4 · TP4 DP2",
+      "status": "实验性",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Gemma4.md"
+    },
+    {
+      "id": "vllm-dec-293",
+      "project": "vllm",
+      "name": "Gemma-4-26B-A4B-it",
+      "route": "MXFP4 · TP4 DP2",
+      "status": "实验性",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Gemma4.md"
+    },
+    {
+      "id": "vllm-dec-294",
+      "project": "vllm",
+      "name": "Dots3-Note",
+      "route": "多模态 · 单机 8 卡",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Dots3-Note.md"
+    },
+    {
+      "id": "vllm-dec-295",
+      "project": "vllm",
+      "name": "gpt-oss-120b",
+      "route": "BF16 · 单节点",
+      "status": "已停维",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/gpt-oss-120b.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/gpt-oss-120b.md"
+    },
+    {
+      "id": "vllm-dec-296",
+      "project": "vllm",
+      "name": "InternVL3.5-38B",
+      "route": "W8A8 · 单节点",
+      "status": "已停维",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/InternVL3.5.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/InternVL3.5.md"
+    },
+    {
+      "id": "vllm-dec-297",
+      "project": "vllm",
+      "name": "InternVL3.5-241B-A28B",
+      "route": "W8A8 · 单节点",
+      "status": "已停维",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/InternVL3.5.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/InternVL3.5.md"
+    },
+    {
+      "id": "mindie-dec-298",
+      "project": "mindie",
+      "name": "Meta-Llama-3-8B",
+      "route": "文本生成 · 8K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I",
+        "Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L65",
+      "note": "A2 1/2/4/8卡（推荐2卡） · A3 1/2/4卡（推荐1卡） · 300I Duo 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/llama3/README.md"
+    },
+    {
+      "id": "mindie-dec-299",
+      "project": "mindie",
+      "name": "Meta-Llama-3-70B",
+      "route": "文本生成 · 8K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L66",
+      "note": "A2 8卡 · A3 4卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/llama3/README.md"
+    },
+    {
+      "id": "mindie-dec-300",
+      "project": "mindie",
+      "name": "Llama-3.1-8B",
+      "route": "文本生成 · 128K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I",
+        "Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L67",
+      "note": "A2 1/2/4/8卡（推荐2卡） · A3 1/2/4卡（推荐1卡） · 300I Duo 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/llama3/README.md"
+    },
+    {
+      "id": "mindie-dec-301",
+      "project": "mindie",
+      "name": "Llama-3.1-70B",
+      "route": "文本生成 · 128K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L68",
+      "note": "A2 8卡 · A3 4卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/llama3/README.md"
+    },
+    {
+      "id": "mindie-dec-302",
+      "project": "mindie",
+      "name": "Llama-3.1-405B",
+      "route": "文本生成 · 128K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L69",
+      "note": "A2 16卡 · A3 8卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/llama3/README.md"
+    },
+    {
+      "id": "mindie-dec-303",
+      "project": "mindie",
+      "name": "ERNIE-4.5-300B-A47B-PT",
+      "route": "文本生成 · 32K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L77",
+      "note": "A2 16卡 · A3 8卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/ernie_moe/README.md"
+    },
+    {
+      "id": "mindie-dec-304",
+      "project": "mindie",
+      "name": "InternVL2-8B",
+      "route": "多模态 · 8K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L146",
+      "note": "A2 1/2/4/8卡（推荐2卡） · A3 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/internvl/README.md"
+    },
+    {
+      "id": "mindie-dec-305",
+      "project": "mindie",
+      "name": "InternVL2-40B",
+      "route": "多模态 · 8K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L147",
+      "note": "A2 2/4/8卡（推荐4卡） · A3 1/2/4卡（推荐2卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/internvl/README.md"
+    },
+    {
+      "id": "mindie-dec-306",
+      "project": "mindie",
+      "name": "InternVL2.5-8B",
+      "route": "多模态 · 32K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L148",
+      "note": "A2 1/2/4/8卡（推荐2卡） · A3 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/internvl/README.md"
+    },
+    {
+      "id": "mindie-dec-307",
+      "project": "mindie",
+      "name": "InternVL2.5-78B",
+      "route": "多模态 · 32K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L149",
+      "note": "A2 8卡 · A3 4卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/internvl/README.md"
+    },
+    {
+      "id": "mindie-dec-308",
+      "project": "mindie",
+      "name": "MiniCPM-V-2_6",
+      "route": "多模态 · 32K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I",
+        "Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L166",
+      "note": "A2 1/2卡（推荐2卡） · A3 1卡 · 300I Duo 1卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/minicpm_qwen2_v2/README.md"
+    },
+    {
+      "id": "mindie-dec-309",
+      "project": "mindie",
+      "name": "VITA-1.5",
+      "route": "多模态 · 32K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L174",
+      "note": "A2 1卡 · A3 1卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/vita/README.md"
+    },
+    {
+      "id": "mindie-dec-310",
+      "project": "mindie",
+      "name": "llava-1.5-7b-hf",
+      "route": "多模态 · 4K 上下文",
+      "status": "仅功能支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I",
+        "Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L180",
+      "note": "A2 1/2/4/8卡（推荐2卡） · A3 1/2/4卡（推荐1卡） · 300I Duo 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/llava/README.md"
+    },
+    {
+      "id": "mindie-dec-311",
+      "project": "mindie",
+      "name": "llava-1.5-13b-hf",
+      "route": "多模态 · 4K 上下文",
+      "status": "仅功能支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I",
+        "Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L181",
+      "note": "A2 2/4/8卡（推荐4卡） · A3 1/2/4卡（推荐2卡） · 300I Duo 2/4卡（推荐2卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/llava/README.md"
+    },
+    {
+      "id": "mindie-dec-312",
+      "project": "mindie",
+      "name": "llava-v1.6-vicuna-7b-hf",
+      "route": "多模态 · 4K 上下文",
+      "status": "仅功能支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I",
+        "Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L182",
+      "note": "A2 1/2/4/8卡（推荐2卡） · A3 1/2/4卡（推荐1卡） · 300I Duo 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/llava/README.md"
+    },
+    {
+      "id": "mindie-dec-313",
+      "project": "mindie",
+      "name": "llava-v1.6-vicuna-13b-hf",
+      "route": "多模态 · 4K 上下文",
+      "status": "仅功能支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I",
+        "Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L183",
+      "note": "A2 2/4/8卡（推荐4卡） · A3 1/2/4卡（推荐2卡） · 300I Duo 1/2/4卡（推荐2卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/llava/README.md"
+    },
+    {
+      "id": "mindie-dec-314",
+      "project": "mindie",
+      "name": "llava-v1.6-34b-hf",
+      "route": "多模态 · 4K 上下文",
+      "status": "仅功能支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I",
+        "Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L184",
+      "note": "A2 4/8卡（推荐4卡） · A3 2/4卡（推荐2卡） · 300I Duo 2/4卡（推荐2卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/llava/README.md"
+    },
+    {
+      "id": "mindie-dec-315",
+      "project": "mindie",
+      "name": "LLaVA-NeXT-Video-7B-hf",
+      "route": "多模态 · 4K 上下文",
+      "status": "仅功能支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I",
+        "Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L185",
+      "note": "A2 1/2/4/8卡（推荐2卡） · A3 1/2/4卡（推荐1卡） · 300I Duo 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/llava/README.md"
+    },
+    {
+      "id": "mindie-dec-316",
+      "project": "mindie",
+      "name": "LLaVA-NeXT-Video-34B-hf",
+      "route": "多模态 · 4K 上下文",
+      "status": "仅功能支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I",
+        "Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L186",
+      "note": "A2 4/8卡（推荐4卡） · A3 2/4卡（推荐2卡） · 300I Duo 2/4卡（推荐2卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/llava/README.md"
+    },
+    {
+      "id": "mindie-dec-317",
+      "project": "mindie",
+      "name": "Llama-3.2-11B-Vision-Instruct",
+      "route": "多模态 · 128K 上下文",
+      "status": "仅功能支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L194",
+      "note": "A2 1/2/4/8卡（推荐2卡） · A3 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/mllama/README.md"
+    },
+    {
+      "id": "mindie-dec-318",
+      "project": "mindie",
+      "name": "Llama-3.2-90B-Vision-Instruct",
+      "route": "多模态 · 128K 上下文",
+      "status": "仅功能支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L195",
+      "note": "A2 4/8卡（推荐8卡） · A3 2/4卡（推荐4卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/mllama/README.md"
+    },
+    {
+      "id": "mindie-dec-319",
+      "project": "mindie",
+      "name": "Yi-VL-6B",
+      "route": "多模态 · 4K 上下文",
+      "status": "仅功能支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I",
+        "Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L203",
+      "note": "A2 1/2/4/8卡(推荐2卡) · A3 1/2/4卡(推荐1卡) · 300I Duo 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/yivl/README.md"
+    },
+    {
+      "id": "mindie-dec-320",
+      "project": "mindie",
+      "name": "Yi-VL-34B",
+      "route": "多模态 · 4K 上下文",
+      "status": "仅功能支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I",
+        "Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L204",
+      "note": "A2 4/8卡(推荐4卡) · A3 2/4卡(推荐2卡) · 300I Duo 2/4卡（推荐2卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/yivl/README.md"
     }
   ],
   "pulls": [

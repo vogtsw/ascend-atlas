@@ -26,14 +26,15 @@ const uniq = a => [...new Set(a)];
 const normalize = s => String(s).normalize('NFKC').toLowerCase().replace(/[\s._·/@+-]/g,'');
 const ext = (url,label,cls='') => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${icon('out')}</a>`;
 const find = id => projects.find(p=>p.id===id);
-const upstreamIssues=projects.flatMap(p=>p.links.filter(link=>/\/issues\/\d+$/.test(link)).map(link=>{
+const savedIssues=projects.flatMap(p=>p.links.filter(link=>/\/issues\/\d+$/.test(link)).map(link=>{
  const number=link.split('/').pop();
- return {...p,link,number,task:{kind:'上游 Issue',title:p.issueTitles?.[number]||p.summary,accept:p.detail}};
+ return {link,number,slug:link.split('/').slice(3,5).join('/'),name:p.name,
+   title:p.issueTitles?.[number]||p.summary,status:'历史精选'};
 }));
-const catalogTasks=[...upstreamIssues,...projects.filter(p=>p.task)];
+const catalogTasks=projects.filter(p=>p.task);
 let tasks=catalogTasks;
 const statusNames={merged:'已合入',draft:'草案',closed:'关闭未合入',open:'评审中'};
-const colors={'已适配':'green','上游支持':'green','已合入':'green','有配方':'blue','实验性':'amber','仅功能支持':'amber','部分适配':'amber','待适配':'red','待验证':'gray','社区方案':'purple','草案':'gray','评审中':'amber','配套工具':'gray','上游 Issue':'blue','待优化':'blue','已停维':'gray'};
+const colors={'已适配':'green','上游支持':'green','已合入':'green','有配方':'blue','实验性':'amber','仅功能支持':'amber','部分适配':'amber','待适配':'red','待验证':'gray','社区方案':'purple','草案':'gray','评审中':'amber','配套工具':'gray','Issue':'blue','开放中':'green','已关闭':'purple','待优化':'blue','已停维':'gray'};
 const badge = text => `<span class="badge ${colors[text]||'gray'}">${esc(text)}</span>`;
 const chipList = (chips,limit=10) => chips.length ? chips.slice(0,limit).map(c=>`<span class="tag">${esc(c)}</span>`).join('')+(chips.length>limit?`<span class="more" title="${esc(chips.slice(limit).join(' / '))}">+${chips.length-limit}</span>`:'') : '<small>型号未标注</small>';
 const marks = {
@@ -54,28 +55,33 @@ function mark(p) {
 const pages={
  projects:['框架适配','查昇腾支持情况，找待适配的框架。','全部框架'],
  models:['模型适配','点开模型，查看训练配方、推理教程和实测经验。','全部场景'],
- tasks:['问题与任务','提一个问题，或认领感兴趣的任务。','全部任务'],
+ tasks:['问题与任务','查看昇腾 Issue，发布问题或认领任务。','全部任务'],
  papers:['学术进展','按首次公开时间浏览昇腾相关论文。','全部方向'],
  people:['贡献进展','按框架、作者或 PR 编号追踪进展。','全部 PR']
 };
-const familyNames={DeepSeek:'DeepSeek',Kimi:'Kimi',Qwen:'Qwen',GLM:'智谱 GLM'};
+const familyNames={DeepSeek:'DeepSeek',Kimi:'Kimi',Qwen:'Qwen',GLM:'智谱 GLM',MiniMax:'MiniMax',Hunyuan:'腾讯混元',MiMo:'小米 MiMo',Llama:'Llama',Gemma:'Gemma',InternVL:'InternVL'};
 const modelKey=name=>name.normalize('NFKC').toLowerCase().replace(/[\s_-]/g,'');
 const modelCount=rows=>new Set(rows.map(m=>modelKey(m.name))).size;
 function modelFamily(m){
- const key=modelKey(m.name).replace(/^chatglm/,'glm');
+ const key=modelKey(m.name).replace(/^chatglm/,'glm').replace(/^metallama/,'llama');
+ if(/^hy\d/.test(key))return 'Hunyuan';
  return Object.keys(familyNames).find(f=>key.startsWith(f.toLowerCase()));
 }
-function modelQuery(words){
- return words.map(w=>w.replace(/^ds(?=$|v?\d|r\d)/,'deepseek')
+function modelQuery(query){
+ const input=query.toLowerCase().replace(/(deepseek|ds)[\s-]*v?4(?:\.([01]))?(?=$|\s|-|flash|pro)/g,
+    (_,prefix,minor)=>minor==='1'?'deepseekv41':'deepseekv40');
+ return input.trim().split(/\s+/).map(normalize).map(w=>w.replace(/^ds(?=$|v?\d|r\d)/,'deepseek')
    .replace(/^(智谱|zhipu)(ai)?(glm)?/,'glm').replace(/^(通义)?千问/,'qwen')
-   .replace(/^(月之暗面|moonshot)(kimi)?/,'kimi'));
+   .replace(/^(月之暗面|moonshot)(kimi)?/,'kimi')
+   .replace(/^(腾讯)?(混元|hunyuan)(hy)?(\d)/,'hy$4')
+   .replace(/^(腾讯)?混元/,'hunyuan').replace(/^小米(mimo)?/,'mimo').replace(/^文心/,'ernie'));
 }
 function familyFilters(){
  $('#shortcuts').innerHTML=Object.entries({'':'全部系列',...familyNames}).map(([key,label])=>
    `<button data-family="${key}" aria-pressed="${state.family===key}">${label}</button>`).join('');
 }
 function renderStats(){
-const stats=[['projects',projects.length,'框架与工具'],['models',modelCount(models),'收录模型'],['tasks',tasks.length,'问题与任务'],['people',uniq(latest.map(r=>r.by)).length,'上游作者']];
+const stats=[['projects',projects.length,'框架与工具'],['models',modelCount(models),'收录模型'],['tasks',tasks.length,'共建任务'],['people',uniq(latest.map(r=>r.by)).length,'上游作者']];
 $('#stats').innerHTML=stats.map(([key,n,text])=>`<a href="#${key}"><strong>${n}</strong>${text}</a>`).join('');
 }
 const has=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k);
@@ -92,7 +98,8 @@ function readRoute() {
  page=has(pages,key)?key:'projects';
  document.body.dataset.page=page;
  const values=new URLSearchParams(query);
- state=Object.fromEntries(['q','tab','status','chip','id','framework','group','family'].map(k=>[k,(values.get(k)||'').slice(0,180)]));
+ state=Object.fromEntries(['q','tab','status','chip','id','framework','group','family','period','repository','issueState','p'].map(k=>[k,(values.get(k)||'').slice(0,180)]));
+ if(page==='tasks'&&state.tab.endsWith(' Issue'))state.tab='Issue';
  if(page==='models'&&projects.some(p=>p.name===state.tab)){state.framework=state.tab;state.tab=''}
  if(page==='projects'&&groups.includes(state.tab)){state.group=state.tab;state.tab=''}
  if(page==='projects'&&state.status){state.tab=state.status;state.status=''}
@@ -103,10 +110,58 @@ function readRoute() {
  all('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+page));
  $('#q').value=state.q;
  $('#q').placeholder=({projects:'搜索框架、模型、技术关键词或贡献者…',models:'搜索模型、算法、仓库或作者…',tasks:'搜索框架、问题或 Issue 编号…',papers:'搜索论文标题、方向或编号…',people:'搜索上游作者、项目或 PR 编号…'})[page];
+ if(page==='tasks'&&!issueArchive&&!loadingIssues)loadIssues();
  renderFilters(); render();
  if(['models','people','tasks','papers'].includes(page)&&!feed().message)syncFeed();
  if(find(state.id)) details(find(state.id)); else closePanel();
  if(page!==previous)window.scrollTo(0,0);
+}
+const issueView=()=>page==='tasks'&&state.tab==='Issue';
+const issuePageSize=40;
+let issueArchive=null,loadingIssues=false,issueError=false;
+const localDate=stamp=>new Date(Date.parse(stamp)+8*3600000).toISOString().slice(0,10);
+async function loadIssues(){
+ if(loadingIssues)return;
+ loadingIssues=true;
+ issueError=false;
+ try{
+   const response=await fetch('data/issues.json',{cache:'no-cache'});
+   if(!response.ok)throw Error('Issue archive unavailable');
+   const data=await response.json();
+   const rows=data.records.map(r=>{
+     const parts=/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/issues\/(\d+)$/.exec(r.url);
+     if(!parts||!find(r.project))return null;
+     return {link:r.url,number:parts[2],slug:parts[1],name:find(r.project).name,title:r.title,
+       status:r.state==='open'?'开放中':'已关闭',created:localDate(r.created),updated:localDate(r.updated)};
+   }).filter(Boolean);
+   issueArchive={rows,day:localDate(Object.values(data.synced).sort().pop()),failed:data.failed.length};
+ }catch{issueError=true}
+ loadingIssues=false;
+ if(page==='tasks'){renderFilters();render()}
+}
+function issueMatches(){
+ const words=state.q.trim().split(/\s+/).map(normalize);
+ const archive=issueArchive?.rows||[];
+ const rows=issueView()&&state.period==='历史精选'?savedIssues:archive;
+ return rows.filter(r=>(!issueView()||(
+   (!state.repository||r.slug===state.repository)&&(!state.issueState||r.status===state.issueState)
+   &&(state.period!=='10 月起新建'||r.created>='2026-10-01')))&&
+   words.every(w=>/^#\d+$/.test(w)?w==='#'+r.number:matches([w],r.title,r.name,r.slug,r.number,r.created,r.updated)));
+}
+function issueList(rows){
+ const last=Math.max(1,Math.ceil(rows.length/issuePageSize));
+ const n=Math.min(last,Math.max(1,parseInt(state.p,10)||1));
+ const selected=rows.slice((n-1)*issuePageSize,n*issuePageSize);
+ const pager=last>1?`<div class="pager"><button class="outline" data-page-no="${n-1}" ${n===1?'disabled':''}>上一页</button>
+ <span>${n} / ${last}</span><button class="outline" data-page-no="${n+1}" ${n===last?'disabled':''}>下一页</button></div>`:'';
+ const list=selected.map(r=>`<article class="issueRow">
+   ${badge(r.status)}<div><span>${esc(r.slug)} · #${esc(r.number)}</span>${ext(r.link,r.title)}</div>
+   ${r.updated?`<small>更新 ${r.updated}<br> 创建 ${r.created}</small>`:''}
+ </article>`).join('');
+ if(!list&&loadingIssues)return '<div class="empty">正在读取 Issue…</div>';
+ if(!list&&issueError&&!issueArchive)return '<div class="empty">Issue 暂时无法加载，请重试或查看历史精选。</div>';
+ if(!list)return '<div class="empty">没有匹配的 Issue。 <button class="accent" data-reset>清除筛选</button></div>';
+ return `<div class="prs">${pager}${list}${pager}</div>`;
 }
 function select(k,placeholder,values){
  if(!values.includes(state[k]))state[k]='';
@@ -120,24 +175,34 @@ const eligible=projects.filter(p=>['训练微调','Agent RL','推理服务'].inc
 function renderFilters(){
  const hardware=uniq([...chips,...receipts.map(r=>r.chip),...pending.map(r=>r.chip),...tasks.flatMap(p=>p.chips)].filter(Boolean));
  const filters=[];
- if(page==='papers'){
+ if(issueView()){
+   filters.push(select('period','10 月起更新',['10 月起新建','历史精选']));
+   const old=state.period==='历史精选';
+   const rows=old?savedIssues:issueArchive?.rows;
+   const repos=uniq((rows||[]).map(r=>r.slug)).sort((a,b)=>a.localeCompare(b,'en'));
+   if(!rows&&state.repository)repos.push(state.repository);
+   filters.push(select('repository','全部仓库',repos));
+   if(!old)filters.push(select('issueState','全部状态',['开放中','已关闭']));
+   else state.issueState='';
+ }else if(page==='papers'){
    filters.push(select('status','全部年份',uniq(papers.map(p=>p.date.slice(0,4))).sort().reverse()));
  }else if(page==='models'){
    filters.push(select('framework','全部框架',eligible.filter(p=>models.some(m=>m.project===p.id)||state.framework===p.name).map(p=>p.name)),
      select('status','全部状态',uniq(['有社区实测','社区自报',...models.map(m=>m.status)])));
  }else if(page==='projects')filters.push(select('group','全部领域',groups));
  else filters.push(select('status','全部领域',page==='tasks'?[...groups,'其他']:groups));
- if(!['people','papers'].includes(page)){
+ if(!issueView()&&!['people','papers'].includes(page)){
    if(state.chip&&state.chip.length<=40&&!hardware.includes(state.chip))hardware.push(state.chip);
    filters.push(select('chip','全部卡型',hardware));
  }else state.chip='';
  $('#filters').innerHTML=filters.join('');
- $('#layout').hidden=!['projects','tasks'].includes(page);
+ $('#layout').hidden=issueView()||!['projects','tasks'].includes(page);
 }
 function matches(words,...data){const txt=normalize(data.join(' '));return words.every(w=>txt.includes(w))}
 let pending=[];
 const records=m=>[...receipts,...pending].filter(r=>r.config===m.id&&(!state.chip||chipMatches(r.chip)));
-const modelWords=m=>[m.name,m.route,m.note,m.status,scene(m),m.chips,find(m.project).name,m.id,...records(m).flatMap(r=>[r.by,r.repository,r.hardware,r.result,r.version])];
+const dsVersion=name=>/^DeepSeek-V4-/.test(name)?'V4.0':/^DeepSeek-V4\.1-/.test(name)?'V4.1':'';
+const modelWords=m=>[m.name,m.name.replace(/^DeepSeek-V4-/,'DeepSeek-V4.0-'),modelFamily(m),m.route,m.note,m.status,scene(m),m.chips,find(m.project).name,m.id,...records(m).flatMap(r=>[r.by,r.repository,r.hardware,r.result,r.version])];
 const projectWords=p=>[p.name,p.alias,p.id,p.summary,p.detail,p.group,p.chips,p.status,p.task?.kind,p.task?.title,p.task?.accept];
 const prWords=r=>[r.by,r.title,'#'+r.url.split('/').pop(),statusNames[r.stage],find(r.project).name];
 const chipMatches=c=>c===state.chip||(state.chip==='950'&&c.startsWith('950'));
@@ -151,13 +216,13 @@ function results(){
  if(page==='papers')return papers.filter(p=>checkStatus(p.date.slice(0,4))&&matches(w,p.title,p.tags,p.url,p.date)).sort(byDate);
  if(page==='people')return latest.filter(r=>checkStatus(find(r.project).group)&&matches(w,...prWords(r)));
  if(page==='models'){
-   const terms=modelQuery(w);
+   const terms=modelQuery(state.q);
    return models.filter(m=>(!state.family||modelFamily(m)===state.family)&&(!state.framework||find(m.project).name===state.framework)&&matchChip(m)&&(state.status==='有社区实测'?records(m).length:checkStatus(m.status))&&matches(terms,...modelWords(m)));
  }
  if(page==='tasks')return tasks.filter(p=>checkStatus(p.group)&&matchChip(p)&&matches(w,...projectWords(p),p.by,p.link,p.issue?'#'+p.issue:'',p.number?'#'+p.number:''));
  return projects.filter(p=>(!state.group||p.group===state.group)&&matchChip(p)&&(
    matches(w,...projectWords(p))||
-   models.some(m=>m.project===p.id&&matchChip(m)&&matches(w,...modelWords(m)))||
+   models.some(m=>m.project===p.id&&matchChip(m)&&matches(modelQuery(state.q),...modelWords(m)))||
    latest.some(r=>r.project===p.id&&matches(w,...prWords(r)))||
    receipts.some(r=>r.project===p.id&&matches(w,r.by,r.result,r.hardware))));
 }
@@ -181,9 +246,6 @@ function projectCard(p){
  </button>`;
 }
 function taskCard(p) {
- if(p.number)return `<article class="card task"><div class="ctop">${mark(p)}<button data-project="${p.id}">${esc(p.name)}</button>${badge(p.task.kind)}</div>
- <h3><a href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">${esc(p.task.title)}</a></h3><p>${esc(p.task.accept)}</p>
- <div class="cfoot"><span>${esc(p.group)}</span>${ext(p.link,'查看 Issue #'+p.number,'accent')}</div></article>`;
  if(p.issue)return `<article class="card task"><div class="ctop">${mark(p)}${p.id==='other'?`<strong>${esc(p.name)}</strong>`:`<button data-project="${p.id}">${esc(p.name)}</button>`}${badge('社区发布')}</div>
  <h3>${esc(p.task.title)}</h3><p>${esc(p.task.accept)}</p>
  <div class="cfoot"><span>@${esc(p.by)} ${chipList(p.chips.slice(0,1))}</span>${p.link?ext(p.link,new URL(p.link).hostname==='github.com'?'GitHub':'GitCode'):''}${ext(repo+'/issues/'+p.issue,'讨论 / 认领 #'+p.issue,'accent')}</div></article>`;
@@ -233,6 +295,12 @@ function renderActivity(){
  const el=$('#activity');
  el.hidden=page==='projects';
  if(el.hidden)return;
+ if(issueView()){
+   const message=loadingIssues?'读取中…':issueError?'读取失败，保留已有记录':issueArchive?.failed?'部分仓库待重试':'按更新时间倒序';
+   el.innerHTML=`<div><button class="primary" data-task="">＋ 发布任务</button>${ext(repo+'/blob/main/data/issues.json','GitHub 归档')}</div>
+   <div class="refresh"><small role="status">${message}</small><button class="outline" data-issues ${loadingIssues?'disabled':''}>刷新</button></div>`;
+   return;
+ }
  const f=feed();
  const actions={
    models:ext(repo+'/issues?q=is%3Aissue+%22模型实测%22+in%3Atitle','全部实测')+' <button class="accent" data-run="new">＋ 补充模型</button>',
@@ -276,7 +344,7 @@ function modelGroup(rows,open){
    title, tone:title==='训练'?'purple':'blue', configs:rows.filter(m=>scene(m)===title)
  })).filter(s=>s.configs.length);
  return `<details class="modelGroup" data-model="${esc(modelKey(name))}" ${open?'open':''}>
-   <summary><strong>${esc(name)}</strong>
+   <summary><strong>${esc(name)}${dsVersion(name)?` <span class="mode gray">${dsVersion(name)}</span>`:''}</strong>
      <span class="tags">${sections.map(s=>`<span class="mode ${s.tone}">${s.title} ${s.configs.length}</span>`).join('')}
      ${reports?`<span class="mode green">实测 ${reports}</span>`:''}</span>
      <span class="tags">${chipList(chips,3)}</span>${icon('down')}
@@ -296,7 +364,7 @@ function modelRows(items){
    if(!grouped.has(key))grouped.set(key,[]);
    grouped.get(key).push(m);
  }
- const rank=rows=>rows.some(m=>records(m).length)?0:new Set(rows.map(scene)).size===2?1:rows.length>1?2:3;
+ const rank=rows=>rows.some(m=>records(m).length)?0:dsVersion(rows[0].name)?1:new Set(rows.map(scene)).size===2?2:rows.length>1?3:4;
  const sorted=[...grouped].sort(([,a],[,b])=>rank(a)-rank(b));
  return `<div class="matrix"><div class="modelHead"><span>模型</span><span>场景与配置数</span><span>涉及卡型</span></div>
    ${sorted.map(([key,rows])=>modelGroup(rows,expanded.has(key))).join('')}</div>`;
@@ -317,18 +385,26 @@ function timeline(items){
 }
 function render(){
  const matchesAll=results();
+ const issues=page==='tasks'?issueMatches():[];
  const tabKey=p=>page==='projects'?coverage(p):page==='models'?scene(p):page==='tasks'?p.task.kind:statusNames[p.stage];
  const inTab=(p,t)=>!t||(page==='papers'?p.tags.includes(t):tabKey(p)===t);
- const categories={papers:paperTags,projects:['已适配','部分适配','待适配','待验证','有配方','社区方案','配套工具'],models:['训练','推理'],tasks:['上游 Issue','社区发布','待适配','待优化','待验证'],people:Object.values(statusNames)}[page];
+ const categories={papers:paperTags,projects:['已适配','部分适配','待适配','待验证','有配方','社区方案','配套工具'],models:['训练','推理'],tasks:['Issue','社区发布','待适配','待优化','待验证'],people:Object.values(statusNames)}[page];
  if(!categories.includes(state.tab))state.tab='';
- const items=matchesAll.filter(p=>inTab(p,state.tab));
+ const items=issueView()?issues:matchesAll.filter(p=>inTab(p,state.tab));
  const filtering=state.q||state.status||state.chip||state.tab||state.framework||state.group||state.family;
  const count=rows=>page==='models'?modelCount(rows):rows.length;
  if(page==='models')familyFilters();
- $('#tabs').innerHTML=['',...categories].map(t=>`<button aria-pressed="${t===state.tab}" data-tab="${esc(t)}">${esc(t||pages[page][2])} <span>${count(matchesAll.filter(p=>inTab(p,t)))}</span></button>`).join('');
+ $('#tabs').innerHTML=['',...categories].map(t=>`<button aria-pressed="${t===state.tab}" data-tab="${esc(t)}">${esc(t||pages[page][2])} <span>${t==='Issue'?issues.length:count(matchesAll.filter(p=>inTab(p,t)))}</span></button>`).join('');
  all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
- const note={papers:items.length+' 篇论文 · 最新在前',projects:'待适配为建议任务，待验证表示证据不足',models:count(items)+' 个模型 · '+items.length+' 条配置',tasks:'上游 Issue 可直接查看原帖，本站任务可认领',people:items.length+' 条上游 PR · '+uniq(items.map(r=>r.by)).length+' 位作者'}[page];
- const mCount=page==='projects'&&state.q.trim()?models.filter(m=>matchChip(m)&&matches(state.q.trim().split(/\s+/).map(normalize),...modelWords(m))).length:0;
+ const note={papers:items.length+' 篇论文 · 最新在前',projects:'待适配为建议任务，待验证表示证据不足',models:count(items)+' 个模型 · '+items.length+' 条配置',tasks:'Issue 可直接查看原帖，本站任务可认领',people:items.length+' 条上游 PR · '+uniq(items.map(r=>r.by)).length+' 位作者'}[page];
+ if(issueView()){
+   $('#summary').innerHTML=`<div>${items.length} 条 Issue <button class="accent" data-reset>清除筛选</button></div><span>${issueArchive?'归档 '+issueArchive.day:''}</span>`;
+   $('#content').className='';
+   $('#content').innerHTML=issueList(items);
+   renderActivity();
+   return;
+ }
+ const mCount=page==='projects'&&state.q.trim()?models.filter(m=>matchChip(m)&&matches(modelQuery(state.q),...modelWords(m))).length:0;
  $('#summary').innerHTML=`<div>${filtering?`<span>${page==='models'?esc(note):'匹配 '+items.length+' 项'}</span><button class="accent" data-reset>清除筛选</button>`:esc(note)}${mCount?`<a class="accent" href="${esc(route('models',{q:state.q,chip:state.chip}))}">查看 ${mCount} 条模型配置 →</a>`:''}</div><span>快照 ${date}</span>`;
  $('#content').className=items.length&&['projects','tasks'].includes(page)?view:'';
  $('#content').innerHTML=!items.length&&page==='papers'?`<div class="empty"><h3>暂无匹配论文</h3><button class="outline" data-reset>清除筛选</button></div>`:!items.length?`<div class="empty"><h3>没有找到匹配记录</h3><p>未收录不代表不支持。试试更少的关键词，或补充一条公开依据。</p><button data-reset class="outline">清除筛选</button> <button class="primary" data-submit="">提交适配</button></div>`:
@@ -366,6 +442,9 @@ function details(p){
 }
 function decodeURL(u){try{return decodeURI(u.replace('https://',''))}catch{return u}}
 function guide(){
+ if(issueView())return openPanel('Issue 收录范围',`<p>收录北京时间 2026 年 10 月 1 日起创建或更新的公开 GitHub Issue，包含已关闭记录。历史精选单独展示。</p>
+ <p>昇腾专用仓库全量收录，其他仓库按标题、正文和标签中的昇腾相关关键词筛选，可能有遗漏或误收。已关闭不一定代表问题已解决，请查看原帖。</p>
+ <p>每天北京时间 09:53 计划同步。点击刷新读取最近一次归档。</p>${ext(repo+'/blob/main/data/issues.json','查看 GitHub 数据','goto')}`);
  if(page==='papers')return openPanel('论文收录标准',`<p>收录在昇腾硬件上开展训练、推理、算子开发或评测的研究。按首次公开日期倒序排列，预印本以首版为准。</p><p>同一篇论文可标注多个方向。社区投稿标为“待核对”，更正建议经核实后更新。</p>${ext(repo+'/blob/main/CONTRIBUTING.md','贡献指南','goto')}`);
  const status=[
  ['已适配','有明确的上游适配、插件或已合入的实现。只适用于详情标明的场景。'],
@@ -512,16 +591,23 @@ document.addEventListener('click',e=>{
  if(has(d,'task'))taskForm(d.task);
  if(has(d,'run'))runForm(models.find(m=>m.id===d.run),d.name);
  if(has(d,'sync'))syncFeed();
+ if(has(d,'issues')){loadIssues();renderActivity()}
+ if(has(d,'pageNo')){state.p=d.pageNo;save();render();$('#content').scrollIntoView()}
  if(has(d,'copy'))copy(b,$('#preview pre').textContent.split('\n\n').slice(1).join('\n\n'));
  if(has(d,'share'))copy(b,location.href);
  if(has(d,'close'))closePanel();
  if(has(d,'view')){view=d.view;try{localStorage.setItem('atlas-view',view)}catch{}render()}
- if(has(d,'tab')){state.tab=d.tab;save();render()}
+ if(has(d,'tab')){
+   if(page==='tasks'&&(issueView()||d.tab==='Issue')){
+     Object.assign(state,{status:'',chip:'',period:'',repository:'',issueState:'',p:''});
+   }
+   state.tab=d.tab;renderFilters();save();render()
+ }
  if(has(d,'family')){state.family=d.family;save();render();$(`[data-family="${d.family}"]`).focus({preventScroll:true})}
- if(has(d,'reset')){state={q:'',tab:'',chip:'',status:'',framework:'',group:'',family:''};$('#q').value='';save();renderFilters();render()}
+ if(has(d,'reset')){state={q:'',tab:issueView()?'Issue':'',chip:'',status:'',framework:'',group:'',family:''};$('#q').value='';save();renderFilters();render()}
 });
-$('#filters').onchange=e=>{state[e.target.dataset.filter]=e.target.value;save();render()};
-$('#q').oninput=e=>{state.q=e.target.value;save();render()};
+$('#filters').onchange=e=>{state[e.target.dataset.filter]=e.target.value;state.p='';if(e.target.dataset.filter==='period')renderFilters();save();render()};
+$('#q').oninput=e=>{state.q=e.target.value;state.p='';save();render()};
 $('#guide').onclick=guide;
 $('#top').onclick=()=>window.scrollTo(0,0);
 dialog.oncancel=e=>{e.preventDefault();closePanel()};
