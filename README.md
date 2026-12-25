@@ -35,6 +35,6 @@ python tools/atlas.py check
 
 ## 资料与致谢
 
-社区模式受到 [琥珀核](https://cngpu.org/) 的启发。这里按软件、模型和场景组织，允许先收录公开线索，再分级核验。每个项目的 `links` 指向上游文档、仓库或 PR。初始模型配置来自 [vLLM-Ascend 模型支持表](https://docs.vllm.ai/projects/ascend/en/latest/user_guide/support_matrix/supported_models.html) 与 [verl 昇腾模型与算法支持表](https://verl.readthedocs.io/en/latest/ascend_tutorial/zh/model_support/model_and_algorithm_support.html)，具体链接固定到上游 Git 提交。DeepSeek-V4-Flash A3 的脚本名按 [A2/A3 说明](https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/DeepSeek-V4-Flash/A2andA3/readme.md) 校正。上游 PR 状态以原链接为准，作者不代表本站成员或背书。
+社区模式受到 [琥珀核](https://cngpu.org/) 的启发。欢迎大家一起共建和推广国产卡的经验和方法。这里按软件、模型和场景组织，允许先收录公开线索，再分级核验。每个项目的 `links` 指向上游文档、仓库或 PR。初始模型配置来自 [vLLM-Ascend 模型支持表](https://docs.vllm.ai/projects/ascend/en/latest/user_guide/support_matrix/supported_models.html) 与 [verl 昇腾模型与算法支持表](https://verl.readthedocs.io/en/latest/ascend_tutorial/zh/model_support/model_and_algorithm_support.html)，具体链接固定到上游 Git 提交。DeepSeek-V4-Flash A3 的脚本名按 [A2/A3 说明](https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/DeepSeek-V4-Flash/A2andA3/readme.md) 校正。上游 PR 状态以原链接为准，作者不代表本站成员或背书。
 
 本站原创代码采用 [MIT](LICENSE)。项目名称、商标、第三方资料与上游代码的权利归各自权利人。
