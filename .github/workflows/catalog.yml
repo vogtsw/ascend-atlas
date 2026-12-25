@@ -11,4 +11,5 @@ jobs:
           persist-credentials: false
       - run: python3 tools/atlas.py check
       - run: node --check assets/site.js
+      - run: node --check assets/community.js
       - run: node --check assets/catalog.js

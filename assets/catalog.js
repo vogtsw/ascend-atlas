@@ -1143,6 +1143,7 @@ window.ATLAS = {
   ],
   "models": [
     {
+      "id": "vllm-001",
       "project": "vllm",
       "name": "DeepSeek-V4-Flash",
       "route": "文本生成",
@@ -1153,6 +1154,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-V4-Flash.md"
     },
     {
+      "id": "vllm-002",
       "project": "vllm",
       "name": "DeepSeek-V4-Pro",
       "route": "文本生成",
@@ -1163,6 +1165,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-V4-Pro.md"
     },
     {
+      "id": "vllm-003",
       "project": "vllm",
       "name": "DeepSeek-V3.1",
       "route": "文本生成",
@@ -1173,6 +1176,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-V3.1.md"
     },
     {
+      "id": "vllm-004",
       "project": "vllm",
       "name": "GLM-5.1",
       "route": "文本生成",
@@ -1183,6 +1187,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/GLM5.md"
     },
     {
+      "id": "vllm-005",
       "project": "vllm",
       "name": "GLM-5.2",
       "route": "文本生成",
@@ -1193,6 +1198,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/GLM5.2.md"
     },
     {
+      "id": "vllm-006",
       "project": "vllm",
       "name": "GLM-5.3",
       "route": "文本生成",
@@ -1204,6 +1210,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/GLM5.2.md"
     },
     {
+      "id": "vllm-007",
       "project": "vllm",
       "name": "Hy4",
       "route": "文本生成",
@@ -1214,6 +1221,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Hy4.md"
     },
     {
+      "id": "vllm-008",
       "project": "vllm",
       "name": "DeepSeek-V4-Flash",
       "route": "文本生成",
@@ -1225,6 +1233,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-V4-Flash.md"
     },
     {
+      "id": "vllm-009",
       "project": "vllm",
       "name": "DeepSeek-V4-Pro",
       "route": "文本生成",
@@ -1236,6 +1245,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-V4-Pro.md"
     },
     {
+      "id": "vllm-010",
       "project": "vllm",
       "name": "DeepSeek-V3/3.1",
       "route": "文本生成",
@@ -1247,6 +1257,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-V3.1.md"
     },
     {
+      "id": "vllm-011",
       "project": "vllm",
       "name": "DeepSeek-V3.2",
       "route": "文本生成",
@@ -1258,6 +1269,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-V3.2.md"
     },
     {
+      "id": "vllm-012",
       "project": "vllm",
       "name": "DeepSeek-R1",
       "route": "文本生成",
@@ -1269,6 +1281,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-R1.md"
     },
     {
+      "id": "vllm-013",
       "project": "vllm",
       "name": "DeepSeekOCR2",
       "route": "文本生成",
@@ -1280,6 +1293,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeekOCR2.md"
     },
     {
+      "id": "vllm-014",
       "project": "vllm",
       "name": "GLM-4.x",
       "route": "文本生成",
@@ -1291,6 +1305,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/GLM4.x.md"
     },
     {
+      "id": "vllm-015",
       "project": "vllm",
       "name": "GLM-5",
       "route": "文本生成",
@@ -1302,6 +1317,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/GLM5.md"
     },
     {
+      "id": "vllm-016",
       "project": "vllm",
       "name": "GLM-5.1",
       "route": "文本生成",
@@ -1313,6 +1329,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/GLM5.md"
     },
     {
+      "id": "vllm-017",
       "project": "vllm",
       "name": "GLM-5.2",
       "route": "文本生成",
@@ -1324,6 +1341,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/GLM5.2.md"
     },
     {
+      "id": "vllm-018",
       "project": "vllm",
       "name": "GLM-5.3",
       "route": "文本生成",
@@ -1335,6 +1353,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/GLM5.2.md"
     },
     {
+      "id": "vllm-019",
       "project": "vllm",
       "name": "Gemma4",
       "route": "文本生成",
@@ -1346,6 +1365,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Gemma4.md"
     },
     {
+      "id": "vllm-020",
       "project": "vllm",
       "name": "Hy3-preview",
       "route": "文本生成",
@@ -1356,6 +1376,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Hy3-preview.md"
     },
     {
+      "id": "vllm-021",
       "project": "vllm",
       "name": "Hy4-preview",
       "route": "文本生成",
@@ -1366,6 +1387,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Hy4-preview.md"
     },
     {
+      "id": "vllm-022",
       "project": "vllm",
       "name": "Kimi-K2-Thinking",
       "route": "文本生成",
@@ -1377,6 +1399,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Kimi-K2-Thinking.md"
     },
     {
+      "id": "vllm-023",
       "project": "vllm",
       "name": "MiniMax-M2.5/2.7",
       "route": "文本生成",
@@ -1388,6 +1411,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/MiniMax-M2.md"
     },
     {
+      "id": "vllm-024",
       "project": "vllm",
       "name": "Qwen3-Dense",
       "route": "文本生成",
@@ -1399,6 +1423,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Dense.md"
     },
     {
+      "id": "vllm-025",
       "project": "vllm",
       "name": "Qwen3-30B-A3B",
       "route": "文本生成",
@@ -1410,6 +1435,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-30B-A3B.md"
     },
     {
+      "id": "vllm-026",
       "project": "vllm",
       "name": "Qwen3-Coder-30B-A3B",
       "route": "文本生成",
@@ -1421,6 +1447,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Coder-30B-A3B.md"
     },
     {
+      "id": "vllm-027",
       "project": "vllm",
       "name": "Qwen3-235B-A22B",
       "route": "文本生成",
@@ -1432,6 +1459,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-235B-A22B.md"
     },
     {
+      "id": "vllm-028",
       "project": "vllm",
       "name": "Qwen3-Next",
       "route": "文本生成",
@@ -1443,6 +1471,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Next.md"
     },
     {
+      "id": "vllm-029",
       "project": "vllm",
       "name": "Qwen2.5-Math-RM-72B",
       "route": "文本生成",
@@ -1453,6 +1482,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen2.5-Math-RM-72B.md"
     },
     {
+      "id": "vllm-030",
       "project": "vllm",
       "name": "Qwen3-Dense",
       "route": "文本生成",
@@ -1463,6 +1493,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Dense.md"
     },
     {
+      "id": "vllm-031",
       "project": "vllm",
       "name": "Qwen3-30B-A3B",
       "route": "文本生成",
@@ -1473,6 +1504,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-30B-A3B.md"
     },
     {
+      "id": "vllm-032",
       "project": "vllm",
       "name": "Qwen3-Embedding",
       "route": "向量与排序",
@@ -1484,6 +1516,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Embedding.md"
     },
     {
+      "id": "vllm-033",
       "project": "vllm",
       "name": "Qwen3-VL-Embedding",
       "route": "向量与排序",
@@ -1495,6 +1528,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-VL-Embedding.md"
     },
     {
+      "id": "vllm-034",
       "project": "vllm",
       "name": "Qwen3-Reranker",
       "route": "向量与排序",
@@ -1506,6 +1540,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Reranker.md"
     },
     {
+      "id": "vllm-035",
       "project": "vllm",
       "name": "Qwen3-VL-Reranker",
       "route": "向量与排序",
@@ -1517,6 +1552,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-VL-Reranker.md"
     },
     {
+      "id": "vllm-036",
       "project": "vllm",
       "name": "Qwen3-Embedding",
       "route": "向量与排序",
@@ -1528,6 +1564,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Embedding.md"
     },
     {
+      "id": "vllm-037",
       "project": "vllm",
       "name": "Qwen3-VL-Embedding",
       "route": "向量与排序",
@@ -1539,6 +1576,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-VL-Embedding.md"
     },
     {
+      "id": "vllm-038",
       "project": "vllm",
       "name": "Qwen3-Reranker",
       "route": "向量与排序",
@@ -1550,6 +1588,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Reranker.md"
     },
     {
+      "id": "vllm-039",
       "project": "vllm",
       "name": "Qwen3-VL-Reranker",
       "route": "向量与排序",
@@ -1561,6 +1600,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-VL-Reranker.md"
     },
     {
+      "id": "vllm-040",
       "project": "vllm",
       "name": "Qwen2.5-Math-RM-72B",
       "route": "向量与排序",
@@ -1571,6 +1611,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen2.5-Math-RM-72B.md"
     },
     {
+      "id": "vllm-041",
       "project": "vllm",
       "name": "Qwen3-Embedding",
       "route": "向量与排序",
@@ -1581,6 +1622,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Embedding.md"
     },
     {
+      "id": "vllm-042",
       "project": "vllm",
       "name": "Qwen3-VL-Embedding",
       "route": "向量与排序",
@@ -1591,6 +1633,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-VL-Embedding.md"
     },
     {
+      "id": "vllm-043",
       "project": "vllm",
       "name": "SigLIP2",
       "route": "向量与排序",
@@ -1601,6 +1644,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/SigLIP2.md"
     },
     {
+      "id": "vllm-044",
       "project": "vllm",
       "name": "Qwen3-Reranker",
       "route": "向量与排序",
@@ -1611,6 +1655,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Reranker.md"
     },
     {
+      "id": "vllm-045",
       "project": "vllm",
       "name": "Qwen3-VL-Reranker",
       "route": "向量与排序",
@@ -1621,6 +1666,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-VL-Reranker.md"
     },
     {
+      "id": "vllm-046",
       "project": "vllm",
       "name": "DeepSeek-V4.1-Flash",
       "route": "多模态推理",
@@ -1632,6 +1678,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-V4.1-Flash.md"
     },
     {
+      "id": "vllm-047",
       "project": "vllm",
       "name": "GLM-5.3-Flash",
       "route": "多模态推理",
@@ -1643,6 +1690,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/GLM5.3-Flash.md"
     },
     {
+      "id": "vllm-048",
       "project": "vllm",
       "name": "GLM-5.4",
       "route": "多模态推理",
@@ -1653,6 +1701,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/GLM5.4.md"
     },
     {
+      "id": "vllm-049",
       "project": "vllm",
       "name": "Hy4-Flash",
       "route": "多模态推理",
@@ -1663,6 +1712,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/HY4-Flash.md"
     },
     {
+      "id": "vllm-050",
       "project": "vllm",
       "name": "Hy4.1-Flash",
       "route": "多模态推理",
@@ -1673,6 +1723,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/HY4.1-Flash.md"
     },
     {
+      "id": "vllm-051",
       "project": "vllm",
       "name": "Kimi-K3",
       "route": "多模态推理",
@@ -1683,6 +1734,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Kimi-K3.md"
     },
     {
+      "id": "vllm-052",
       "project": "vllm",
       "name": "Kimi-K3.1-Pro",
       "route": "多模态推理",
@@ -1693,6 +1745,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Kimi-K3.1-Pro.md"
     },
     {
+      "id": "vllm-053",
       "project": "vllm",
       "name": "MiniMax-M3",
       "route": "多模态推理",
@@ -1703,6 +1756,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/MiniMax-M3.md"
     },
     {
+      "id": "vllm-054",
       "project": "vllm",
       "name": "MiniMax-M3.1-Flash",
       "route": "多模态推理",
@@ -1713,6 +1767,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/MiniMax-M3.1-Flash.md"
     },
     {
+      "id": "vllm-055",
       "project": "vllm",
       "name": "Muse Glimmer 1.5 30B",
       "route": "多模态推理",
@@ -1723,6 +1778,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/MuseGlimmer.md"
     },
     {
+      "id": "vllm-056",
       "project": "vllm",
       "name": "Qwen3.5-397B-A17B",
       "route": "多模态推理",
@@ -1733,6 +1789,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3.5-397B-A17B.md"
     },
     {
+      "id": "vllm-057",
       "project": "vllm",
       "name": "Qwen3.6-27B",
       "route": "多模态推理",
@@ -1743,6 +1800,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3.5-27B-Qwen3.6-27B.md"
     },
     {
+      "id": "vllm-058",
       "project": "vllm",
       "name": "Qwen3.6-35B-A3B",
       "route": "多模态推理",
@@ -1753,6 +1811,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3.6-35B-A3B.md"
     },
     {
+      "id": "vllm-059",
       "project": "vllm",
       "name": "Qwen3.8-27B",
       "route": "多模态推理",
@@ -1764,6 +1823,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3.8-27B.md"
     },
     {
+      "id": "vllm-060",
       "project": "vllm",
       "name": "Qwen3.8-Flash-Next",
       "route": "多模态推理",
@@ -1774,6 +1834,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3.8-Flash-Next.md"
     },
     {
+      "id": "vllm-061",
       "project": "vllm",
       "name": "Qwen4-35B-A3B",
       "route": "多模态推理",
@@ -1784,6 +1845,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen4-35B-A3B.md"
     },
     {
+      "id": "vllm-062",
       "project": "vllm",
       "name": "Step-5-Preview",
       "route": "多模态推理",
@@ -1794,6 +1856,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Step-5-Preview.md"
     },
     {
+      "id": "vllm-063",
       "project": "vllm",
       "name": "Cohere-Transcribe",
       "route": "多模态推理",
@@ -1805,6 +1868,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Cohere-Transcribe.md"
     },
     {
+      "id": "vllm-064",
       "project": "vllm",
       "name": "DeepSeek-V4.1-Flash",
       "route": "多模态推理",
@@ -1816,6 +1880,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-V4.1-Flash.md"
     },
     {
+      "id": "vllm-065",
       "project": "vllm",
       "name": "GLM-5.3-Flash",
       "route": "多模态推理",
@@ -1827,6 +1892,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/GLM5.3-Flash.md"
     },
     {
+      "id": "vllm-066",
       "project": "vllm",
       "name": "GLM-5.4",
       "route": "多模态推理",
@@ -1838,6 +1904,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/GLM5.4.md"
     },
     {
+      "id": "vllm-067",
       "project": "vllm",
       "name": "Kimi-K2.5",
       "route": "多模态推理",
@@ -1849,6 +1916,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Kimi-K2.5.md"
     },
     {
+      "id": "vllm-068",
       "project": "vllm",
       "name": "Kimi-K2.6",
       "route": "多模态推理",
@@ -1860,6 +1928,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Kimi-K2.6.md"
     },
     {
+      "id": "vllm-069",
       "project": "vllm",
       "name": "Kimi-K3",
       "route": "多模态推理",
@@ -1870,6 +1939,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Kimi-K3.md"
     },
     {
+      "id": "vllm-070",
       "project": "vllm",
       "name": "Kimi-K3.1-Pro",
       "route": "多模态推理",
@@ -1880,6 +1950,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Kimi-K3.1-Pro.md"
     },
     {
+      "id": "vllm-071",
       "project": "vllm",
       "name": "MiniMax-M3",
       "route": "多模态推理",
@@ -1891,6 +1962,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/MiniMax-M3.md"
     },
     {
+      "id": "vllm-072",
       "project": "vllm",
       "name": "MiniMax-M3.1-Flash",
       "route": "多模态推理",
@@ -1902,6 +1974,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/MiniMax-M3.1-Flash.md"
     },
     {
+      "id": "vllm-073",
       "project": "vllm",
       "name": "Qwen3.8-Flash-Next",
       "route": "多模态推理",
@@ -1913,6 +1986,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3.8-Flash-Next.md"
     },
     {
+      "id": "vllm-074",
       "project": "vllm",
       "name": "Qwen4-35B-A3B",
       "route": "多模态推理",
@@ -1924,6 +1998,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen4-35B-A3B.md"
     },
     {
+      "id": "vllm-075",
       "project": "vllm",
       "name": "Qwen3-VL",
       "route": "多模态推理",
@@ -1935,6 +2010,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen-VL-Dense.md"
     },
     {
+      "id": "vllm-076",
       "project": "vllm",
       "name": "Qwen3-VL-30B-A3B",
       "route": "多模态推理",
@@ -1946,6 +2022,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-VL-30B-A3B-Instruct.md"
     },
     {
+      "id": "vllm-077",
       "project": "vllm",
       "name": "Qwen3-VL-235B-A22B",
       "route": "多模态推理",
@@ -1957,6 +2034,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-VL-235B-A22B-Instruct.md"
     },
     {
+      "id": "vllm-078",
       "project": "vllm",
       "name": "Qwen3.5-397B-A17B",
       "route": "多模态推理",
@@ -1968,6 +2046,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3.5-397B-A17B.md"
     },
     {
+      "id": "vllm-079",
       "project": "vllm",
       "name": "Qwen3.5-27B",
       "route": "多模态推理",
@@ -1979,6 +2058,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3.5-27B-Qwen3.6-27B.md"
     },
     {
+      "id": "vllm-080",
       "project": "vllm",
       "name": "Qwen3.6-27B",
       "route": "多模态推理",
@@ -1990,6 +2070,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3.5-27B-Qwen3.6-27B.md"
     },
     {
+      "id": "vllm-081",
       "project": "vllm",
       "name": "Qwen3.6-35B-A3B",
       "route": "多模态推理",
@@ -2001,6 +2082,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3.6-35B-A3B.md"
     },
     {
+      "id": "vllm-082",
       "project": "vllm",
       "name": "Qwen3.8-27B",
       "route": "多模态推理",
@@ -2012,6 +2094,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3.8-27B.md"
     },
     {
+      "id": "vllm-083",
       "project": "vllm",
       "name": "Qwen3-Omni-30B-A3B-Thinking",
       "route": "多模态推理",
@@ -2023,6 +2106,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Omni-30B-A3B-Thinking.md"
     },
     {
+      "id": "vllm-084",
       "project": "vllm",
       "name": "PaddleOCR-VL",
       "route": "多模态推理",
@@ -2034,6 +2118,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/PaddleOCR-VL.md"
     },
     {
+      "id": "vllm-085",
       "project": "vllm",
       "name": "Qwen3-VL",
       "route": "多模态推理",
@@ -2044,6 +2129,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen-VL-Dense.md"
     },
     {
+      "id": "vllm-086",
       "project": "vllm",
       "name": "Qwen3.5-Dense",
       "route": "多模态推理",
@@ -2054,6 +2140,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3.5-Dense.md"
     },
     {
+      "id": "vllm-087",
       "project": "vllm",
       "name": "Qwen3.5-27B",
       "route": "多模态推理",
@@ -2064,6 +2151,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3.5-27B-Qwen3.6-27B.md"
     },
     {
+      "id": "vllm-088",
       "project": "vllm",
       "name": "Qwen3.6-27B",
       "route": "多模态推理",
@@ -2074,6 +2162,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3.5-27B-Qwen3.6-27B.md"
     },
     {
+      "id": "vllm-089",
       "project": "vllm",
       "name": "Qwen3.6-35B-A3B",
       "route": "多模态推理",
@@ -2084,6 +2173,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3.6-35B-A3B.md"
     },
     {
+      "id": "vllm-090",
       "project": "vllm",
       "name": "Qwen3.8-27B",
       "route": "多模态推理",
@@ -2094,6 +2184,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3.8-27B.md"
     },
     {
+      "id": "vllm-091",
       "project": "vllm",
       "name": "PaddleOCR-VL",
       "route": "多模态推理",
@@ -2104,6 +2195,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/PaddleOCR-VL.md"
     },
     {
+      "id": "vllm-092",
       "project": "vllm",
       "name": "Qwen3-ASR",
       "route": "多模态推理",
@@ -2114,6 +2206,7 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-ASR-1.7B.md"
     },
     {
+      "id": "verl-093",
       "project": "verl",
       "name": "Qwen2.5-7B-Instruct",
       "route": "DAPO · FSDP · vllm",
@@ -2125,6 +2218,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen2.5_7b_npu.sh"
     },
     {
+      "id": "verl-094",
       "project": "verl",
       "name": "Qwen2.5-VL-3B-Instruct",
       "route": "DAPO · FSDP2 · vllm",
@@ -2135,6 +2229,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen2.5_vl_3b_fsdp2_npu.sh"
     },
     {
+      "id": "verl-095",
       "project": "verl",
       "name": "Qwen2.5-VL-7B-Instruct",
       "route": "GRPO · FSDP · vllm",
@@ -2146,6 +2241,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/grpo_trainer/run_qwen2_5_vl_7b_fsdp.sh"
     },
     {
+      "id": "verl-096",
       "project": "verl",
       "name": "Qwen2.5-VL-7B-Instruct",
       "route": "GRPO · FSDP · sglang",
@@ -2157,6 +2253,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/grpo_trainer/run_qwen2_5_vl_7b_fsdp.sh"
     },
     {
+      "id": "verl-097",
       "project": "verl",
       "name": "Qwen2.5-VL-7B-Instruct",
       "route": "DAPO · FSDP2 · vllm",
@@ -2167,6 +2264,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen2.5_vl_7b_fsdp2_npu.sh"
     },
     {
+      "id": "verl-098",
       "project": "verl",
       "name": "Qwen2.5-32B",
       "route": "GRPO · FSDP · vllm",
@@ -2178,6 +2276,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/grpo_trainer/run_qwen2_5_32b_fsdp.sh"
     },
     {
+      "id": "verl-099",
       "project": "verl",
       "name": "Qwen2.5-32B",
       "route": "DAPO · FSDP · vllm",
@@ -2189,6 +2288,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen2.5_32b_npu.sh"
     },
     {
+      "id": "verl-100",
       "project": "verl",
       "name": "Qwen2.5-32B",
       "route": "DAPO · FSDP2 · vllm",
@@ -2200,6 +2300,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen2.5_32b_fsdp2_4k_npu.sh"
     },
     {
+      "id": "verl-101",
       "project": "verl",
       "name": "Qwen2.5-32B",
       "route": "DAPO · FSDP2 · vllm",
@@ -2211,6 +2312,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen2.5_32b_fsdp2_20k_npu.sh"
     },
     {
+      "id": "verl-102",
       "project": "verl",
       "name": "Qwen2.5-VL-32B-Instruct",
       "route": "DAPO · FSDP2 · vllm",
@@ -2222,6 +2324,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen2.5_vl_32b_fsdp2_npu.sh"
     },
     {
+      "id": "verl-103",
       "project": "verl",
       "name": "Qwen3-4B",
       "route": "GRPO · FSDP · vllm",
@@ -2233,6 +2336,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/grpo_trainer/run_qwen3_4b_fsdp.sh"
     },
     {
+      "id": "verl-104",
       "project": "verl",
       "name": "Qwen3-8B",
       "route": "GRPO · FSDP · vllm",
@@ -2243,6 +2347,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/grpo_trainer/run_qwen3_8b_fsdp.sh"
     },
     {
+      "id": "verl-105",
       "project": "verl",
       "name": "Qwen3-8B",
       "route": "GRPO · FSDP · sglang",
@@ -2253,6 +2358,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/grpo_trainer/run_qwen3_8b_fsdp.sh"
     },
     {
+      "id": "verl-106",
       "project": "verl",
       "name": "Qwen3-8B",
       "route": "PPO · FSDP · vllm",
@@ -2263,6 +2369,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/ascend_extras/ppo_trainer/run_qwen3_8b_fsdp.sh"
     },
     {
+      "id": "verl-107",
       "project": "verl",
       "name": "Qwen3-8B",
       "route": "SAPO · FSDP · vllm",
@@ -2274,6 +2381,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/sapo_trainer/run_qwen3_8b_fsdp.sh"
     },
     {
+      "id": "verl-108",
       "project": "verl",
       "name": "Qwen3-8B",
       "route": "GSPO · FSDP2 · vllm",
@@ -2285,6 +2393,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/gspo_trainer/run_qwen3_8b_fsdp.sh"
     },
     {
+      "id": "verl-109",
       "project": "verl",
       "name": "Qwen3-8B",
       "route": "GRPO(One_Step_Off_Policy) · FSDP2 · vllm",
@@ -2296,6 +2405,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/one_step_off_policy/shell/grpo_qwen3_8b_gsm8k_fsdp2_8_8_npu.sh"
     },
     {
+      "id": "verl-110",
       "project": "verl",
       "name": "Qwen3-8B-Base",
       "route": "DAPO · FSDP · vllm",
@@ -2307,6 +2417,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen3_8b_base_npu.sh"
     },
     {
+      "id": "verl-111",
       "project": "verl",
       "name": "Qwen3-14B-Base",
       "route": "DAPO · FSDP · vllm",
@@ -2318,6 +2429,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen3_14b_base_npu.sh"
     },
     {
+      "id": "verl-112",
       "project": "verl",
       "name": "Qwen3-30B-A3B",
       "route": "DAPO · FSDP · vllm",
@@ -2329,6 +2441,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen3_30b_fsdp_6k_npu.sh"
     },
     {
+      "id": "verl-113",
       "project": "verl",
       "name": "Qwen3-30B-A3B-Base",
       "route": "DAPO · FSDP · vllm",
@@ -2340,6 +2453,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen3_moe_30b_base_fsdp_npu.sh"
     },
     {
+      "id": "verl-114",
       "project": "verl",
       "name": "Qwen3-30B-A3B",
       "route": "GRPO · Megatron · sglang",
@@ -2351,6 +2465,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/ascend_extras/grpo_trainer/run_qwen3_30b_a3b_megatron.sh"
     },
     {
+      "id": "verl-115",
       "project": "verl",
       "name": "Qwen3-30B-A3B",
       "route": "DAPO · Megatron · vllm",
@@ -2362,6 +2477,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen3_moe_30b_megatron_npu.sh"
     },
     {
+      "id": "verl-116",
       "project": "verl",
       "name": "Qwen3-30B-A3B",
       "route": "GRPO (fully_async) · FSDP · vllm",
@@ -2373,6 +2489,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/fully_async_policy/shell/dapo_30b_a3b_math_fsdp_npu.sh"
     },
     {
+      "id": "verl-117",
       "project": "verl",
       "name": "Qwen3-30B-A3B",
       "route": "GRPO (mxfp8) · Megatron · vllm",
@@ -2384,6 +2501,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/ascend_extras/low_precision/run_qwen3_30b_mxfp8_megatron.sh"
     },
     {
+      "id": "verl-118",
       "project": "verl",
       "name": "Qwen3-32B",
       "route": "GRPO · FSDP · vllm",
@@ -2395,6 +2513,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/ascend_extras/grpo_trainer/run_qwen3_32b_fsdp.sh"
     },
     {
+      "id": "verl-119",
       "project": "verl",
       "name": "Qwen3-235B-A22B",
       "route": "GRPO · Megatron · vllm",
@@ -2406,6 +2525,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/grpo_trainer/run_qwen3_235b_a22b_megatron.sh"
     },
     {
+      "id": "verl-120",
       "project": "verl",
       "name": "Qwen3-235B-A22B-Instruct-2507",
       "route": "GRPO · Megatron · vllm",
@@ -2417,6 +2537,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/ascend_extras/grpo_trainer/run_qwen3_235b_256k_megatron.sh"
     },
     {
+      "id": "verl-121",
       "project": "verl",
       "name": "Qwen3-VL-8B-Instruct",
       "route": "GRPO · FSDP2 · vllm",
@@ -2428,6 +2549,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/grpo_trainer/run_qwen3_vl_8b_fsdp.sh"
     },
     {
+      "id": "verl-122",
       "project": "verl",
       "name": "Qwen3-VL-8B-Instruct",
       "route": "GRPO (fully_async) · FSDP2 · vllm",
@@ -2439,6 +2561,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/fully_async_policy/shell/geo3k_qwen3vl_8b_fsdp2_16_16_npu.sh"
     },
     {
+      "id": "verl-123",
       "project": "verl",
       "name": "Qwen3-VL-30B-A3B-Instruct",
       "route": "GRPO · FSDP2 · vllm",
@@ -2450,6 +2573,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/grpo_trainer/run_qwen3_vl_30b_a3b_fsdp.sh"
     },
     {
+      "id": "verl-124",
       "project": "verl",
       "name": "Qwen3-VL-30B-A3B-Instruct",
       "route": "DAPO · FSDP2 · vllm",
@@ -2461,6 +2585,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen3_vl_30b_fsdp2_npu.sh"
     },
     {
+      "id": "verl-125",
       "project": "verl",
       "name": "Qwen3.5-27B",
       "route": "GRPO · FSDP2 · vllm",
@@ -2472,6 +2597,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/grpo_trainer/run_qwen3_5_27b_fsdp.sh"
     },
     {
+      "id": "verl-126",
       "project": "verl",
       "name": "Qwen3.5-35B-A3B",
       "route": "GRPO · FSDP2 · vllm",
@@ -2483,6 +2609,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/grpo_trainer/run_qwen3_5_35b_fsdp.sh"
     },
     {
+      "id": "verl-127",
       "project": "verl",
       "name": "Qwen3.5-122B-A10B",
       "route": "GRPO · Megatron · vllm",
@@ -2493,6 +2620,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/ascend_extras/grpo_trainer/run_qwen3_5_122b_a10b_32k_megatron.sh"
     },
     {
+      "id": "verl-128",
       "project": "verl",
       "name": "Qwen3-Next-80B-A3B-Instruct",
       "route": "GRPO · FSDP2 · vllm",
@@ -2504,6 +2632,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/ascend_extras/grpo_trainer/run_qwen3_next_80b_fsdp.sh"
     },
     {
+      "id": "verl-129",
       "project": "verl",
       "name": "DeepSeek-V3",
       "route": "DAPO · Megatron · vllm",
@@ -2514,6 +2643,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/dapo/DeepSeek-V3/scripts/run_dapo_deepseekv3_671b_megatron_8k_npu.sh"
     },
     {
+      "id": "verl-130",
       "project": "verl",
       "name": "Qwen3-1.7B",
       "route": "GRPO · VeOmni · vllm",
@@ -2524,6 +2654,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/verl_ascend_practice/run_qwen3_1_7b_npu.sh"
     },
     {
+      "id": "verl-131",
       "project": "verl",
       "name": "Qwen3-30B-A3B",
       "route": "GRPO · VeOmni · vllm",
@@ -2534,6 +2665,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/grpo_trainer/run_qwen3_30b_veomni.sh"
     },
     {
+      "id": "verl-132",
       "project": "verl",
       "name": "Qwen3-VL-30B-A3B-Instruct",
       "route": "GRPO · VeOmni · vllm",
@@ -2544,6 +2676,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/grpo_trainer/run_qwen3_vl_30b_moe_veomni.sh"
     },
     {
+      "id": "verl-133",
       "project": "verl",
       "name": "DeepSeek-V4-Flash",
       "route": "GRPO · MindSpeed-llm · vllm · 20K",
@@ -2554,6 +2687,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/DeepSeek-V4-Flash/examples/train_deepseek_v4_grpo_mindspeed_vllm_20k.sh"
     },
     {
+      "id": "verl-134",
       "project": "verl",
       "name": "DeepSeek-V4-Flash",
       "route": "GRPO · MindSpeed-llm · vllm",
@@ -2565,6 +2699,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/DeepSeek-V4-Flash/examples/train_deepseek_v4_grpo_mindspeed_vllm_A5.sh"
     },
     {
+      "id": "verl-135",
       "project": "verl",
       "name": "DeepSeek-V4-Flash",
       "route": "GRPO · FSDPTurbo · vllm",
@@ -2575,6 +2710,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/ascend_extras/grpo_trainer/run_deepseek_v4_flash_fsdp_turbo.sh"
     },
     {
+      "id": "verl-136",
       "project": "verl",
       "name": "Qwen3.8-27B",
       "route": "GRPO · Megatron · vllm",
@@ -2585,6 +2721,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/grpo_trainer/run_qwen3_8_27b_megatron.sh"
     },
     {
+      "id": "verl-137",
       "project": "verl",
       "name": "GLM-5.2",
       "route": "GRPO · Megatron · vllm",
@@ -2595,6 +2732,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/ascend_extras/grpo_trainer/run_glm5_2_megatron.sh"
     },
     {
+      "id": "verl-138",
       "project": "verl",
       "name": "Qwen3-8B",
       "route": "SFT-PEFT · FSDP",
@@ -2605,6 +2743,7 @@ window.ATLAS = {
       "url": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/sft/gsm8k/run_qwen3_8b_fsdp.sh"
     },
     {
+      "id": "verl-139",
       "project": "verl",
       "name": "Qwen2.5-7B-Instruct",
       "route": "ReTool-SFT · FSDP",

@@ -43,13 +43,17 @@ def validate(d):
         if "task" in p:
             strings(p["task"], "kind title accept")
             require(p["task"]["kind"] in {"待适配", "待验证", "待优化"}, p)
+    configurations = {}
+    issues = set()
     for name in ("models", "pulls", "receipts"):
         seen = set()
         for r in d[name]:
             require(r["project"] in ids, r)
             url(r["url"])
             if name == "models":
-                strings(r, "name route status")
+                strings(r, "id name route status")
+                require(re.fullmatch(r"[a-z0-9-]+", r["id"]) and r["id"] not in configurations, r)
+                configurations[r["id"]] = r
                 require(r["status"] in {"上游支持", "实验性", "有配方", "已停维"}, r)
                 key = (r["project"], r["name"], r["route"], tuple(r["chips"]), r["url"])
             else:
@@ -62,6 +66,15 @@ def validate(d):
                     date.fromisoformat(r["date"])
                 else:
                     strings(r, "hardware version command result")
+                    if "config" in r:
+                        strings(r, "config chip repository")
+                        model = configurations.get(r["config"])
+                        require(model and model["project"] == r["project"] and r["chip"] in model["chips"], r)
+                        url(r["repository"])
+                        if "issue" in r:
+                            number = r["issue"]
+                            require(type(number) is int and number > 0 and number not in issues, r)
+                            issues.add(number)
             require(key not in seen, f"Duplicate: {key}")
             seen.add(key)
     for r in d["projects"] + d["models"]:

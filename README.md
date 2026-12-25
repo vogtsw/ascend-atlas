@@ -9,6 +9,7 @@
 | 某个框架是否已有适配？ | [项目图谱](https://vogtsw.github.io/ascend-atlas/#projects) 选择推理服务、训练微调、Agent RL、算子开发或环境与调度，点进项目看范围与来源。 |
 | Qwen4 在 A3 上的推理支持到哪一步？ | [Qwen4 + A3](https://vogtsw.github.io/ascend-atlas/#models?q=Qwen4&chip=A3) 查看上游状态、教程与具体硬件。 |
 | 找 A3 上的 GRPO 脚本 | [GRPO + A3](https://vogtsw.github.io/ascend-atlas/#models?q=GRPO&chip=A3) 对照模型、后端和配方。 |
+| 分享我的模型跑分或失败记录 | 在[模型矩阵](https://vogtsw.github.io/ascend-atlas/#models)点对应配置的“＋ 分享实测”，填写仓库、卡型、复现命令与结果，在 GitHub 确认发布。可筛选[有社区实测的配置](https://vogtsw.github.io/ascend-atlas/#models?status=有社区实测)。 |
 | 哪里还缺验证？ | [Agent RL 待验证](https://vogtsw.github.io/ascend-atlas/#projects?tab=Agent+RL&status=待验证) 先查已有实现，再从 [共建任务](https://vogtsw.github.io/ascend-atlas/#tasks) 认领。 |
 | 谁在做相关优化？ | [公开 PR 作者](https://vogtsw.github.io/ascend-atlas/#people) 按项目、用户名、PR 编号检索，查看原始讨论与合入情况。 |
 
@@ -17,7 +18,11 @@
 - 项目有适配，不保证所有模型、芯片和功能都可用。模型矩阵一行是一项来源配置，同一模型可以有多条。硬件保留原始标记，不自动推断 A2 与 910B 等名称的等价关系。
 - “待验证”表示公开证据不足。“待适配 / 待优化”是本站建议的工作方向，认领前请核查上游和现有 Issue。草案、关闭与合入分开。
 - “真机复现”只收录经过社区审核、带硬件版本、复现命令和可核验结果的记录。项目收录、PR 合入、仿真或配方均不自动计作实测。
-- 目录是版本化快照，项目详情链接可能随上游演进。任务页可手动同步本站最近 100 条开放 Issue / PR 中符合格式的认领；完整记录请在 [Issues](https://github.com/vogtsw/ascend-atlas/issues) 查询。没有自动发布、排名或账号绑定。
+- 目录是版本化快照。首次打开模型或任务页时，浏览器读取本站最近更新的 100 条开放 Issue / PR，从中识别认领与模型自报。自报未经独立复核，不计入真机复现。较早和已关闭的记录见 [Issues](https://github.com/vogtsw/ascend-atlas/issues)。
+- 首次打开贡献者页时，浏览器核对快照中草案和评审中 PR 的状态，并从 vLLM-Ascend 和 verl-ascend-recipe 各取最近更新的 20 条 PR。按 PR 地址去重，排除机器人账号。这是部分上游动态，并非完整贡献名单。
+- 可点击“刷新进展”重查。实时结果只在当前页面中保存，不会写回仓库。未联网或 GitHub 限流时可查看已有记录。没有后台定时抓取。
+
+问题与建议：[947254956@qq.com](mailto:947254956@qq.com)。
 
 ## 运行与贡献
 

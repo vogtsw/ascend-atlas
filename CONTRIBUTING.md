@@ -5,9 +5,17 @@
 ## 认领与协作
 
 1. 在[共建任务](https://vogtsw.github.io/ascend-atlas/#tasks)找到项目。先读上游 PR、当前分支与已有 Issue；已有认领请加入讨论，避免重复实现。
-2. 点击“认领任务”，保留标题前缀 `[Atlas-项目id] 认领`，填写计划、环境和预期时间。网站只在点击同步时读取公开 Issue，不会替你发布内容。发起认领不等于已完成。
+2. 点击“认领任务”，保留标题前缀 `[Atlas-项目id] 认领`，填写计划、环境和预期时间。网站在首次进入模型或任务页和点击刷新时读取公开 Issue。发起认领不等于已完成。
 3. 更新进度时给出可公开的最小复现、基线、结果和限制。硬件不可用或工作暂停也请在原 Issue 说明，其他人可以接力。
 4. 功能补丁优先提交上游。本站提交证据和索引，不复制整份下游分支。验收后把 PR 或记录链接回填 Issue，再关闭。
+
+## 分享模型实测
+
+1. 在[模型矩阵](https://vogtsw.github.io/ascend-atlas/#models)按模型、卡型和框架找到对应的脚本或文档，点“＋ 分享实测”。同名配置可能对应不同输入长度，先核对依据。没有匹配配置时，走“提交适配”补充来源。
+2. 填写自己的公开仓库或固定到 commit 的脚本、卡型和数量、环境、复现条件与结果。建议附基线、优化方向及已脱敏的报告链接。失败也欢迎投稿。
+3. 生成预览并到 GitHub 确认发布。每条 Issue 对应一种配置和卡型。保留生成的标题前缀（如 `[模型实测:vllm-074]`）及字段名。后续在原帖更新结果，在评论区讨论优化。
+4. 回到网页点“刷新进展”。最近更新的 100 条开放 Issue / PR 中格式匹配的自报会出现在对应配置下。按作者、仓库、卡型或“有社区实测”筛选。所有历史投稿可在 [GitHub](https://github.com/vogtsw/ascend-atlas/issues?q=is%3Aissue+%22模型实测%22+in%3Atitle) 查阅。
+5. 维护者独立复核后通过数据 PR 收录，再关闭原 Issue。复核表示记录可核查，不表示性能达标。问题或建议请发邮件至 [947254956@qq.com](mailto:947254956@qq.com)。
 
 ## 提交适配或纠错
 
@@ -25,8 +33,8 @@
 | 数组 | 必备字段 | 约定 |
 | --- | --- | --- |
 | projects | id, name, group, status, summary, detail, chips, links | id 用小写英文、数字、连字符；没有明示的芯片写空数组。可选 task 含 kind、title、accept。 |
-| models | project, name, route, status, chips, url | project 为项目 id；尽量固定到具体提交；一条配置一行。 |
+| models | id, project, name, route, status, chips, url | id 是稳定的配置编号，新增时使用未占用的小写字母、数字与连字符组合，不随排序或版本重编。project 为项目 id；一条配置一行。 |
 | pulls | project, by, title, stage, date, url | by 为公开 GitHub 用户名，stage 为 merged/open/draft/closed；date 为上游更新时间。 |
-| receipts | project, by, hardware, version, command, result, url | 一份公开且可复核的真机报告一条，按报告 URL 去重。 |
+| receipts | project, by, hardware, version, command, result, url | url 为独立复核报告，按 URL 去重。模型实测另填 config（对应 models.id）、chip（须在该配置 chips 内）、repository（公开仓库 HTTPS 地址）；来自投稿时填 issue（本站 Issue 编号，整数）避免重复展示。 |
 
 执行 `python tools/atlas.py build` 和 `python tools/atlas.py check`，一并提交 JSON 与 `assets/catalog.js`。打开网站确认可检索、可查看项目和证据。CI 验证结构、引用和离线包一致性，不代表链接始终有效或已完成真机复验。

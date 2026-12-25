@@ -115,9 +115,23 @@ kbd{display:grid;place-items:center;min-width:24px;height:24px;background:#f9f9f
 .list .task .cfoot{border:none;padding-top:0;margin:auto}
 .accent,.goto,.source:hover,td a{color:var(--accent);font-weight:550}
 a svg{width:15px;height:15px}
+#activity,.refresh,.pair{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#activity{justify-content:space-between;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:white;padding:14px 18px}
+#activity a{color:var(--accent);font-size:13px;margin-left:8px}
+#activity p{font-size:13px;color:var(--gray);margin-top:4px}
+.refresh{justify-content:space-between}
+.refresh button{font-size:13px;min-height:34px}
+.refresh button:disabled{opacity:.5;cursor:wait}
+.pair label{flex:1;min-width:0}
 .matrix{overflow:auto}
+.config td:nth-child(3){white-space:normal;min-width:135px;overflow-wrap:anywhere}
+.reports td{background:#fffaf6;font-weight:400;padding:0}
+.report{padding:14px 18px;overflow-wrap:anywhere;white-space:normal}
+.report+.report{border-top:1px solid var(--line)}
+.report p{white-space:pre-wrap;margin:5px 0}
+.report summary{cursor:pointer}
 table{border-collapse:collapse;min-width:100%;text-align:left}
-td,th{padding:15px 18px;white-space:nowrap}
+td,th{padding:14px 12px;white-space:nowrap}
 th{font-weight:500;color:#666b72;font-size:13px;background:#fcfcfc}
 td{border-top:1px solid var(--line);font-size:14px}
 td:first-child{font-weight:600;white-space:normal;overflow-wrap:anywhere;min-width:200px}
@@ -136,7 +150,7 @@ tr:hover td,.pr:hover{background:#fffbf9}
 .empty p{margin:10px 0 20px;color:var(--gray)}
 footer{color:var(--gray);font-size:13px;border-top:1px solid var(--line);background:white}
 footer .wrap{padding:26px 0;gap:15px;justify-content:space-between;flex-wrap:wrap}
-footer .wrap>div{gap:20px}
+footer .wrap>div{gap:20px;flex-wrap:wrap}
 dialog{padding:0;margin:0 0 0 auto;width:min(100%,545px);height:100%;max-height:none;max-width:none;border:0;color:var(--ink);overscroll-behavior:contain}
 dialog::backdrop{background:#171a2059}
 .dhead{justify-content:space-between;gap:12px;padding:21px 28px;border-bottom:1px solid var(--line);position:sticky;top:0;background:white;z-index:2}
@@ -173,6 +187,18 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  #stats a+a:before{margin:0 10px 0 18px}
 }
 @media(max-width:985px){
+ .matrix table,.matrix tbody,.matrix td,.matrix .reports{display:block}
+ .matrix thead{display:none}
+ .matrix .config{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:16px}
+ .matrix tr+tr{border-top:1px solid var(--line)}
+ .matrix .config td{border:0;padding:0;white-space:normal;min-width:0}
+ .config td:first-child{width:100%;font-size:16px;order:-2}
+ .config td:nth-child(2),.config td:nth-child(3){font-size:13px;color:var(--gray)}
+ .config td:nth-child(3){flex:1}
+ .config td:nth-child(4){width:100%}
+ .config td:last-child{margin-left:auto}
+ .refresh{width:100%}
+ #activity{padding:14px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .head{gap:32px}
  .actions{gap:16px}

@@ -45,12 +45,14 @@ function mark(p) {
 }
 const pages={
  projects:['昇腾软件适配图谱','查找训练与推理框架的昇腾支持情况，发现值得一起解决的适配问题。','全部项目'],
- models:['模型适配矩阵','按模型、硬件和框架查找上游支持记录与训练脚本。每行对应一种配置。','全部配置'],
+ models:['模型适配矩阵','查模型支持与训练脚本，分享你的代码仓库、卡型和实测效果。','全部配置'],
  tasks:['共建任务','从一个可复现的小问题开始。先查现有进度，再到 GitHub 认领或补充证据。','全部任务'],
  people:['上游贡献者','从公开的 Pull Request 找到贡献者和代码变更。这里列出的是上游作者，并非本站成员名单。','全部 PR']
 };
-const stats=[['projects',projects.length,'收录项目'],['models',models.length,'模型配置'],['tasks',tasks.length,'共建任务'],['people',uniq(pulls.map(r=>r.by)).length,'上游作者']];
+function renderStats(){
+const stats=[['projects',projects.length,'收录项目'],['models',models.length,'模型配置'],['tasks',tasks.length,'共建任务'],['people',uniq(latest.map(r=>r.by)).length,'上游作者']];
 $('#stats').innerHTML=stats.map(([key,n,text])=>`<a href="#${key}"><strong>${n}</strong>${text}</a>`).join('');
+}
 const has=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k);
 let page='projects', state={}, view='grid';
 try{if(localStorage.getItem('atlas-view')==='list')view='list'}catch{}
@@ -71,6 +73,7 @@ function readRoute() {
  $('#q').value=state.q;
  $('#q').placeholder=({projects:'搜索框架、模型、技术关键词或贡献者…',models:'搜索模型或算法，如 Qwen4、DeepSeek、GRPO…',tasks:'搜索项目、适配问题或验收条件…',people:'搜索上游作者、项目或 PR 编号…'})[page];
  renderFilters(); render();
+ if(['models','people','tasks'].includes(page)&&!feed().message)syncFeed();
  if(find(state.id)) details(find(state.id)); else closePanel();
  if(page!==previous)window.scrollTo(0,0);
 }
@@ -82,26 +85,32 @@ const groups=uniq(projects.map(p=>p.group));
 const chips=uniq([...projects,...models].flatMap(p=>p.chips)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
 function renderFilters(){
  const list=page==='models'?models:projects;
- $('#filters').innerHTML=(['projects','models'].includes(page)?select('status','全部状态',uniq(list.map(p=>p.status))):select('status','全部领域',groups))+
+ const statuses=uniq(list.map(p=>p.status));
+ if(page==='models')statuses.unshift('有社区实测');
+ $('#filters').innerHTML=(['projects','models'].includes(page)?select('status','全部状态',statuses):select('status','全部领域',groups))+
  (page==='people'?'':select('chip','全部硬件',chips.filter(c=>list.some(p=>p.chips.includes(c)))));
  $('#layout').hidden=!['projects','tasks'].includes(page);
 }
 function matches(words,...data){const txt=normalize(data.join(' '));return words.every(w=>txt.includes(w))}
-const modelWords=m=>[m.name,m.route,m.status,m.chips,find(m.project).name];
+let pending=[];
+const records=m=>[...receipts,...pending].filter(r=>r.config===m.id&&(!state.chip||r.chip===state.chip));
+const modelWords=m=>[m.name,m.route,m.status,m.chips,find(m.project).name,m.id,...records(m).flatMap(r=>[r.by,r.repository,r.hardware,r.result,r.version])];
 const projectWords=p=>[p.name,p.alias,p.id,p.summary,p.detail,p.group,p.chips,p.status,p.task?.kind,p.task?.title,p.task?.accept];
 const prWords=r=>[r.by,r.title,r.url.split('/').pop(),statusNames[r.stage],find(r.project).name];
 const matchChip=item=>!state.chip||item.chips.includes(state.chip);
-const latest=[...pulls].sort((a,b)=>b.date.localeCompare(a.date));
+const byDate=(a,b)=>b.date.localeCompare(a.date);
+let latest=[...pulls].sort(byDate);
+renderStats();
 function results(){
  const w=state.q.trim().split(/\s+/).map(normalize);
  const checkStatus=v=>!state.status||v===state.status;
  if(page==='people')return latest.filter(r=>checkStatus(find(r.project).group)&&matches(w,...prWords(r)));
- if(page==='models')return models.filter(m=>matchChip(m)&&checkStatus(m.status)&&matches(w,...modelWords(m)));
+ if(page==='models')return models.filter(m=>matchChip(m)&&(state.status==='有社区实测'?records(m).length:checkStatus(m.status))&&matches(w,...modelWords(m)));
  if(page==='tasks')return tasks.filter(p=>checkStatus(p.group)&&matchChip(p)&&matches(w,...projectWords(p)));
  return projects.filter(p=>checkStatus(p.status)&&matchChip(p)&&(
    matches(w,...projectWords(p))||
    models.some(m=>m.project===p.id&&matchChip(m)&&matches(w,...modelWords(m)))||
-   pulls.some(r=>r.project===p.id&&matches(w,...prWords(r)))||
+   latest.some(r=>r.project===p.id&&matches(w,...prWords(r)))||
    receipts.some(r=>r.project===p.id&&matches(w,r.by,r.result,r.hardware))));
 }
 const taskQuery=p=>repo+'/issues?q='+encodeURIComponent('is:issue in:title "Atlas-'+p.id+'"');
@@ -122,42 +131,67 @@ function taskCard(p) {
  <h3>${esc(p.task.title)}</h3><p>${esc(p.task.accept)}</p>
  <div class="cfoot"><span data-claims="${p.id}">${ext(taskQuery(p),'查看认领')}</span>${ext(claim(p),'认领任务','accent')}</div></article>`;
 }
-let openClaims;
-// Only read public issues, on request. A claim is not an accepted contribution.
-async function loadClaims(b){
- b.disabled=true;b.textContent='正在查询…';
+const feeds={issues:{},prs:{}};
+const feed=()=>page==='people'?feeds.prs:feeds.issues;
+let openClaims=[];
+async function syncFeed(){
+ const f=feed();
+ if(f.busy)return;
+ f.busy=true;f.message='正在读取 GitHub…';renderActivity();
  try{
-   const res=await fetch('https://api.github.com/repos/vogtsw/ascend-atlas/issues?state=open&per_page=100',{credentials:'omit',signal:AbortSignal.timeout(9000)});
-   if(!res.ok)throw Error('GitHub unavailable');
-   const issues=await res.json();
-   openClaims=new Map();
-   for(const item of issues){
-     if(item.pull_request||!Number.isSafeInteger(item.number)||!item.user?.login)continue;
-     const id=/^\[Atlas-([a-z0-9-]+)\]\s*认领/.exec(item.title)?.[1];
-     if(!find(id)?.task)continue;
-     if(!openClaims.has(id))openClaims.set(id,[]);
-     openClaims.get(id).push({by:item.user.login,number:item.number});
+   let partial=false;
+   if(f===feeds.prs){
+     const data=await community.progress();
+     partial=data.partial;
+     const unique=new Map([...pulls,...(partial?latest:[]),...data.rows].map(r=>[r.url,r]));
+     latest=[...unique.values()].sort(byDate);
+     renderStats();
+   }else{
+     const issues=await community.issues();
+     pending=issues.map(community.report).filter(Boolean);
+     openClaims=issues.filter(i=>/^\[Atlas-[a-z0-9-]+\]\s*认领/.test(i.title));
    }
-   render();
+   f.message=(partial?'部分同步':'已同步')+' · '+new Date().toLocaleTimeString('zh-CN');
  }catch{
-   b.textContent='暂不可用，重试';b.disabled=false;
+   f.message='GitHub 暂不可用，保留已有记录';
+ }finally{
+   f.busy=false;
+   if(feed()===f)render();
  }
 }
+function renderActivity(){
+ const el=$('#activity');
+ el.hidden=page==='projects';
+ if(el.hidden)return;
+ const f=feed();
+ const info={
+  models:['社区实测','选择配置分享仓库和结果。自报待复核，独立复核后收录。',ext(repo+'/issues?q=is%3Aissue+%22模型实测%22+in%3Atitle','全部投稿')],
+  people:['上游动态','核对快照中未关闭的 PR，并读取 vLLM-Ascend、verl-ascend-recipe 各最近更新的 20 条 PR。',ext(repo+'/pulls','本站 PR')],
+  tasks:['任务认领','查看公开认领和讨论，进展请更新在原 Issue。',ext(repo+'/issues','本站 Issues')]
+ }[page];
+ el.innerHTML=`<div><strong>${info[0]}</strong> ${info[2]}<p>${info[1]}${page==='people'?'':'读取最近更新的 100 条开放 Issue / PR。'}</p></div>
+ <div class="refresh"><small role="status">${esc(f.message)}</small><button class="outline" data-sync ${f.busy?'disabled':''}>刷新进展</button></div>`;
+}
 function displayClaims(){
- const b=document.createElement('button');
- b.className='accent';
- b.textContent=openClaims?'刷新认领（最近 100 条开放记录）':'同步 GitHub 认领';
- b.onclick=()=>loadClaims(b);
- $('#summary>div').append(b);
- if(!openClaims)return;
  all('[data-claims]').forEach(el=>{
-   const list=openClaims.get(el.dataset.claims)||[];
-   if(list.length)el.innerHTML=list.map(r=>ext(repo+'/issues/'+r.number,'@'+r.by+' #'+r.number)).join(' ');
+   const list=openClaims.filter(i=>i.title.startsWith('[Atlas-'+el.dataset.claims+']'));
+   if(list.length)el.innerHTML=list.map(r=>ext(repo+'/issues/'+r.number,'@'+r.user.login+' #'+r.number)).join(' ');
  });
 }
+function recordRow(r){
+ const host=new URL(r.repository).hostname;
+ return `<div class="report">${badge(r.pending?'自报 · 待复核':'已复核')} <strong>${esc(r.hardware)}</strong> · ${ext(r.url,'@'+r.by+(r.pending?' #'+r.issue:' · 报告'))}
+ · ${ext(r.repository,'代码仓库 · '+host)}<p>${esc(r.result)}</p>
+ <small>${esc(r.version)}</small>${r.command?`<details><summary>复现命令</summary><pre>${esc(r.command)}</pre></details>`:''}</div>`;
+}
 function modelRows(items){
- return `<div class="matrix"><table><thead><tr><th>模型</th><th>框架</th><th>任务 / 路线</th><th>硬件</th><th>状态</th><th>依据</th></tr></thead>
- <tbody>${items.map(m=>`<tr><td>${esc(m.name)}</td><td><button data-project="${m.project}">${esc(find(m.project).name)}</button></td><td>${esc(m.route)}</td><td>${chipList(m.chips)}</td><td>${badge(m.status)}</td><td>${ext(m.url,m.project==='verl'?'脚本':'文档')}</td></tr>`).join('')}</tbody></table></div>`;
+ return `<div class="matrix"><table><thead><tr><th>模型</th><th>框架</th><th>任务 / 路线</th><th>硬件</th><th>状态</th><th>依据</th><th>社区实测</th></tr></thead>
+ <tbody>${items.map(m=>{
+   const reports=records(m);
+   return `<tr class="config"><td>${esc(m.name)}</td><td><button data-project="${m.project}">${esc(find(m.project).name)}</button></td><td>${esc(m.route)}</td><td>${chipList(m.chips)}</td><td>${badge(m.status)}</td><td>${ext(m.url,m.project==='verl'?'脚本':'文档')}</td>
+   <td><button class="accent" data-run="${m.id}" aria-label="分享 ${esc(m.name)} ${esc(m.route)} ${esc(m.chips.join('/'))} 实测">＋ 分享实测</button></td></tr>
+   ${reports.length?`<tr class="reports"><td colspan="7">${reports.map(recordRow).join('')}</td></tr>`:''}`;
+ }).join('')}</tbody></table></div>`;
 }
 function prRow(r){
  const id=r.url.split('/').pop();
@@ -180,6 +214,7 @@ function render(){
  $('#content').innerHTML=!items.length?`<div class="empty"><h3>没有找到匹配记录</h3><p>未收录不代表不支持。试试更少的关键词，或补充一条公开依据。</p><button data-reset class="outline">清除筛选</button> <button class="primary" data-submit="">提交适配</button></div>`:
  page==='models'?modelRows(items):page==='people'?`<div class="prs">${items.map(prRow).join('')}</div>`:
  items.map(page==='tasks'?taskCard:projectCard).join('');
+ renderActivity();
  if(page==='tasks')displayClaims();
 }
 const dialog=$('#drawer');
@@ -221,7 +256,45 @@ function guide(){
  openPanel('收录标准',`<p>昇图记录的是具体软件和模型在昇腾上的公开证据。快照日期：${date}。上游链接可能随版本变化。</p>${status.map(([s,t])=>`<div class="definition">${badge(s)}<p>${t}</p></div>`).join('')}
  <h3>模型矩阵</h3><p>来源：${ext(find('vllm').links.find(l=>l.includes('supported_models')),'vLLM-Ascend')} 与 ${ext(find('verl').links.find(l=>l.includes('model_and_algorithm')),'verl')}。按原表区分实验性、已停维、支持及配方。筛选硬件只匹配来源明确标注的型号，不推断型号之间的对应关系。</p>
  <h3>真机复现标准</h3><p>需公开代码版本、芯片型号及数量、驱动与 CANN 版本、复现命令、输入规格和可核验结果。性能优化需同条件基线与正确性对照。模拟、预测与真机数据分开。</p>
- <h3>如何共建</h3><p>打开任务先查进度，再在 GitHub 发起认领。提交适配可生成 Issue，审核后通过数据 PR 更新图谱；未审核记录不计入真机复现。</p>${ext(repo+'/blob/main/CONTRIBUTING.md','查看完整贡献指南','goto')}`);
+ <h3>如何共建</h3><p>在模型矩阵选择“分享实测”，填写公开仓库和结果，到 GitHub 确认发布。可在共建任务中查看进度和发起认领。自报需独立复核后才计入真机复现。</p>
+ <p>有问题或建议？请联系 <a class="accent" href="mailto:947254956@qq.com">947254956@qq.com</a></p>${ext(repo+'/blob/main/CONTRIBUTING.md','查看完整贡献指南','goto')}`);
+}
+function preview(title,body){
+ const link=issue(title,body);
+ const long=link.length>7500;
+ $('#preview').innerHTML=`<h3>投稿预览</h3><pre>${esc(title+'\n\n'+body)}</pre>
+ <p>${long?'内容较长，请复制正文并粘贴到 GitHub。':''}在 GitHub 确认发布后才会公开。</p>
+ <div class="dactions">${ext(long?issue(title,''):link,'前往 GitHub','primary')}<button class="outline" data-copy>复制正文</button></div>`;
+ $('#preview').scrollIntoView({block:'end'});
+}
+function runForm(m){
+ openPanel('分享模型实测',`<h3>${esc(m.name)}</h3>
+ <p>${esc(find(m.project).name)} · ${esc(m.route)} · ${ext(m.url,'配置依据')}</p>
+ <form id="entry">
+ <label>公开代码仓库或脚本链接<input name="repository" type="url" required maxlength="350" placeholder="https://github.com/你的帐号/仓库"></label>
+ <div class="pair"><label>卡型<select name="chip">${m.chips.map(c=>`<option ${c===state.chip?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
+ <label>卡数<input name="count" type="number" min="1" max="99999" required placeholder="例如 8"></label></div>
+ <label>软硬件版本<input name="version" maxlength="160" required placeholder="显存、驱动、CANN、框架版本和 commit"></label>
+ <label>复现条件与命令<textarea name="command" required maxlength="500" rows="3" placeholder="精度、并行方式、输入长度、并发及最小运行命令"></textarea></label>
+ <label>实测结果<textarea name="result" required maxlength="500" rows="3" placeholder="吞吐量（tokens/s）、峰值显存、精度、同条件基线，或失败位置"></textarea></label>
+ <label>优化方向与证据（选填）<textarea name="notes" maxlength="350" rows="2" placeholder="希望一起优化什么？可附公开报告或脱敏日志链接"></textarea></label>
+ <small>请移除凭据和内网信息。发布时保留标题中的配置编号和正文字段，以便网站识别。</small>
+ <button class="primary">生成投稿预览 ${icon('arrow')}</button></form><div id="preview"></div>`);
+ const form=$('#entry');
+ form.oninput=e=>{e.target.setCustomValidity('');$('#preview').replaceChildren()};
+ form.onsubmit=e=>{
+   e.preventDefault();
+   const data=Object.fromEntries(new FormData(form));
+   for(const key of Object.keys(data)){
+     data[key]=data[key].trim();
+     const field=form.elements[key];
+     if(field.required&&!data[key])field.setCustomValidity('请填写内容');
+     if(key==='repository'&&!community.repository(data[key]))field.setCustomValidity('请填写公开的 HTTPS 仓库或脚本地址，包含组织和仓库名');
+   }
+   if(!form.reportValidity())return;
+   const {title,body}=community.draft(m,data);
+   preview(title,body);
+ };
 }
 function submitForm(p){
  openPanel('提交适配',`<p>新增项目、纠正旧记录，或分享真机实测。填完后可预览并在 GitHub 确认提交。</p>
@@ -245,8 +318,7 @@ function submitForm(p){
    const data=Object.fromEntries(new FormData(form));
    const title='['+data.type+'] '+data.project;
    const body=`- 项目：${data.project}\n- 证据：${data.url}\n- 环境：${data.env||'待核实'}\n\n### 复现条件\n${data.run||'待补充'}\n\n### 结果与限制\n${data.result}`;
-   $('#preview').innerHTML=`<h3>投稿预览</h3><pre>${esc(title+'\n\n'+body)}</pre><div class="dactions">${ext(issue(title,body),'前往 GitHub','primary')}<button class="outline" data-copy>复制正文</button></div>`;
-   $('#preview').scrollIntoView({block:'end'});
+   preview(title,body);
  };
 }
 async function copy(b,text){
@@ -259,7 +331,9 @@ document.addEventListener('click',e=>{
  const d=b.dataset;
  if(has(d,'project'))details(find(d.project));
  if(has(d,'submit'))submitForm(find(d.submit));
- if(has(d,'copy'))copy(b,$('#preview pre').textContent);
+ if(has(d,'run'))runForm(models.find(m=>m.id===d.run));
+ if(has(d,'sync'))syncFeed();
+ if(has(d,'copy'))copy(b,$('#preview pre').textContent.split('\n\n').slice(1).join('\n\n'));
  if(has(d,'share'))copy(b,location.href);
  if(has(d,'close'))closePanel();
  if(has(d,'view')){view=d.view;try{localStorage.setItem('atlas-view',view)}catch{}render()}
