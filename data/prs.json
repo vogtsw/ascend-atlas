@@ -1,6 +1,666 @@
 {
-  "since": "2026-12-25T11:07:48Z",
+  "since": "2026-12-25T12:55:22Z",
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28243",
+      "framework": "vLLM-Ascend",
+      "problem": "[BugFix] Scope multi-DP static-kernel compilation to the TP group",
+      "solution": "With data parallelism (`data_parallel_size > 1`), each DP replica can enter lazy static-kernel compilation at a different time. `npugraph_ex` defaults to a local Gloo group covering `TP x DP`, so replicas that enter early block on the compile probe until the 3-minute timeout while other replicas are busy elsewhere;…",
+      "summary_source": "pr_excerpt",
+      "stage": "draft",
+      "author": "nicokickcpython",
+      "title": "[BugFix] Scope multi-DP static-kernel compilation to the TP group",
+      "updated_at": "2026-12-25T12:54:17Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/23263",
+      "framework": "vLLM-Ascend",
+      "problem": "[Feature][HiSparse] Unify Ascend sparse-cache layouts with GLM-5.3-Flash",
+      "solution": "GLM-5.3-Flash can now offload sparse attention KV on Ascend 950DT while keeping its KPool index and all **34 native KDA groups** on device. **All 8 cold requests matched OFF token for token, including MTP acceptance counts. All 24 prefix checks passed. Each row compares ON and OFF on the same revision. This PR…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "LZZhang-HW",
+      "title": "[Feature][HiSparse] Unify Ascend sparse-cache layouts with GLM-5.3-Flash",
+      "updated_at": "2026-12-25T12:53:58Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28522",
+      "framework": "vLLM-Ascend",
+      "problem": "[BugFix][KV Pool] Adapt MemCache config parsing and port validation for MemCache 1.5",
+      "solution": "`requirements.txt` and `pyproject.toml` have already bumped `memcache-hybrid` and `memfabric-hybrid` to the `1.5.0.dev*` line. This PR focuses on the runtime configuration parsing and E2E port validation adaptations for MemCache 1.5 (documentation updates have been split into #28526): 1. **Adapt `MemcacheBackend`…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "jiangyinzuo",
+      "title": "[BugFix][KV Pool] Adapt MemCache config parsing and port validation for MemCache 1.5",
+      "updated_at": "2026-12-25T12:53:43Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28263",
+      "framework": "vLLM-Ascend",
+      "problem": "[Doc] Remove four stale Ascend recipe scenarios",
+      "solution": "Removes four stale Ascend recipe presets and their dangling references: The surrounding notes, hardware notes, and guide sections that referenced the removed presets were also cleaned up so no dangling references remain. The GLM-5.3-Flash `tutorial_revision` YAML anchor moved to the next preset that uses it. The…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "johnyu2007428-cmyk",
+      "title": "[Doc] Remove four stale Ascend recipe scenarios",
+      "updated_at": "2026-12-25T12:50:02Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28131",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][MoE] Quantize W4A8MXFP and W4A4MXFP activations before non-SP PCP AllGather",
+      "solution": "Extend non-sequence-parallel PCP pre-AllGather activation quantization in `PrepareAndFinalizeWithAllGather._prepare_with_dp_group` and `AscendRoutedExperts` to cover `QuantType.W4A8MXFP` and `QuantType.W4A4MXFP`, matching the sequence-parallel path (`_prepare_with_ep_group`). PR #22230 added pre-PCP-AllGather…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "colorful-lollipop",
+      "title": "[Performance][MoE] Quantize W4A8MXFP and W4A4MXFP activations before non-SP PCP AllGather",
+      "updated_at": "2026-12-25T12:49:07Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24877",
+      "framework": "vLLM-Ascend",
+      "problem": "[Feature][SpecDecode] Support Qwen4Exp DSpark speculative decoding and unified r0-shared draft KV cache",
+      "solution": "Enable single-stage **Qwen4Exp DSpark** speculative decoding (`method=\"dspark\"`, `Qwen3DSparkModel`, `aux_hidden_state=\"hc_mix\"`, `PP=1`) on Ascend MRV2 across both pinned `vllm@v0.35.0` and `vllm@main`, and unify dense Qwen4Exp draft KV cache planning onto shared QSA `r0` slabs. Key changes (`9 files, +757/-45`: 5…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "Liuchenbing-2026",
+      "title": "[Feature][SpecDecode] Support Qwen4Exp DSpark speculative decoding and unified r0-shared draft KV cache",
+      "updated_at": "2026-12-25T12:48:19Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28490",
+      "framework": "vLLM-Ascend",
+      "problem": "[Cherry-pick][releases/v0.35.0rc][BugFix][EPLB] Fence expert migration with stream events (from #28433)",
+      "solution": "Backport of #28433 through `d9f55dfe1` onto `releases/v0.35.0rc` at `b7600c4cd`. This fixes the EPLB blocking issue observed with #22632. With TorchNPU's shared task queue, `stream.synchronize()` can wait for the whole host queue to drain while foreground inference keeps submitting work, stalling EPLB migration.…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "Arno-Barry",
+      "title": "[Cherry-pick][releases/v0.35.0rc][BugFix][EPLB] Fence expert migration with stream events (from #28433)",
+      "updated_at": "2026-12-25T12:48:00Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26729",
+      "framework": "vLLM-Ascend",
+      "problem": "[Feature][MoE] Share two VMM slots for static expert offload during prefill",
+      "solution": "Refs #25357. This PR builds on #22737 and takes a different approach to the feature proposed in #26618. The static path reuses the existing expert construction and prefetch hooks. The runtime changes are confined to `distributed/expert_transfer` and `ascend_config.py`. Long prefill chunks can route tokens to most…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "xiaoxiaozhou33",
+      "title": "[Feature][MoE] Share two VMM slots for static expert offload during prefill",
+      "updated_at": "2026-12-25T12:47:26Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28525",
+      "framework": "vLLM-Ascend",
+      "problem": "[Misc][Docker] Pin FlashInfer Ascend to 0.1.0.dev20261225+master for A3 and A5",
+      "solution": "Update the A3 and A5 Ubuntu and openEuler images and their CI installs to 0.1.0.dev20261225+master. The nightly wheels carry local version tags, so A3 now uses the same `==` specifier as A5. A2 stays on 0.1.0b4. This differs from #28071 in both date and device scope.",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "tangdafu",
+      "title": "[Misc][Docker] Pin FlashInfer Ascend to 0.1.0.dev20261225+master for A3 and A5",
+      "updated_at": "2026-12-25T12:46:56Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28433",
+      "framework": "vLLM-Ascend",
+      "problem": "[BugFix][EPLB] Fence expert migration with stream events",
+      "solution": "This fixes the EPLB blocking issue observed with #22632. With TorchNPU's shared task queue, `stream.synchronize()` can wait for the whole host queue to drain while foreground inference keeps submitting work, stalling EPLB migration. The change keeps the existing `gpu_sync_allowed()` scopes and replaces full-stream…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "Arno-Barry",
+      "title": "[BugFix][EPLB] Fence expert migration with stream events",
+      "updated_at": "2026-12-25T12:45:42Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26556",
+      "framework": "vLLM-Ascend",
+      "problem": "[Misc] Main2Main v0.36.0",
+      "solution": "Upgrade the vLLM **release** pin to the `v0.36.0` release tag and retire the `0.35.0` compatibility code paths. The verified vLLM **main** pin stays unchanged. Pins `.github/vllm-release-tag.commit`: `v0.35.0` → **`v0.36.0`** (`770a0d5eab903ce8c34f7fd24334cb190dabae94`) `.github/vllm-main-verified.commit`:…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "jixuanlu",
+      "title": "[Misc] Main2Main v0.36.0",
+      "updated_at": "2026-12-25T12:45:19Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28282",
+      "framework": "vLLM-Ascend",
+      "problem": "AscendStore 缺少配置时回退行为不一致",
+      "solution": "强制传入 KVCacheConfig，去掉空值回退",
+      "summary_source": "curated",
+      "stage": "open",
+      "author": "jiangyinzuo",
+      "title": "[Refactor][KV Pool] Require KVCacheConfig in AscendStore and remove None fallbacks",
+      "updated_at": "2026-12-25T12:44:24Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26654",
+      "framework": "vLLM-Ascend",
+      "problem": "[BugFix] Clear all 23 open CodeQL alerts blocking the full-scan gate",
+      "solution": "main currently carries 23 open CodeQL alerts, so any full-scan run of the codeql gate fails CI. This PR clears all 23 alerts by fixing the flagged code (no suppression/config exclusions): py/stack-trace-exposure (12)**: the P/D proxy example servers and the rfork planner no longer return raw exception text to…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "zhangxinyuehfad",
+      "title": "[BugFix] Clear all 23 open CodeQL alerts blocking the full-scan gate",
+      "updated_at": "2026-12-25T12:43:53Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27499",
+      "framework": "vLLM-Ascend",
+      "problem": "On a 16-NPU A3 host we start vLLM 0.34 (tp2/pcp4, 8 ranks, large hybrid MoE model) and engine startup failed with only this user-visible error: \"See root cause above\" had no root cause in the log. Instrumenting `_HixlSession.initialize` showed the real failure: the EPLB initialization phases (`preflight`, engine…",
+      "solution": "raise `_TRANSFER_TIMEOUT_SECONDS` from 300 s to 1800 s and document next to it that the same limit also bounds the EPLB HIXL initialization barrier, where every rank has to finish engine setup, metadata exchange, region registration and peer connection before the slowest rank releases the group; derive the expected…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "RonnieWang0223",
+      "title": "[BugFix][EPLB] Raise the HIXL session timeout for slow-rank initialization",
+      "updated_at": "2026-12-25T12:42:03Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27022",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][Attention] Fuse Qwen C8 full attention on Ascend 950 for TP1 and TP2",
+      "solution": "Enable `--additional-config '{\"ascend_fusion_config\":{\"qwen_c8_full_attention\":true}}'` for Qwen3.6-35B with MXFP8 KV cache on Ascend 950. The experimental switch defaults to false. It targets BF16, D=256, 512-token PA_NZ pages and local (Q, KV) head counts of (16, 2) or (8, 1). Cache residual norm offsets at…",
+      "summary_source": "pr_excerpt",
+      "stage": "draft",
+      "author": "Wangbei25",
+      "title": "[Performance][Attention] Fuse Qwen C8 full attention on Ascend 950 for TP1 and TP2",
+      "updated_at": "2026-12-25T12:41:35Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28498",
+      "framework": "vLLM-Ascend",
+      "problem": "[BugFix][EPLB] Log the original error when the HIXL init rollback fails",
+      "solution": "When `_HixlSession.initialize()` fails **and** the rollback in `close()` also fails, the original exception is replaced by `SystemExit(\"HIXL initialization rollback failed; worker must terminate\")`. That `SystemExit` is what is serialized over RPC; the real cause only survives as `__context__`, which the caller…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "RonnieWang0223",
+      "title": "[BugFix][EPLB] Log the original error when the HIXL init rollback fails",
+      "updated_at": "2026-12-25T12:41:01Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28526",
+      "framework": "vLLM-Ascend",
+      "problem": "[Doc][Recipe] Align MemCache transport, template, and troubleshooting docs with 1.5",
+      "solution": "`requirements.txt` and `pyproject.toml` have already bumped `memcache-hybrid` and `memfabric-hybrid` to the `1.5.0.dev*` line. This PR updates MemCache documentation and commented recipe overlay templates for MemCache / MemFabric 1.5 configuration changes (split from #28522 so docs can be reviewed and merged…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "jiangyinzuo",
+      "title": "[Doc][Recipe] Align MemCache transport, template, and troubleshooting docs with 1.5",
+      "updated_at": "2026-12-25T12:40:03Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28527",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][Model] Fuse Mistral 5 wide residual writes on Ascend 950",
+      "solution": "Fuse the retention multiply and shared update in Mistral 5 Nano and Flash wide residual writes. The Triton kernel keeps the BF16 rounding step without materializing the full retained tensor. It runs on Ascend 950 for contiguous BF16 inputs with three streams, 64+ rows and width 3072 or 5632. Other cases and…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "tgrhn",
+      "title": "[Performance][Model] Fuse Mistral 5 wide residual writes on Ascend 950",
+      "updated_at": "2026-12-25T12:37:59Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/22941",
+      "framework": "vLLM-Ascend",
+      "problem": "[BugFix] Fix MXFP8 weight reload and add Qwen3.5 HCCL and NPU IPC E2E tests",
+      "solution": "MXFP8 Linear used a private post-load flag that survived a weight update. This could leave new weights in checkpoint layout. The base MXFP8 Linear method now uses `_already_called_process_weights_after_loading`, which vLLM resets on reload. Linear matches the cached NPU weight's physical format before the post-load…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "wang2001-hust",
+      "title": "[BugFix] Fix MXFP8 weight reload and add Qwen3.5 HCCL and NPU IPC E2E tests",
+      "updated_at": "2026-12-25T12:35:47Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28179",
+      "framework": "vLLM-Ascend",
+      "problem": "[Refactor][Test] Separate E2E runners and model evaluators from pytest discovery",
+      "solution": "Keep the shared multi-node pytest entry point and move the internal and external DP implementations into runner modules. This prevents pytest from collecting the implementations as separate tests. Run LM/VLM, ASR and reward model evaluations by explicit filename. The accuracy workflow selects an evaluator from the…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "zhangxinyuehfad",
+      "title": "[Refactor][Test] Separate E2E runners and model evaluators from pytest discovery",
+      "updated_at": "2026-12-25T12:34:18Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26425",
+      "framework": "vLLM-Ascend",
+      "problem": "[Feature][EPLB] Add LPLB routing-time load balancing",
+      "solution": "Adds **LPLB (routing-time load balancing)** for duplicated experts on Ascend: while placement-level EPLB rebalances at minute scale, LPLB re-solves the split weights among duplicate expert instances on every routing step, riding the redundant placement without touching it. Two NPU solver arms, selected by…",
+      "summary_source": "pr_excerpt",
+      "stage": "draft",
+      "author": "aKiii017",
+      "title": "[Feature][EPLB] Add LPLB routing-time load balancing",
+      "updated_at": "2026-12-25T12:32:08Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25889",
+      "framework": "vLLM-Ascend",
+      "problem": "[Feature][KV Transfer] Add opt-in peer discovery for Mooncake V2 layerwise push",
+      "solution": "Refs #25661 (M1). A prefill worker can restart at the same address with a new KV cache. Decode needs a way to detect that change before reusing a cached worker table. This draft adds opt-in discovery for one configured prefill DP replica. The proxy still coordinates decode-first allocation and dispatch. Concurrent…",
+      "summary_source": "pr_excerpt",
+      "stage": "draft",
+      "author": "ifeidepig",
+      "title": "[Feature][KV Transfer] Add opt-in peer discovery for Mooncake V2 layerwise push",
+      "updated_at": "2026-12-25T12:32:05Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28519",
+      "framework": "vLLM-Ascend",
+      "problem": "[Refactor][KV Cache] Use FA3 for A2/A3 Gemma 4 512-dim full attention and enable unified KV cache",
+      "solution": "﻿### What this PR does / why we need it? Build on the unified KV cache refactor approach from #28042 (matching #27954 and #27717) and additionally replace A2/A3 Gemma 4's 512-dim Full Attention ATB PA fallback with ecosystem FA3 (`vllm_ascend/attention/flash_attention_v3.py`, `flash_attn_npu_3`), enabling native…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "lilillian",
+      "title": "[Refactor][KV Cache] Use FA3 for A2/A3 Gemma 4 512-dim full attention and enable unified KV cache",
+      "updated_at": "2026-12-25T12:29:13Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27032",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][GDN] Reduce Qwen RecoverSSM copies and preserve native convolution on Ascend 950",
+      "solution": "Qwen3.6-35B with RecoverSSM on Ascend 950 automatically uses packed GDN verification for eligible batches. No additional configuration is required. The change is independent of #27022. Related work in #25879 covers projection packing and strided Z. The fast path targets pure speculative verification with TP-local…",
+      "summary_source": "pr_excerpt",
+      "stage": "draft",
+      "author": "Wangbei25",
+      "title": "[Performance][GDN] Reduce Qwen RecoverSSM copies and preserve native convolution on Ascend 950",
+      "updated_at": "2026-12-25T12:28:46Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28506",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][Model] Reuse Nano sparse page mappings",
+      "solution": "Reuse Nano's sparse page mappings for layers that share the same forward metadata and cache block size. The mappings remain created from the current metadata tensors inside the forward context, so graph capture records the mapping operations and replay can consume updated block-table and slot inputs. Metadata…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "do420",
+      "title": "[Performance][Model] Reuse Nano sparse page mappings",
+      "updated_at": "2026-12-25T12:26:51Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25318",
+      "framework": "vLLM-Ascend",
+      "problem": "[Test][Nightly] Validate Qwen3.5-397B MTP acceptance on AIME 2025",
+      "solution": "Enable per-position MTP acceptance checks for the Qwen3.5-397B-A17B W8A8 single-node nightly case on A3-560T. Bind the five checks to the existing `acc_aime2025` benchmark so the counters cover the AIME workload. This uses the benchmark binding from #21998.",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "LongbeeRan",
+      "title": "[Test][Nightly] Validate Qwen3.5-397B MTP acceptance on AIME 2025",
+      "updated_at": "2026-12-25T12:25:26Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28524",
+      "framework": "vLLM-Ascend",
+      "problem": "[Feature][Model] Ling 3.3 Flash support on Ascend",
+      "solution": "Add support for serving Ling 3.3 Flash W4A8 with prefill and decode in a single vLLM instance on Ascend. Adapt the Ling 3.3 model and checkpoint loader in vLLM, including YaRN M-RoPE, DSpark, and the `ling3` parser. Add Ascend support for CSA, KDA state updates, and DSpark execution, including the A3 CSA custom…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "sustech-lz",
+      "title": "[Feature][Model] Ling 3.3 Flash support on Ascend",
+      "updated_at": "2026-12-25T12:25:11Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/22651",
+      "framework": "vLLM-Ascend",
+      "problem": "Before this change, AscendStore reported load failures through the existing `invalid_block_ids` and `failed_recving` channels, introduced as part of the legacy failed-block handling in vLLM-Ascend #9701. These channels have two important limitations: Failure information is relatively coarse-grained and cannot…",
+      "solution": "This PR adds structured KV recovery evidence to the existing AscendStore connector, enabling the upstream vLLM v1 selective KV-cache repair policy for supported blockwise external KV loads. This is part of the Holemiss integration described in: The generic recovery mechanism is implemented in vLLM Core through: 1.…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "valvarl",
+      "title": "[Feature][KV Pool] Add structured KV recovery evidence to AscendStore",
+      "updated_at": "2026-12-25T12:23:49Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27333",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][BugFix] Batch TP all_gather for routed-experts capture once per forward step",
+      "solution": "When `--enable-return-routed-experts` is enabled with `TP > 1` and sharded MoE communication (`ALLTOALL`, `MC2`, or `FUSED_MC2`), `collect_local_routing_rows()` in `vllm_ascend/ops/fused_moe/routed_experts_capture.py` executes `dist.all_gather(..., get_tp_group().device_group)` inside **every MoE layer**. On 40–48…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "jiayaozhang",
+      "title": "[Performance][BugFix] Batch TP all_gather for routed-experts capture once per forward step",
+      "updated_at": "2026-12-25T12:20:46Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28451",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][Model] Speed up Flash wide residual reads on Ascend 950",
+      "solution": "Flash's wide residual readout contracts three BF16 residual streams. On Ascend 950, the broadcasted vector-matrix form is expensive for Flash's 5,632-wide prefill chunks. Express the same contraction as a batched matrix-vector product and keep the upstream residual write, normalization, and checkpoint parameters.…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "do420",
+      "title": "[Performance][Model] Speed up Flash wide residual reads on Ascend 950",
+      "updated_at": "2026-12-25T12:18:24Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25367",
+      "framework": "vLLM-Ascend",
+      "problem": "[BugFix] Restore compact sampling IDs on Ascend and cast top-k to int32",
+      "solution": "This PR fixes two Ascend compatibility gaps that are exercised by upstream vLLM sampling tests. `vllm_ascend/ops/triton/sample/sampling_mask.py` Emit compact token IDs in ascending token-ID order with bounded width `compact_width = min(max_num_kept, vocab_size, MAX_COMPACT_SUPPORT)`. Build compact IDs with chunked…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "AngWang7001",
+      "title": "[BugFix] Restore compact sampling IDs on Ascend and cast top-k to int32",
+      "updated_at": "2026-12-25T12:17:52Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28484",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][MRV2] Optimize apply_penalties Triton kernel on Ascend NPU (#14157)",
+      "solution": "Optimizes the MRV2 `apply_penalties` Triton kernel (`vllm_ascend/worker/v2/sample/penalties.py`) on Ascend NPU (`Atlas A3` / `Ascend 910B`) to push it to the VectorCore hardware Pareto frontier while preserving exact `vllm-core` GPU sampling semantics, zero D2H synchronization (100% ACLGraph-safe), and an explicit…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "Wisnflo",
+      "title": "[Performance][MRV2] Optimize apply_penalties Triton kernel on Ascend NPU (#14157)",
+      "updated_at": "2026-12-25T12:16:51Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25553",
+      "framework": "vLLM-Ascend",
+      "problem": "[Feat][Refactor] Refactor the logging of vllm-ascend",
+      "solution": "Fixes: #24070 #25549 Issue 24070, reported by @Mitchellax, points out the following problems with the current logging mechanism in `vllm-ascend`. This RFC focuses on solving the first three. Logs are written to files by default and cannot be disabled at all. The log level of the log file reuses the console log…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "wenjinhust",
+      "title": "[Feat][Refactor] Refactor the logging of vllm-ascend",
+      "updated_at": "2026-12-25T12:15:16Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
+      "framework": "vLLM-Ascend",
+      "problem": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
+      "solution": "Part 3 of #26873. Enable packed MXFP4 routed experts for Mistral 5 Nano with `--additional-config '{\"enable_mxfp4_expert_gmm\":true}'`. Activations stay in BF16. The default still expands expert weights to BF16. Unsupported hardware is rejected before model allocation. Reloading packed experts requires a fresh model…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "tgrhn",
+      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
+      "updated_at": "2026-12-25T12:09:22Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25708",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][DeepSeek-V4.1] Accelerate large-batch sparse indexer sort on A2/A3",
+      "solution": "Accelerates sparse-index postprocessing in `DeepseekV41Indexer.select_projected` (`vllm_ascend/models/deepseek_v41/indexer.py`) on the shared **Atlas A2 and A3** non-packed-cache path (Ascend 950 / A5 uses `packed_cache_ops` and is untouched): Previously, every A2/A3 `npu_quant_lightning_indexer_v3` call routed…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "QwertyJack",
+      "title": "[Performance][DeepSeek-V4.1] Accelerate large-batch sparse indexer sort on A2/A3",
+      "updated_at": "2026-12-25T12:08:42Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25739",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][W4A8] Enable large-batch GMM2 tuning_config on Ascend A2",
+      "solution": "On Ascend A2, large-batch W4A8 MoE `apply_gmm2` (`torch_npu.npu_grouped_matmul` with `rows >= 6145`) runs significantly faster when `tuning_config=[0, 0, -1]` is passed (lifting CANN's extra-workspace cap on large prefill batches). This PR: Adds `HardwareProfile.w4a8_gmm2_tuning_min_rows: int | None = None`, set to…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "QwertyJack",
+      "title": "[Performance][W4A8] Enable large-batch GMM2 tuning_config on Ascend A2",
+      "updated_at": "2026-12-25T12:08:40Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25738",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][DeepSeek-V4.1] Enable BF16 rotated Engram fused gate on Ascend A2",
+      "solution": "On Ascend A2, DeepSeek-V4.1-Flash uses a rotated Engram checkpoint whose global rotation is a shared 2D `[32, 32]` block. Previously, `HardwareCapability.ENGRAM_ROTATED_GATE` was only enabled on A3, so A2 fell through to unfused PyTorch `engram_gate` with FP32 inverse-rotation MatMul and unfused vector ops. This…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "QwertyJack",
+      "title": "[Performance][DeepSeek-V4.1] Enable BF16 rotated Engram fused gate on Ascend A2",
+      "updated_at": "2026-12-25T12:08:38Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25741",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][MoE] Add microbatch SDMA pipeline for Ascend A2 AllGather W4A8 prefill",
+      "solution": "Adds a self-contained microbatch SDMA communication/computation overlap pipeline (`vllm_ascend/ops/fused_moe/ffn_dual_overlap.py`) for eager Ascend A2 AllGather W4A8 MoE prefill (`stride > 2048`), gated strictly via `HardwareProfile.moe_allgather_microbatch_min_tokens = 2048` on A2 (`None` on A3/A5/310P — zero…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "QwertyJack",
+      "title": "[Performance][MoE] Add microbatch SDMA pipeline for Ascend A2 AllGather W4A8 prefill",
+      "updated_at": "2026-12-25T12:08:31Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25737",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][DeepSeek-V4.1] Enable W4A8 owner-routing for DP=EP (PCP=1) AllGather MoE",
+      "solution": "PR #24351 added owner-side W4A8 routing and INT8 pre-quantization (`prepare_owner_routes`) for `PrepareAndFinalizeWithAllGather`, gated by `can_use_flat_ep()`. Because `can_use_flat_ep()` requires `pcp_size > 1` (for flattening DP + PCP), `dp_size == ep_size` (`pcp_size == 1`, `tp_size == 1`, e.g. `dp8ep8`)…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "QwertyJack",
+      "title": "[Performance][DeepSeek-V4.1] Enable W4A8 owner-routing for DP=EP (PCP=1) AllGather MoE",
+      "updated_at": "2026-12-25T12:08:21Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28041",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][MoE] Accelerate small-M W4A8 GMM2 for MC2 decode on Ascend A3",
+      "solution": "This change accelerates the second per-channel W4A8 expert projection for small MC2 target decode graphs on Ascend A3. In a Qwen4-35B-A3B trace at concurrency 1, a rank had a median of 10 active experts out of 128 and 16 valid rows. Routing was measured over 267 steps × 40 layers × 2 ranks, separately from timed…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "Hansenwuwuwu",
+      "title": "[Performance][MoE] Accelerate small-M W4A8 GMM2 for MC2 decode on Ascend A3",
+      "updated_at": "2026-12-25T12:08:07Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27574",
+      "framework": "vLLM-Ascend",
+      "problem": "[Misc]feat: adapt to vLLM main (628f5ce8)",
+      "solution": "Adapt vllm-ascend to vLLM main commits up to December 21.",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "submitter-dev",
+      "title": "[Misc]feat: adapt to vLLM main (628f5ce8)",
+      "updated_at": "2026-12-25T12:07:40Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27379",
+      "framework": "vLLM-Ascend",
+      "problem": "[Refactor][KV Cache] Remove legacy QFA INT8 cache allocation",
+      "solution": "Remove the QFA INT8 branches in `_allocate_kv_cache` and `_reshape_kv_cache_v2`, along with `qfa_int8_paged_cache_views` and the packet section-size helper. Only the unified allocator builds QFA INT8 views. The packet stays in PA_NZ order `K (INT8) | K_descale (FP32) | V (INT8)`. The generic legacy path produces…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "Spicy-Stick",
+      "title": "[Refactor][KV Cache] Remove legacy QFA INT8 cache allocation",
+      "updated_at": "2026-12-25T12:07:36Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26917",
+      "framework": "vLLM-Ascend",
+      "problem": "[Feature][SpecDecode] Support HY4 Flash DFly with pipeline parallelism on Ascend 950",
+      "solution": "HY4 Flash can now use DFly speculative decoding with pipeline parallelism (PP) on Ascend 950. The final stage drafts against its local target KV pages and Top-K indices. Both stages can replay the target graph in a dedicated PP2 Decode deployment, and the final stage can also replay the draft graph. Register HY4…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "wenxy233",
+      "title": "[Feature][SpecDecode] Support HY4 Flash DFly with pipeline parallelism on Ascend 950",
+      "updated_at": "2026-12-25T12:07:33Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
+      "framework": "vLLM-Ascend",
+      "problem": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
+      "solution": "MRv2 already selects kernel block sizes when it initializes attention groups. Rediscovering the groups during KV allocation duplicates work and can lose the individual target and draft selections. Pass the initialized groups to upstream `init_kv_cache` for shared storage. Core owns allocation, the allocation…",
+      "summary_source": "pr_excerpt",
+      "stage": "draft",
+      "author": "zhenwenqi2024",
+      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
+      "updated_at": "2026-12-25T12:06:47Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27770",
+      "framework": "vLLM-Ascend",
+      "problem": "[Feature][HiSparse] Support Qwen3.8-Flash-Next and Qwen4 C4/C8 Decode with MemFabric Pull and cold KV",
+      "solution": "This draft integrates Qwen3.8-Flash-Next and Qwen4 HiSparse support for co-located serving and disaggregated Prefill/Decode. It builds on the C8 work in #25586. Prefill can stay on ordinary QSA while Decode uses HiSparse. Support packed INT8 and MXFP8 C8 rows with MemFabric Pull. Reorder K, V and scale components…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "Hyx098130",
+      "title": "[Feature][HiSparse] Support Qwen3.8-Flash-Next and Qwen4 C4/C8 Decode with MemFabric Pull and cold KV",
+      "updated_at": "2026-12-25T12:06:40Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27566",
+      "framework": "vLLM-Ascend",
+      "problem": "[BugFix][QFA] Fix static-kernel graph capture failure with INT8 KV cache",
+      "solution": "Fixes capture-window state reuse bugs exposed when `--kv-cache-dtype int8` (`QK_INT8_DYNAMIC_V_INT8`) runs with `enable_static_kernel=true` and `enable_npugraph_ex=true` (validated together with `enable_super_kernel=true`). During static-kernel operator collection, the first forward is traced inside a temporary ACL…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "nicokickcpython",
+      "title": "[BugFix][QFA] Fix static-kernel graph capture failure with INT8 KV cache",
+      "updated_at": "2026-12-25T12:06:35Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28510",
+      "framework": "vLLM-Ascend",
+      "problem": "[Test][BugFix] Restore the mooncake int8 component UT after the QSA kernel-page builder removal",
+      "solution": "Keep the test and its coverage, but build the QSA INT8 C8 kernel-page views with the shared `create_cache_component_views` helper that the unified allocation path uses, instead of the deleted source helper. The physical layout is unchanged: one 128-token kernel page per manager block, K then V in the layout's…",
+      "summary_source": "pr_excerpt",
+      "stage": "merged",
+      "author": "jixuanlu",
+      "title": "[Test][BugFix] Restore the mooncake int8 component UT after the QSA kernel-page builder removal",
+      "updated_at": "2026-12-25T12:03:49Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/23121",
+      "framework": "vLLM-Ascend",
+      "problem": "[Feature][Perf][KV Pool] Gather only TopK-selected Main-KV rows on layerwise DSA prefill",
+      "solution": "In KV-pool hit scenarios, layerwise KV loading and shared-buffer reuse (vllm#33398, vllm#48203, #12852, #12853) avoid preloading all layers' historical KV caches into HBM, but still stream **full historical pages** layer by layer via host SDMA. This remains inefficient for **long-context, high-cache-hit prefill…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "ZD-euler",
+      "title": "[Feature][Perf][KV Pool] Gather only TopK-selected Main-KV rows on layerwise DSA prefill",
+      "updated_at": "2026-12-25T11:55:19Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27902",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][Qwen4Exp] Reuse LightningIndexer block IDs for Union GBSA prefill",
+      "solution": "Qwen4Exp previously packed 512 candidate block IDs and three residual token positions into each row, then sliced off the last three columns and copied the remaining IDs into a contiguous tensor for `union_sparse_gen`. This PR eliminates redundant packing and slicing by directly reusing contiguous LightningIndexer…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "Dean11879",
+      "title": "[Performance][Qwen4Exp] Reuse LightningIndexer block IDs for Union GBSA prefill",
+      "updated_at": "2026-12-25T11:51:26Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28521",
+      "framework": "vLLM-Ascend",
+      "problem": "[BugFix][Compilation] Exclude draft-only sizes from the target static kernel range",
+      "solution": "With FULL_DECODE_ONLY and MTP3, a target request grid of [1, 2, 4, 8] captures [4, 8, 16, 32] tokens. vLLM also includes independent one-token draft sizes in cudagraph_capture_sizes. Keeping the raw union alongside the rounded sizes lets a partial decode batch such as [4, 2] trigger static kernel compilation for 6…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "faceItCalmly",
+      "title": "[BugFix][Compilation] Exclude draft-only sizes from the target static kernel range",
+      "updated_at": "2026-12-25T11:40:21Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25998",
+      "framework": "vLLM-Ascend",
+      "problem": "[BugFix][Test] Preserve explicit zero and false options in AISBench requests",
+      "solution": "`AisbenchRunner._init_request_conf` tests optional generation settings for truthiness. This drops explicit zeroes such as `seed: 0`, `min_p: 0.0` and `presence_penalty: 0.0` from the generated request configuration. It also omits `thinking: false` and turns the string `\"false\"` into `True`. The Qwen3.5 A3 case sets…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "shiftw041",
+      "title": "[BugFix][Test] Preserve explicit zero and false options in AISBench requests",
+      "updated_at": "2026-12-25T11:39:31Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28514",
+      "framework": "vLLM-Ascend",
+      "problem": "[CI][v0.35.0rc] Sync CANN build and December 24 ops-transformer packages",
+      "solution": "Update the v0.35.0rc CANN and operator build dependencies using main as the reference: Update all eight Ubuntu/openEuler base images from CANN `9.3.0_20261203200000` to `9.3.0_20261222201300`, including 310P. Align A5 deep-build wheels and precompiled JIT cache with the new CANN build, including the matching…",
+      "summary_source": "pr_excerpt",
+      "stage": "merged",
+      "author": "underfituu",
+      "title": "[CI][v0.35.0rc] Sync CANN build and December 24 ops-transformer packages",
+      "updated_at": "2026-12-25T11:39:25Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26023",
+      "framework": "vLLM-Ascend",
+      "problem": "[BugFix][Test] Preserve literal paths in generated AISBench configs",
+      "solution": "AISBench writes local paths into Python config files. A path such as `C:\\Users\\bench` fails before launch because the regex replacement parser treats `\\U` as an escape. Other values can silently change, for example `\\t` can turn into a tab. Quotes can break the generated Python, and a directory called `temperature`…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "shiftw041",
+      "title": "[BugFix][Test] Preserve literal paths in generated AISBench configs",
+      "updated_at": "2026-12-25T11:37:59Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/23880",
+      "framework": "vLLM-Ascend",
+      "problem": "[Feature][SpecDecode] Add read-only Split-KV tree attention merge and single-launch KV commit Triton kernels",
+      "solution": "This PR adds standalone, `FULL_DECODE_ONLY` `NPUGraph`-safe Triton kernels for **read-only Split-KV tree attention** and **single-launch accepted-only paged KV commit** on Ascend NPUs (100% Python + Triton, zero rejected KV writes, zero KV compaction, zero vLLM scheduler changes):…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "aeytkn",
+      "title": "[Feature][SpecDecode] Add read-only Split-KV tree attention merge and single-launch KV commit Triton kernels",
+      "updated_at": "2026-12-25T11:37:07Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27897",
+      "framework": "vLLM-Ascend",
+      "problem": "[Feature][HiSparse] Share the Host pool across colocated MLA TP ranks",
+      "solution": "Colocated MLA ranks cache the same KV data on the host. With TP8 and an 8 GiB Host Source budget, eight private copies reserve **64 GiB per replica**. This PR lets all eight ranks use **one 8 GiB pool** with the same token capacity. Each rank keeps its own NPU Indexer. This comparison covers Host Source memory…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "Esir98",
+      "title": "[Feature][HiSparse] Share the Host pool across colocated MLA TP ranks",
+      "updated_at": "2026-12-25T11:34:47Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26457",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][Qwen4Exp] Fuse GBSA sparse counts and visibility for fixed-width decode",
+      "solution": "Fuse the request lookup, visible length calculation, per-KV-head sparse group counts and C8 visibility mask into one Triton launch for Qwen4Exp fixed-width full-graph decode. The kernel preserves negative request indexing for padded rows and excludes incomplete groups from the top-k budget. Other layouts,…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "Lethobenthos20",
+      "title": "[Performance][Qwen4Exp] Fuse GBSA sparse counts and visibility for fixed-width decode",
+      "updated_at": "2026-12-25T11:34:43Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26600",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][Qwen4Exp] Overlap n-gram history preparation with decode embeddings",
+      "solution": "Prepare n-gram history from committed tokens on a separate NPU stream while the main stream prepares embeddings. The side stream waits for previous writes. The consumer joins it before using the existing graph buffer. A mismatched batch is rebuilt and an embedding exception drains the side stream. Scope is Qwen4Exp…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "Lethobenthos20",
+      "title": "[Performance][Qwen4Exp] Overlap n-gram history preparation with decode embeddings",
+      "updated_at": "2026-12-25T11:34:38Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28165",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][MoE] Skip A5 MegaMoe padding rows via topkIds=-1",
+      "solution": "On Ascend 950 (A5), the CANN MegaMoe fused MoE operator only accepts `x_active_mask=None`. Graph-bucket padding and DP/SP-alignment padding rows therefore still enter routing, dispatch, grouped GEMM, combine, and `expert_tokens` accounting even though the final output discards them. #24499 skipped building the…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "U1stRsouland",
+      "title": "[Performance][MoE] Skip A5 MegaMoe padding rows via topkIds=-1",
+      "updated_at": "2026-12-25T11:33:01Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28518",
+      "framework": "vLLM-Ascend",
+      "problem": "[BugFix][PCP][DSA] Keep short prefills out of decode split under PCP",
+      "solution": "Ports the upstream vLLM fix from vllm-project/vllm#77145 to `AscendDSAMetadataBuilder` in `vllm_ascend/attention/dsa_v1.py`. Root Cause: Both `AscendDSAMetadataBuilder.build()` and `AscendDSAMetadataBuilder.build_for_drafting()` call `split_decodes_and_prefills(common_attn_metadata,…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "yangsiqt",
+      "title": "[BugFix][PCP][DSA] Keep short prefills out of decode split under PCP",
+      "updated_at": "2026-12-25T11:31:32Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28520",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][Model] Defer Mistral 5 GDP prefill padding on Ascend 950",
+      "solution": "Mistral 5 GDP prefill pads 64 value channels to 128 before the recurrence. On Ascend 950, only the chunk output kernel needs 128-channel tiles. This change keeps values and recurrent states at width 64 until that kernel and trims its output back to 64. Other devices retain the existing path. Related to #26873.",
+      "summary_source": "pr_excerpt",
+      "stage": "draft",
+      "author": "tgrhn",
+      "title": "[Performance][Model] Defer Mistral 5 GDP prefill padding on Ascend 950",
+      "updated_at": "2026-12-25T11:23:21Z"
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26560",
       "framework": "vLLM-Ascend",
@@ -10,7 +670,106 @@
       "stage": "draft",
       "author": "do420",
       "title": "[Performance] [3/N] Fuse Inkling 2 Mini short convolution and KV cache writes",
-      "updated_at": "2026-12-25T11:07:38Z"
+      "updated_at": "2026-12-25T11:20:41Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28287",
+      "framework": "vLLM-Ascend",
+      "problem": "[Feature] Bump CANN base image timestamp to 9.3.0_20261224174000",
+      "solution": "将 `releases/v0.34.0` 的 CANN 基础镜像时间戳从 `20261222201300` 更新为 `20261224174000`。基于最新 `releases/v0.34.0`。 本 PR 同时同步 CI 侧引用同一批镜像 tag 的配置。",
+      "summary_source": "pr_excerpt",
+      "stage": "merged",
+      "author": "Notics-L",
+      "title": "[Feature] Bump CANN base image timestamp to 9.3.0_20261224174000",
+      "updated_at": "2026-12-25T11:20:03Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27622",
+      "framework": "vLLM-Ascend",
+      "problem": "[BugFix][Multimodal] Use native GQA in Ascend MM encoder attention",
+      "solution": "`AscendMMEncoderAttention` expanded K/V to Q heads with `repeat_interleave` for GQA, but still passed the original `num_kv_heads` to `npu_fused_infer_attention_score` (FIA), its workspace, and ACLGraph replay metadata. This violates the FIA input contract for GQA: `num_key_value_heads` is the number of heads in the…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "xiaohaifeng1999",
+      "title": "[BugFix][Multimodal] Use native GQA in Ascend MM encoder attention",
+      "updated_at": "2026-12-25T11:19:37Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26559",
+      "framework": "vLLM-Ascend",
+      "problem": "[Feature] [2/N] Support breakable PIECEWISE graphs for Inkling 2 Mini",
+      "solution": "Part 2/N of Inkling 2 Mini support after #26301. Eager and breakable PIECEWISE share the batched loop. Attention and cache operations run at eager breaks with live request metadata.",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "do420",
+      "title": "[Feature] [2/N] Support breakable PIECEWISE graphs for Inkling 2 Mini",
+      "updated_at": "2026-12-25T11:18:01Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26460",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][Qwen4][Qwen3.8] Accelerate GDN prefill with fused kernels and internal prefix-cache checkpoints",
+      "solution": "Enabling internal checkpoints previously prevented GDN prefill from using the fused FLA NPU kernel. This change lets GDN save reusable recurrent states at cache boundaries while keeping the rest of the model in the same prefill step. GDN prefill** — Split only requests that need a checkpoint. Use tensor views for a…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "qjgggsse",
+      "title": "[Performance][Qwen4][Qwen3.8] Accelerate GDN prefill with fused kernels and internal prefix-cache checkpoints",
+      "updated_at": "2026-12-25T11:17:27Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
+      "framework": "vLLM-Ascend",
+      "problem": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
+      "solution": "DFlash drafts on Ascend A3 can use the shared FA3 backend and refresh attention metadata inside the draft graph. When all draft attention groups support in-place updates, vLLM calls `update_draft_decode_metadata()` before attention. FA3 refreshes the read buffers and uses its existing scheduler loop to update…",
+      "summary_source": "pr_excerpt",
+      "stage": "draft",
+      "author": "q664171689",
+      "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
+      "updated_at": "2026-12-25T11:14:34Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24867",
+      "framework": "vLLM-Ascend",
+      "problem": "Amazon Ergo 在昇腾上的 MXFP8 推理",
+      "solution": "新增对应模型与量化路径",
+      "summary_source": "curated",
+      "stage": "open",
+      "author": "dwoai22",
+      "title": "[Feature][Model] Support Amazon Ergo MXFP8 on Ascend",
+      "updated_at": "2026-12-25T11:14:31Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28516",
+      "framework": "vLLM-Ascend",
+      "problem": "[BugFix][KV Transfer] Handle unequal Mamba speculative scratch counts in MooncakeLayerwiseConnector",
+      "solution": "Ports the upstream vLLM fix from vllm-project/vllm#77129 to `vllm-ascend`'s `MooncakeLayerwiseConnector`. Root Cause: 1. In `KVCacheSendingLayerThread.get_transfer_meta`, the prefill peer (P) currently subtracts **P's own** `vllm_config.speculative_config.num_speculative_tokens` from **D's** `remote_block_ids` when…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "yangsiqt",
+      "title": "[BugFix][KV Transfer] Handle unequal Mamba speculative scratch counts in MooncakeLayerwiseConnector",
+      "updated_at": "2026-12-25T11:13:52Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28206",
+      "framework": "vLLM-Ascend",
+      "problem": "[Refactor] Register Kimi K3.1 model config hooks instead of patch-time registration",
+      "solution": "Move Kimi K3.1's model-config behaviour out of the patch layer and onto vLLM's public model-config hook registry: Remove `AscendKimiModelConfig` and `KimiK31TextConfig` from `vllm_ascend/patch/platform/patch_kimi_k31_config.py`. The patch module now only registers `KimiK31Config` in `_CONFIG_REGISTRY`; it no longer…",
+      "summary_source": "pr_excerpt",
+      "stage": "open",
+      "author": "menogrey",
+      "title": "[Refactor] Register Kimi K3.1 model config hooks instead of patch-time registration",
+      "updated_at": "2026-12-25T11:13:49Z"
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27563",
+      "framework": "vLLM-Ascend",
+      "problem": "[Feature][Kimi] Support native MXFP4 weights for Kimi K3 and K3.1",
+      "solution": "Native Kimi K3.1 checkpoints can fail during `ModelConfig` creation with `mxfp4 quantization is currently not supported in npu`. The failure happens before any weights are loaded. The checkpoint uses two separate fields. **`quant_method = \"compressed-tensors\"`** selects the parser. **`format =…",
+      "summary_source": "pr_excerpt",
+      "stage": "merged",
+      "author": "Dawn952",
+      "title": "[Feature][Kimi] Support native MXFP4 weights for Kimi K3 and K3.1",
+      "updated_at": "2026-12-25T11:09:59Z"
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28372",
@@ -24,17 +783,6 @@
       "updated_at": "2026-12-25T11:07:21Z"
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26460",
-      "framework": "vLLM-Ascend",
-      "problem": "[Performance][Qwen4][Qwen3.8] Accelerate GDN prefill with fused kernels and internal prefix-cache checkpoints",
-      "solution": "Enabling internal checkpoints previously prevented GDN prefill from using the fused FLA NPU kernel. This change lets GDN save reusable recurrent states at cache boundaries while keeping the rest of the model in the same prefill step. GDN prefill** — Split only requests that need a checkpoint. Use tensor views for a…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "qjgggsse",
-      "title": "[Performance][Qwen4][Qwen3.8] Accelerate GDN prefill with fused kernels and internal prefix-cache checkpoints",
-      "updated_at": "2026-12-25T11:06:56Z"
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28441",
       "framework": "vLLM-Ascend",
       "problem": "[Performance][Model] Avoid repeated FP32 vocabulary weight casts for Mistral 5 on Ascend 950",
@@ -44,28 +792,6 @@
       "author": "do420",
       "title": "[Performance][Model] Avoid repeated FP32 vocabulary weight casts for Mistral 5 on Ascend 950",
       "updated_at": "2026-12-25T11:06:09Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26559",
-      "framework": "vLLM-Ascend",
-      "problem": "[Feature] [2/N] Support breakable PIECEWISE graphs for Inkling 2 Mini",
-      "solution": "Part 2/N of Inkling 2 Mini support after #26301. Eager and breakable PIECEWISE share the batched loop. Attention and cache operations run at eager breaks with live request metadata.",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "do420",
-      "title": "[Feature] [2/N] Support breakable PIECEWISE graphs for Inkling 2 Mini",
-      "updated_at": "2026-12-25T11:06:06Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25889",
-      "framework": "vLLM-Ascend",
-      "problem": "[Feature][KV Transfer] Add opt-in peer discovery for Mooncake V2 layerwise push",
-      "solution": "Refs #25661 (M1). Future concurrent dispatch requires the decode scheduler to locate live prefill workers before exchanging per-request destination metadata. An engine ID and an address alone can identify a previous process after a restart. This draft covers one configured prefill DP replica. It reuses the Ascend…",
-      "summary_source": "pr_excerpt",
-      "stage": "draft",
-      "author": "ifeidepig",
-      "title": "[Feature][KV Transfer] Add opt-in peer discovery for Mooncake V2 layerwise push",
-      "updated_at": "2026-12-25T11:06:03Z"
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/25051",
@@ -101,39 +827,6 @@
       "updated_at": "2026-12-25T11:04:26Z"
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27566",
-      "framework": "vLLM-Ascend",
-      "problem": "[BugFix][QFA] Fix static-kernel graph capture failure with INT8 KV cache",
-      "solution": "Fixes capture-window state reuse bugs exposed when `--kv-cache-dtype int8` (`QK_INT8_DYNAMIC_V_INT8`) runs with `enable_static_kernel=true` and `enable_npugraph_ex=true` (validated together with `enable_super_kernel=true`). During static-kernel operator collection, the first forward is traced inside a temporary ACL…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "nicokickcpython",
-      "title": "[BugFix][QFA] Fix static-kernel graph capture failure with INT8 KV cache",
-      "updated_at": "2026-12-25T11:03:19Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25739",
-      "framework": "vLLM-Ascend",
-      "problem": "[Performance][W4A8] Enable large-batch GMM2 tuning_config on Ascend A2",
-      "solution": "On Ascend A2, large-batch W4A8 MoE `apply_gmm2` (`torch_npu.npu_grouped_matmul` with `rows >= 6145`) runs significantly faster when `tuning_config=[0, 0, -1]` is passed (lifting CANN's extra-workspace cap on large prefill batches). This PR: Adds `HardwareProfile.w4a8_gmm2_tuning_min_rows: int | None = None`, set to…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "QwertyJack",
-      "title": "[Performance][W4A8] Enable large-batch GMM2 tuning_config on Ascend A2",
-      "updated_at": "2026-12-25T11:03:07Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25737",
-      "framework": "vLLM-Ascend",
-      "problem": "[Performance][DeepSeek-V4.1] Enable W4A8 owner-routing for DP=EP (PCP=1) AllGather MoE",
-      "solution": "PR #24351 added owner-side W4A8 routing and INT8 pre-quantization (`prepare_owner_routes`) for `PrepareAndFinalizeWithAllGather`, gated by `can_use_flat_ep()`. Because `can_use_flat_ep()` requires `pcp_size > 1` (for flattening DP + PCP), `dp_size == ep_size` (`pcp_size == 1`, `tp_size == 1`, e.g. `dp8ep8`)…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "QwertyJack",
-      "title": "[Performance][DeepSeek-V4.1] Enable W4A8 owner-routing for DP=EP (PCP=1) AllGather MoE",
-      "updated_at": "2026-12-25T11:03:05Z"
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/23607",
       "framework": "vLLM-Ascend",
       "problem": "[Feature][GLM-5.3-Flash] Packed FP4 main KV cache via CMP-only mixed-quant sparse MLA",
@@ -143,17 +836,6 @@
       "author": "lsy0214",
       "title": "[Feature][GLM-5.3-Flash] Packed FP4 main KV cache via CMP-only mixed-quant sparse MLA",
       "updated_at": "2026-12-25T11:02:46Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25738",
-      "framework": "vLLM-Ascend",
-      "problem": "[Performance][DeepSeek-V4.1] Enable BF16 rotated Engram fused gate on Ascend A2",
-      "solution": "On Ascend A2, DeepSeek-V4.1-Flash uses a rotated Engram checkpoint whose global rotation is a shared 2D `[32, 32]` block. Previously, `HardwareCapability.ENGRAM_ROTATED_GATE` was only enabled on A3, so A2 fell through to unfused PyTorch `engram_gate` with FP32 inverse-rotation MatMul and unfused vector ops. This…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "QwertyJack",
-      "title": "[Performance][DeepSeek-V4.1] Enable BF16 rotated Engram fused gate on Ascend A2",
-      "updated_at": "2026-12-25T11:02:42Z"
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28486",
@@ -178,28 +860,6 @@
       "updated_at": "2026-12-25T11:01:27Z"
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28451",
-      "framework": "vLLM-Ascend",
-      "problem": "[Performance][Model] Speed up Flash wide residual reads on Ascend 950",
-      "solution": "Flash's wide residual readout contracts three BF16 residual streams. On Ascend 950, the broadcasted vector-matrix form is expensive for Flash's 5,632-wide prefill chunks. Express the same contraction as a batched matrix-vector product and keep the upstream residual write, normalization, and checkpoint parameters.…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "do420",
-      "title": "[Performance][Model] Speed up Flash wide residual reads on Ascend 950",
-      "updated_at": "2026-12-25T10:58:24Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28506",
-      "framework": "vLLM-Ascend",
-      "problem": "[Performance][Model] Reuse Nano sparse page mappings",
-      "solution": "Reuse Nano's sparse page mappings for layers that share the same forward metadata and cache block size. The mappings remain created from the current metadata tensors inside the forward context, so graph capture records the mapping operations and replay can consume updated block-table and slot inputs. Metadata…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "do420",
-      "title": "[Performance][Model] Reuse Nano sparse page mappings",
-      "updated_at": "2026-12-25T10:58:19Z"
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/23317",
       "framework": "vLLM-Ascend",
       "problem": "[CI] Configure single-node A5 PD nightly test",
@@ -222,17 +882,6 @@
       "updated_at": "2026-12-25T10:56:43Z"
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26556",
-      "framework": "vLLM-Ascend",
-      "problem": "[Misc] Main2Main v0.36.0",
-      "solution": "Upgrade the vLLM **release** pin to the `v0.36.0` release tag and retire the `0.35.0` compatibility code paths. The verified vLLM **main** pin stays unchanged. Pins `.github/vllm-release-tag.commit`: `v0.35.0` → **`v0.36.0`** (`770a0d5eab903ce8c34f7fd24334cb190dabae94`) `.github/vllm-main-verified.commit`:…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "jixuanlu",
-      "title": "[Misc] Main2Main v0.36.0",
-      "updated_at": "2026-12-25T10:55:55Z"
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28432",
       "framework": "vLLM-Ascend",
       "problem": "[BugFix][Engram] Fix same-pod HIXL connections on A2 and clean up failed readers",
@@ -242,17 +891,6 @@
       "author": "brandonRong",
       "title": "[BugFix][Engram] Fix same-pod HIXL connections on A2 and clean up failed readers",
       "updated_at": "2026-12-25T10:54:51Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27333",
-      "framework": "vLLM-Ascend",
-      "problem": "[Performance][BugFix] Batch TP all_gather for routed-experts capture once per forward step",
-      "solution": "When `--enable-return-routed-experts` is enabled with `TP > 1` and sharded MoE communication (`ALLTOALL`, `MC2`, or `FUSED_MC2`), `collect_local_routing_rows()` in `vllm_ascend/ops/fused_moe/routed_experts_capture.py` executes `dist.all_gather(..., get_tp_group().device_group)` inside **every MoE layer**. On 40–48…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "jiayaozhang",
-      "title": "[Performance][BugFix] Batch TP all_gather for routed-experts capture once per forward step",
-      "updated_at": "2026-12-25T10:53:35Z"
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28063",
@@ -266,39 +904,6 @@
       "updated_at": "2026-12-25T10:52:08Z"
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28516",
-      "framework": "vLLM-Ascend",
-      "problem": "[BugFix][KV Transfer] Handle unequal Mamba speculative scratch counts in MooncakeLayerwiseConnector",
-      "solution": "Ports the upstream vLLM fix from vllm-project/vllm#77129 to `vllm-ascend`'s `MooncakeLayerwiseConnector`. Root Cause: 1. In `KVCacheSendingLayerThread.get_transfer_meta`, the prefill peer (P) currently subtracts **P's own** `vllm_config.speculative_config.num_speculative_tokens` from **D's** `remote_block_ids` when…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "yangsiqt",
-      "title": "[BugFix][KV Transfer] Handle unequal Mamba speculative scratch counts in MooncakeLayerwiseConnector",
-      "updated_at": "2026-12-25T10:51:53Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26023",
-      "framework": "vLLM-Ascend",
-      "problem": "[BugFix][Test] Preserve literal paths in generated AISBench configs",
-      "solution": "AISBench writes local paths into Python config files. A path such as `C:\\Users\\bench` fails before launch because the regex replacement parser treats `\\U` as an escape. Other values can silently change, for example `\\t` can turn into a tab. Quotes can break the generated Python, and a directory called `temperature`…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "shiftw041",
-      "title": "[BugFix][Test] Preserve literal paths in generated AISBench configs",
-      "updated_at": "2026-12-25T10:48:43Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25998",
-      "framework": "vLLM-Ascend",
-      "problem": "[BugFix][Test] Preserve explicit zero and false options in AISBench requests",
-      "solution": "`AisbenchRunner._init_request_conf` tests optional generation settings for truthiness. This drops explicit zeroes such as `seed: 0`, `min_p: 0.0` and `presence_penalty: 0.0` from the generated request configuration. It also omits `thinking: false` and turns the string `\"false\"` into `True`. The Qwen3.5 A3 case sets…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "shiftw041",
-      "title": "[BugFix][Test] Preserve explicit zero and false options in AISBench requests",
-      "updated_at": "2026-12-25T10:48:35Z"
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27870",
       "framework": "vLLM-Ascend",
       "problem": "[Performance][Qwen4Exp] Vectorize dense BF16 final HC combine across four channels on A5",
@@ -308,50 +913,6 @@
       "author": "lwmmyy",
       "title": "[Performance][Qwen4Exp] Vectorize dense BF16 final HC combine across four channels on A5",
       "updated_at": "2026-12-25T10:47:03Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28490",
-      "framework": "vLLM-Ascend",
-      "problem": "[Cherry-pick][releases/v0.35.0rc][BugFix][EPLB] Fence HIXL expert migration with reusable events (from #28433)",
-      "solution": "Backport of #28433 onto `releases/v0.35.0rc`. This fixes the EPLB blocking issue observed with #22632. Root cause: the EPLB background worker calls `stream.synchronize()` twice — before remote READs and before publication — synchronizing the whole stream and contending with continuously submitting foreground…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "Arno-Barry",
-      "title": "[Cherry-pick][releases/v0.35.0rc][BugFix][EPLB] Fence HIXL expert migration with reusable events (from #28433)",
-      "updated_at": "2026-12-25T10:46:05Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
-      "framework": "vLLM-Ascend",
-      "problem": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
-      "solution": "Part 3 of #26873. Enable packed MXFP4 routed experts for Mistral 5 Nano with `--additional-config '{\"enable_mxfp4_expert_gmm\":true}'`. Activations stay in BF16. The default still expands expert weights to BF16. Unsupported hardware is rejected before model allocation. Reloading packed experts requires a fresh model…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "tgrhn",
-      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
-      "updated_at": "2026-12-25T10:45:33Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28484",
-      "framework": "vLLM-Ascend",
-      "problem": "[Performance][MRV2] Optimize apply_penalties Triton kernel on Ascend NPU (#14157)",
-      "solution": "Optimizes the MRV2 `apply_penalties` Triton kernel (`vllm_ascend/worker/v2/sample/penalties.py`) on Ascend NPU (`Atlas A3` / `Ascend 910B`) to push it to the VectorCore hardware Pareto frontier while preserving exact `vllm-core` GPU sampling semantics, zero D2H synchronization (100% ACLGraph-safe), and an explicit…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "Wisnflo",
-      "title": "[Performance][MRV2] Optimize apply_penalties Triton kernel on Ascend NPU (#14157)",
-      "updated_at": "2026-12-25T10:45:30Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28518",
-      "framework": "vLLM-Ascend",
-      "problem": "[BugFix][PCP][DSA] Keep short prefills out of decode split under PCP",
-      "solution": "Ports the upstream vLLM fix from vllm-project/vllm#77145 to `AscendDSAMetadataBuilder` in `vllm_ascend/attention/dsa_v1.py`. Root Cause: Both `AscendDSAMetadataBuilder.build()` and `AscendDSAMetadataBuilder.build_for_drafting()` call `split_decodes_and_prefills(common_attn_metadata,…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "yangsiqt",
-      "title": "[BugFix][PCP][DSA] Keep short prefills out of decode split under PCP",
-      "updated_at": "2026-12-25T10:45:02Z"
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28517",
@@ -365,17 +926,6 @@
       "updated_at": "2026-12-25T10:44:26Z"
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25708",
-      "framework": "vLLM-Ascend",
-      "problem": "[Performance][DeepSeek-V4.1] Accelerate large-batch sparse indexer sort on A2/A3",
-      "solution": "Accelerates sparse-index postprocessing in `DeepseekV41Indexer.select_projected` (`vllm_ascend/models/deepseek_v41/indexer.py`) on the shared **Atlas A2 and A3** non-packed-cache path (Ascend 950 / A5 uses `packed_cache_ops` and is untouched): Previously, every A2/A3 `npu_quant_lightning_indexer_v3` call routed…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "QwertyJack",
-      "title": "[Performance][DeepSeek-V4.1] Accelerate large-batch sparse indexer sort on A2/A3",
-      "updated_at": "2026-12-25T10:43:12Z"
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27435",
       "framework": "vLLM-Ascend",
       "problem": "小批量 A8W4 MoE 解码效率",
@@ -385,17 +935,6 @@
       "author": "Liuchenbing-2026",
       "title": "[Performance][MoE] Optimize small-batch A8W4 grouped_matmul_swiglu_quant_v2 tiling and sync",
       "updated_at": "2026-12-25T10:42:51Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25741",
-      "framework": "vLLM-Ascend",
-      "problem": "[Performance][MoE] Add microbatch SDMA pipeline for Ascend A2 AllGather W4A8 prefill",
-      "solution": "Adds a self-contained microbatch SDMA communication/computation overlap pipeline (`vllm_ascend/ops/fused_moe/ffn_dual_overlap.py`) for eager Ascend A2 AllGather W4A8 MoE prefill (`stride > 2048`), gated strictly via `HardwareProfile.moe_allgather_microbatch_min_tokens = 2048` on A2 (`None` on A3/A5/310P — zero…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "QwertyJack",
-      "title": "[Performance][MoE] Add microbatch SDMA pipeline for Ascend A2 AllGather W4A8 prefill",
-      "updated_at": "2026-12-25T10:42:48Z"
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27952",
@@ -418,28 +957,6 @@
       "author": "lijiahang226",
       "title": "[Performance][PP] Batch HCCL activation transfers on Ascend 950",
       "updated_at": "2026-12-25T10:38:41Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28433",
-      "framework": "vLLM-Ascend",
-      "problem": "[BugFix][EPLB] Fence HIXL expert migration with reusable events",
-      "solution": "This fixes the EPLB blocking issue observed with #22632. Root cause: the EPLB background worker calls `stream.synchronize()` twice — before remote READs and before publication — synchronizing the whole stream and contending with continuously submitting foreground inference for the shared NPU launch queue, which…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "Arno-Barry",
-      "title": "[BugFix][EPLB] Fence HIXL expert migration with reusable events",
-      "updated_at": "2026-12-25T10:38:39Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
-      "framework": "vLLM-Ascend",
-      "problem": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "solution": "MRv2 already selects kernel block sizes when it initializes attention groups. Rediscovering the groups during KV allocation duplicates work and can lose the individual target and draft selections. Pass the initialized groups to upstream `init_kv_cache` for shared storage. Core owns allocation, the allocation…",
-      "summary_source": "pr_excerpt",
-      "stage": "draft",
-      "author": "zhenwenqi2024",
-      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "updated_at": "2026-12-25T10:37:15Z"
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28499",
@@ -497,28 +1014,6 @@
       "updated_at": "2026-12-25T10:33:13Z"
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28514",
-      "framework": "vLLM-Ascend",
-      "problem": "[CI][v0.35.0rc] Sync CANN build and December 24 ops-transformer packages",
-      "solution": "Update the v0.35.0rc CANN and operator build dependencies using main as the reference: Update all eight Ubuntu/openEuler base images from CANN `9.3.0_20261203200000` to `9.3.0_20261222201300`, including 310P. Align A5 deep-build wheels and precompiled JIT cache with the new CANN build, including the matching…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "underfituu",
-      "title": "[CI][v0.35.0rc] Sync CANN build and December 24 ops-transformer packages",
-      "updated_at": "2026-12-25T10:32:29Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28510",
-      "framework": "vLLM-Ascend",
-      "problem": "[Test][BugFix] Restore the mooncake int8 component UT after the QSA kernel-page builder removal",
-      "solution": "Keep the test and its coverage, but build the QSA INT8 C8 kernel-page views with the shared `create_cache_component_views` helper that the unified allocation path uses, instead of the deleted source helper. The physical layout is unchanged: one 128-token kernel page per manager block, K then V in the layout's…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "jixuanlu",
-      "title": "[Test][BugFix] Restore the mooncake int8 component UT after the QSA kernel-page builder removal",
-      "updated_at": "2026-12-25T10:32:09Z"
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28359",
       "framework": "vLLM-Ascend",
       "problem": "When speculative decoding accepts some drafts and rejects others, `request.num_computed_tokens` can advance beyond the length of `RequestTracker.token_ids`. The next running-step update slices `request.all_token_ids` starting at `request.num_computed_tokens`, which skips accepted tokens and can produce incomplete…",
@@ -528,17 +1023,6 @@
       "author": "calyoung80",
       "title": "fix(ascend_store): preserve accepted speculative token ids in KV events",
       "updated_at": "2026-12-25T10:32:03Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27574",
-      "framework": "vLLM-Ascend",
-      "problem": "[Misc]feat: adapt to vLLM main (628f5ce8)",
-      "solution": "Adapt vllm-ascend to vLLM main commits up to December 21.",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "submitter-dev",
-      "title": "[Misc]feat: adapt to vLLM main (628f5ce8)",
-      "updated_at": "2026-12-25T10:31:39Z"
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28512",
@@ -583,28 +1067,6 @@
       "author": "xuanwang0",
       "title": "[Feature][Quantization] Support online W8A16-NZ linear quantization on Ascend NPU",
       "updated_at": "2026-12-25T10:27:52Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26457",
-      "framework": "vLLM-Ascend",
-      "problem": "[Performance][Qwen4Exp] Fuse GBSA sparse counts and visibility for fixed-width decode",
-      "solution": "Fuse the request lookup, visible length calculation, per-KV-head sparse group counts and C8 visibility mask into one Triton launch for Qwen4Exp fixed-width full-graph decode. The kernel preserves negative request indexing for padded rows and excludes incomplete groups from the top-k budget. Other layouts,…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "Lethobenthos20",
-      "title": "[Performance][Qwen4Exp] Fuse GBSA sparse counts and visibility for fixed-width decode",
-      "updated_at": "2026-12-25T10:27:44Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26600",
-      "framework": "vLLM-Ascend",
-      "problem": "[Performance][Qwen4Exp] Overlap n-gram history preparation with decode embeddings",
-      "solution": "Prepare n-gram history from committed tokens on a separate NPU stream while the main stream prepares embeddings. The side stream waits for previous writes. The consumer joins it before using the existing graph buffer. A mismatched batch is rebuilt and an embedding exception drains the side stream. Scope is Qwen4Exp…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "Lethobenthos20",
-      "title": "[Performance][Qwen4Exp] Overlap n-gram history preparation with decode embeddings",
-      "updated_at": "2026-12-25T10:27:33Z"
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28496",
@@ -662,28 +1124,6 @@
       "updated_at": "2026-12-25T10:19:54Z"
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/23121",
-      "framework": "vLLM-Ascend",
-      "problem": "[Feature][Perf][KV Pool] Gather only TopK-selected Main-KV rows on layerwise DSA prefill",
-      "solution": "In KV-pool hit scenarios, layerwise KV loading and shared-buffer reuse (vllm#33398, vllm#48203, #12852, #12853) avoid preloading all layers' historical KV caches into HBM, but still stream **full historical pages** layer by layer via host SDMA. This remains inefficient for **long-context, high-cache-hit prefill…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "ZD-euler",
-      "title": "[Feature][Perf][KV Pool] Gather only TopK-selected Main-KV rows on layerwise DSA prefill",
-      "updated_at": "2026-12-25T10:18:08Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26917",
-      "framework": "vLLM-Ascend",
-      "problem": "[Feature][SpecDecode] Support HY4 Flash DFly with pipeline parallelism on Ascend 950",
-      "solution": "HY4 Flash can now use DFly speculative decoding with pipeline parallelism (PP) on Ascend 950. The final stage drafts against its local target KV pages and Top-K indices. Both stages can replay the target graph in a dedicated PP2 Decode deployment, and the final stage can also replay the draft graph. Register HY4…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "wenxy233",
-      "title": "[Feature][SpecDecode] Support HY4 Flash DFly with pipeline parallelism on Ascend 950",
-      "updated_at": "2026-12-25T10:16:25Z"
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28007",
       "framework": "vLLM-Ascend",
       "problem": "[BugFix][LoRA] Align MoE token slots with hidden states across DP ranks",
@@ -726,17 +1166,6 @@
       "author": "ghphotoframe",
       "title": "[Feature][Model] Support Ling-3.x-flash on Ascend A2 and A3",
       "updated_at": "2026-12-25T10:14:08Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/22941",
-      "framework": "vLLM-Ascend",
-      "problem": "[BugFix] Fix MXFP8 weight reload and add Qwen3.5 HCCL and NPU IPC E2E tests",
-      "solution": "MXFP8 Linear used a private post-load flag that survived a weight update. This could leave new weights in checkpoint layout. The base MXFP8 Linear method now uses `_already_called_process_weights_after_loading`, which vLLM resets on reload. Linear matches the cached NPU weight's physical format before the post-load…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "wang2001-hust",
-      "title": "[BugFix] Fix MXFP8 weight reload and add Qwen3.5 HCCL and NPU IPC E2E tests",
-      "updated_at": "2026-12-25T10:12:45Z"
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26765",
@@ -794,17 +1223,6 @@
       "updated_at": "2026-12-25T10:09:32Z"
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
-      "framework": "vLLM-Ascend",
-      "problem": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
-      "solution": "This PR enables the shared FlashAttention 3 (FA3) backend for compatible DFlash drafts on Ascend A3 and captures FA3 metadata updates in the draft graph. Sequence lengths and KV page assignments can change between replays. When all draft attention groups support in-place updates, the existing…",
-      "summary_source": "pr_excerpt",
-      "stage": "draft",
-      "author": "q664171689",
-      "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
-      "updated_at": "2026-12-25T10:09:29Z"
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26305",
       "framework": "vLLM-Ascend",
       "problem": "[BugFix][Attention] Use a single FA3 KV split to reduce greedy decoding divergence",
@@ -814,17 +1232,6 @@
       "author": "sunny-rain-63",
       "title": "[BugFix][Attention] Use a single FA3 KV split to reduce greedy decoding divergence",
       "updated_at": "2026-12-25T10:09:24Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25553",
-      "framework": "vLLM-Ascend",
-      "problem": "[Feat][Refactor] Refactor the logging of vllm-ascend",
-      "solution": "Fixes: #24070 #25549 Issue 24070, reported by @Mitchellax, points out the following problems with the current logging mechanism in `vllm-ascend`. This RFC focuses on solving the first three. Logs are written to files by default and cannot be disabled at all. The log level of the log file reuses the console log…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "wenjinhust",
-      "title": "[Feat][Refactor] Refactor the logging of vllm-ascend",
-      "updated_at": "2026-12-25T10:09:01Z"
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27701",
@@ -1036,28 +1443,6 @@
       "updated_at": "2026-12-25T09:56:27Z"
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26654",
-      "framework": "vLLM-Ascend",
-      "problem": "[BugFix] Clear all 23 open CodeQL alerts blocking the full-scan gate",
-      "solution": "main currently carries 23 open CodeQL alerts, so any full-scan run of the codeql gate fails CI. This PR clears all 23 alerts by fixing the flagged code (no suppression/config exclusions): py/stack-trace-exposure (12)**: the P/D proxy example servers and the rfork planner no longer return raw exception text to…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "zhangxinyuehfad",
-      "title": "[BugFix] Clear all 23 open CodeQL alerts blocking the full-scan gate",
-      "updated_at": "2026-12-25T09:56:14Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28179",
-      "framework": "vLLM-Ascend",
-      "problem": "[Refactor][Test] Separate E2E runners and model evaluators from pytest discovery",
-      "solution": "Keep the shared multi-node pytest entry point and move the internal and external DP implementations into runner modules. This prevents pytest from collecting the implementations as separate tests. Run LM/VLM, ASR and reward model evaluations by explicit filename. The accuracy workflow selects an evaluator from the…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "zhangxinyuehfad",
-      "title": "[Refactor][Test] Separate E2E runners and model evaluators from pytest discovery",
-      "updated_at": "2026-12-25T09:54:36Z"
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28360",
       "framework": "vLLM-Ascend",
       "problem": "MLA DCP 分块预填充重复上传元数据",
@@ -1067,17 +1452,6 @@
       "author": "delabench",
       "title": "[Performance][DCP] Skip redundant MLA chunked prefill metadata uploads",
       "updated_at": "2026-12-25T09:54:35Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28498",
-      "framework": "vLLM-Ascend",
-      "problem": "[BugFix][EPLB] Log the original error when the HIXL init rollback fails",
-      "solution": "When `_HixlSession.initialize()` fails **and** the rollback in `close()` also fails, the original exception is replaced by `SystemExit(\"HIXL initialization rollback failed; worker must terminate\")`. That `SystemExit` is what is serialized over RPC; the real cause only survives as `__context__`, which the caller…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "RonnieWang0223",
-      "title": "[BugFix][EPLB] Log the original error when the HIXL init rollback fails",
-      "updated_at": "2026-12-25T09:53:31Z"
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27904",
@@ -1111,17 +1485,6 @@
       "author": "Gwatermelon",
       "title": "[Performance][Worker] Reuse block copy plans and batch KV cache CoW transfers",
       "updated_at": "2026-12-25T09:50:46Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27499",
-      "framework": "vLLM-Ascend",
-      "problem": "On a 16-NPU A3 host we start vLLM 0.34 (tp2/pcp4, 8 ranks, large hybrid MoE model) and engine startup failed with only this user-visible error: \"See root cause above\" had no root cause in the log. Instrumenting `_HixlSession.initialize` showed the real failure: the EPLB initialization phases (`preflight`, engine…",
-      "solution": "raise `_TRANSFER_TIMEOUT_SECONDS` from 300 s to 1800 s and document next to it that the same limit also bounds the EPLB HIXL initialization barrier, where every rank has to finish engine setup, metadata exchange, region registration and peer connection before the slowest rank releases the group; derive the expected…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "RonnieWang0223",
-      "title": "[BugFix][EPLB] Raise the HIXL session timeout for slow-rank initialization",
-      "updated_at": "2026-12-25T09:50:34Z"
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/23515",
@@ -1322,17 +1685,6 @@
       "updated_at": "2026-12-25T09:40:19Z"
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28282",
-      "framework": "vLLM-Ascend",
-      "problem": "AscendStore 缺少配置时回退行为不一致",
-      "solution": "强制传入 KVCacheConfig，去掉空值回退",
-      "summary_source": "curated",
-      "stage": "open",
-      "author": "jiangyinzuo",
-      "title": "[Refactor][KV Pool] Require KVCacheConfig in AscendStore and remove None fallbacks",
-      "updated_at": "2026-12-25T09:39:41Z"
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27999",
       "framework": "vLLM-Ascend",
       "problem": "[Test] Update DeepSeek V4.1 Flash W4A8 PD SIT configuration and benchmark coverage on A3",
@@ -1342,17 +1694,6 @@
       "author": "365614318",
       "title": "[Test] Update DeepSeek V4.1 Flash W4A8 PD SIT configuration and benchmark coverage on A3",
       "updated_at": "2026-12-25T09:38:51Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/24867",
-      "framework": "vLLM-Ascend",
-      "problem": "Amazon Ergo 在昇腾上的 MXFP8 推理",
-      "solution": "新增对应模型与量化路径",
-      "summary_source": "curated",
-      "stage": "open",
-      "author": "dwoai22",
-      "title": "[Feature][Model] Support Amazon Ergo MXFP8 on Ascend",
-      "updated_at": "2026-12-25T09:38:48Z"
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27800",
@@ -1463,17 +1804,6 @@
       "author": "pjh456",
       "title": "[BugFix][Worker] Release PLE/Engram host offload before device reset",
       "updated_at": "2026-12-25T09:33:14Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27770",
-      "framework": "vLLM-Ascend",
-      "problem": "[Feature][HiSparse] Support Qwen3.8-Flash-Next and Qwen4 C4/C8 Decode with MemFabric Pull and cold KV",
-      "solution": "This draft integrates Qwen3.8-Flash-Next and Qwen4 HiSparse support for co-located serving and disaggregated Prefill/Decode. It builds on the C8 work in #25586. Prefill can stay on ordinary QSA while Decode uses HiSparse. Support packed INT8 and MXFP8 C8 rows with MemFabric Pull. Reorder K, V and scale components…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "Hyx098130",
-      "title": "[Feature][HiSparse] Support Qwen3.8-Flash-Next and Qwen4 C4/C8 Decode with MemFabric Pull and cold KV",
-      "updated_at": "2026-12-25T09:33:02Z"
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28497",
@@ -1652,17 +1982,6 @@
       "updated_at": "2026-12-25T09:25:49Z"
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27897",
-      "framework": "vLLM-Ascend",
-      "problem": "[Feature][HiSparse] Share the Host pool across colocated MLA TP ranks",
-      "solution": "Colocated MLA ranks cache the same KV data on the host. With TP8 and an 8 GiB Host Source budget, eight private copies reserve **64 GiB per replica**. This PR lets all eight ranks use **one 8 GiB pool** with the same token capacity. Each rank keeps its own NPU Indexer. This comparison covers Host Source memory…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "Esir98",
-      "title": "[Feature][HiSparse] Share the Host pool across colocated MLA TP ranks",
-      "updated_at": "2026-12-25T09:25:44Z"
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27233",
       "framework": "vLLM-Ascend",
       "problem": "[Feature][HiSparse] Use mapped AIV addresses for DP-shared host KV",
@@ -1727,17 +2046,6 @@
       "author": "yingyingzizi",
       "title": "[Performance][Triton] Tile MiniMax-M3.1 QK norm, RoPE and cache writes on A5",
       "updated_at": "2026-12-25T09:23:06Z"
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27379",
-      "framework": "vLLM-Ascend",
-      "problem": "[Refactor][KV Cache] Remove legacy QFA INT8 cache allocation",
-      "solution": "Remove the QFA INT8 branches in `_allocate_kv_cache` and `_reshape_kv_cache_v2`, along with `qfa_int8_paged_cache_views` and the packet section-size helper. Only the unified allocator builds QFA INT8 views. The packet stays in PA_NZ order `K (INT8) | K_descale (FP32) | V (INT8)`. The generic legacy path produces…",
-      "summary_source": "pr_excerpt",
-      "stage": "open",
-      "author": "Spicy-Stick",
-      "title": "[Refactor][KV Cache] Remove legacy QFA INT8 cache allocation",
-      "updated_at": "2026-12-25T09:22:41Z"
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26131",
