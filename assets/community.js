@@ -42,12 +42,53 @@ const community = (() => {
     return {id,name:name.slice(0,70),group:project?.group||'其他',chips:chip?[chip.slice(0,40)]:[],
       issue:item.number, by:item.user.login, link, task:{kind:'社区发布',title:title.slice(0,120),accept:description.slice(0,350)}};
   }
+  // Canonical IDs make an arXiv PDF and its versioned abstract one submission.
+  function paperURL(link){
+    if(typeof link!=='string'||link.length>400||/[\s\\<>"]/.test(link))return;
+    let u;
+    try{u=new URL(link)}catch{return}
+    if(u.protocol!=='https:'||u.username||u.password||u.port)return;
+    if(['arxiv.org','www.arxiv.org'].includes(u.hostname)){
+      const match=/^\/(?:abs|pdf|html)\/(\d{4}\.\d{4,5})(?:v\d+)?(?:\.pdf)?\/?$/.exec(u.pathname);
+      if(match)return 'https://arxiv.org/abs/'+match[1];
+    }
+    if(u.hostname==='openreview.net'&&['/forum','/pdf'].includes(u.pathname)&&/^[\w-]+$/.test(u.searchParams.get('id')||''))
+      return 'https://openreview.net/forum?id='+u.searchParams.get('id');
+    if(u.hostname==='doi.org'&&/^\/10\.\d{4,9}\/.+/.test(u.pathname))return 'https://doi.org'+u.pathname.toLowerCase();
+  }
+  function checkPaper({title,date,url,tags}){
+    url=paperURL(url);
+    if(!url)throw Error('请填写 arXiv、OpenReview 或 DOI 的 HTTPS 原文链接');
+    if(!title||title.length>300||/[\r\n]/.test(title))throw Error('请填写论文标题');
+    const time=Date.parse(date);
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(time)||new Date(time).toISOString().slice(0,10)!==date||date>new Date(Date.now()+8*3600000).toISOString().slice(0,10))
+      throw Error('请选择有效的首次公开日期');
+    if(!Array.isArray(tags)||!tags.length||!tags.every(t=>catalog.paperTags.includes(t)))throw Error('请至少选择一个研究方向');
+    return {title,date,url,tags:[...new Set(tags)]};
+  }
+  function paper(item){
+    if(!valid(item)||item.pull_request||!item.title?.startsWith('[论文投稿] '))return;
+    const body=(item.body||'').replace(/\r/g,'');
+    try{
+      const row=checkPaper({title:field(body,'标题'),date:field(body,'首次公开'),url:field(body,'原文'),tags:field(body,'方向')?.split(' / ')});
+      return {...row,issue:item.number};
+    }catch{return}
+  }
   function submission(input) {
     const text=(key,max,required=true,multi=false)=>{
       const value=String(input[key]??'').trim();
       if ((required&&!value) || value.length>max || (!multi&&/[\r\n]/.test(value))) throw Error('请检查字段：'+key);
       return value;
     };
+    if(input.type==='paper'){
+      const r=checkPaper({title:text('title',300),url:text('url',400),date:text('date',10),tags:input.tags});
+      const old=text('original',400,false);
+      if(old&&!catalog.papers.some(p=>p.url===old))throw Error('请选择需要更正的原记录');
+      if(!old&&catalog.papers.some(p=>p.url===r.url))throw Error('该论文已收录，请选择更正已有论文');
+      const lines=['- 标题：'+r.title,'- 首次公开：'+r.date,'- 原文：'+r.url,'- 方向：'+r.tags.join(' / ')];
+      if(old)lines.push('- 原记录：'+old);
+      return {title:(old?'[论文更正] ':'[论文投稿] ')+r.title.slice(0,160),body:lines.join('\n')};
+    }
     if(input.type==='task'){
       const id=text('project',80), p=find(id);
       if (!p && id!=='other') throw Error('请检查框架编号');
@@ -57,7 +98,7 @@ const community = (() => {
       return {title:'[社区任务:'+id+'] '+text('title',100),
         body:['- 框架：'+name,'- 卡型：'+text('chip',40,false),'- 链接：'+link,'','### 问题与目标',text('description',1200,true,true)].join('\n')};
     }
-    if (input.type!=='run') throw Error('type 应为 run 或 task');
+    if (input.type!=='run') throw Error('type 应为 run、task 或 paper');
     let model=models.find(m=>m.id===input.config);
     if(input.config==='new'){
       const project=find(input.project);
@@ -133,6 +174,6 @@ const community = (() => {
     if (!rows.length) throw Error('No updates');
     return {rows, partial:answers.some(a=>a.status==='rejected')};
   }
-  return {issues, report, repository, submission, task, progress};
+  return {issues, report, repository, submission, task, paper, progress};
 })();
 if(typeof module!=='undefined')module.exports=community;

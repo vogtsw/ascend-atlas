@@ -3224,5 +3224,381 @@
     "300I Duo",
     "200I A2",
     "500 A2"
+  ],
+  "paperTags": [
+    "预训练",
+    "后训练",
+    "推理",
+    "算子",
+    "Agent",
+    "评测"
+  ],
+  "papers": [
+    {
+      "date": "2026-12-24",
+      "title": "PlateauTree: Hardware-Tile-Aligned Draft-Tree Speculative Decoding on Ascend NPUs",
+      "tags": [
+        "推理"
+      ],
+      "url": "https://arxiv.org/abs/2612.40521"
+    },
+    {
+      "date": "2026-12-22",
+      "title": "KV Revisit — Write Less, Reuse More on Multi-User Ascend Appliances",
+      "tags": [
+        "推理",
+        "Agent"
+      ],
+      "url": "https://arxiv.org/abs/2612.36911"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "MiniMax-H3 on Ascend NPUs: Comprehensive Optimization for Efficient Deployment",
+      "tags": [
+        "推理",
+        "算子"
+      ],
+      "url": "https://arxiv.org/abs/2612.09934"
+    },
+    {
+      "date": "2026-12-06",
+      "title": "AscendLLM: Agentic Post-Training for Ascend Kernel Generation and Optimization",
+      "tags": [
+        "后训练",
+        "算子",
+        "Agent"
+      ],
+      "url": "https://arxiv.org/abs/2612.09625"
+    },
+    {
+      "date": "2026-12-01",
+      "title": "AscendInfraBench: Benchmarking Coding Agents for Full-Lifecycle LLM Infrastructure Engineering on Ascend NPUs",
+      "tags": [
+        "预训练",
+        "后训练",
+        "推理",
+        "Agent",
+        "评测"
+      ],
+      "url": "https://arxiv.org/abs/2612.03065"
+    },
+    {
+      "date": "2026-11-28",
+      "title": "CANN Bench 2: Evolving a Hardware-Anchored Kernel Benchmark to the Frontier",
+      "tags": [
+        "算子",
+        "评测"
+      ],
+      "url": "https://arxiv.org/abs/2612.04382"
+    },
+    {
+      "date": "2026-11-28",
+      "title": "SLAI T-Rex-V2: Full-Stack Post-Training, RL Infrastructure, and Agentic Modeling for Operations Research on Ascend SuperPOD",
+      "tags": [
+        "后训练",
+        "Agent"
+      ],
+      "url": "https://arxiv.org/abs/2611.38571"
+    },
+    {
+      "date": "2026-11-20",
+      "title": "cmHC: Balancing Stream Mixing in Hyper-Connections via Geometric Contraction",
+      "tags": [
+        "预训练",
+        "算子"
+      ],
+      "url": "https://arxiv.org/abs/2611.27193"
+    },
+    {
+      "date": "2026-11-16",
+      "title": "TeleChat to Xing4: Advancing Frontier Agentic Models on Domestic Chips and Frameworks",
+      "tags": [
+        "预训练",
+        "后训练",
+        "Agent"
+      ],
+      "url": "https://arxiv.org/abs/2611.22115"
+    },
+    {
+      "date": "2026-11-12",
+      "title": "AscendGYM: A Cost-Aware Kernel Optimization Benchmark for Real-World Workloads on Ascend NPUs",
+      "tags": [
+        "算子",
+        "评测"
+      ],
+      "url": "https://arxiv.org/abs/2611.17621"
+    },
+    {
+      "date": "2026-11-08",
+      "title": "AscSpMM: Efficient SpMM on Ascend NPUs via Pipelined Vector-Cube Collaboration",
+      "tags": [
+        "算子"
+      ],
+      "url": "https://arxiv.org/abs/2611.11823"
+    },
+    {
+      "date": "2026-11-01",
+      "title": "Ascend-SpMM: Accelerating Sparse Matrix-Dense Matrix Multiplication on Ascend NPUs",
+      "tags": [
+        "算子"
+      ],
+      "url": "https://arxiv.org/abs/2611.01936"
+    },
+    {
+      "date": "2026-10-22",
+      "title": "CANNBot-CAKE: Collaborative Agentic Kernel Evolution for Ascend NPU",
+      "tags": [
+        "算子",
+        "Agent"
+      ],
+      "url": "https://arxiv.org/abs/2610.31034"
+    },
+    {
+      "date": "2026-10-21",
+      "title": "TrainBridge: Agentic NPU Training Optimization Guided by GPU Compilation Evidence",
+      "tags": [
+        "算子",
+        "Agent"
+      ],
+      "url": "https://arxiv.org/abs/2610.29171"
+    },
+    {
+      "date": "2026-10-19",
+      "title": "Beyond Experience: Knowledge-Guided Evolution for NPU Kernel Generation",
+      "tags": [
+        "算子",
+        "Agent"
+      ],
+      "url": "https://arxiv.org/abs/2610.27588"
+    },
+    {
+      "date": "2026-10-15",
+      "title": "AscendArena: Can Coding Agents Optimize Production-Grade NPU Kernels?",
+      "tags": [
+        "算子",
+        "Agent",
+        "评测"
+      ],
+      "url": "https://arxiv.org/abs/2612.25206"
+    },
+    {
+      "date": "2026-08-11",
+      "title": "Adaptive Matrix Multiplication for Dynamic Shapes on Ascend NPUs",
+      "tags": [
+        "算子"
+      ],
+      "url": "https://arxiv.org/abs/2608.10803"
+    },
+    {
+      "date": "2026-08-03",
+      "title": "Vectorization Of Narrow Matrix Multiplication for Ascend AI Inference Acceleration",
+      "tags": [
+        "推理",
+        "算子"
+      ],
+      "url": "https://arxiv.org/abs/2609.16009"
+    },
+    {
+      "date": "2026-07-29",
+      "title": "AgenticCANN: Automated Ascend C Operator Generation via Knowledge-Augmented Agentic Evolution",
+      "tags": [
+        "算子",
+        "Agent"
+      ],
+      "url": "https://arxiv.org/abs/2607.26661"
+    },
+    {
+      "date": "2026-07-22",
+      "title": "SLAI T-Rex: Full-Parameter Post-training of the DeepSeek-V4 Family on Ascend SuperPOD",
+      "tags": [
+        "后训练"
+      ],
+      "url": "https://arxiv.org/abs/2607.20145"
+    },
+    {
+      "date": "2026-07-07",
+      "title": "CANN Bench: Benchmarking Agent Generated Kernels against Real NPU and Algorithmic Limits",
+      "tags": [
+        "算子",
+        "Agent",
+        "评测"
+      ],
+      "url": "https://arxiv.org/abs/2607.20518"
+    },
+    {
+      "date": "2026-07-05",
+      "title": "HiFA4: Training-Free 4-bit FlashAttention on Ascend HIF4 NPUs for LLM Inference",
+      "tags": [
+        "推理",
+        "算子"
+      ],
+      "url": "https://arxiv.org/abs/2607.04302"
+    },
+    {
+      "date": "2026-06-19",
+      "title": "An Empirical Study of openPangu Quantization on Ascend NPUs",
+      "tags": [
+        "推理",
+        "评测"
+      ],
+      "url": "https://arxiv.org/abs/2606.21257"
+    },
+    {
+      "date": "2026-05-22",
+      "title": "HyperParallel-MoE: Multi-Core Interleaved Scheduling for Fast MoE Training on Ascend NPUs",
+      "tags": [
+        "算子"
+      ],
+      "url": "https://arxiv.org/abs/2605.23764"
+    },
+    {
+      "date": "2026-04-09",
+      "title": "HiFloat4 Format for Language Model Pre-training on Ascend NPUs",
+      "tags": [
+        "预训练"
+      ],
+      "url": "https://arxiv.org/abs/2604.08826"
+    },
+    {
+      "date": "2026-03-28",
+      "title": "ENEC: A Lossless AI Model Compression Method Enabling Fast Inference on Ascend NPUs",
+      "tags": [
+        "推理"
+      ],
+      "url": "https://arxiv.org/abs/2604.03298"
+    },
+    {
+      "date": "2026-03-24",
+      "title": "AscendOptimizer: Episodic Agent for Ascend NPU Operator Optimization",
+      "tags": [
+        "算子",
+        "Agent"
+      ],
+      "url": "https://arxiv.org/abs/2603.23566"
+    },
+    {
+      "date": "2026-03-09",
+      "title": "EAGLE-Pangu: Accelerator-Safe Tree Speculative Decoding on Ascend NPUs",
+      "tags": [
+        "推理"
+      ],
+      "url": "https://arxiv.org/abs/2603.08088"
+    },
+    {
+      "date": "2026-02-13",
+      "title": "Unleashing Low-Bit Inference on Ascend NPUs: A Comprehensive Evaluation of HiFloat Formats",
+      "tags": [
+        "推理",
+        "评测"
+      ],
+      "url": "https://arxiv.org/abs/2602.12635"
+    },
+    {
+      "date": "2026-01-30",
+      "title": "AscendCraft: Automatic Ascend NPU Kernel Generation via DSL-Guided Transcompilation",
+      "tags": [
+        "算子"
+      ],
+      "url": "https://arxiv.org/abs/2601.22760"
+    },
+    {
+      "date": "2026-01-23",
+      "title": "W4A16 Mixed-Precision Matrix Multiplication on Decoupled Architecture: Kernel Design and Memory Bottleneck Analysis for Ascend NPUs",
+      "tags": [
+        "算子"
+      ],
+      "url": "https://arxiv.org/abs/2601.16536"
+    },
+    {
+      "date": "2026-01-11",
+      "title": "AscendKernelGen: A Systematic Study of LLM-Based Kernel Generation for Neural Processing Units",
+      "tags": [
+        "算子",
+        "评测"
+      ],
+      "url": "https://arxiv.org/abs/2601.07160"
+    },
+    {
+      "date": "2025-12-29",
+      "title": "AKG kernel Agent: A Multi-Agent Framework for Cross-Platform Kernel Synthesis",
+      "tags": [
+        "算子",
+        "Agent"
+      ],
+      "url": "https://arxiv.org/abs/2512.23424"
+    },
+    {
+      "date": "2025-12-29",
+      "title": "Post-Training Quantization of OpenPangu Models for Efficient Deployment on Atlas A2",
+      "tags": [
+        "推理"
+      ],
+      "url": "https://arxiv.org/abs/2512.23367"
+    },
+    {
+      "date": "2025-09-15",
+      "title": "MindVL: Towards Efficient and Effective Training of Multimodal Large Language Models on Ascend NPUs",
+      "tags": [
+        "预训练",
+        "后训练"
+      ],
+      "url": "https://arxiv.org/abs/2509.11662"
+    },
+    {
+      "date": "2025-07-31",
+      "title": "SGEMM-cube: Precision-Recovery FP32 GEMM Approximation on Ascend NPUs with FP16 Matrix Engines",
+      "tags": [
+        "算子"
+      ],
+      "url": "https://arxiv.org/abs/2507.23387"
+    },
+    {
+      "date": "2025-07-25",
+      "title": "MindSpeed RL: Distributed Dataflow for Scalable and Efficient RL Training on Ascend NPU Cluster",
+      "tags": [
+        "后训练"
+      ],
+      "url": "https://arxiv.org/abs/2507.19017"
+    },
+    {
+      "date": "2025-06-14",
+      "title": "Serving Large Language Models on Huawei CloudMatrix384",
+      "tags": [
+        "推理"
+      ],
+      "url": "https://arxiv.org/abs/2506.12708"
+    },
+    {
+      "date": "2025-05-20",
+      "title": "Enhancing Learned Knowledge in LoRA Adapters Through Efficient Contrastive Decoding on Ascend NPUs",
+      "tags": [
+        "推理"
+      ],
+      "url": "https://arxiv.org/abs/2505.14620"
+    },
+    {
+      "date": "2025-05-07",
+      "title": "Pangu Ultra MoE: How to Train Your Big MoE on Ascend NPUs",
+      "tags": [
+        "预训练"
+      ],
+      "url": "https://arxiv.org/abs/2505.04519"
+    },
+    {
+      "date": "2025-04-10",
+      "title": "Pangu Ultra: Pushing the Limits of Dense Large Language Models on Ascend NPUs",
+      "tags": [
+        "预训练"
+      ],
+      "url": "https://arxiv.org/abs/2504.07866"
+    },
+    {
+      "date": "2021-04-26",
+      "title": "PanGu-α: Large-scale Autoregressive Pretrained Chinese Language Models with Auto-parallel Computation",
+      "tags": [
+        "预训练"
+      ],
+      "url": "https://arxiv.org/abs/2104.12369"
+    }
   ]
 }

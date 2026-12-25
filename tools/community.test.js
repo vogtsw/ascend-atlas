@@ -1,7 +1,20 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {submission,report,task}=require('../assets/community.js');
+const {submission,report,task,paper}=require('../assets/community.js');
 const issue=input=>({...submission(input),number:987654321,user:{login:'test-user'}});
+
+test('paper submissions normalize editions, validate dates and keep corrections separate',()=>{
+  const input={type:'paper',title:'Example',date:'2025-04-01',tags:['推理','算子'],url:'https://arxiv.org/pdf/2504.99999v2.pdf'};
+  const post=issue(input);
+  assert.equal(paper(post).url,'https://arxiv.org/abs/2504.99999');
+  assert.deepEqual(paper(post).tags,input.tags);
+  assert.throws(()=>issue({...input,date:'2025-02-29'}));
+  assert.throws(()=>issue({...input,tags:[]}));
+  assert.equal(paper({...post,body:post.body.replace('arxiv.org','arxiv.org.invalid')}),undefined);
+  const original=require('../data/atlas.json').papers[0].url;
+  assert.throws(()=>issue({...input,url:original}));
+  assert.equal(paper(issue({...input,original})),undefined);
+});
 
 test('an Agent report on a different chip survives GitHub line endings',()=>{
   const post=issue({type:'run',config:'vllm-061',chip:'910B',count:2,version:'test',

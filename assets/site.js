@@ -1,6 +1,8 @@
 'use strict';
 const {projects, pulls, date, receipts} = window.ATLAS;
 let models=window.ATLAS.models;
+const {paperTags}=window.ATLAS;
+let papers=window.ATLAS.papers;
 const repo = "https://github.com/vogtsw/ascend-atlas";
 const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
@@ -49,6 +51,7 @@ const pages={
  projects:['框架适配','查昇腾支持情况，找待适配的框架。','全部框架'],
  models:['模型适配','查训练配方、推理教程和实测经验。','全部场景'],
  tasks:['问题与任务','提一个问题，或认领感兴趣的任务。','全部任务'],
+ papers:['学术进展','按首次公开时间浏览昇腾相关论文。','全部方向'],
  people:['贡献进展','按框架、作者或 PR 编号追踪进展。','全部 PR']
 };
 function renderStats(){
@@ -67,6 +70,7 @@ function readRoute() {
  const [key,query]=location.hash.slice(1).split('?');
  const previous=page;
  page=has(pages,key)?key:'projects';
+ document.body.dataset.page=page;
  const values=new URLSearchParams(query);
  state=Object.fromEntries(['q','tab','status','chip','id','framework','group'].map(k=>[k,(values.get(k)||'').slice(0,180)]));
  if(page==='models'&&projects.some(p=>p.name===state.tab)){state.framework=state.tab;state.tab=''}
@@ -78,9 +82,9 @@ function readRoute() {
  document.title=pages[page][0]+' · 昇图 Ascend Atlas';
  all('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+page));
  $('#q').value=state.q;
- $('#q').placeholder=({projects:'搜索框架、模型、技术关键词或贡献者…',models:'搜索模型、算法、仓库或作者…',tasks:'搜索框架或问题…',people:'搜索上游作者、项目或 PR 编号…'})[page];
+ $('#q').placeholder=({projects:'搜索框架、模型、技术关键词或贡献者…',models:'搜索模型、算法、仓库或作者…',tasks:'搜索框架或问题…',papers:'搜索论文标题、方向或编号…',people:'搜索上游作者、项目或 PR 编号…'})[page];
  renderFilters(); render();
- if(['models','people','tasks'].includes(page)&&!feed().message)syncFeed();
+ if(['models','people','tasks','papers'].includes(page)&&!feed().message)syncFeed();
  if(find(state.id)) details(find(state.id)); else closePanel();
  if(page!==previous)window.scrollTo(0,0);
 }
@@ -96,12 +100,14 @@ const eligible=projects.filter(p=>['训练微调','Agent RL','推理服务'].inc
 function renderFilters(){
  const hardware=uniq([...chips,...receipts.map(r=>r.chip),...pending.map(r=>r.chip),...tasks.flatMap(p=>p.chips)].filter(Boolean));
  const filters=[];
- if(page==='models'){
+ if(page==='papers'){
+   filters.push(select('status','全部年份',uniq(papers.map(p=>p.date.slice(0,4))).sort().reverse()));
+ }else if(page==='models'){
    filters.push(select('framework','全部框架',eligible.filter(p=>models.some(m=>m.project===p.id)||state.framework===p.name).map(p=>p.name)),
      select('status','全部状态',uniq(['有社区实测','社区自报',...models.map(m=>m.status)])));
  }else if(page==='projects')filters.push(select('group','全部领域',groups));
  else filters.push(select('status','全部领域',page==='tasks'?[...groups,'其他']:groups));
- if(page!=='people'){
+ if(!['people','papers'].includes(page)){
    if(state.chip&&state.chip.length<=40&&!hardware.includes(state.chip))hardware.push(state.chip);
    filters.push(select('chip','全部卡型',hardware));
  }else state.chip='';
@@ -121,6 +127,7 @@ renderStats();
 function results(){
  const w=state.q.trim().split(/\s+/).map(normalize);
  const checkStatus=v=>!state.status||v===state.status;
+ if(page==='papers')return papers.filter(p=>checkStatus(p.date.slice(0,4))&&matches(w,p.title,p.tags,p.url,p.date)).sort(byDate);
  if(page==='people')return latest.filter(r=>checkStatus(find(r.project).group)&&matches(w,...prWords(r)));
  if(page==='models')return models.filter(m=>(!state.framework||find(m.project).name===state.framework)&&matchChip(m)&&(state.status==='有社区实测'?records(m).length:checkStatus(m.status))&&matches(w,...modelWords(m)));
  if(page==='tasks')return tasks.filter(p=>checkStatus(p.group)&&matchChip(p)&&matches(w,...projectWords(p),p.by,p.link,p.issue));
@@ -135,12 +142,18 @@ const issue=(title,body)=>repo+'/issues/new?'+new URLSearchParams({title,body}).
 function claim(p) {
  return issue(`[Atlas-${p.id}] 认领：${p.task.title}`,`项目：${p.name}\n目标：${p.task.title}\n验收：${p.task.accept}\n\n- [ ] 已查阅相关上游工作及本站认领记录\n- 硬件及软件版本：\n- 计划与时间：\n- 希望协作的部分：\n- 相关实现或 PR：`);
 }
+function projectChips(list){
+ const hasBoth=list.includes('950PR')&&list.includes('950DT');
+ const labels=uniq(list.map(c=>hasBoth&&['950PR','950DT'].includes(c)?'950':c));
+ const rank=c=>c.startsWith('950')?0:c==='A3'?1:2;
+ return labels.sort((a,b)=>rank(a)-rank(b));
+}
 function projectCard(p){
  const n=latest.filter(r=>r.project===p.id).length;
  return `<button class="card project" data-project="${p.id}">
  <span class="ctop">${mark(p)}<strong>${esc(p.name)}</strong>${badge(coverage(p))}</span>
  <span class="desc">${esc(p.summary)}</span>
- <span class="cfoot"><span class="category">${esc(p.group)}</span><span class="tags">${p.chips.length?chipList(p.chips,2):n?`<small>${n} 条上游 PR</small>`:''}</span>${icon('arrow')}</span>
+ <span class="cfoot"><span class="category">${esc(p.group)}</span><span class="tags">${p.chips.length?chipList(projectChips(p.chips),2):n?`<small>${n} 条上游 PR</small>`:''}</span>${icon('arrow')}</span>
  </button>`;
 }
 function taskCard(p) {
@@ -168,6 +181,12 @@ async function syncFeed(){
      renderStats();
    }else{
      const issues=await community.issues();
+     const indexed=new Map(window.ATLAS.papers.map(p=>[p.url,p]));
+     for(const item of issues){
+       const paper=community.paper(item);
+       if(paper&&!indexed.has(paper.url))indexed.set(paper.url,paper);
+     }
+     papers=[...indexed.values()];
      pending=issues.map(community.report).filter(Boolean);
      models=[...pending.map(r=>r.proposal).filter(Boolean),...window.ATLAS.models];
      tasks=[...issues.map(community.task).filter(Boolean),...suggested];
@@ -190,6 +209,7 @@ function renderActivity(){
  const f=feed();
  const actions={
    models:ext(repo+'/issues?q=is%3Aissue+%22模型实测%22+in%3Atitle','全部实测')+' <button class="accent" data-run="new">＋ 补充模型</button>',
+   papers:'<button class="primary" data-paper>＋ 补充论文</button><button class="accent" data-correct>更正已有论文</button>',
    people:ext(repo+'/pulls','本站 PR'),
    tasks:'<button class="primary" data-task="">＋ 发布任务</button> '+ext(repo+'/issues','全部讨论')
  };
@@ -230,21 +250,31 @@ function prRow(r){
  return `<article class="pr"><div class="author"><span>${esc(r.by.slice(0,2))}</span>${ext('https://github.com/'+r.by,'@'+r.by)}</div>
  <div class="prtext"><button data-project="${r.project}">${esc(find(r.project).name)}</button> · #${esc(id)} <time>${esc(r.date)}</time>${ext(r.url,r.title)}</div>${badge(statusNames[r.stage])}</article>`;
 }
+function timeline(items){
+ return `<div class="timeline">${items.map(p=>`
+ <article class="paper">
+   <time datetime="${p.date}">${p.date}</time>
+   <a class="paperTitle" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)} ${icon('out')}</a>
+   <div class="tags">${p.tags.map(t=>`<button data-tab="${esc(t)}" class="topic topic${paperTags.indexOf(t)}">${esc(t)}</button>`).join('')}
+   ${p.issue?ext(repo+'/issues/'+p.issue,'待核对','topic gray'):''}</div>
+ </article>`).join('')}</div>`;
+}
 function render(){
  const matchesAll=results();
  const tabKey=p=>page==='projects'?coverage(p):page==='models'?scene(p):page==='tasks'?p.task.kind:statusNames[p.stage];
- const categories={projects:['已适配','部分适配','待适配','待验证','有配方','社区方案','配套工具'],models:['训练','推理'],tasks:['社区发布','待适配','待优化','待验证'],people:Object.values(statusNames)}[page];
+ const inTab=(p,t)=>!t||(page==='papers'?p.tags.includes(t):tabKey(p)===t);
+ const categories={papers:paperTags,projects:['已适配','部分适配','待适配','待验证','有配方','社区方案','配套工具'],models:['训练','推理'],tasks:['社区发布','待适配','待优化','待验证'],people:Object.values(statusNames)}[page];
  if(!categories.includes(state.tab))state.tab='';
- const items=matchesAll.filter(p=>!state.tab||tabKey(p)===state.tab);
+ const items=matchesAll.filter(p=>inTab(p,state.tab));
  const filtering=state.q||state.status||state.chip||state.tab||state.framework||state.group;
- $('#tabs').innerHTML=['',...categories].map(t=>`<button aria-pressed="${t===state.tab}" data-tab="${esc(t)}">${esc(t||pages[page][2])} <span>${matchesAll.filter(p=>!t||tabKey(p)===t).length}</span></button>`).join('');
+ $('#tabs').innerHTML=['',...categories].map(t=>`<button aria-pressed="${t===state.tab}" data-tab="${esc(t)}">${esc(t||pages[page][2])} <span>${matchesAll.filter(p=>inTab(p,t)).length}</span></button>`).join('');
  all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
- const note={projects:'待适配为建议任务，待验证表示证据不足',models:uniq(items.map(m=>m.name)).length+' 个模型 · '+items.length+' 条配置',tasks:'社区问题可在原帖认领',people:uniq(items.map(r=>r.by)).length+' 位作者 · 上游公开 PR'}[page];
+ const note={papers:items.length+' 篇论文 · 最新在前',projects:'待适配为建议任务，待验证表示证据不足',models:uniq(items.map(m=>m.name)).length+' 个模型 · '+items.length+' 条配置',tasks:'社区问题可在原帖认领',people:uniq(items.map(r=>r.by)).length+' 位作者 · 上游公开 PR'}[page];
  const mCount=page==='projects'&&state.q.trim()?models.filter(m=>matchChip(m)&&matches(state.q.trim().split(/\s+/).map(normalize),...modelWords(m))).length:0;
  $('#summary').innerHTML=`<div>${filtering?`<span>匹配 <b>${items.length}</b> 项</span><button class="accent" data-reset>清除筛选</button>`:esc(note)}${mCount?`<a class="accent" href="${esc(route('models',{q:state.q,chip:state.chip}))}">查看 ${mCount} 条模型配置 →</a>`:''}</div><span>快照 ${date}</span>`;
  $('#content').className=items.length&&['projects','tasks'].includes(page)?view:'';
- $('#content').innerHTML=!items.length?`<div class="empty"><h3>没有找到匹配记录</h3><p>未收录不代表不支持。试试更少的关键词，或补充一条公开依据。</p><button data-reset class="outline">清除筛选</button> <button class="primary" data-submit="">提交适配</button></div>`:
- page==='models'?modelRows(items):page==='people'?`<div class="prs">${items.map(prRow).join('')}</div>`:
+ $('#content').innerHTML=!items.length&&page==='papers'?`<div class="empty"><h3>暂无匹配论文</h3><button class="outline" data-reset>清除筛选</button></div>`:!items.length?`<div class="empty"><h3>没有找到匹配记录</h3><p>未收录不代表不支持。试试更少的关键词，或补充一条公开依据。</p><button data-reset class="outline">清除筛选</button> <button class="primary" data-submit="">提交适配</button></div>`:
+ page==='papers'?timeline(items):page==='models'?modelRows(items):page==='people'?`<div class="prs">${items.map(prRow).join('')}</div>`:
  items.map(page==='tasks'?taskCard:projectCard).join('');
  renderActivity();
  if(page==='tasks')displayClaims();
@@ -278,6 +308,7 @@ function details(p){
 }
 function decodeURL(u){try{return decodeURI(u.replace('https://',''))}catch{return u}}
 function guide(){
+ if(page==='papers')return openPanel('论文收录标准',`<p>收录在昇腾硬件上开展训练、推理、算子开发或评测的研究。按首次公开日期倒序排列，预印本以首版为准。</p><p>同一篇论文可标注多个方向。社区投稿标为“待核对”，更正建议经核实后更新。</p>${ext(repo+'/blob/main/CONTRIBUTING.md','贡献指南','goto')}`);
  const status=[
  ['已适配','有明确的上游适配、插件或已合入的实现。只适用于详情标明的场景。'],
  ['有配方','公开了具体模型与硬件的配置或启动脚本，未必覆盖所有训练方式。'],
@@ -306,6 +337,7 @@ function wireForm(base){
  form.onsubmit=e=>{
    e.preventDefault();
    const data=Object.fromEntries(new FormData(form));
+   if(base.type==='paper')data.tags=new FormData(form).getAll('tags');
    if(data.chip==='other')data.chip=data.customChip;
    try{
      const draft=community.submission({...data,...base});
@@ -314,6 +346,28 @@ function wireForm(base){
      $('#preview').innerHTML=`<p role="alert">${esc(error.message)}</p>`;
    }
  };
+}
+function paperForm(correct){
+ const entries=window.ATLAS.papers;
+ openPanel(correct?'更正已有论文':'补充论文',`<form id="entry">
+ ${correct?`<label>选择原记录<select name="original" required><option value="">请选择论文</option>
+ ${entries.map(p=>`<option value="${esc(p.url)}">${esc(p.title)}</option>`).join('')}</select></label>`:''}
+ <label>论文标题<input required maxlength="300" name="title" placeholder="填写原文标题"></label>
+ <label>原文链接<input required maxlength="400" type="url" name="url" placeholder="arXiv、OpenReview 或 DOI 链接"></label>
+ <label>首次公开日期<input required type="date" name="date"></label>
+ <fieldset class="paperTags"><legend>研究方向（可多选）</legend>
+ ${paperTags.map(t=>`<label><input name="tags" type="checkbox" value="${t}" ${!correct&&state.tab===t?'checked':''}>${t}</label>`).join('')}
+ </fieldset>
+ <small>请填写与昇腾相关的论文。投稿在 GitHub 确认发布，更正经核对后生效。</small>
+ <button class="primary">预览投稿 ${icon('arrow')}</button></form><div id="preview"></div>`);
+ const fields=$('#entry').elements;
+ if(correct)fields.original.onchange=()=>{
+   const p=entries.find(r=>r.url===fields.original.value);
+   for(const key of ['title','url','date'])fields[key].value=p?.[key]||'';
+   for(const box of fields.tags)box.checked=!!p?.tags.includes(box.value);
+   $('#preview').replaceChildren();
+ };
+ wireForm({type:'paper'});
 }
 function taskForm(id){
  const options=[...projects].sort((a,b)=>a.name.localeCompare(b.name,'en'));
@@ -395,6 +449,7 @@ document.addEventListener('click',e=>{
  const d=b.dataset;
  if(has(d,'project'))details(find(d.project));
  if(has(d,'submit'))submitForm(find(d.submit));
+ if(has(d,'paper')||has(d,'correct'))paperForm(has(d,'correct'));
  if(has(d,'task'))taskForm(d.task);
  if(has(d,'run'))runForm(models.find(m=>m.id===d.run));
  if(has(d,'sync'))syncFeed();

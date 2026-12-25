@@ -12,6 +12,7 @@
 | [模型适配](https://vogtsw.github.io/ascend-atlas/#models) | 搜模型，选[训练](https://vogtsw.github.io/ascend-atlas/#models?tab=训练)或[推理](https://vogtsw.github.io/ascend-atlas/#models?tab=推理)，再筛框架与卡型。点教程、脚本或配置表看细节。试试 [Qwen3-8B](https://vogtsw.github.io/ascend-atlas/#models?q=Qwen3-8B)。 |
 | [问题与任务](https://vogtsw.github.io/ascend-atlas/#tasks) | 点“发布任务”，选框架、写问题和目标，可贴 GitHub 或 GitCode 链接。在 GitHub 确认发布后刷新，其他人可在原帖认领、讨论和更新进度。 |
 | [贡献进展](https://vogtsw.github.io/ascend-atlas/#people) | 按作者、框架、PR 编号或状态筛选。点击标题看上游讨论和审核。 |
+| [学术进展](https://vogtsw.github.io/ascend-atlas/#papers) | 按首次公开日期倒序浏览昇腾论文，按年份或方向筛选。点标题看原文，点标签找同方向研究。支持补充论文和更正已有记录。 |
 
 **分享实测**：在对应配置点“＋ 分享实测”，填仓库、实际卡型（也可自填）、卡数、版本、命令和效果。发布后筛选[有社区实测](https://vogtsw.github.io/ascend-atlas/#models?status=有社区实测)。上游卡型只来自原始资料；社区自报独立标注，复核后才进入正式记录。未收录的配置可点“补充模型”，填写模型、框架和场景，发布后会标为“社区自报”。
 
@@ -54,6 +55,8 @@ node tools/contribute.js entry.json --publish
 ```
 
 成功后返回 Issue 地址。网页版和 Agent 采用同一格式，刷新网页即可查看。更新请编辑原 Issue，避免重复发布。
+
+**论文投稿**：用同一个命令提交 `type: "paper"` 的 JSON，字段是 `title`（原文标题）、`date`（首次公开日期 YYYY-MM-DD）、`url`（arXiv、OpenReview 或 DOI 的 HTTPS 链接）和 `tags`（数组，可选预训练、后训练、推理、算子、Agent、评测）。更正时另填 `original` 为目录中的原链接。详见[收录说明](CONTRIBUTING.md#学术进展)。
 
 ## 人和 Agent 如何跟踪 PR
 

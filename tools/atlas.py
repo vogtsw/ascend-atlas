@@ -30,6 +30,16 @@ def url(link):
 
 def validate(d):
     date.fromisoformat(d["date"])
+    topics = set(d["paperTags"])
+    seen_papers = set()
+    for paper in d["papers"]:
+        strings(paper, "title date url")
+        url(paper["url"])
+        require(paper["url"] not in seen_papers, paper["url"])
+        seen_papers.add(paper["url"])
+        require(date.fromisoformat(paper["date"]) <= date.fromisoformat(d["date"]), paper)
+        tags = paper["tags"]
+        require(isinstance(tags, list) and tags and set(tags) <= topics and len(set(tags)) == len(tags), paper)
     require(isinstance(d["chips"], list) and len(set(d["chips"])) == len(d["chips"])
             and all(isinstance(c, str) and c.strip() for c in d["chips"]), "Invalid chip list")
     ids = set()
@@ -91,10 +101,10 @@ def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     validate(data)
     if args.action == "find":
-        for kind in ["projects", "models", "pulls", "receipts"]:
+        for kind in ["projects", "models", "pulls", "receipts", "papers"]:
             for r in data[kind]:
                 if all(w in json.dumps(r, ensure_ascii=False).casefold() for w in args.query.casefold().split()):
-                    print(kind, r.get("name", r.get("project")), r.get("status", r.get("stage", "")),
+                    print(kind, r.get("name", r.get("project", r.get("date"))), r.get("status", r.get("stage", " / ".join(r.get("tags", [])))),
                           r.get("summary") or r.get("title") or r.get("route") or r.get("result"),
                           r.get("url") or r["links"][0], sep="\t")
         return

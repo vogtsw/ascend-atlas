@@ -187,7 +187,36 @@ dialog::backdrop{background:#171a2059}
 #entry input,#entry select,#entry textarea,pre{display:block;background:white;width:100%;border:1px solid #d9dadd;border-radius:8px;font-weight:400;padding:9px 12px;margin-top:5px;resize:vertical}
 #entry .primary{width:100%}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f8}
+[data-page="papers"] #stats{display:none}
+[data-page="papers"] .banner{min-height:0}
+[data-page="papers"] .chip{max-height:96%}
+.timeline{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:0 22px}
+.paper{display:grid;grid-template-columns:114px 1fr minmax(130px,23%);align-items:center;gap:18px;padding:20px 0;position:relative}
+.paper+.paper{border-top:1px solid var(--line)}
+.paper time{padding-left:21px;font-variant-numeric:tabular-nums;font-size:13px;color:var(--gray)}
+.paper:before{content:"";position:absolute;left:5px;top:0;bottom:0;width:1px;background:#f3d6cd}
+.paper:first-child:before{top:50%}
+.paper:last-child:before{bottom:50%}
+.paper time:before{content:"";position:absolute;left:2px;top:calc(50% - 3px);width:7px;height:7px;background:var(--orange);border-radius:50%;box-shadow:0 0 0 3px #ffede6}
+.paperTitle{font-size:15px;font-weight:550;overflow-wrap:anywhere}
+.paperTitle svg{color:var(--faint)}
+.paper .tags{justify-content:flex-end}
+.topic{padding:3px 9px;border-radius:6px;font-size:12px;white-space:nowrap}
+.topic:hover{box-shadow:inset 0 0 0 1px currentColor}
+.topic0{color:#315db1;background:#edf3ff}
+.topic1{color:#7245b3;background:#f4eeff}
+.topic2{color:#087259;background:#e3f7f0}
+.topic3{color:#a3431a;background:#fff1e6}
+.topic4{color:#176c88;background:#e6f7fb}
+.topic5{color:#60626c;background:#eff0f4}
+#entry>label,.paperTags{min-width:0}
+.paperTags{padding:0;border:none;margin:0;display:flex;flex-wrap:wrap;gap:10px 16px}
+.paperTags legend{font-weight:600;margin-bottom:6px}
+#entry .paperTags label{display:flex;align-items:center;gap:6px;font-weight:400;cursor:pointer}
+#entry .paperTags input{width:16px;height:16px;accent-color:var(--orange);margin:0}
 @media(max-width:1160px){
+ .head{gap:24px}
+ nav{gap:18px}
  .wrap{width:92%}
  .grid{gap:14px}
  .card{padding:18px 16px}
@@ -199,6 +228,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  #stats a+a:before{margin:0 10px 0 18px}
 }
 @media(max-width:985px){
+ .paper{grid-template-columns:108px 1fr;gap:8px}
+ .paper .tags{grid-column:2;justify-content:flex-start}
+ .paper time{grid-row:1/3}
  #filters label{min-width:0}
  .select select{max-width:165px}
  .matrix table,.matrix tbody,.matrix td,.matrix .reports{display:block}
@@ -214,7 +246,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  .refresh{width:100%}
  #activity{padding:14px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .head{gap:32px}
+ .head{gap:16px}
+ nav{gap:12px}
  .actions{gap:16px}
  .github span,.github i:last-child{display:none}
  nav{font-size:14px}
@@ -237,6 +270,23 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  .author{min-width:195px}
 }
 @media(max-width:780px){
+ [data-page="papers"] #tabs{flex-wrap:wrap;gap:0 14px}
+ [data-page="papers"] #tabs button{height:39px}
+ [data-page="papers"] .tools{flex-wrap:nowrap}
+ [data-page="papers"] .search{flex:1;height:41px}
+ [data-page="papers"] #filters{flex:0 0 105px}
+ [data-page="papers"] kbd{display:none}
+ .timeline{padding:0 16px}
+ .paper{grid-template-columns:minmax(0,1fr);padding:16px 0 16px 20px}
+ .paper .tags{grid-column:1}
+ .paperTitle svg{display:none}
+ .paperTitle{color:#284a74}
+ .paper time{grid-row:auto;padding-left:0}
+ .paper time:before{top:23px}
+ .paper:first-child:before{top:26px}
+ .paper:last-child:before{bottom:auto;height:26px}
+ .paper:only-child:before{display:none}
+ nav{gap:8px;font-size:clamp(11px,3.25vw,14px)}
  #filters{min-width:0;display:flex;flex:1}
  #filters label{flex:1 1 0;min-width:0}
  #filters .select select{max-width:none}
@@ -298,6 +348,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  nav{gap:8px}
 }
 @media(max-width:355px){
+ nav{gap:3px;font-size:11px}
  .brand span{display:none}
  #layout{display:none}
  .ctop{flex-wrap:wrap}
