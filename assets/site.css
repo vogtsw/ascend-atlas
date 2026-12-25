@@ -148,6 +148,17 @@ a svg{width:15px;height:15px}
 .plans h3{display:flex;align-items:center;gap:10px;color:var(--gray);font-size:13px;font-weight:500;margin:0;padding:18px 0 10px}
 .plans h3 .mode{font-size:13px;font-weight:600;padding-inline:9px}
 .plans>button{margin-top:15px}
+.practice{background:#f8fafc;border:1px solid #e7ecf0;border-radius:10px;padding:15px 18px;margin:3px 0 10px;overflow-wrap:anywhere}
+.practice .tags{gap:8px}
+.practice .tags button{font-weight:600}
+.practice .tag{background:#eaeef3}
+.practice h4{font-size:16px;line-height:1.5;margin:10px 0 4px}
+.practice h4 svg{color:var(--accent)}
+.practice p{color:#505865;font-size:14px;line-height:1.7}
+.practiceLinks{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;color:#245db6;margin-top:10px}
+.practiceLinks button{margin-left:auto;white-space:nowrap}
+.practice .report{margin-top:12px}
+#activity .muted{font-size:13px;color:var(--gray)}
 .config{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,19%) 100px 252px;align-items:center;gap:6px 14px;padding:13px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .config .badge{justify-self:start}
 .plan,.resources{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px}
@@ -302,6 +313,11 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  .modelGroup>summary svg{grid-column:3;grid-row:1/3}
  .modelGroup>summary .tags{gap:4px}
  .plans{padding:0 14px 14px}
+ .practice{padding:12px}
+ .practice h4{font-size:15px}
+ .practice p{font-size:13px}
+ .practiceLinks{font-size:12px}
+ .practiceLinks a:first-child{width:100%}
  .config{display:flex;flex-wrap:wrap;gap:8px}
  .plan,.resources,.config>p,.report{width:100%}
  .resources{justify-content:flex-start;order:1}

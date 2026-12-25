@@ -66,7 +66,13 @@ def validate(d):
                 strings(r, "id name route status")
                 require(re.fullmatch(r"[a-z0-9-]+", r["id"]) and r["id"] not in configurations, r)
                 configurations[r["id"]] = r
-                require(r["status"] in {"上游支持", "仅功能支持", "实验性", "有配方", "已停维"}, r)
+                require(r["status"] in {"上游支持", "仅功能支持", "实验性", "有配方", "已停维", "社区实践", "待验证"}, r)
+                if "scene" in r:
+                    require(r["scene"] in {"训练", "推理"}, r)
+                if "topic" in r:
+                    require(r["topic"] in {"算子优化", "训练优化", "推理优化"}, r)
+                    strings(r, "note")
+                    require(r["status"] == "社区实践", r)
                 if "guide" in r:
                     url(r["guide"])
                 if "note" in r:

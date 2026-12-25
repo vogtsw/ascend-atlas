@@ -1166,6 +1166,66 @@ window.ATLAS = {
       "links": [
         "https://gitcode.com/Ascend/msmodeling"
       ]
+    },
+    {
+      "id": "mini-sglang",
+      "name": "Mini-SGLang Ascend",
+      "group": "推理服务",
+      "status": "社区方案",
+      "summary": "FIA · 分页 KV 缓存",
+      "detail": "社区移植，提供 Qwen3 的 eager 单卡验证和固定 TP2 能力矩阵。与 SGLang 主线分开。",
+      "chips": [
+        "910B1"
+      ],
+      "links": [
+        "https://github.com/Ray-RP/mini-sglang-ascend/blob/85e38863d49cb982fa87a1e70e2eaf6b3177334c/README.md",
+        "https://github.com/Ray-RP/mini-sglang-ascend"
+      ]
+    },
+    {
+      "id": "deepinfer",
+      "name": "DeepInfer · AutoKernel",
+      "group": "推理服务",
+      "status": "社区方案",
+      "summary": "DeepSeek V4.1 · 4P+4D",
+      "detail": "面向 8 张 950DT 的单机分离推理，提供通信拓扑、在线及离线对照数据。",
+      "chips": [
+        "950DT"
+      ],
+      "links": [
+        "https://github.com/autokernel-sz/autokernel-deepseek-v4.1-flash-4p4d/blob/4aaa869f6602bab0a4d872414565f67b68a03255/dt950/README.md",
+        "https://github.com/autokernel-sz/autokernel-deepseek-v4.1-flash-4p4d"
+      ]
+    },
+    {
+      "id": "ascend-h3",
+      "name": "Ascend-H3",
+      "group": "推理服务",
+      "status": "社区方案",
+      "summary": "MiniMax H3 · 视频推理",
+      "detail": "两张 910B3 上的 Rust 推理链路及 Ascend C 融合算子。脚本与 Python 路线分开。",
+      "chips": [
+        "910B3"
+      ],
+      "links": [
+        "https://github.com/WillWu111/MiniMax-H3-on-Ascend-NPUs/blob/43e41ac8ecc5dde1012c83915741261af1bb41f7/rust-ascendc/README.md",
+        "https://github.com/WillWu111/MiniMax-H3-on-Ascend-NPUs"
+      ]
+    },
+    {
+      "id": "omni-h3",
+      "name": "vLLM-Omni · H3 社区版",
+      "group": "推理服务",
+      "status": "社区方案",
+      "summary": "图像生成 · 调制算子",
+      "detail": "MiniMax H3 Image 的 A3 社区实验，包含双 Die 端到端测试与单算子微基准。",
+      "chips": [
+        "A3"
+      ],
+      "links": [
+        "https://github.com/cassieliang6709/minimax-h3-ascend-a3/blob/47b6c904b6cebbef0c7f815eef19451deb76a354/README.md",
+        "https://github.com/cassieliang6709/minimax-h3-ascend-a3"
+      ]
     }
   ],
   "models": [
@@ -5133,6 +5193,917 @@ window.ATLAS = {
       "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L204",
       "note": "A2 4/8卡(推荐4卡) · A3 2/4卡(推荐2卡) · 300I Duo 2/4卡（推荐2卡）",
       "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/yivl/README.md"
+    },
+    {
+      "id": "mindspeed-lab-001",
+      "name": "DeepSeek-V4-Flash",
+      "project": "mindspeed",
+      "route": "MindSpeed-LLM · 预训练 · 4K",
+      "chips": [
+        "A3"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/deepseek4_flash/pretrain_deepseek4_flash_4k_A3_ptd.sh",
+      "guide": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/deepseek4_flash/README.md"
+    },
+    {
+      "id": "mindspeed-lab-002",
+      "name": "DeepSeek-V4-Flash",
+      "project": "mindspeed",
+      "route": "MindSpeed-LLM · 全参微调 · 4K",
+      "chips": [
+        "A3"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/deepseek4_flash/tune_deepseek4_flash_4k_A3_ptd.sh",
+      "guide": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/deepseek4_flash/README.md"
+    },
+    {
+      "id": "mindspeed-lab-003",
+      "name": "DeepSeek-V4-Flash",
+      "project": "mindspeed",
+      "route": "MindSpeed-LLM · LoRA · 4K",
+      "chips": [
+        "A3"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/deepseek4_flash/lora_finetune_deepseek4_flash_4k_A3_ptd.sh",
+      "guide": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/deepseek4_flash/README.md"
+    },
+    {
+      "id": "mindspeed-lab-004",
+      "name": "DeepSeek-V4-Flash",
+      "project": "mindspeed",
+      "route": "MindSpeed-LLM · 预训练 · 128K",
+      "chips": [
+        "A3"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/deepseek4_flash/pretrain_deepseek4_flash_128k_A3_ptd.sh",
+      "guide": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/deepseek4_flash/README.md"
+    },
+    {
+      "id": "mindspeed-lab-005",
+      "name": "DeepSeek-V3",
+      "project": "mindspeed",
+      "route": "MindSpeed-LLM · 预训练 · 4K",
+      "chips": [
+        "A3"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/deepseek3/pretrain_deepseek3_671b_4k_A3_ptd.sh",
+      "guide": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/deepseek3/README.md"
+    },
+    {
+      "id": "mindspeed-lab-006",
+      "name": "Qwen3-8B",
+      "project": "mindspeed",
+      "route": "MindSpeed-LLM · 预训练 · 4K",
+      "chips": [
+        "A3"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/qwen3/pretrain_qwen3_8b_4K_ptd_A3.sh",
+      "guide": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/qwen3/README.md"
+    },
+    {
+      "id": "mindspeed-lab-007",
+      "name": "DeepSeek-V3",
+      "project": "mindspeed",
+      "route": "MindSpeed-LLM · 全参微调 · 4K",
+      "chips": [
+        "A3"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/deepseek3/tune_deepseek3_671b_4k_full_A3_ptd.sh",
+      "guide": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/deepseek3/README.md"
+    },
+    {
+      "id": "mindspeed-lab-008",
+      "name": "Qwen3-8B",
+      "project": "mindspeed",
+      "route": "MindSpeed-LLM · 全参微调 · 4K",
+      "chips": [],
+      "status": "有配方",
+      "url": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/qwen3/tune_qwen3_8b_4K_full_ptd.sh",
+      "guide": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/qwen3/README.md"
+    },
+    {
+      "id": "mindspeed-lab-009",
+      "name": "DeepSeek-V3",
+      "project": "mindspeed",
+      "route": "MindSpeed-LLM · LoRA · 4K",
+      "chips": [
+        "A3"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/deepseek3/tune_deepseek3_671b_4k_lora_A3_ptd.sh",
+      "guide": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/deepseek3/README.md"
+    },
+    {
+      "id": "mindspeed-lab-010",
+      "name": "Qwen3-8B",
+      "project": "mindspeed",
+      "route": "MindSpeed-LLM · LoRA · 4K",
+      "chips": [],
+      "status": "有配方",
+      "url": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/qwen3/tune_qwen3_8b_4K_lora_ptd.sh",
+      "guide": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/qwen3/README.md"
+    },
+    {
+      "id": "mindspeed-lab-011",
+      "name": "DeepSeek-V3.2",
+      "project": "mindspeed",
+      "route": "MindSpeed-LLM · 预训练 · 4K",
+      "chips": [
+        "A3"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/deepseek32/pretrain_deepseek32_671b_4k_A3_ptd.sh"
+    },
+    {
+      "id": "mindspeed-lab-012",
+      "name": "DeepSeek-V3.2",
+      "project": "mindspeed",
+      "route": "MindSpeed-LLM · 全参微调 · 16K",
+      "chips": [
+        "A3"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/deepseek32/tune_deepseek32_671b_16K_A3_full_ptd.sh"
+    },
+    {
+      "id": "mindspeed-lab-013",
+      "name": "GLM-5",
+      "project": "mindspeed",
+      "route": "MindSpeed-LLM · 预训练 · 4K",
+      "chips": [
+        "A3"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/glm5/pretrain_glm5_744b_4k_A3_ptd.sh"
+    },
+    {
+      "id": "mindspeed-lab-014",
+      "name": "GLM-5.2",
+      "project": "mindspeed",
+      "route": "MindSpeed-LLM · 预训练 · 4K",
+      "chips": [
+        "A3"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/Ascend/MindSpeed-LLM/blob/afce32be6cdf4850b24103f4a5225d8fed43fca0/examples/mcore/glm52/pretrain_glm52_744b_4k_A3_ptd.sh"
+    },
+    {
+      "id": "llamafactory-lab-015",
+      "name": "Qwen3.5-4B",
+      "project": "llamafactory",
+      "route": "全参 SFT · FSDP2",
+      "chips": [],
+      "status": "有配方",
+      "url": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/examples/ascend/qwen3_5_full_sft_fsdp2.yaml",
+      "guide": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/docs/zh/multi-backend/npu/index.md"
+    },
+    {
+      "id": "llamafactory-lab-016",
+      "name": "Qwen3.5-35B-A3B",
+      "project": "llamafactory",
+      "route": "LoRA SFT · FSDP2",
+      "chips": [],
+      "status": "有配方",
+      "url": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/examples/ascend/qwen3_5moe_lora_sft_fsdp2.yaml",
+      "guide": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/docs/zh/multi-backend/npu/index.md"
+    },
+    {
+      "id": "llamafactory-lab-017",
+      "name": "Qwen3.8-27B",
+      "project": "llamafactory",
+      "route": "全参 SFT · HyperParallel FSDP2",
+      "chips": [],
+      "status": "有配方",
+      "url": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/examples/ascend/qwen3_8_full_sft_hyper_fsdp2.yaml",
+      "guide": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/docs/zh/multi-backend/npu/index.md"
+    },
+    {
+      "id": "llamafactory-lab-018",
+      "name": "Qwen3-8B",
+      "project": "llamafactory",
+      "route": "全参 SFT · FSDP2",
+      "chips": [],
+      "status": "有配方",
+      "url": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/examples/ascend/qwen3_full_sft_fsdp2.yaml",
+      "guide": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/docs/zh/multi-backend/npu/index.md"
+    },
+    {
+      "id": "llamafactory-lab-019",
+      "name": "Qwen3-30B-A3B-Instruct-2507",
+      "project": "llamafactory",
+      "route": "全参 SFT · FSDP",
+      "chips": [],
+      "status": "有配方",
+      "url": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/examples/ascend/qwen3moe_full_sft_fsdp.yaml",
+      "guide": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/docs/zh/multi-backend/npu/index.md"
+    },
+    {
+      "id": "llamafactory-lab-020",
+      "name": "Qwen3-VL-30B-A3B-Instruct",
+      "project": "llamafactory",
+      "route": "全参 SFT · FSDP2",
+      "chips": [],
+      "status": "有配方",
+      "url": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/examples/ascend/qwen3vlmoe_full_sft_fsdp2.yaml",
+      "guide": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/docs/zh/multi-backend/npu/index.md"
+    },
+    {
+      "id": "llamafactory-lab-021",
+      "name": "Qwen3-VL-30B-A3B-Instruct",
+      "project": "llamafactory",
+      "route": "LoRA SFT · FSDP",
+      "chips": [],
+      "status": "有配方",
+      "url": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/examples/ascend/qwen3vlmoe_lora_sft_fsdp.yaml",
+      "guide": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/docs/zh/multi-backend/npu/index.md"
+    },
+    {
+      "id": "llamafactory-lab-022",
+      "name": "Qwen4-35B-A3B",
+      "project": "llamafactory",
+      "route": "全参 SFT · FSDP2 · 16 设备",
+      "chips": [],
+      "status": "有配方",
+      "url": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/examples/ascend/qwen4_35b_a3b_full_sft_fsdp2.yaml",
+      "guide": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/docs/zh/multi-backend/npu/index.md"
+    },
+    {
+      "id": "llamafactory-lab-023",
+      "name": "Qwen4-35B-A3B",
+      "project": "llamafactory",
+      "route": "全参 SFT · HyperParallel FSDP2",
+      "chips": [],
+      "status": "有配方",
+      "url": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/examples/ascend/qwen4_35b_a3b_full_sft_hyper_fsdp2.yaml",
+      "guide": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/docs/zh/multi-backend/npu/index.md"
+    },
+    {
+      "id": "llamafactory-lab-024",
+      "name": "Qwen4-35B-A3B",
+      "project": "llamafactory",
+      "route": "LoRA SFT · FSDP2 · 2 设备",
+      "chips": [],
+      "status": "有配方",
+      "url": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/examples/ascend/qwen4_35b_a3b_lora_sft_fsdp2.yaml",
+      "guide": "https://github.com/hiyouga/LLaMA-Factory/blob/6f0ec85c4aca070985c00aaf9f4984f6d84bc759/docs/zh/multi-backend/npu/index.md"
+    },
+    {
+      "id": "swift-lab-025",
+      "name": "Xing4.0-29B-A4B",
+      "project": "swift",
+      "route": "FSDP2 · LoRA SFT · 8 卡",
+      "chips": [
+        "A3"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/examples/ascend/train/xing4_0/README.md"
+    },
+    {
+      "id": "swift-lab-026",
+      "name": "Ling-3.0-tiny",
+      "project": "swift",
+      "route": "BF16 · FSDP2 · LoRA SFT · 8 卡",
+      "chips": [
+        "A3"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/examples/v4/ascend/train/ling3/README.md"
+    },
+    {
+      "id": "swift-lab-027",
+      "name": "Olmo-3-7B-Think",
+      "project": "swift",
+      "route": "LoRA SFT · 单机 16 设备",
+      "chips": [],
+      "status": "有配方",
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/examples/v4/ascend/train/olmo3/README.md"
+    },
+    {
+      "id": "swift-lab-028",
+      "name": "DeepSeek-V4.1（文本）",
+      "project": "swift",
+      "route": "Megatron · LoRA · 单机 8 卡",
+      "chips": [
+        "950DT"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/examples/v4/ascend/train/deepseek_v41/megatron_lora.sh",
+      "note": "4 层文本权重完成 10 步和两次保存；不覆盖视觉、全模型或全参训练。",
+      "guide": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/examples/v4/ascend/train/deepseek_v41/README_CN.md"
+    },
+    {
+      "id": "swift-lab-029",
+      "name": "DeepSeek-V4.1（文本）",
+      "project": "swift",
+      "route": "冻结 Engram 词表并卸载至 CPU",
+      "chips": [
+        "950DT"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/examples/v4/ascend/train/deepseek_v41/README_CN.md",
+      "note": "双机 16 卡、40 层、序列长 256，历史版本跑了 10 步 LoRA。当前脚本已更换卸载参数，未重跑双机。",
+      "guide": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/examples/v4/ascend/train/deepseek_v41/megatron_lora_multinode.sh",
+      "topic": "训练优化"
+    },
+    {
+      "id": "areal-lab-030",
+      "name": "Qwen3-8B",
+      "project": "areal",
+      "route": "Terminal Bench · 异步 Agent RL · vLLM",
+      "chips": [],
+      "status": "有配方",
+      "url": "https://github.com/areal-project/AReaL/blob/2262610b8c87abe355b98194afcb6d0846c57795/examples/terminal_bench/config_tb_vllm_npu.yaml",
+      "note": "配置为每题 4 条轨迹，需另外准备终端任务环境。",
+      "guide": "https://github.com/areal-project/AReaL/blob/2262610b8c87abe355b98194afcb6d0846c57795/examples/terminal_bench/README.md"
+    },
+    {
+      "id": "rllm-lab-031",
+      "name": "Qwen3-8B",
+      "project": "rllm",
+      "route": "异步 GRPO · verl FSDP · HCCL",
+      "chips": [],
+      "status": "社区实践",
+      "url": "https://github.com/jxliu1216/rllm_ascend/blob/7a48826ff743872b3463faf50d888a33313f8639/examples/fully_async/verl_fully_async_fsdp.sh",
+      "note": "按实际加载的 MODEL_PATH 收录，本地权重和数据路径需替换。"
+    },
+    {
+      "id": "miles-lab-032",
+      "name": "Qwen3-4B",
+      "project": "miles",
+      "route": "GRPO · SGLang",
+      "chips": [],
+      "status": "有配方",
+      "url": "https://github.com/radixark/miles/blob/693d7cb74c022d1805981407df33bc5cef7fc663/scripts/run_qwen3_4b_npu.py",
+      "note": "用 MILES_SCRIPT_MODEL_NAME 选模型；注意配套 NPU 补丁版本。",
+      "guide": "https://github.com/radixark/miles/blob/693d7cb74c022d1805981407df33bc5cef7fc663/docker/npu_patch/readme.md"
+    },
+    {
+      "id": "miles-lab-033",
+      "name": "Qwen3-4B-Base",
+      "project": "miles",
+      "route": "GRPO · SGLang",
+      "chips": [],
+      "status": "有配方",
+      "url": "https://github.com/radixark/miles/blob/693d7cb74c022d1805981407df33bc5cef7fc663/scripts/run_qwen3_4b_npu.py",
+      "note": "用 MILES_SCRIPT_MODEL_NAME 选模型；注意配套 NPU 补丁版本。",
+      "guide": "https://github.com/radixark/miles/blob/693d7cb74c022d1805981407df33bc5cef7fc663/docker/npu_patch/readme.md"
+    },
+    {
+      "id": "miles-lab-034",
+      "name": "Qwen3-4B-Instruct-2507",
+      "project": "miles",
+      "route": "GRPO · SGLang",
+      "chips": [],
+      "status": "有配方",
+      "url": "https://github.com/radixark/miles/blob/693d7cb74c022d1805981407df33bc5cef7fc663/scripts/run_qwen3_4b_npu.py",
+      "note": "用 MILES_SCRIPT_MODEL_NAME 选模型；注意配套 NPU 补丁版本。",
+      "guide": "https://github.com/radixark/miles/blob/693d7cb74c022d1805981407df33bc5cef7fc663/docker/npu_patch/readme.md"
+    },
+    {
+      "id": "relax-lab-035",
+      "name": "Qwen3-4B",
+      "project": "relax",
+      "route": "DAPO · 同步 / 异步 · 至少 2 卡",
+      "chips": [
+        "910C"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/redai-studio/Relax/blob/ebf7385fe7e50ab77567c4b42d20efd96cd78f8c/docker/npu-training.md"
+    },
+    {
+      "id": "relax-lab-036",
+      "name": "Qwen3.5-9B",
+      "project": "relax",
+      "route": "DAPO · 同步 / 异步 · 至少 2 卡",
+      "chips": [
+        "910C"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/redai-studio/Relax/blob/ebf7385fe7e50ab77567c4b42d20efd96cd78f8c/docker/npu-training.md"
+    },
+    {
+      "id": "relax-lab-037",
+      "name": "Qwen3.5-35B-A3B",
+      "project": "relax",
+      "route": "DAPO · 同步 / 异步 · 至少 8 卡",
+      "chips": [
+        "910C"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/redai-studio/Relax/blob/ebf7385fe7e50ab77567c4b42d20efd96cd78f8c/docker/npu-training.md"
+    },
+    {
+      "id": "relax-lab-038",
+      "name": "Qwen3.5-9B",
+      "project": "relax",
+      "route": "DAPO · 上下文并行 · 8 卡",
+      "chips": [
+        "910C"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/redai-studio/Relax/blob/ebf7385fe7e50ab77567c4b42d20efd96cd78f8c/docker/npu-training.md"
+    },
+    {
+      "id": "relax-lab-039",
+      "name": "Qwen3.5-35B-A3B",
+      "project": "relax",
+      "route": "多模态 SFT · MTP · 4 卡",
+      "chips": [
+        "910C"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/redai-studio/Relax/blob/ebf7385fe7e50ab77567c4b42d20efd96cd78f8c/docker/npu-training.md"
+    },
+    {
+      "id": "relax-lab-040",
+      "name": "Qwen3.5-9B",
+      "project": "relax",
+      "route": "MTP 联合训练与 THD 布局",
+      "chips": [
+        "910C"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/redai-studio/Relax/blob/ebf7385fe7e50ab77567c4b42d20efd96cd78f8c/docker/npu-training.md",
+      "note": "特性表列出 4 卡 MTP 路径。文档标为 DAPO，脚本注释写 GRPO，复现前请核对损失函数和设备映射。",
+      "guide": "https://github.com/redai-studio/Relax/blob/ebf7385fe7e50ab77567c4b42d20efd96cd78f8c/scripts/training/text/run_qwen35_9B_mtp_8xnpu_thd.sh",
+      "topic": "训练优化"
+    },
+    {
+      "id": "openclaw-rl-lab-041",
+      "name": "GLM-4.7-Flash",
+      "project": "openclaw-rl",
+      "route": "Agent RL · slime-ascend",
+      "chips": [
+        "A3"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/AsAgenticLab/OpenClaw-RL-Ascend/blob/1461f7128b6f79f437f0e82aeec028ca77920839/openclaw-combine/run_glm_4.7_flash_openclaw_combine_npu.sh",
+      "note": "推荐 A3 单机 16 个 NPU 设备，依赖专用 slime 分支。",
+      "guide": "https://github.com/AsAgenticLab/OpenClaw-RL-Ascend/blob/1461f7128b6f79f437f0e82aeec028ca77920839/README.md"
+    },
+    {
+      "id": "openclaw-rl-lab-042",
+      "name": "Qwen3-4B",
+      "project": "openclaw-rl",
+      "route": "Agent RL · slime-ascend",
+      "chips": [
+        "A3"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/AsAgenticLab/OpenClaw-RL-Ascend/blob/1461f7128b6f79f437f0e82aeec028ca77920839/openclaw-combine/run_qwen3_4b_openclaw_combine_npu.sh",
+      "note": "推荐 A3 单机 16 个 NPU 设备，依赖专用 slime 分支。",
+      "guide": "https://github.com/AsAgenticLab/OpenClaw-RL-Ascend/blob/1461f7128b6f79f437f0e82aeec028ca77920839/README.md"
+    },
+    {
+      "id": "openclaw-rl-lab-043",
+      "name": "Qwen3-4B",
+      "project": "openclaw-rl",
+      "route": "GRPO + Top-K OPD 双节点分工",
+      "chips": [
+        "A2",
+        "910B"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/Birfy/openclaw-rl-ascend/blob/da903924c046b0478c563ddb8cabc831d0c8f45d/README.md",
+      "note": "训练节点拆分 actor 与 SGLang 采样，再用独立节点托管奖励模型。原文含权重转换、启动顺序和排障记录。",
+      "topic": "训练优化"
+    },
+    {
+      "id": "pytorch-lab-044",
+      "name": "Qwen2.5-7B-Instruct",
+      "project": "pytorch",
+      "route": "PEFT · LoRA · 微调后部署",
+      "chips": [
+        "910B"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/ethan-z11/ascend-qwen-lora-infer-demo/blob/6df789df454eaec1a6a2b587c10f55361b76beb7/finetune/train_lora.py",
+      "note": "训练和推理分开验证，附合并后部署与接口压测示例。",
+      "guide": "https://github.com/ethan-z11/ascend-qwen-lora-infer-demo/blob/6df789df454eaec1a6a2b587c10f55361b76beb7/README.md"
+    },
+    {
+      "id": "llamafactory-lab-045",
+      "name": "Qwen3-8B",
+      "project": "llamafactory",
+      "route": "AutoDL · LoRA 微调",
+      "chips": [
+        "910B"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/IIIIQIIII/qwen3-ascend-autodl-tutorial/blob/b91e6818aea42905fbc5e6be290dfeb703246706/README.md",
+      "note": "从环境搭建到自定义数据微调，适合单机入门。"
+    },
+    {
+      "id": "verl-lab-046",
+      "name": "DeepSeek-V4-Flash",
+      "project": "verl",
+      "route": "GRPO / MOPD · 裁层诊断",
+      "chips": [],
+      "status": "待验证",
+      "url": "https://github.com/AQ-MedAI/Ascend-Training-Recipes/blob/3d2d68399d4bf21edf800a9bd29d6de317d23da5/recipes/deepseek-v4/README.md",
+      "note": "作者标注 NPU 端到端验收待完成。完整配置与裁层脚本分开。"
+    },
+    {
+      "id": "verl-lab-047",
+      "name": "DeepSeek-V4.1-Flash",
+      "project": "verl",
+      "route": "多节点 RL 与单机裁剪验证",
+      "chips": [],
+      "status": "待验证",
+      "url": "https://github.com/AQ-MedAI/Ascend-Training-Recipes/blob/3d2d68399d4bf21edf800a9bd29d6de317d23da5/recipes/deepseek-v4.1/README.md",
+      "note": "多机入口默认 16 节点 × 16 设备；单机为裁剪模型 5 步候选，默认参数不等于实测。"
+    },
+    {
+      "id": "verl-lab-048",
+      "name": "Kimi-K2.6",
+      "project": "verl",
+      "route": "GRPO / OPD / 双教师 MOPD",
+      "chips": [],
+      "status": "待验证",
+      "url": "https://github.com/AQ-MedAI/Ascend-Training-Recipes/blob/3d2d68399d4bf21edf800a9bd29d6de317d23da5/recipes/kimi-k2.6/README.md",
+      "note": "区分全模型入口与两层验证脚本；教师共享的显存收益待实测。"
+    },
+    {
+      "id": "ktransformers-lab-049",
+      "name": "DeepSeek-R1",
+      "project": "ktransformers",
+      "route": "CPU 专家卸载 · 量化权重混合",
+      "chips": [
+        "300I",
+        "A2"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/kvcache-ai/ktransformers/blob/ae67a6b0d5b55a13d557dcd6ee5a8af20e8b7876/doc/zh/DeepseekR1_V3_tutorial_zh_for_Ascend_NPU.md",
+      "note": "原文要求约 400 GB 主机内存容纳路由专家；性能表针对 R1。"
+    },
+    {
+      "id": "ktransformers-lab-050",
+      "name": "DeepSeek-V3",
+      "project": "ktransformers",
+      "route": "CPU 专家卸载 · 量化权重混合",
+      "chips": [
+        "300I",
+        "A2"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/kvcache-ai/ktransformers/blob/ae67a6b0d5b55a13d557dcd6ee5a8af20e8b7876/doc/zh/DeepseekR1_V3_tutorial_zh_for_Ascend_NPU.md",
+      "note": "原文要求约 400 GB 主机内存容纳路由专家；性能表针对 R1。"
+    },
+    {
+      "id": "ktransformers-lab-051",
+      "name": "DeepSeek-V4-Flash",
+      "project": "ktransformers",
+      "route": "单个 NPU Die 与 CPU 分担 MoE 专家",
+      "chips": [
+        "A2",
+        "910B3",
+        "A3"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/kvcache-ai/ktransformers/blob/ae67a6b0d5b55a13d557dcd6ee5a8af20e8b7876/doc/en/DeepSeek-V4-Flash_tutorial_for_Ascend_NPU.md",
+      "note": "每层 32 个专家以 W8A8 常驻 NPU，另外 224 个以 MXFP4 在 CPU 计算。按服务器 NUMA 拓扑配置线程与内存。",
+      "topic": "推理优化"
+    },
+    {
+      "id": "llamacpp-lab-052",
+      "name": "Mistral-7B",
+      "project": "llamacpp",
+      "route": "ggml-cann · FP16 / Q4_0 / Q8_0",
+      "chips": [
+        "300I",
+        "A2"
+      ],
+      "status": "上游支持",
+      "url": "https://github.com/ggml-org/llama.cpp/blob/0376b39f91ade6d482b3a863771cb18114c6fa9e/docs/backend/CANN.md",
+      "note": "支持矩阵列出的型号与量化组合，未提供该模型的吞吐对照。"
+    },
+    {
+      "id": "nanovllm-lab-053",
+      "name": "Qwen3-0.6B",
+      "project": "nanovllm",
+      "route": "TP1 · 教学推理",
+      "chips": [],
+      "status": "社区实践",
+      "url": "https://github.com/linzm1007/nano-vllm-ascend/blob/4ab3515d6d85de4c4ebc5f524c3d198a61c0938c/README.md",
+      "note": "仓库提供多模型生成测试，未列出对应卡型。"
+    },
+    {
+      "id": "nanovllm-lab-054",
+      "name": "Qwen2-0.5B",
+      "project": "nanovllm",
+      "route": "TP1 · 教学推理",
+      "chips": [],
+      "status": "社区实践",
+      "url": "https://github.com/linzm1007/nano-vllm-ascend/blob/4ab3515d6d85de4c4ebc5f524c3d198a61c0938c/README.md",
+      "note": "仓库提供多模型生成测试，未列出对应卡型。"
+    },
+    {
+      "id": "nanovllm-lab-055",
+      "name": "Qwen2.5-0.5B-Instruct",
+      "project": "nanovllm",
+      "route": "TP1 · 教学推理",
+      "chips": [],
+      "status": "社区实践",
+      "url": "https://github.com/linzm1007/nano-vllm-ascend/blob/4ab3515d6d85de4c4ebc5f524c3d198a61c0938c/README.md",
+      "note": "仓库提供多模型生成测试，未列出对应卡型。"
+    },
+    {
+      "id": "nanovllm-lab-056",
+      "name": "Llama-3.2-1B-Instruct",
+      "project": "nanovllm",
+      "route": "TP1 · 教学推理",
+      "chips": [],
+      "status": "社区实践",
+      "url": "https://github.com/linzm1007/nano-vllm-ascend/blob/4ab3515d6d85de4c4ebc5f524c3d198a61c0938c/README.md",
+      "note": "仓库提供多模型生成测试，未列出对应卡型。"
+    },
+    {
+      "id": "nanovllm-lab-057",
+      "name": "Qwen3-32B",
+      "project": "nanovllm",
+      "route": "TP2 / TP4 · 教学推理",
+      "chips": [],
+      "status": "社区实践",
+      "url": "https://github.com/linzm1007/nano-vllm-ascend/blob/4ab3515d6d85de4c4ebc5f524c3d198a61c0938c/README.md",
+      "note": "仓库提供多模型生成测试，未列出对应卡型。"
+    },
+    {
+      "id": "nanovllm-lab-058",
+      "name": "Qwen3-30B-A3B",
+      "project": "nanovllm",
+      "route": "Eager 教学示例",
+      "chips": [],
+      "status": "社区实践",
+      "url": "https://github.com/linzm1007/nano-vllm-ascend/blob/4ab3515d6d85de4c4ebc5f524c3d198a61c0938c/README.md",
+      "note": "作者注明当前模型暂不支持入图。"
+    },
+    {
+      "id": "nanovllm-lab-059",
+      "name": "Qwen3-VL-2B-Instruct",
+      "project": "nanovllm",
+      "route": "Eager 教学示例",
+      "chips": [],
+      "status": "社区实践",
+      "url": "https://github.com/linzm1007/nano-vllm-ascend/blob/4ab3515d6d85de4c4ebc5f524c3d198a61c0938c/README.md",
+      "note": "作者注明当前模型暂不支持入图。"
+    },
+    {
+      "id": "mini-sglang-lab-060",
+      "name": "Qwen3-0.6B",
+      "project": "mini-sglang",
+      "route": "用 FIA 配合分页 KV 缓存",
+      "chips": [
+        "910B1"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/Ray-RP/mini-sglang-ascend/blob/85e38863d49cb982fa87a1e70e2eaf6b3177334c/README.md",
+      "note": "TP1、eager 模式的功能验证，包含连续批处理和固定 TP2 的单独验证记录。",
+      "topic": "算子优化"
+    },
+    {
+      "id": "mindspeed-lab-061",
+      "name": "DeepSeek-V4-Flash",
+      "project": "mindspeed",
+      "route": "运筹优化领域续训与自蒸馏 SFT",
+      "chips": [
+        "910C",
+        "A3"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/SLAI-AITP-Team/SLAI-T-Rex/blob/5195d56ad52dd00ebe78428812fed09f374088ce/README.md",
+      "note": "CloudMatrix384 上的全参后训练实践：从求解器验证数据到 4K CPT、8K SFT，并附评测流程。",
+      "topic": "训练优化"
+    },
+    {
+      "id": "mindspeed-lab-062",
+      "name": "DeepSeek-V4-Pro",
+      "project": "mindspeed",
+      "route": "AuraKernel 稀疏注意力与专家并行",
+      "chips": [
+        "910C",
+        "A3"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/SLAI-AITP-Team/SLAI-T-Rex/blob/5195d56ad52dd00ebe78428812fed09f374088ce/README.md",
+      "note": "作者报告整套训练系统 MFU 为 34.22%。包含稀疏注意力、RMSNorm 和索引器梯度等优化，不是单个算子的加速比。",
+      "guide": "https://github.com/SLAI-AITP-Team/SLAI-T-Rex/blob/5195d56ad52dd00ebe78428812fed09f374088ce/kernel/README.md",
+      "topic": "算子优化"
+    },
+    {
+      "id": "pytorch-lab-063",
+      "name": "π0.5",
+      "project": "pytorch",
+      "route": "OpenPI 四卡训练：选择性重计算与梯度校验",
+      "chips": [
+        "910B1"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/Wanch9/pi05-npu/blob/f5f31388d501c701318b10f69313016890d4999e/README.md",
+      "note": "4 卡 HCCL/DDP、LIBERO 小样本。报告短测从 1.3038 降至 1.1715 秒/步，含梯度对照与断点恢复，不代表完整任务收敛。",
+      "topic": "训练优化"
+    },
+    {
+      "id": "swift-lab-064",
+      "name": "Qwen3.8-27B",
+      "project": "swift",
+      "route": "单卡 BF16 LoRA 的显存与验证损失",
+      "chips": [
+        "910B2"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/WildPickledPepper/qwen27b-ascend-training/blob/227686703a22f83e15b2a86dd619a98ec9449289/README.md",
+      "note": "冻结原权重，rank 4、长度 128，32 条训练样本跑 8 次更新。作者记录峰值分配 51.56 GiB；未计驱动显存。",
+      "topic": "训练优化"
+    },
+    {
+      "id": "swift-lab-065",
+      "name": "Qwen3.8-27B",
+      "project": "swift",
+      "route": "HiFloat8 量化感知训练与导出",
+      "chips": [
+        "910C"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/GCC-HiFloat/HiF8-QAT-Qwen3.8-27B/blob/7777ce81acbd4932adc17cdb8ecc7d8952845feb/README.md",
+      "note": "16 卡、FSDP2 + LoRA。八项等权准确率 89.36% → 92.78%，属于训练与量化的综合结果，不能归因于量化本身。",
+      "topic": "训练优化"
+    },
+    {
+      "id": "vllm-lab-066",
+      "name": "Kimi-K2.6",
+      "project": "vllm",
+      "route": "HiFloat8 离线量化与分片加载",
+      "chips": [
+        "910C"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/GCC-HiFloat/HiF8-PTQ-Kimi-K2.6/blob/b6489c2da4b93fc54329489bcce871211ac26ac7/README.md",
+      "note": "TP4 / DP4 / EP16，分开校准 MLA 缓存。5 万题对照中 W4A16 为 64.140%，HiFloat8 为 64.156%。",
+      "guide": "https://github.com/GCC-HiFloat/HiF8-PTQ-Kimi-K2.6/blob/b6489c2da4b93fc54329489bcce871211ac26ac7/RESULTS.md",
+      "topic": "推理优化"
+    },
+    {
+      "id": "sglang-lab-067",
+      "name": "GLM-5.3",
+      "project": "sglang",
+      "route": "DSA 的 INT8 KV 缓存补丁",
+      "chips": [
+        "A2",
+        "910B"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/angliubc/sglang-ascend-glm53-int8kv/blob/4d3c278760c6cc248e52749d8b1149ed3aed04c8/README.md",
+      "note": "双机 TP16、NEXTN，作者报告 KV 池从 69,888 增至 344,960 tokens。该数字是缓存容量，不是吞吐。",
+      "guide": "https://github.com/angliubc/sglang-ascend-glm53-int8kv/blob/4d3c278760c6cc248e52749d8b1149ed3aed04c8/patches/sglang/README.md",
+      "topic": "算子优化"
+    },
+    {
+      "id": "sglang-lab-068",
+      "name": "GLM-5.3",
+      "project": "sglang",
+      "route": "用 EP32 与 DP Attention 扩展并发",
+      "chips": [
+        "A2",
+        "910B"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/angliubc/sglang-ascend-glm53-serving/blob/fd8eec377cd812615c6a9e16e174df113654f56a/README.md",
+      "note": "4 台 800T A2 共 32 卡，RoCE 组网。作者在并发 1024 下记录聚合解码 1,552 tokens/s，附部署排障表。",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-lab-069",
+      "name": "DeepSeek-V4.1-Flash",
+      "project": "vllm",
+      "route": "1214 W4A8：长 KV 量化与冷启动对照",
+      "chips": [
+        "A2",
+        "910B3"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/CJYLZS/vllm-ascend-deepseek-v41-a2/blob/b33af422eaf4746da8572d14568928bc34d2a802/README.md",
+      "note": "单机 8 卡，TP8 / EP8。对比预热后的解码、无缓存命中的预填充和长文本精度；兼容 1017 的说明不等于同一套成绩。",
+      "guide": "https://github.com/CJYLZS/vllm-ascend-deepseek-v41-a2/blob/b33af422eaf4746da8572d14568928bc34d2a802/bench/bench.py",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-lab-070",
+      "name": "DeepSeek-V4.1-Flash",
+      "project": "vllm",
+      "route": "对照同置部署与 PD 分离",
+      "chips": [
+        "A3",
+        "910C",
+        "A2",
+        "910B3"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/chiro2001/deepseek-v4.1-flash-ascend910B/blob/ab88ff84efa7970875f3f8cc38dfcb06c491b154/README.md",
+      "note": "分别列出 A3、A2 的单流和并发测试。旧版 144K 的预填充收益不能套用到尚未完成验收的新栈。",
+      "topic": "推理优化"
+    },
+    {
+      "id": "deepinfer-lab-071",
+      "name": "DeepSeek-V4.1-Flash",
+      "project": "deepinfer",
+      "route": "1017：单机 4P + 4D 与 HCCL 传输",
+      "chips": [
+        "950DT"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/autokernel-sz/autokernel-deepseek-v4.1-flash-4p4d/blob/4aaa869f6602bab0a4d872414565f67b68a03255/README.md",
+      "note": "8 卡、输出 128 tokens。作者在 10 QPS 下每千请求首 token 超时从 391 降到 0，但单请求解码中位数从 122.45 降到 62.49 tokens/s。",
+      "guide": "https://github.com/autokernel-sz/autokernel-deepseek-v4.1-flash-4p4d/blob/4aaa869f6602bab0a4d872414565f67b68a03255/dt950/README.md",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-lab-072",
+      "name": "Qwen3.8-27B",
+      "project": "vllm",
+      "route": "双卡 W8A8：验证工具调用和投机解码",
+      "chips": [
+        "910B2C"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/thjyy/ascend-qwen38-27b-field-guide/blob/ee517a9723e9c0d48fde87f533153cc17ac300b0/README.md",
+      "note": "两张 64 GB 卡。分别测试文本、图像、工具和长上下文；结合 draft、accepted 计数及吞吐判断投机解码是否生效。",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-lab-073",
+      "name": "Qwen4-35B-A3B",
+      "project": "vllm",
+      "route": "分层 KV 卸载与高并发采样显存排查",
+      "chips": [
+        "A2",
+        "910B4"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/ShabbyWhineYear/qwen4-ascend-dva-kv/blob/65f6424391bc51fa6f3f35893fb7b0b518ca5356/README.md",
+      "note": "2 × 32 GB，按冷热程度在 HBM 和主机内存之间放置 KV。记录长时间运行的缓冲区增长与采样阶段瞬时 OOM。",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-lab-074",
+      "name": "Qwen4-35B-A3B",
+      "project": "vllm",
+      "route": "Ascend C 单 token 解码图与残差投影",
+      "chips": [
+        "910B4-1"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/ruifenggong/qwen4-ascend-decode/blob/9c2bbe1769b2cc27022e0109bcfcb09bee175b04/README.md",
+      "note": "单卡 W4A8C8，输入 80、输出 128，单流贪心 8 次中位数 74.90 tokens/s。近似筛选在固定批量 8 时有 5 条输出变化。",
+      "topic": "算子优化"
+    },
+    {
+      "id": "pytorch-lab-075",
+      "name": "MiniCPM-V-4.6",
+      "project": "pytorch",
+      "route": "香橙派：改写分组卷积并常驻视觉塔",
+      "chips": [
+        "310B4"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/Simuoss/minicpmv-ascend-orangepi/blob/3e0430b0dde204133bcd230127ce4f61f8c31aae/README.md",
+      "note": "香橙派 AIpro 8 GB。作者报告初版 NPU 解码 1.19 tokens/s，改卷积后 4.94，常驻视觉塔后 5.65；不与批量聚合吞吐混用。",
+      "guide": "https://github.com/Simuoss/minicpmv-ascend-orangepi/blob/3e0430b0dde204133bcd230127ce4f61f8c31aae/docs/ENGINEERING.md",
+      "topic": "算子优化",
+      "scene": "推理"
+    },
+    {
+      "id": "omni-h3-lab-076",
+      "name": "MiniMax-H3-Image",
+      "project": "omni-h3",
+      "route": "Ascend C 调制核与 Triton 的端到端对照",
+      "chips": [
+        "A3"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/cassieliang6709/minimax-h3-ascend-a3/blob/47b6c904b6cebbef0c7f815eef19451deb76a354/README.md",
+      "note": "TP2、4K、BF16，3 个调制核在微基准中更快，但整图稳态 21.67–21.68 秒，与 Triton M4 持平。",
+      "topic": "算子优化"
+    },
+    {
+      "id": "ascend-h3-lab-077",
+      "name": "MiniMax-H3",
+      "project": "ascend-h3",
+      "route": "视频推理中的稀疏注意力与算子融合",
+      "chips": [
+        "910B3"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/WillWu111/MiniMax-H3-on-Ascend-NPUs/blob/43e41ac8ecc5dde1012c83915741261af1bb41f7/README.md",
+      "note": "双 910B3 的 Rust + Ascend C 路线，包含 BF16 half-124 示例。VSA 按 KV128 分块组织计算，注意区分不同实现的测试条件。",
+      "guide": "https://github.com/WillWu111/MiniMax-H3-on-Ascend-NPUs/blob/43e41ac8ecc5dde1012c83915741261af1bb41f7/rust-ascendc/README.md",
+      "topic": "算子优化"
     }
   ],
   "pulls": [

@@ -14,7 +14,9 @@
 | [贡献进展](https://vogtsw.github.io/ascend-atlas/#people) | 按作者、框架、PR 编号或状态筛选。点击标题看上游讨论和审核。 |
 | [学术进展](https://vogtsw.github.io/ascend-atlas/#papers) | 按首次公开日期倒序浏览昇腾论文，按年份或方向筛选。点标题看原文，点标签找同方向研究。支持补充论文和更正已有记录。 |
 
-同一模型只显示一行，场景旁的数字是配置数；同一模型可同时计入训练和推理。卡型按具体方案核对，筛选 950 包括 950PR 和 950DT。试试 [DeepSeek-V4-Flash](https://vogtsw.github.io/ascend-atlas/#models?q=DeepSeek-V4-Flash)，搜 [DS 4.0](https://vogtsw.github.io/ascend-atlas/#models?q=DS%204.0) 和 [DS 4.1](https://vogtsw.github.io/ascend-atlas/#models?q=DS%204.1) 可分别查两个版本。展开后按权重日期、量化方式和卡型选择方案。
+同一模型只显示一行，场景旁的数字是该场景的配置和经验总数；同一模型可同时计入训练和推理。卡型按具体方案核对，筛选 950 包括 950PR 和 950DT。试试 [DeepSeek-V4-Flash](https://vogtsw.github.io/ascend-atlas/#models?q=DeepSeek-V4-Flash)，搜 [DS 4.0](https://vogtsw.github.io/ascend-atlas/#models?q=DS%204.0) 和 [DS 4.1](https://vogtsw.github.io/ascend-atlas/#models?q=DS%204.1) 可分别查两个版本。展开后按权重日期、量化方式和卡型选择方案。
+
+**[优化经验](https://vogtsw.github.io/ascend-atlas/#models?tab=优化经验)**：按[算子优化](https://vogtsw.github.io/ascend-atlas/#models?tab=优化经验&status=算子优化)、[训练优化](https://vogtsw.github.io/ascend-atlas/#models?tab=优化经验&status=训练优化)或[推理优化](https://vogtsw.github.io/ascend-atlas/#models?tab=优化经验&status=推理优化)筛选。也能搜作者、仓库名、框架或关键词（如 `INT8 KV`）。标题直达原文，卡片保留测试条件、收益和限制。数字来自原作者，未由本站独立复测。贡献链接和写法见[贡献指南](CONTRIBUTING.md#补充优化经验)。
 
 **分享实测**：在对应配置点“＋ 分享实测”，填仓库、实际卡型（也可自填）、卡数、版本、命令和效果。发布后筛选[有社区实测](https://vogtsw.github.io/ascend-atlas/#models?status=有社区实测)。上游卡型只来自原始资料；社区自报独立标注，复核后才进入正式记录。同一模型可点“补充其他方案”，新模型点“补充模型”，填写模型、框架和场景，发布后会标为“社区自报”。
 

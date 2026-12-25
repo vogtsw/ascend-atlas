@@ -40,6 +40,13 @@ test('navigation replaces task cards with PRs and papers even when no live feed 
   navigate('#models?q=DS%204.1');
   assert.match(content(),/DeepSeek-V4\.1-Flash/);
   assert.doesNotMatch(content(),/DeepSeek-V4-Flash/);
+  navigate('#models?tab=优化经验&status=算子优化&q=ruifenggong');
+  assert.match(content(),/class="practice"/);
+  assert.match(content(),/qwen4-ascend-decode\/blob\/[a-f0-9]{40}\/README\.md/);
+  assert.match(content(),/href="https:\/\/github\.com\/ruifenggong\/qwen4-ascend-decode"/);
+  assert.doesNotMatch(content(),/class="config"/);
+  navigate('#models?tab=优化经验&status=训练优化&q=ruifenggong');
+  assert.match(content(),/没有找到匹配记录/);
   navigate('#tasks?tab=Issue&period=历史精选');
   assert.match(content(),/\/issues\/\d+/);
   assert.doesNotMatch(content(),/data-claims=/);
