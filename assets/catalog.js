@@ -13,7 +13,9 @@ window.ATLAS = {
         "A3",
         "950PR",
         "950DT",
-        "300I"
+        "300I",
+        "300I Duo",
+        "200I Pro"
       ],
       "detail": "vLLM 项目下的独立插件，列 A2、A3、950PR/DT。verl 有配套 GRPO 实例，优先作为首个采样后端。",
       "links": [
@@ -636,7 +638,8 @@ window.ATLAS = {
       "status": "已适配",
       "summary": "多模态与 MoE 训练",
       "chips": [
-        "A3"
+        "A3",
+        "910B3"
       ],
       "detail": "项目提供 Ascend 路径。verl 支持表中有 A3、Qwen3-VL-30B-A3B、GRPO＋vLLM 组合。",
       "links": [
@@ -766,10 +769,15 @@ window.ATLAS = {
       "group": "推理服务",
       "status": "已适配",
       "summary": "昇腾大模型推理",
-      "chips": [],
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
       "detail": "适合部署和真机推理对照。若作在线采样端，需先确认 token 概率、权重热更新和训练器适配。",
       "links": [
-        "https://github.com/Ascend/MindIE-LLM"
+        "https://github.com/Ascend/MindIE-LLM",
+        "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md"
       ]
     },
     {
@@ -1153,12 +1161,12 @@ window.ATLAS = {
       "id": "vllm-001",
       "project": "vllm",
       "name": "DeepSeek-V4-Flash",
-      "route": "文本生成",
+      "route": "单机 8 卡 · 96 GB / 卡",
       "status": "上游支持",
       "chips": [
         "950DT"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-V4-Flash.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/DeepSeek-V4-Flash.md"
     },
     {
       "id": "vllm-002",
@@ -1180,7 +1188,8 @@ window.ATLAS = {
       "chips": [
         "950DT"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-V3.1.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-V3.1.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/DeepSeek-V3.1.md"
     },
     {
       "id": "vllm-004",
@@ -1231,13 +1240,13 @@ window.ATLAS = {
       "id": "vllm-008",
       "project": "vllm",
       "name": "DeepSeek-V4-Flash",
-      "route": "文本生成",
+      "route": "W8A8 · 单机 8 卡",
       "status": "上游支持",
       "chips": [
         "A2",
         "A3"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-V4-Flash.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/DeepSeek-V4-Flash.md"
     },
     {
       "id": "vllm-009",
@@ -1254,14 +1263,15 @@ window.ATLAS = {
     {
       "id": "vllm-010",
       "project": "vllm",
-      "name": "DeepSeek-V3/3.1",
+      "name": "DeepSeek-V3",
       "route": "文本生成",
       "status": "已停维",
       "chips": [
         "A2",
         "A3"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/DeepSeek-V3.1.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/DeepSeek-V3.1.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/DeepSeek-V3.1.md"
     },
     {
       "id": "vllm-011",
@@ -1302,14 +1312,15 @@ window.ATLAS = {
     {
       "id": "vllm-014",
       "project": "vllm",
-      "name": "GLM-4.x",
+      "name": "GLM-4.5",
       "route": "文本生成",
       "status": "已停维",
       "chips": [
         "A2",
         "A3"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/GLM4.x.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/GLM4.x.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/GLM4.x.md"
     },
     {
       "id": "vllm-015",
@@ -1420,14 +1431,14 @@ window.ATLAS = {
     {
       "id": "vllm-024",
       "project": "vllm",
-      "name": "Qwen3-Dense",
+      "name": "Qwen3-8B",
       "route": "文本生成",
       "status": "上游支持",
       "chips": [
         "A2",
         "A3"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Dense.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen3-Dense.md"
     },
     {
       "id": "vllm-025",
@@ -1468,14 +1479,15 @@ window.ATLAS = {
     {
       "id": "vllm-028",
       "project": "vllm",
-      "name": "Qwen3-Next",
+      "name": "Qwen3-Next-80B-A3B-Instruct",
       "route": "文本生成",
       "status": "已停维",
       "chips": [
         "A2",
         "A3"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Next.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen3-Next.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/Qwen3-Next.md"
     },
     {
       "id": "vllm-029",
@@ -1491,13 +1503,13 @@ window.ATLAS = {
     {
       "id": "vllm-030",
       "project": "vllm",
-      "name": "Qwen3-Dense",
-      "route": "文本生成",
+      "name": "Qwen3-8B",
+      "route": "W8A8SC · 文本生成",
       "status": "上游支持",
       "chips": [
-        "300I"
+        "300I Duo"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Dense.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen3-Dense.md"
     },
     {
       "id": "vllm-031",
@@ -1520,7 +1532,8 @@ window.ATLAS = {
         "950PR",
         "950DT"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Embedding.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Embedding.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/Qwen3-Embedding.md"
     },
     {
       "id": "vllm-033",
@@ -1532,7 +1545,8 @@ window.ATLAS = {
         "950PR",
         "950DT"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-VL-Embedding.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-VL-Embedding.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/Qwen3-VL-Embedding.md"
     },
     {
       "id": "vllm-034",
@@ -1544,7 +1558,8 @@ window.ATLAS = {
         "950PR",
         "950DT"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Reranker.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Reranker.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/Qwen3-Reranker.md"
     },
     {
       "id": "vllm-035",
@@ -1568,7 +1583,8 @@ window.ATLAS = {
         "A2",
         "A3"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Embedding.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Embedding.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/Qwen3-Embedding.md"
     },
     {
       "id": "vllm-037",
@@ -1580,7 +1596,8 @@ window.ATLAS = {
         "A2",
         "A3"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-VL-Embedding.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-VL-Embedding.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/Qwen3-VL-Embedding.md"
     },
     {
       "id": "vllm-038",
@@ -1592,7 +1609,8 @@ window.ATLAS = {
         "A2",
         "A3"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Reranker.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Reranker.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/Qwen3-Reranker.md"
     },
     {
       "id": "vllm-039",
@@ -1626,7 +1644,8 @@ window.ATLAS = {
       "chips": [
         "300I"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Embedding.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Embedding.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/Qwen3-Embedding.md"
     },
     {
       "id": "vllm-042",
@@ -1637,7 +1656,8 @@ window.ATLAS = {
       "chips": [
         "300I"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-VL-Embedding.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-VL-Embedding.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/Qwen3-VL-Embedding.md"
     },
     {
       "id": "vllm-043",
@@ -1659,7 +1679,8 @@ window.ATLAS = {
       "chips": [
         "300I"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Reranker.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-Reranker.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/Qwen3-Reranker.md"
     },
     {
       "id": "vllm-045",
@@ -2007,38 +2028,38 @@ window.ATLAS = {
     {
       "id": "vllm-075",
       "project": "vllm",
-      "name": "Qwen3-VL",
+      "name": "Qwen3-VL-8B-Instruct",
       "route": "多模态推理",
       "status": "上游支持",
       "chips": [
         "A2",
         "A3"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen-VL-Dense.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen-VL-Dense.md"
     },
     {
       "id": "vllm-076",
       "project": "vllm",
-      "name": "Qwen3-VL-30B-A3B",
+      "name": "Qwen3-VL-30B-A3B-Instruct",
       "route": "多模态推理",
       "status": "上游支持",
       "chips": [
         "A2",
         "A3"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-VL-30B-A3B-Instruct.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen3-VL-30B-A3B-Instruct.md"
     },
     {
       "id": "vllm-077",
       "project": "vllm",
-      "name": "Qwen3-VL-235B-A22B",
+      "name": "Qwen3-VL-235B-A22B-Instruct",
       "route": "多模态推理",
       "status": "已停维",
       "chips": [
         "A2",
         "A3"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-VL-235B-A22B-Instruct.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen3-VL-235B-A22B-Instruct.md"
     },
     {
       "id": "vllm-078",
@@ -2127,24 +2148,25 @@ window.ATLAS = {
     {
       "id": "vllm-085",
       "project": "vllm",
-      "name": "Qwen3-VL",
+      "name": "Qwen3-VL-8B-Instruct",
       "route": "多模态推理",
       "status": "上游支持",
       "chips": [
-        "300I"
+        "300I Duo"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen-VL-Dense.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen-VL-Dense.md"
     },
     {
       "id": "vllm-086",
       "project": "vllm",
-      "name": "Qwen3.5-Dense",
-      "route": "多模态推理",
+      "name": "Qwen3.5-2B",
+      "route": "FP16 / INT8 · 文本生成",
       "status": "上游支持",
       "chips": [
-        "300I"
+        "300I Duo",
+        "200I Pro"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3.5-Dense.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen3.5-Dense.md"
     },
     {
       "id": "vllm-087",
@@ -2204,13 +2226,13 @@ window.ATLAS = {
     {
       "id": "vllm-092",
       "project": "vllm",
-      "name": "Qwen3-ASR",
+      "name": "Qwen3-ASR-1.7B",
       "route": "多模态推理",
       "status": "已停维",
       "chips": [
         "300I"
       ],
-      "url": "https://github.com/vllm-project/vllm-ascend/blob/fce85ac6d7e552ec414fcaacd1c2bbd81f2f9785/docs/source/tutorials/models/Qwen3-ASR-1.7B.md"
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen3-ASR-1.7B.md"
     },
     {
       "id": "verl-093",
@@ -2298,7 +2320,7 @@ window.ATLAS = {
       "id": "verl-100",
       "project": "verl",
       "name": "Qwen2.5-32B",
-      "route": "DAPO · FSDP2 · vllm",
+      "route": "DAPO · FSDP2 · vllm · 4K",
       "status": "有配方",
       "chips": [
         "A2",
@@ -2310,7 +2332,7 @@ window.ATLAS = {
       "id": "verl-101",
       "project": "verl",
       "name": "Qwen2.5-32B",
-      "route": "DAPO · FSDP2 · vllm",
+      "route": "DAPO · FSDP2 · vllm · 20K",
       "status": "有配方",
       "chips": [
         "A2",
@@ -2686,24 +2708,28 @@ window.ATLAS = {
       "id": "verl-133",
       "project": "verl",
       "name": "DeepSeek-V4-Flash",
-      "route": "GRPO · MindSpeed-llm · vllm · 20K",
+      "route": "GRPO · MindSpeed-LLM · vLLM · 20K",
       "status": "有配方",
       "chips": [
         "A3"
       ],
-      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/DeepSeek-V4-Flash/examples/train_deepseek_v4_grpo_mindspeed_vllm_20k.sh"
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/DeepSeek-V4-Flash/examples/train_deepseek_v4_grpo_mindspeed_vllm_20k.sh",
+      "guide": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/DeepSeek-V4-Flash/A2andA3/readme.md",
+      "note": "脚本默认 4 节点，每节点 16 个 NPU 设备，训练 43 层。"
     },
     {
       "id": "verl-134",
       "project": "verl",
       "name": "DeepSeek-V4-Flash",
-      "route": "GRPO · MindSpeed-llm · vllm",
+      "route": "GRPO · MindSpeed-LLM · vLLM",
       "status": "有配方",
       "chips": [
         "950PR",
         "950DT"
       ],
-      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/DeepSeek-V4-Flash/examples/train_deepseek_v4_grpo_mindspeed_vllm_A5.sh"
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/DeepSeek-V4-Flash/examples/train_deepseek_v4_grpo_mindspeed_vllm_A5.sh",
+      "guide": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/DeepSeek-V4-Flash/A5/readme_A5.md",
+      "note": "脚本默认 8 节点，每节点 8 个 NPU 设备。"
     },
     {
       "id": "verl-135",
@@ -3027,7 +3053,8 @@ window.ATLAS = {
         "950PR",
         "950DT"
       ],
-      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/deepseek_v4_flash.mdx"
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/deepseek_v4_flash.mdx",
+      "note": "A3 使用 W8A8 权重，950PR / DT 使用原始权重；教程包含 DSpark 和 HiCache。"
     },
     {
       "id": "sglang-002",
@@ -3094,6 +3121,1425 @@ window.ATLAS = {
         "A2"
       ],
       "url": "https://github.com/InternLM/lmdeploy/blob/c0bdd4ca5e0ea25f872e9933db8a83a06b14d528/docs/zh_cn/get_started/ascend/get_started.md#L150-L157"
+    },
+    {
+      "id": "mindie-ext-001",
+      "project": "mindie",
+      "name": "DeepSeek-R1-Distill-Llama-8B",
+      "route": "文本生成 · 128K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L18",
+      "note": "A2 1/2/4/8卡（推荐2卡） · A3 1/2/4卡（推荐1卡） · 300I Duo 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/deepseek-r1-distill/DeepSeek-R1-Distill-Llama-8B.md"
+    },
+    {
+      "id": "mindie-ext-002",
+      "project": "mindie",
+      "name": "DeepSeek-R1-Distill-Llama-70B",
+      "route": "文本生成 · 128K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L19",
+      "note": "A2 8卡 · A3 4卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/deepseek-r1-distill/DeepSeek-R1-Distill-Llama-70B.md"
+    },
+    {
+      "id": "mindie-ext-003",
+      "project": "mindie",
+      "name": "DeepSeek-R1-Distill-Qwen-1.5B",
+      "route": "文本生成 · 128K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L20",
+      "note": "A2 1/2/4卡（推荐2卡） · A3 1/2卡（推荐1卡） · 300I Duo 1/2卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/deepseek-r1-distill/DeepSeek-R1-Distill-Qwen-1.5B.md"
+    },
+    {
+      "id": "mindie-ext-004",
+      "project": "mindie",
+      "name": "DeepSeek-R1-Distill-Qwen-7B",
+      "route": "文本生成 · 128K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L21",
+      "note": "A2 1/2/4卡（推荐2卡） · A3 1/2卡（推荐1卡） · 300I Duo 1/2卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/deepseek-r1-distill/DeepSeek-R1-Distill-Qwen-7B.md"
+    },
+    {
+      "id": "mindie-ext-005",
+      "project": "mindie",
+      "name": "DeepSeek-R1-Distill-Qwen-14B",
+      "route": "文本生成 · 128K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L22",
+      "note": "A2 1/2/4/8卡（推荐4卡） · A3 1/2/4卡（推荐2卡） · 300I Duo 2/4卡（推荐2卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/deepseek-r1-distill/DeepSeek-R1-Distill-Qwen-14B.md"
+    },
+    {
+      "id": "mindie-ext-006",
+      "project": "mindie",
+      "name": "DeepSeek-R1-Distill-Qwen-32B",
+      "route": "文本生成 · 128K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L23",
+      "note": "A2 1/2/4/8卡（推荐4卡） · A3 1/2/4卡（推荐2卡） · 300I Duo 1/2/4卡（推荐2卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/deepseek-r1-distill/DeepSeek-R1-Distill-Qwen-32B.md"
+    },
+    {
+      "id": "mindie-ext-007",
+      "project": "mindie",
+      "name": "DeepSeek-MoE-16B-Chat",
+      "route": "文本生成 · 4K 上下文",
+      "status": "仅功能支持",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L24",
+      "note": "A2 4/8卡（推荐4卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/deepseek/README_deepseek_moe.md"
+    },
+    {
+      "id": "mindie-ext-008",
+      "project": "mindie",
+      "name": "DeepSeek-V2-Chat-236B",
+      "route": "文本生成 · 128K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L25",
+      "note": "A2 16卡 · A3 8卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/deepseekv2/README.md"
+    },
+    {
+      "id": "mindie-ext-009",
+      "project": "mindie",
+      "name": "DeepSeek-V3-0324",
+      "route": "文本生成 · 128K 上下文 · W8A8 · W4A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L26",
+      "note": "A2 16卡 · A3 8卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/deepseek-v3/README.md"
+    },
+    {
+      "id": "mindie-ext-010",
+      "project": "mindie",
+      "name": "DeepSeek-R1-0528",
+      "route": "文本生成 · 128K 上下文 · W8A8 · W4A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L27",
+      "note": "A2 16卡 · A3 8卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/deepseek-r1/README.md"
+    },
+    {
+      "id": "mindie-ext-011",
+      "project": "mindie",
+      "name": "DeepSeek-V3.1",
+      "route": "文本生成 · 128K 上下文 · W8A8 · W4A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L28",
+      "note": "A2 16卡 · A3 8卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/deepseek-v3/README.md"
+    },
+    {
+      "id": "mindie-ext-012",
+      "project": "mindie",
+      "name": "DeepSeek-V3.1-Terminus",
+      "route": "文本生成 · 128K 上下文 · W8A8 · W4A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L29",
+      "note": "A2 16卡 · A3 8卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/deepseek-v3/README.md"
+    },
+    {
+      "id": "mindie-ext-013",
+      "project": "mindie",
+      "name": "DeepSeek-V3.2",
+      "route": "文本生成 · 64K 上下文 · W8A8",
+      "status": "仅功能支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L30",
+      "note": "A2 32卡 · A3 16卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/models/deepseek/deepseek_v3.2.md"
+    },
+    {
+      "id": "mindie-ext-014",
+      "project": "mindie",
+      "name": "Qwen2-1.5B",
+      "route": "文本生成 · 128K 上下文",
+      "status": "仅功能支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L38",
+      "note": "A2 1/2/4卡（推荐2卡） · A3 1/2卡（推荐1卡） · 300I Duo 1/2卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-015",
+      "project": "mindie",
+      "name": "Qwen2-7B-Instruct",
+      "route": "文本生成 · 128K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L39",
+      "note": "A2 1/2/4卡（推荐2卡） · A3 1/2卡（推荐1卡） · 300I Duo 1/2卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-016",
+      "project": "mindie",
+      "name": "Qwen2-72B-Instruct",
+      "route": "文本生成 · 128K 上下文 · W8A8 · W8A16",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L40",
+      "note": "A2 1/2/4/8卡（推荐8卡） · A3 1/2/4卡（推荐4卡） · 300I Duo 1/2/4卡（推荐4卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-017",
+      "project": "mindie",
+      "name": "Qwen2.5-0.5B-Instruct",
+      "route": "文本生成 · 128K 上下文",
+      "status": "仅功能支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L41",
+      "note": "A2 1/2卡（推荐2卡） · A3 1卡 · 300I Duo 1卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-018",
+      "project": "mindie",
+      "name": "Qwen2.5-1.5B-Instruct",
+      "route": "文本生成 · 128K 上下文",
+      "status": "仅功能支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L42",
+      "note": "A2 1/2/4卡（推荐2卡） · A3 1/2卡（推荐1卡） · 300I Duo 1/2卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-019",
+      "project": "mindie",
+      "name": "Qwen2.5-3B-Instruct",
+      "route": "文本生成 · 128K 上下文",
+      "status": "仅功能支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L43",
+      "note": "A2 1/2/4/8卡（推荐2卡） · A3 1/2/4卡（推荐1卡） · 300I Duo 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-020",
+      "project": "mindie",
+      "name": "Qwen2.5-7B-Instruct",
+      "route": "文本生成 · 128K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L44",
+      "note": "A2 1/2/4卡（推荐2卡） · A3 1/2卡（推荐1卡） · 300I Duo 1/2卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-021",
+      "project": "mindie",
+      "name": "Qwen2.5-14B-Instruct",
+      "route": "文本生成 · 128K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L45",
+      "note": "A2 2/4/8卡（推荐4卡） · A3 1/2/4卡（推荐2卡） · 300I Duo 1/2/4卡（推荐2卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-022",
+      "project": "mindie",
+      "name": "Qwen2.5-32B-Instruct",
+      "route": "文本生成 · 128K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L46",
+      "note": "A2 4/8卡（推荐4卡） · A3 2/4卡（推荐2卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-023",
+      "project": "mindie",
+      "name": "Qwen2.5-72B-Instruct",
+      "route": "文本生成 · 128K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L47",
+      "note": "A2 8卡 · A3 4卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-024",
+      "project": "mindie",
+      "name": "Qwen3-0.6B",
+      "route": "文本生成 · 32K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L48",
+      "note": "A2 1卡 · A3 1卡 · 300I Duo 1卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-025",
+      "project": "mindie",
+      "name": "Qwen3-1.7B",
+      "route": "文本生成 · 32K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L49",
+      "note": "A2 1卡 · A3 1卡 · 300I Duo 1卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-026",
+      "project": "mindie",
+      "name": "Qwen3-4B",
+      "route": "文本生成 · 128K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L50",
+      "note": "300I Duo 1卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-027",
+      "project": "mindie",
+      "name": "Qwen3-8B",
+      "route": "文本生成 · 128K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L51",
+      "note": "A2 1卡 · A3 1卡 · 300I Duo 1卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-028",
+      "project": "mindie",
+      "name": "Qwen3-14B",
+      "route": "文本生成 · 128K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L52",
+      "note": "A2 2卡 · A3 1卡 · 300I Duo 1卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-029",
+      "project": "mindie",
+      "name": "Qwen3-32B",
+      "route": "文本生成 · 128K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L53",
+      "note": "A2 4卡 · A3 2卡 · 300I Duo 2卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-030",
+      "project": "mindie",
+      "name": "Qwen3-30B-A3B-Instruct-2507",
+      "route": "文本生成 · 128K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L54",
+      "note": "A2 4/8卡（推荐4卡） · A3 2/4卡（推荐2卡） · 300I Duo 2卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-031",
+      "project": "mindie",
+      "name": "Qwen3-235B-A22B-Instruct-2507",
+      "route": "文本生成 · 128K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L55",
+      "note": "A2 16卡 · A3 8卡 · 300I Duo 4卡8芯",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-032",
+      "project": "mindie",
+      "name": "Qwen3-Coder-30B-A3B-Instruct",
+      "route": "文本生成 · 128K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L56",
+      "note": "A2 16卡 · A3 8卡 · 300I Duo 4卡8芯",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-033",
+      "project": "mindie",
+      "name": "Qwen3-Coder-480B-A35B-Instruct",
+      "route": "文本生成 · 128K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L57",
+      "note": "A2 16卡 · A3 8卡 · 300I Duo 4卡8芯",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen/README.md"
+    },
+    {
+      "id": "mindie-ext-034",
+      "project": "mindie",
+      "name": "Kimi-K2-Instruct",
+      "route": "文本生成 · 32K 上下文 · W8A8 · W4A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L85",
+      "note": "A2 32卡 · A3 16卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/kimi_k2/README.md"
+    },
+    {
+      "id": "mindie-ext-035",
+      "project": "mindie",
+      "name": "Kimi-K2-Thinking",
+      "route": "文本生成 · 32K 上下文 · W8A8 · W4A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L86",
+      "note": "A2 32卡 · A3 16卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/kimi_k2/README.md"
+    },
+    {
+      "id": "mindie-ext-036",
+      "project": "mindie",
+      "name": "ChatGLM2-6B",
+      "route": "文本生成 · 32K 上下文 · W8A8",
+      "status": "仅功能支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L94",
+      "note": "A2 1/2/4/8卡（推荐2卡） · A3 1/2/4卡（推荐1卡） · 300I Duo 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/chatglm/v2_6b/README.md"
+    },
+    {
+      "id": "mindie-ext-037",
+      "project": "mindie",
+      "name": "ChatGLM3-6B",
+      "route": "文本生成 · 8K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L95",
+      "note": "A2 1/2/4/8卡（推荐2卡） · A3 1/2/4卡（推荐1卡） · 300I Duo 1/2卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/chatglm/v3_6b/README.md"
+    },
+    {
+      "id": "mindie-ext-038",
+      "project": "mindie",
+      "name": "ChatGLM3-6B-32K",
+      "route": "文本生成 · 32K 上下文",
+      "status": "仅功能支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L96",
+      "note": "A2 1/2/4/8卡（推荐2卡） · A3 1/2/4卡（推荐1卡） · 300I Duo 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/chatglm/v3_6b/README.md"
+    },
+    {
+      "id": "mindie-ext-039",
+      "project": "mindie",
+      "name": "GLM-4-9B",
+      "route": "文本生成 · 128K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L97",
+      "note": "A2 1/2/4/8卡（推荐2卡） · A3 1/2/4卡（推荐1卡） · 300I Duo 1/2卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/chatglm/v4_9b/README.md"
+    },
+    {
+      "id": "mindie-ext-040",
+      "project": "mindie",
+      "name": "GLM-4.5",
+      "route": "文本生成 · 32K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L98",
+      "note": "A2 16卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/glm41v/README.md"
+    },
+    {
+      "id": "mindie-ext-041",
+      "project": "mindie",
+      "name": "Qwen2-VL-2B-Instruct",
+      "route": "多模态 · 32K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L125",
+      "note": "A2 1/2/4/8卡（推荐1卡） · A3 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen2_vl/README.md"
+    },
+    {
+      "id": "mindie-ext-042",
+      "project": "mindie",
+      "name": "Qwen2-VL-7B-Instruct",
+      "route": "多模态 · 32K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L126",
+      "note": "A2 1/2/4/8卡（推荐2卡） · A3 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen2_vl/README.md"
+    },
+    {
+      "id": "mindie-ext-043",
+      "project": "mindie",
+      "name": "Qwen2-VL-72B-Instruct",
+      "route": "多模态 · 32K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L127",
+      "note": "A2 4/8卡（推荐8卡） · A3 2/4卡（推荐4卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen2_vl/README.md"
+    },
+    {
+      "id": "mindie-ext-044",
+      "project": "mindie",
+      "name": "Qwen2.5-VL-3B-Instruct",
+      "route": "多模态 · 32K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L128",
+      "note": "A2 1/2/4/8卡（推荐1卡） · A3 1/2/4卡（推荐1卡） · 300I Duo 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen2_vl/README.md"
+    },
+    {
+      "id": "mindie-ext-045",
+      "project": "mindie",
+      "name": "Qwen2.5-VL-7B-Instruct",
+      "route": "多模态 · 32K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L129",
+      "note": "A2 1/2/4/8卡（推荐2卡） · A3 1/2/4卡（推荐1卡） · 300I Duo 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen2_vl/README.md"
+    },
+    {
+      "id": "mindie-ext-046",
+      "project": "mindie",
+      "name": "Qwen2.5-VL-32B-Instruct",
+      "route": "多模态 · 32K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L130",
+      "note": "A2 4/8卡（推荐4卡） · A3 2/4卡（推荐2卡） · 300I Duo 2/4卡（推荐2卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen2_vl/README.md"
+    },
+    {
+      "id": "mindie-ext-047",
+      "project": "mindie",
+      "name": "Qwen2.5-VL-72B-Instruct",
+      "route": "多模态 · 32K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L131",
+      "note": "A2 4/8卡（推荐8卡） · A3 2/4卡（推荐4卡） · 300I Duo 2/4卡（推荐4卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen2_vl/README.md"
+    },
+    {
+      "id": "mindie-ext-048",
+      "project": "mindie",
+      "name": "Qwen2-Audio-7B-Instruct",
+      "route": "多模态 · 32K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L133",
+      "note": "A2 1/2/4/8卡（推荐2卡） · A3 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen2_vl/README.md"
+    },
+    {
+      "id": "mindie-ext-049",
+      "project": "mindie",
+      "name": "Qwen3-VL-2B-Instruct",
+      "route": "多模态 · 256K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L134",
+      "note": "A2 1/2/4/8卡（推荐1卡） · 300I Duo 1/2/4/8卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen3_vl/README.md"
+    },
+    {
+      "id": "mindie-ext-050",
+      "project": "mindie",
+      "name": "Qwen3-VL-4B-Instruct",
+      "route": "多模态 · 256K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L135",
+      "note": "A2 1/2/4/8卡（推荐1卡） · 300I Duo 1/2/4/8卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen3_vl/README.md"
+    },
+    {
+      "id": "mindie-ext-051",
+      "project": "mindie",
+      "name": "Qwen3-VL-8B-Instruct",
+      "route": "多模态 · 256K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L136",
+      "note": "A2 1/2/4/8卡（推荐2卡） · 300I Duo 1/2/4/8卡（推荐2卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen3_vl/README.md"
+    },
+    {
+      "id": "mindie-ext-052",
+      "project": "mindie",
+      "name": "Qwen3-VL-32B-Instruct",
+      "route": "多模态 · 256K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L137",
+      "note": "A2 2/4/8卡（推荐4卡） · 300I Duo 2/4/8卡（推荐4卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen3_vl/README.md"
+    },
+    {
+      "id": "mindie-ext-053",
+      "project": "mindie",
+      "name": "Qwen3-VL-30B-A3B-Instruct",
+      "route": "多模态 · 256K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L138",
+      "note": "A2 2/4卡（推荐2卡） · 300I Duo 2/4卡（推荐2卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/qwen3_vl/README.md"
+    },
+    {
+      "id": "mindie-ext-054",
+      "project": "mindie",
+      "name": "GLM-4V-9B",
+      "route": "多模态 · 128K 上下文",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L157",
+      "note": "A2 1/2/4/8卡（推荐2卡） · A3 1/2/4卡（推荐1卡）",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/glm4v/README.md"
+    },
+    {
+      "id": "mindie-ext-055",
+      "project": "mindie",
+      "name": "GLM-4.1V-9B-Thinking",
+      "route": "多模态 · 64K 上下文 · W8A8",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3",
+        "300I Duo"
+      ],
+      "url": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/docs/zh/user_guide/model_support_list.md#L158",
+      "note": "A2 1/2卡（推荐2卡） · A3 1卡 · 300I Duo 1卡",
+      "guide": "https://github.com/Ascend/MindIE-LLM/blob/ec48dcdccefa0fb0d8b48f6d967edd76aeea58c8/examples/atb_models/examples/models/glm41v/README.md"
+    },
+    {
+      "id": "sglang-ext-001",
+      "project": "sglang",
+      "name": "DeepSeek-R1-0528",
+      "route": "W4A8 · TP16",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/deepseek_r1.mdx"
+    },
+    {
+      "id": "sglang-ext-002",
+      "project": "sglang",
+      "name": "DeepSeek-V3.2",
+      "route": "W8A8 · 8 卡 TP16",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/deepseek_v3_2.mdx"
+    },
+    {
+      "id": "sglang-ext-003",
+      "project": "sglang",
+      "name": "DeepSeek-V4-Pro",
+      "route": "W4A8 · 2 节点 TP32",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/deepseek_v4_pro.mdx"
+    },
+    {
+      "id": "sglang-ext-004",
+      "project": "sglang",
+      "name": "GLM-5.1",
+      "route": "W4A8 · TP16",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/glm_5_1.mdx"
+    },
+    {
+      "id": "sglang-ext-005",
+      "project": "sglang",
+      "name": "GLM-5.2",
+      "route": "W4A8 · TP16",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/glm_5_2.mdx"
+    },
+    {
+      "id": "sglang-ext-006",
+      "project": "sglang",
+      "name": "GLM-5.3-Flash",
+      "route": "单机与 PD 分离 · W8A8 / MXFP8",
+      "status": "有配方",
+      "chips": [
+        "A3",
+        "950PR",
+        "950DT"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/glm_5_3_flash.mdx"
+    },
+    {
+      "id": "sglang-ext-007",
+      "project": "sglang",
+      "name": "Kimi-K2.6",
+      "route": "W4A8 · 8 卡 TP16",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/kimi_k2_6.mdx"
+    },
+    {
+      "id": "sglang-ext-008",
+      "project": "sglang",
+      "name": "Qwen3.8-2.4T-A95B",
+      "route": "W4A8 · 4 节点 TP64",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/qwen3_8_max.mdx"
+    },
+    {
+      "id": "sglang-ext-009",
+      "project": "sglang",
+      "name": "Qwen3.5-122B-A10B",
+      "route": "BF16 · 4 卡 TP8",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/qwen3_5_122b.mdx"
+    },
+    {
+      "id": "sglang-ext-010",
+      "project": "sglang",
+      "name": "Qwen3.5-397B-A17B",
+      "route": "W4A8 · MTP · TP16",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/qwen3_5_397b.mdx"
+    },
+    {
+      "id": "sglang-ext-011",
+      "project": "sglang",
+      "name": "Qwen3.6-27B",
+      "route": "BF16 TP2 / W8A8 TP1",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/qwen3_6_27b.mdx"
+    },
+    {
+      "id": "sglang-ext-012",
+      "project": "sglang",
+      "name": "Qwen3.6-35B-A3B",
+      "route": "BF16 · 单卡 TP2",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/qwen3_6_35b_a3b.mdx"
+    },
+    {
+      "id": "sglang-ext-013",
+      "project": "sglang",
+      "name": "Qwen3-30B-A3B-Instruct-2507",
+      "route": "单卡 TP2",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/qwen3_30b_a3b.mdx"
+    },
+    {
+      "id": "sglang-ext-014",
+      "project": "sglang",
+      "name": "Qwen3-235B-A22B-Instruct-2507",
+      "route": "BF16 · 8 卡 TP16",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/qwen3_235b_a22b.mdx"
+    },
+    {
+      "id": "sglang-ext-015",
+      "project": "sglang",
+      "name": "Qwen3-Next-80B-A3B-Instruct",
+      "route": "W8A8 · 单卡 TP2",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/blob/d9a2c2366552bfe7e95d10df99fd0b7bed5bbeab/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/qwen3_next_80b_a3b_instruct.mdx"
+    },
+    {
+      "id": "veomni-ext-001",
+      "project": "veomni",
+      "name": "Kimi-K3",
+      "route": "VLM · FSDP2 · 8 卡",
+      "status": "有配方",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/blob/18973f4093802bc9236d22e9263591254651364a/docs/examples/kimi_k3.md",
+      "note": "单机示例裁剪至 10 层、16 个专家；完整权重需恢复原始架构。"
+    },
+    {
+      "id": "veomni-ext-002",
+      "project": "veomni",
+      "name": "Qwen3-8B",
+      "route": "FSDP2 · SP",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/blob/18973f4093802bc9236d22e9263591254651364a/docs/hardware_support/ascend_npu/get_started_npu.md#L54",
+      "guide": "https://github.com/ByteDance-Seed/VeOmni/blob/18973f4093802bc9236d22e9263591254651364a/docs/examples/qwen3.md"
+    },
+    {
+      "id": "veomni-ext-003",
+      "project": "veomni",
+      "name": "Qwen3-30B-A3B-Instruct-2507",
+      "route": "FSDP2 · SP · EP",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/blob/18973f4093802bc9236d22e9263591254651364a/docs/hardware_support/ascend_npu/get_started_npu.md#L55",
+      "note": "按文档选择 fused_npu 后端。",
+      "guide": "https://github.com/ByteDance-Seed/VeOmni/blob/18973f4093802bc9236d22e9263591254651364a/docs/examples/qwen3.md"
+    },
+    {
+      "id": "veomni-ext-004",
+      "project": "veomni",
+      "name": "Qwen3.5-9B",
+      "route": "FSDP2 · SP",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/blob/18973f4093802bc9236d22e9263591254651364a/docs/hardware_support/ascend_npu/get_started_npu.md#L56",
+      "note": "需显式配置 GatedDeltaNet NPU 算子。",
+      "guide": "https://github.com/ByteDance-Seed/VeOmni/blob/18973f4093802bc9236d22e9263591254651364a/docs/examples/qwen3_5.md"
+    },
+    {
+      "id": "veomni-ext-005",
+      "project": "veomni",
+      "name": "Qwen3.5-35B-A3B",
+      "route": "FSDP2 · SP · EP",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/blob/18973f4093802bc9236d22e9263591254651364a/docs/hardware_support/ascend_npu/get_started_npu.md#L57",
+      "note": "需显式配置 GatedDeltaNet NPU 算子。",
+      "guide": "https://github.com/ByteDance-Seed/VeOmni/blob/18973f4093802bc9236d22e9263591254651364a/docs/examples/qwen3_5.md"
+    },
+    {
+      "id": "veomni-ext-006",
+      "project": "veomni",
+      "name": "Qwen3-VL-8B-Instruct",
+      "route": "FSDP2 · SP",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/blob/18973f4093802bc9236d22e9263591254651364a/docs/hardware_support/ascend_npu/get_started_npu.md#L58",
+      "guide": "https://github.com/ByteDance-Seed/VeOmni/blob/18973f4093802bc9236d22e9263591254651364a/docs/examples/qwen3_vl.md"
+    },
+    {
+      "id": "veomni-ext-007",
+      "project": "veomni",
+      "name": "Qwen3-VL-30B-A3B-Instruct",
+      "route": "FSDP2 · SP · EP",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/blob/18973f4093802bc9236d22e9263591254651364a/docs/hardware_support/ascend_npu/get_started_npu.md#L59",
+      "note": "按文档选择 fused_npu 后端。",
+      "guide": "https://github.com/ByteDance-Seed/VeOmni/blob/18973f4093802bc9236d22e9263591254651364a/docs/examples/qwen3_vl.md"
+    },
+    {
+      "id": "verl-ext-001",
+      "project": "verl",
+      "name": "Kimi-K3",
+      "route": "GRPO · FSDPTurbo · vLLM-Ascend",
+      "status": "有配方",
+      "chips": [
+        "A3",
+        "A5"
+      ],
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/Kimi-K3/README.md",
+      "note": "四节点训练，报告使用 16 专家裁剪模型，含 200 步曲线和补丁。"
+    },
+    {
+      "id": "verl-ext-002",
+      "project": "verl",
+      "name": "GLM-5",
+      "route": "GRPO · vLLM 0.23.0 · DAPO-Math-17k",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/GLM5/vllm_0230/README.md",
+      "note": "依赖配套 vLLM-Ascend 补丁，原文未指定卡型。"
+    },
+    {
+      "id": "verl-ext-003",
+      "project": "verl",
+      "name": "GLM-5.1",
+      "route": "GRPO · vLLM 0.23.0 · DAPO-Math-17k",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/GLM5/vllm_0230/README.md",
+      "note": "依赖配套 vLLM-Ascend 补丁，原文未指定卡型。"
+    },
+    {
+      "id": "verl-ext-004",
+      "project": "verl",
+      "name": "DeepSeek-Coder-6.7B-Instruct",
+      "route": "SFT · FSDP · Ulysses SP2",
+      "status": "有配方",
+      "chips": [
+        "910B"
+      ],
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/sft/deepseek-coder-6.7b/README.md",
+      "note": "上游八卡报告：100 步，验证 loss 从 0.711537 降至 0.527133。"
+    },
+    {
+      "id": "verl-ext-005",
+      "project": "verl",
+      "name": "DeepSeek-V4-Flash",
+      "route": "GRPO · MindSpeed-LLM · 单机 8 卡",
+      "status": "有配方",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/DeepSeek-V4-Flash/examples/train_deepseek_v4_4layer_grpo_mindspeed_vllm_single_node_A5.sh",
+      "note": "仅使用 4 层裁剪权重，适合先验证训练流程。",
+      "guide": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/DeepSeek-V4-Flash/A5/readme_A5.md"
+    },
+    {
+      "id": "verl-ext-006",
+      "project": "verl",
+      "name": "Qwen3.8-Flash-Next",
+      "route": "GRPO · VeOmni · vLLM",
+      "status": "有配方",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/Qwen3.8-Flash-Next/readme.md",
+      "note": "四节点示例，安装前需应用配套补丁。"
+    },
+    {
+      "id": "verl-ext-007",
+      "project": "verl",
+      "name": "Qwen3-0.6B",
+      "route": "SFT · GSM8K",
+      "status": "有配方",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/verl_ascend_practice/README.md"
+    },
+    {
+      "id": "verl-ext-008",
+      "project": "verl",
+      "name": "Qwen3-8B",
+      "route": "RL · GSM8K",
+      "status": "有配方",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/verl_ascend_practice/README.md"
+    },
+    {
+      "id": "verl-ext-009",
+      "project": "verl",
+      "name": "Qwen2.5-0.5B-Instruct",
+      "route": "CISPO · Megatron",
+      "status": "有配方",
+      "chips": [
+        "A2",
+        "910B"
+      ],
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/verl_ascend_practice/reports/cispo/README.md"
+    },
+    {
+      "id": "verl-ext-010",
+      "project": "verl",
+      "name": "Qwen2.5-1.5B-Instruct",
+      "route": "GDPO · Megatron",
+      "status": "有配方",
+      "chips": [
+        "A2",
+        "910B"
+      ],
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/verl_ascend_practice/reports/gdpo/README.md"
+    },
+    {
+      "id": "verl-ext-011",
+      "project": "verl",
+      "name": "Qwen2.5-7B",
+      "route": "GMPO · Megatron",
+      "status": "有配方",
+      "chips": [
+        "A2",
+        "910B"
+      ],
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/verl_ascend_practice/reports/gmpo/README.md"
+    },
+    {
+      "id": "verl-ext-012",
+      "project": "verl",
+      "name": "Qwen3-8B",
+      "route": "GRPO · FSDP2 · LoRA 合并",
+      "status": "有配方",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/verl_ascend_practice/reports/lora_rl_merge/README.md"
+    },
+    {
+      "id": "verl-ext-013",
+      "project": "verl",
+      "name": "Qwen3-0.6B",
+      "route": "MOPD · FSDP · 多教师在线蒸馏",
+      "status": "有配方",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/verl_ascend_practice/reports/mopd/README.md"
+    },
+    {
+      "id": "verl-ext-014",
+      "project": "verl",
+      "name": "Qwen3.5-2B",
+      "route": "多模态 GRPO · Open-R1",
+      "status": "有配方",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/verl_ascend_practice/reports/qwen3.5-2b-openr1/README.md"
+    },
+    {
+      "id": "verl-ext-015",
+      "project": "verl",
+      "name": "Qwen3-8B",
+      "route": "ReMax · FSDP · vLLM-Ascend",
+      "status": "有配方",
+      "chips": [
+        "A2",
+        "910B3"
+      ],
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/verl_ascend_practice/reports/remax/README.md"
+    },
+    {
+      "id": "verl-ext-016",
+      "project": "verl",
+      "name": "Qwen3.5-4B",
+      "route": "SAPO · Megatron · vLLM",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/verl_ascend_practice/reports/sapo/README.md"
+    },
+    {
+      "id": "vllm-ext-001",
+      "project": "vllm",
+      "name": "DeepSeek-V3.1",
+      "route": "文本生成",
+      "status": "已停维",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/DeepSeek-V3.1.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/DeepSeek-V3.1.md"
+    },
+    {
+      "id": "vllm-ext-002",
+      "project": "vllm",
+      "name": "GLM-4.6",
+      "route": "文本生成",
+      "status": "已停维",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/GLM4.x.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/GLM4.x.md"
+    },
+    {
+      "id": "vllm-ext-003",
+      "project": "vllm",
+      "name": "GLM-4.7",
+      "route": "文本生成",
+      "status": "已停维",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/GLM4.x.md",
+      "guide": "https://github.com/vllm-project/vllm-ascend/blob/v0.23.0/docs/source/tutorials/models/GLM4.x.md"
+    },
+    {
+      "id": "vllm-ext-004",
+      "project": "vllm",
+      "name": "Qwen3-0.6B",
+      "route": "文本生成",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen3-Dense.md"
+    },
+    {
+      "id": "vllm-ext-005",
+      "project": "vllm",
+      "name": "Qwen3-1.7B",
+      "route": "文本生成",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen3-Dense.md"
+    },
+    {
+      "id": "vllm-ext-006",
+      "project": "vllm",
+      "name": "Qwen3-4B",
+      "route": "文本生成",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen3-Dense.md"
+    },
+    {
+      "id": "vllm-ext-007",
+      "project": "vllm",
+      "name": "Qwen3-14B",
+      "route": "文本生成",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen3-Dense.md"
+    },
+    {
+      "id": "vllm-ext-008",
+      "project": "vllm",
+      "name": "Qwen3-32B",
+      "route": "文本生成",
+      "status": "已停维",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen3-Dense.md"
+    },
+    {
+      "id": "vllm-ext-009",
+      "project": "vllm",
+      "name": "Qwen3-14B",
+      "route": "W8A8SC · 文本生成",
+      "status": "上游支持",
+      "chips": [
+        "300I Duo"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen3-Dense.md"
+    },
+    {
+      "id": "vllm-ext-010",
+      "project": "vllm",
+      "name": "Qwen3-32B",
+      "route": "W8A8SC · 文本生成",
+      "status": "已停维",
+      "chips": [
+        "300I Duo"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen3-Dense.md"
+    },
+    {
+      "id": "vllm-ext-011",
+      "project": "vllm",
+      "name": "Qwen3-VL-32B-Instruct",
+      "route": "多模态推理",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen-VL-Dense.md"
+    },
+    {
+      "id": "vllm-ext-012",
+      "project": "vllm",
+      "name": "Qwen3.5-4B",
+      "route": "FP16 / INT8 · 文本生成",
+      "status": "上游支持",
+      "chips": [
+        "300I Duo",
+        "200I Pro"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen3.5-Dense.md"
+    },
+    {
+      "id": "vllm-ext-013",
+      "project": "vllm",
+      "name": "Qwen3.5-9B",
+      "route": "FP16 / INT8 · 文本生成",
+      "status": "上游支持",
+      "chips": [
+        "300I Duo",
+        "200I Pro"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen3.5-Dense.md"
+    },
+    {
+      "id": "vllm-ext-014",
+      "project": "vllm",
+      "name": "Qwen3-VL-8B-Instruct",
+      "route": "W8A8 · 单卡",
+      "status": "上游支持",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen-VL-Dense.md"
+    },
+    {
+      "id": "vllm-ext-015",
+      "project": "vllm",
+      "name": "Qwen3-VL-32B-Instruct",
+      "route": "W8A8 · 单卡",
+      "status": "上游支持",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen-VL-Dense.md"
+    },
+    {
+      "id": "vllm-ext-016",
+      "project": "vllm",
+      "name": "Qwen3.8-2.4T-A95B",
+      "route": "PD 混合 · Qwen3.8-Max",
+      "status": "上游支持",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/blob/d532e88fc3452d30dc4f1b190dc324e48447254d/docs/source/tutorials/models/Qwen3.8-2.4T-A95B.md",
+      "note": "A3 使用 4 节点 W8A8；A2 使用 8 节点 W4A8。"
     }
   ],
   "pulls": [

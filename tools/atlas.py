@@ -66,7 +66,11 @@ def validate(d):
                 strings(r, "id name route status")
                 require(re.fullmatch(r"[a-z0-9-]+", r["id"]) and r["id"] not in configurations, r)
                 configurations[r["id"]] = r
-                require(r["status"] in {"上游支持", "实验性", "有配方", "已停维"}, r)
+                require(r["status"] in {"上游支持", "仅功能支持", "实验性", "有配方", "已停维"}, r)
+                if "guide" in r:
+                    url(r["guide"])
+                if "note" in r:
+                    strings(r, "note")
                 key = (r["project"], r["name"], r["route"], tuple(r["chips"]), r["url"])
             else:
                 require(re.fullmatch("[a-zA-Z0-9-]+", r["by"]), r)

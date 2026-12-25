@@ -9,12 +9,14 @@
 | 入口 | 怎么用 |
 | --- | --- |
 | [框架适配](https://vogtsw.github.io/ascend-atlas/#projects) | 选已适配、部分适配、[待适配](https://vogtsw.github.io/ascend-atlas/#projects?tab=待适配)或待验证，再按领域、卡型筛选。点框架看范围和出处。待适配是建议任务，待验证表示公开证据不足。 |
-| [模型适配](https://vogtsw.github.io/ascend-atlas/#models) | 搜模型，选[训练](https://vogtsw.github.io/ascend-atlas/#models?tab=训练)或[推理](https://vogtsw.github.io/ascend-atlas/#models?tab=推理)，再筛框架与卡型。点教程、脚本或配置表看细节。试试 [Qwen3-8B](https://vogtsw.github.io/ascend-atlas/#models?q=Qwen3-8B)。 |
+| [模型适配](https://vogtsw.github.io/ascend-atlas/#models) | 选 [DeepSeek](https://vogtsw.github.io/ascend-atlas/#models?family=DeepSeek)、[Kimi](https://vogtsw.github.io/ascend-atlas/#models?family=Kimi)、[Qwen](https://vogtsw.github.io/ascend-atlas/#models?family=Qwen) 或 [智谱 GLM](https://vogtsw.github.io/ascend-atlas/#models?family=GLM)，也可直接搜索型号。点开一行，分训练、推理查看框架、卡型、教程和实测。可再按框架、状态和卡型筛选。 |
 | [问题与任务](https://vogtsw.github.io/ascend-atlas/#tasks) | 点“发布任务”，选框架、写问题和目标，可贴 GitHub 或 GitCode 链接。在 GitHub 确认发布后刷新，其他人可在原帖认领、讨论和更新进度。 |
 | [贡献进展](https://vogtsw.github.io/ascend-atlas/#people) | 按作者、框架、PR 编号或状态筛选。点击标题看上游讨论和审核。 |
 | [学术进展](https://vogtsw.github.io/ascend-atlas/#papers) | 按首次公开日期倒序浏览昇腾论文，按年份或方向筛选。点标题看原文，点标签找同方向研究。支持补充论文和更正已有记录。 |
 
-**分享实测**：在对应配置点“＋ 分享实测”，填仓库、实际卡型（也可自填）、卡数、版本、命令和效果。发布后筛选[有社区实测](https://vogtsw.github.io/ascend-atlas/#models?status=有社区实测)。上游卡型只来自原始资料；社区自报独立标注，复核后才进入正式记录。未收录的配置可点“补充模型”，填写模型、框架和场景，发布后会标为“社区自报”。
+同一模型只显示一行，场景旁的数字是配置数；同一模型可同时计入训练和推理。卡型按具体方案核对，筛选 950 包括 950PR 和 950DT。试试 [DeepSeek-V4-Flash](https://vogtsw.github.io/ascend-atlas/#models?q=DeepSeek-V4-Flash)，也可搜 DS、千问或智谱。
+
+**分享实测**：在对应配置点“＋ 分享实测”，填仓库、实际卡型（也可自填）、卡数、版本、命令和效果。发布后筛选[有社区实测](https://vogtsw.github.io/ascend-atlas/#models?status=有社区实测)。上游卡型只来自原始资料；社区自报独立标注，复核后才进入正式记录。同一模型可点“补充其他方案”，新模型点“补充模型”，填写模型、框架和场景，发布后会标为“社区自报”。
 
 网页读取本站最近更新的 100 条开放 Issue / PR。保留生成的标题前缀和正文字段；较早或已关闭的记录见 [Issues](https://github.com/vogtsw/ascend-atlas/issues)。贡献进展页读取已收录的活跃 PR，以及 vLLM-Ascend 和 verl-ascend-recipe 各最近更新的 20 条 PR。可点“刷新进展”。离线时保留快照。
 
@@ -80,6 +82,6 @@ python tools/atlas.py check
 
 ## 资料与致谢
 
-社区模式受到 [琥珀核](https://cngpu.org/) 的启发。欢迎大家一起共建和推广国产卡的经验和方法。这里按软件、模型和场景组织，允许先收录公开线索，再分级核验。每个项目的 `links` 指向上游文档、仓库或 PR。初始模型配置来自 [vLLM-Ascend 模型支持表](https://docs.vllm.ai/projects/ascend/en/latest/user_guide/support_matrix/supported_models.html) 与 [verl 昇腾模型与算法支持表](https://verl.readthedocs.io/en/latest/ascend_tutorial/zh/model_support/model_and_algorithm_support.html)，具体链接固定到上游 Git 提交。DeepSeek-V4-Flash A3 的脚本名按 [A2/A3 说明](https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/DeepSeek-V4-Flash/A2andA3/readme.md) 校正。上游 PR 状态以原链接为准，作者不代表本站成员或背书。
+社区模式受到 [琥珀核](https://cngpu.org/) 的启发。欢迎大家一起共建和推广国产卡的经验和方法。这里按软件、模型和场景组织，允许先收录公开线索，再分级核验。每个项目的 `links` 指向上游文档、仓库或 PR。初始模型配置来自 [vLLM-Ascend 模型支持表](https://docs.vllm.ai/projects/ascend/en/latest/user_guide/support_matrix/supported_models.html) 与 [verl 昇腾模型与算法支持表](https://verl.readthedocs.io/en/latest/ascend_tutorial/zh/model_support/model_and_algorithm_support.html)，具体链接固定到上游 Git 提交。更多配置来自 MindIE-LLM 支持表、SGLang 昇腾部署教程、VeOmni NPU 示例及 verl-ascend-recipe 训练报告。“仅功能支持”按上游表的标记收录，不代表性能验证。DeepSeek-V4-Flash A3 的脚本名按 [A2/A3 说明](https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/DeepSeek-V4-Flash/A2andA3/readme.md) 校正。上游 PR 状态以原链接为准，作者不代表本站成员或背书。
 
 本站原创代码采用 [MIT](LICENSE)。项目名称、商标、第三方资料与上游代码的权利归各自权利人。
