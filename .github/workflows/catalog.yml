@@ -1,0 +1,14 @@
+name: Catalog
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 tools/atlas.py check
+      - run: node --check assets/site.js
+      - run: node --check assets/catalog.js

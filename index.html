@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fafaf9">
+<meta name="description" content="昇图 Ascend Atlas，独立开源的昇腾适配目录。检索训练、推理、Agent RL、算子与工具，查模型和硬件配方、上游贡献，认领适配任务。">
+<title>昇图 Ascend Atlas · 昇腾软件适配图谱</title>
+<link rel="icon" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/site.js"></script>
+</head>
+<body>
+<header><div class="wrap head">
+<a class="brand" href="#projects"><img src="assets/mark.svg" alt="" width="34" height="34">昇图<span>Ascend Atlas</span></a>
+<nav aria-label="主要导航">
+<a href="#projects">适配图谱</a><a href="#models">模型矩阵</a><a href="#tasks">共建任务</a><a href="#people">贡献者</a>
+</nav>
+<div class="actions"><a class="github" href="https://github.com/vogtsw/ascend-atlas" target="_blank" rel="noopener"><i data-i="github"></i><span>GitHub</span><i data-i="out"></i></a>
+<button class="primary" data-submit=""><i data-i="plus"></i>提交适配</button></div>
+</div></header>
+<main>
+<section class="hero"><div class="wrap banner">
+<div class="intro">
+<div class="eyebrow"><b></b>ASCEND ATLAS<span>/</span>独立开源社区</div>
+<h1>昇腾软件适配图谱</h1>
+<p id="subtitle">查找训练与推理框架的昇腾支持情况，发现值得一起解决的适配问题。</p>
+<div id="stats"></div>
+</div>
+<img class="chip" alt="" src="assets/npu.svg" width="620" height="300">
+</div></section>
+<div class="wrap catalog">
+<div class="tools">
+<div class="search"><i data-i="search"></i><input id="q" type="search" aria-label="搜索" placeholder="搜索项目、模型、技术关键词或贡献者…" autocomplete="off"><kbd>/</kbd></div>
+<div id="filters"></div>
+<div id="layout"><button data-view="grid" aria-label="卡片视图" title="卡片视图"><i data-i="grid"></i></button><button data-view="list" aria-label="列表视图" title="列表视图"><i data-i="list"></i></button></div>
+</div>
+<div class="categories"><div id="tabs"></div><button id="guide"><i data-i="info"></i>收录标准</button></div>
+<div id="summary" aria-live="polite"></div>
+<div id="content"></div>
+<noscript>请启用 JavaScript，或在仓库中下载 data/atlas.json 离线检索。</noscript>
+</div>
+</main>
+<footer><div class="wrap"><span>昇图 · Ascend Atlas　独立社区项目，与硬件厂商无隶属关系。</span>
+<div><a href="data/atlas.json" download>下载数据</a><a href="https://github.com/vogtsw/ascend-atlas/blob/main/CONTRIBUTING.md">贡献指南</a><button id="top">返回顶部 ↑</button></div></div></footer>
+<dialog id="drawer" aria-labelledby="heading"><div id="panel"></div></dialog>
+</body></html>
