@@ -1,0 +1,35 @@
+name: Issue archive
+on:
+  schedule:
+    - cron: '53 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/sync_issues.py', '.github/workflows/issues.yml']
+permissions:
+  contents: write
+concurrency: issue-archive
+jobs:
+  archive:
+    if: github.repository == 'vogtsw/ascend-atlas' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Read GitHub issues
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/sync_issues.py
+      - name: Save public issue index
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/issues.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh Ascend issue index"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
