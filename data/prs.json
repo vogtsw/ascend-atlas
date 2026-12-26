@@ -1,35 +1,100 @@
 {
-  "since": "2026-12-26T15:38:32Z",
+  "since": "2026-12-26T15:45:32Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T15:38:32Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T15:38:32Z",
-    "verl-project/verl": "2026-12-26T15:38:32Z",
-    "sgl-project/sglang": "2026-12-26T15:38:32Z",
-    "kvcache-ai/Mooncake": "2026-12-26T15:38:32Z",
-    "Ascend/TransferQueue": "2026-12-26T15:38:32Z",
-    "Ascend/pytorch": "2026-12-26T15:38:32Z",
-    "modelscope/ms-swift": "2026-12-26T15:38:32Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T15:38:32Z",
-    "LMCache/LMCache": "2026-12-26T15:38:32Z",
-    "hw-native-sys/pto-isa": "2026-12-26T15:38:32Z",
-    "ggml-org/llama.cpp": "2026-12-26T15:38:32Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T15:38:32Z",
-    "Ascend/MindSpeed": "2026-12-26T15:38:32Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T15:38:32Z",
-    "Ascend/MindIE-LLM": "2026-12-26T15:38:32Z"
+    "vllm-project/vllm-ascend": "2026-12-26T15:45:32Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T15:45:32Z",
+    "verl-project/verl": "2026-12-26T15:45:32Z",
+    "sgl-project/sglang": "2026-12-26T15:45:32Z",
+    "kvcache-ai/Mooncake": "2026-12-26T15:45:32Z",
+    "Ascend/TransferQueue": "2026-12-26T15:45:32Z",
+    "Ascend/pytorch": "2026-12-26T15:45:32Z",
+    "modelscope/ms-swift": "2026-12-26T15:45:32Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T15:45:32Z",
+    "LMCache/LMCache": "2026-12-26T15:45:32Z",
+    "hw-native-sys/pto-isa": "2026-12-26T15:45:32Z",
+    "ggml-org/llama.cpp": "2026-12-26T15:45:32Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T15:45:32Z",
+    "Ascend/MindSpeed": "2026-12-26T15:45:32Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T15:45:32Z",
+    "Ascend/MindIE-LLM": "2026-12-26T15:45:32Z"
   },
   "failed": [],
   "records": [
     {
-      "url": "https://github.com/verl-project/verl/pull/9549",
-      "framework": "verl",
-      "stage": "draft",
-      "author": "Li-Jicheng",
-      "title": "[trainer, rollout] fix: raise when a rollout worker dies during streaming sample",
-      "updated_at": "2026-12-26T15:38:03Z",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "zhenwenqi2024",
+      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
+      "updated_at": "2026-12-26T15:45:26Z",
       "references": [
-        "https://github.com/verl-project/verl/issues/9547"
+        "https://github.com/vllm-project/vllm-ascend/issues/21053"
       ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26654",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "zhangxinyuehfad",
+      "title": "[BugFix] Clear all 23 open CodeQL alerts blocking the full-scan gate",
+      "updated_at": "2026-12-26T15:44:55Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28290",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "JosephYouNew",
+      "title": "[Doc][Recipe] Align GLM-5.3-Flash Ascend labels, descriptions and runbooks with the naming spec",
+      "updated_at": "2026-12-26T15:44:03Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/verl-project/verl/pull/9396",
+      "framework": "verl",
+      "stage": "open",
+      "author": "wanhaozhang",
+      "title": "[ckpt, hardware, megatron] fix: isolate sharded P2P retries and reduce first-sync overhead",
+      "updated_at": "2026-12-26T15:43:42Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28769",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "JosephYouNew",
+      "title": "[Doc][Recipe] Align GLM-4.7 Ascend labels, descriptions and runbooks with the naming spec",
+      "updated_at": "2026-12-26T15:43:22Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28324",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "JosephYouNew",
+      "title": "[Doc][Recipe] Align GLM-5.3 Ascend labels, descriptions and runbooks with the naming spec",
+      "updated_at": "2026-12-26T15:43:01Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1713",
+      "framework": "VeOmni",
+      "stage": "open",
+      "author": "aplatogg",
+      "title": "fix(deepseek_v3): cast pid_b to int64 in _bmm_kernel when large tensor flags are set",
+      "updated_at": "2026-12-26T15:42:57Z",
+      "references": [
+        "https://github.com/ByteDance-Seed/VeOmni/issues/1712"
+      ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "ghphotoframe",
+      "title": "[Feature][Model] Support Ling-3.x-flash on Ascend A2 and A3",
+      "updated_at": "2026-12-26T15:41:34Z",
+      "references": []
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27574",
@@ -37,8 +102,19 @@
       "stage": "open",
       "author": "submitter-dev",
       "title": "[Misc]feat: adapt to vLLM main (628f5ce8)",
-      "updated_at": "2026-12-26T15:37:52Z",
+      "updated_at": "2026-12-26T15:41:13Z",
       "references": []
+    },
+    {
+      "url": "https://github.com/verl-project/verl/pull/9549",
+      "framework": "verl",
+      "stage": "draft",
+      "author": "Li-Jicheng",
+      "title": "[trainer, rollout] fix: raise when a rollout worker dies during streaming sample",
+      "updated_at": "2026-12-26T15:40:58Z",
+      "references": [
+        "https://github.com/verl-project/verl/issues/9547"
+      ]
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26703",
@@ -75,17 +151,6 @@
       "title": "[Misc] Main2main 1226",
       "updated_at": "2026-12-26T15:30:14Z",
       "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "zhenwenqi2024",
-      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "updated_at": "2026-12-26T15:27:37Z",
-      "references": [
-        "https://github.com/vllm-project/vllm-ascend/issues/21053"
-      ]
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/24803",
@@ -305,15 +370,6 @@
       "references": []
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "ghphotoframe",
-      "title": "[Feature][Model] Support Ling-3.x-flash on Ascend A2 and A3",
-      "updated_at": "2026-12-26T15:04:32Z",
-      "references": []
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28758",
       "framework": "vLLM-Ascend",
       "stage": "open",
@@ -421,15 +477,6 @@
       "references": []
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28324",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "JosephYouNew",
-      "title": "[Doc][Recipe] Align GLM-5.3 Ascend labels, descriptions and runbooks with the naming spec",
-      "updated_at": "2026-12-26T14:48:31Z",
-      "references": []
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26556",
       "framework": "vLLM-Ascend",
       "stage": "open",
@@ -530,15 +577,6 @@
       "author": "ksiyuan",
       "title": "[Feature] W4A8_HIF4_MXFP8 quantization",
       "updated_at": "2026-12-26T14:26:52Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28290",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "JosephYouNew",
-      "title": "[Doc][Recipe] Align GLM-5.3-Flash Ascend labels, descriptions and runbooks with the naming spec",
-      "updated_at": "2026-12-26T14:25:05Z",
       "references": []
     },
     {
@@ -674,15 +712,6 @@
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/25728"
       ]
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26654",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "zhangxinyuehfad",
-      "title": "[BugFix] Clear all 23 open CodeQL alerts blocking the full-scan gate",
-      "updated_at": "2026-12-26T14:00:34Z",
-      "references": []
     },
     {
       "url": "https://github.com/sgl-project/sglang/pull/55497",
@@ -1211,15 +1240,6 @@
       "author": "zsponly",
       "title": "[BugFix][Qwen4] Fix RecoverSSM validation for MemCache pooling with Mooncake",
       "updated_at": "2026-12-26T11:59:38Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/verl-project/verl/pull/9396",
-      "framework": "verl",
-      "stage": "open",
-      "author": "wanhaozhang",
-      "title": "[ckpt, hardware, megatron] fix: isolate sharded P2P retries and reduce first-sync overhead",
-      "updated_at": "2026-12-26T11:58:39Z",
       "references": []
     },
     {

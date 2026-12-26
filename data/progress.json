@@ -1,13 +1,75 @@
 {
-  "since": "2026-12-26T15:38:32Z",
+  "since": "2026-12-26T15:45:32Z",
   "failed": [],
   "records": [
     {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
+      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
+      "by": "zhenwenqi2024",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/21053",
+          "title": "[RFC]: standardize KV cache allocation process"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26654",
+      "title": "[BugFix] Clear all 23 open CodeQL alerts blocking the full-scan gate",
+      "by": "zhangxinyuehfad",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28290",
+      "title": "[Doc][Recipe] Align GLM-5.3-Flash Ascend labels, descriptions and runbooks with the naming spec",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
       "project": "verl",
-      "url": "https://github.com/verl-project/verl/pull/9549",
-      "title": "[trainer, rollout] fix: raise when a rollout worker dies during streaming sample",
-      "by": "Li-Jicheng",
-      "stage": "draft",
+      "url": "https://github.com/verl-project/verl/pull/9396",
+      "title": "[ckpt, hardware, megatron] fix: isolate sharded P2P retries and reduce first-sync overhead",
+      "by": "wanhaozhang",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28769",
+      "title": "[Doc][Recipe] Align GLM-4.7 Ascend labels, descriptions and runbooks with the naming spec",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28324",
+      "title": "[Doc][Recipe] Align GLM-5.3 Ascend labels, descriptions and runbooks with the naming spec",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "veomni",
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1713",
+      "title": "fix(deepseek_v3): cast pid_b to int64 in _bmm_kernel when large tensor flags are set",
+      "by": "aplatogg",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
+      "title": "[Feature][Model] Support Ling-3.x-flash on Ascend A2 and A3",
+      "by": "ghphotoframe",
+      "stage": "open",
       "date": "2026-12-26"
     },
     {
@@ -16,6 +78,14 @@
       "title": "[Misc]feat: adapt to vLLM main (628f5ce8)",
       "by": "submitter-dev",
       "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "verl",
+      "url": "https://github.com/verl-project/verl/pull/9549",
+      "title": "[trainer, rollout] fix: raise when a rollout worker dies during streaming sample",
+      "by": "Li-Jicheng",
+      "stage": "draft",
       "date": "2026-12-26"
     },
     {
@@ -49,20 +119,6 @@
       "by": "zhao-stack",
       "stage": "merged",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
-      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "by": "zhenwenqi2024",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/21053",
-          "title": "[RFC]: standardize KV cache allocation process"
-        }
-      ]
     },
     {
       "project": "vllm",
@@ -274,14 +330,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
-      "title": "[Feature][Model] Support Ling-3.x-flash on Ascend A2 and A3",
-      "by": "ghphotoframe",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28758",
       "title": "[BugFix][Recipe] Cap the Qwen4-35B-A3B BF16 variant max-model-len at 262144",
       "by": "haidiniao",
@@ -394,14 +442,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28324",
-      "title": "[Doc][Recipe] Align GLM-5.3 Ascend labels, descriptions and runbooks with the naming spec",
-      "by": "JosephYouNew",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26556",
       "title": "[Misc] Main2Main v0.36.0",
       "by": "jixuanlu",
@@ -497,14 +537,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28348",
       "title": "[Feature] W4A8_HIF4_MXFP8 quantization",
       "by": "ksiyuan",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28290",
-      "title": "[Doc][Recipe] Align GLM-5.3-Flash Ascend labels, descriptions and runbooks with the naming spec",
-      "by": "JosephYouNew",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -637,14 +669,6 @@
           "title": "[Installation]: vLLM Ascend 0.34.0rc1 fails to build ArcticInference with a separate Python 3.12 on ARM64"
         }
       ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26654",
-      "title": "[BugFix] Clear all 23 open CodeQL alerts blocking the full-scan gate",
-      "by": "zhangxinyuehfad",
-      "stage": "open",
-      "date": "2026-12-26"
     },
     {
       "project": "sglang",
@@ -1158,14 +1182,6 @@
       "title": "[BugFix][Qwen4] Fix RecoverSSM validation for MemCache pooling with Mooncake",
       "by": "zsponly",
       "stage": "merged",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "verl",
-      "url": "https://github.com/verl-project/verl/pull/9396",
-      "title": "[ckpt, hardware, megatron] fix: isolate sharded P2P retries and reduce first-sync overhead",
-      "by": "wanhaozhang",
-      "stage": "open",
       "date": "2026-12-26"
     },
     {
