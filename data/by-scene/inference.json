@@ -3297,6 +3297,108 @@
       "strategies": [
         "算子与编图"
       ]
+    },
+    {
+      "id": "model-cann-pangu21-505-agent",
+      "generatedBy": "atlas-models-v1",
+      "config": "cann-pangu21-505-agent",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "openPangu-2.1-Pro",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "W4A4 部署：多轮 Agent 前缀复用与同置并行选择",
+      "solution": "W4A4 部署：多轮 Agent 前缀复用与同置并行选择",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "505B W4A4，预填充与解码同置。低延迟用单机 TP8 / DP1，高吞吐用四机 TP1 / DP32。报告给出的多轮 Agent 数据集前缀命中率 93.74%，平均 TTFT 341.56 ms。单请求 TPOT 约 2.03 ms，多请求约 4.38 ms，未给出同负载开关缓存的对照。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/openPangu_2_1/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-zoo-pangu-embedded-7949",
+      "generatedBy": "atlas-models-v1",
+      "config": "zoo-pangu-embedded-7949",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "openPangu-Embedded-7B-V1.1",
+      "framework": "PyTorch · torch_npu",
+      "project": "pytorch",
+      "chips": [
+        "A3"
+      ],
+      "problem": "非 PA 注意力报 561002：检查 value 张量连续性（在审）",
+      "solution": "非 PA 注意力报 561002：检查 value 张量连续性（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "单卡 BF16。先用 SDPA 验证，再在调用 npu_fused_infer_attention_score 前对 value_states 做 contiguous，保持 BNSD 布局和 KV 缓存。B1 输出 256 tokens，预热 2 次后各测 5 次；含预填充，显式融合与 SDPA 分别为 28.24、29.79 tok/s，SDPA 耗时波动更大。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/ModelZoo-PyTorch/blob/a978c7bfc5770ceac200df627fd2107eaa45a8ee/ACL_PyTorch/built-in/nlp/openPangu-Embedded-7B-V1.1/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-cann-hunyuanvideo-svg",
+      "generatedBy": "atlas-models-v1",
+      "config": "cann-hunyuanvideo-svg",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "HunyuanVideo",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "单卡稀疏注意力：分别计 DiT 和全流程生成耗时",
+      "solution": "单卡稀疏注意力：分别计 DiT 和全流程生成耗时",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "CANN 9.3.0，720p、129 帧、30 步，开 CPU 卸载、关 DiT 缓存。稠密生成 1848.60 秒；SVG 稀疏度 0.8，BF16 BSA → MXFP8 QBSA，DiT 从 387.31 降至 360.06 秒，生成反从 705.96 升至 728.89 秒。同机各占一卡、各测一次，VAE 受主机负载影响，未对照画质。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/hunyuan-video/hunyuan_video_optimization.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
     }
   ]
 }

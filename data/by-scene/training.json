@@ -2442,6 +2442,39 @@
       "strategies": [
         "算子与编图"
       ]
+    },
+    {
+      "id": "model-cann-pangu92-rl",
+      "generatedBy": "atlas-models-v1",
+      "config": "cann-pangu92-rl",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "openPangu-92B",
+      "framework": "CANN Recipes · Train",
+      "project": "cann-recipes-train",
+      "chips": [
+        "910C"
+      ],
+      "problem": "GSPO 强一致性：从 96 扩到 192 Die 时核对 CP 和分片",
+      "solution": "GSPO 强一致性：从 96 扩到 192 Die 时核对 CP 和分片",
+      "environment": "910C",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "release_1.8.0，每机 16 Die。General 6 → 12 机时 Actor TP4 / PP1 / EP4 保持不变，CP8 → 16，Hyper FSDP2 普通 / 专家分片由 8 / 2 改为 12 / 3。两档均完成 2 步；Reasoning / Code4Math 的 192 Die 作业在第二步 Actor 更新后终止。公开 Sophon 子模块缺少部分配置，先核对配套环境。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/openpangu/openPangu-RL-system/blob/release_1.8.0/docs/zh-CN/deploy.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
     }
   ]
 }

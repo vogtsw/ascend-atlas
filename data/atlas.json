@@ -8346,6 +8346,105 @@
       "note": "4 卡 TP4 eager、分块 4096，关前缀缓存与投机。Flash MXFP4，16K 输入、单请求输出 1 token，8 轮 TTFT 中位数：基线 3449.17、只融合写 3395.97、只优化读 2712.84、读写组合 2657.95 ms。Nano BF16 只融合写为 1476.86 → 1431.16 ms。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "cann-pangu92-rl",
+      "project": "cann-recipes-train",
+      "name": "openPangu-92B",
+      "route": "GSPO 强一致性：从 96 扩到 192 Die 时核对 CP 和分片",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://gitcode.com/openpangu/openPangu-RL-system/blob/release_1.8.0/docs/zh-CN/deploy.md",
+      "note": "release_1.8.0，每机 16 Die。General 6 → 12 机时 Actor TP4 / PP1 / EP4 保持不变，CP8 → 16，Hyper FSDP2 普通 / 专家分片由 8 / 2 改为 12 / 3。两档均完成 2 步；Reasoning / Code4Math 的 192 Die 作业在第二步 Actor 更新后终止。公开 Sophon 子模块缺少部分配置，先核对配套环境。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/openpangu/openPangu-RL-system/blob/release_1.8.0/tests/system_tests/e2e/pangu92b/merge_training/general_timely_strong_consistency/config.yaml",
+      "topic": "训练优化"
+    },
+    {
+      "id": "cann-pangu505-rl",
+      "project": "cann-recipes-train",
+      "name": "openPangu-505B",
+      "route": "多机 GSPO：按任务匹配 Ray 资源与 Actor 分片",
+      "status": "有配方",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-train/blob/6187c70aab4ae8e468fd7749ef2a123af35952a3/llm_rl/openPangu_2/README.md",
+      "note": "release_1.8.0，每机 16 Die。General 32 机共 512 Die，Actor TP4 / PP1 / EP16、CP16，Hyper FSDP2 普通 / 专家分片 128 / 8。Coder Harbor、Skills Tool 的 256 Die 配置为 CP32 和 64 / 4。需同步调整 Ray 资源；公开 Sophon 子模块缺少部分模型配置和安装脚本，未给出吞吐对照。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/openpangu/openPangu-RL-system/blob/release_1.8.0/docs/zh-CN/deploy.md"
+    },
+    {
+      "id": "cann-pangu21-505-cpt",
+      "project": "cann-recipes-train",
+      "name": "openPangu-2.1-Pro",
+      "route": "505B 低精度预训练：4K、MXFP8 与分块重算",
+      "status": "有配方",
+      "chips": [
+        "950"
+      ],
+      "url": "https://gitcode.com/openpangu/openPangu-training-system/blob/openPangu_2.1_A5/config/llm/moe_505B_A18B/model_moe_505B_A18B_seq_4K_device_C_accelerate.yaml",
+      "note": "openPangu_2.1_A5 分支，64 机 512 Die。505B-A18B 配置为 51 层、384 专家，TP1 / PP1 / CP1 / EP64，微批 1；使用 MXFP8、FP8 参数收集、序列并行和 40 层整层分块重算。训练 YAML 的 type 为 pretrain，非 SFT 成绩。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/cann/cann-recipes-train/blob/6187c70aab4ae8e468fd7749ef2a123af35952a3/llm_pretrain/openPangu_2.1/README.md"
+    },
+    {
+      "id": "cann-pangu21-505-agent",
+      "project": "cann-recipes-infer",
+      "name": "openPangu-2.1-Pro",
+      "route": "W4A4 部署：多轮 Agent 前缀复用与同置并行选择",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/openPangu_2_1/README.md",
+      "note": "505B W4A4，预填充与解码同置。低延迟用单机 TP8 / DP1，高吞吐用四机 TP1 / DP32。报告给出的多轮 Agent 数据集前缀命中率 93.74%，平均 TTFT 341.56 ms。单请求 TPOT 约 2.03 ms，多请求约 4.38 ms，未给出同负载开关缓存的对照。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "zoo-pangu-embedded-7949",
+      "project": "pytorch",
+      "name": "openPangu-Embedded-7B-V1.1",
+      "route": "非 PA 注意力报 561002：检查 value 张量连续性（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/Ascend/ModelZoo-PyTorch/blob/a978c7bfc5770ceac200df627fd2107eaa45a8ee/ACL_PyTorch/built-in/nlp/openPangu-Embedded-7B-V1.1/README.md",
+      "note": "单卡 BF16。先用 SDPA 验证，再在调用 npu_fused_infer_attention_score 前对 value_states 做 contiguous，保持 BNSD 布局和 KV 缓存。B1 输出 256 tokens，预热 2 次后各测 5 次；含预填充，显式融合与 SDPA 分别为 28.24、29.79 tok/s，SDPA 耗时波动更大。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/ModelZoo-PyTorch/merge_requests/7949",
+      "topic": "推理优化"
+    },
+    {
+      "id": "cann-hunyuanvideo-svg",
+      "project": "cann-recipes-infer",
+      "name": "HunyuanVideo",
+      "route": "单卡稀疏注意力：分别计 DiT 和全流程生成耗时",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/hunyuan-video/hunyuan_video_optimization.md",
+      "note": "CANN 9.3.0，720p、129 帧、30 步，开 CPU 卸载、关 DiT 缓存。稠密生成 1848.60 秒；SVG 稀疏度 0.8，BF16 BSA → MXFP8 QBSA，DiT 从 387.31 降至 360.06 秒，生成反从 705.96 升至 728.89 秒。同机各占一卡、各测一次，VAE 受主机负载影响，未对照画质。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ms-mistral-large4-c8",
+      "project": "msmodelslim",
+      "name": "Mistral-Large-4-1T-A52B",
+      "route": "语言塔量化：W4A4C8 与 W8A8C8 的专家精度选择",
+      "status": "有配方",
+      "chips": [
+        "950"
+      ],
+      "url": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/example/multimodal_vlm/Mistral-Large-4/README.md",
+      "note": "面向 vLLM-Ascend，W4A4C8 将路由专家设为 MXFP4，W8A8C8 则用 MXFP8。两套方案注意力、稠密层和共享专家用 MXFP8，DSA 索引 Q/K 与 MLA 缓存用逐 token FP8。视觉塔、投影器和草稿部分保留浮点。YAML 的 score 是配置排序分，不是精度实测。",
+      "scene": "推理"
     }
   ],
   "pulls": [
