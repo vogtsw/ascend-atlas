@@ -38,7 +38,7 @@ test('recipe tools flag resource conflicts, preserve missing version data and ex
  const check=async args=>(await search('check_compatibility',{id:'qwen35-grpo',...args},get)).items[0].compatibility;
  assert.deepEqual((await check({chip:'910C',cards:2})).conflicts,['chip','cards']);
  assert.deepEqual((await check({chip:'910B3',cards:4,cann:'9.0'})).unknown,['cann']);
- assert.equal((await search('recommend_solution',{chip:'A3',query:'显存'},get)).total,0);
+ assert(!(await search('recommend_solution',{chip:'A3',query:'显存'},get)).items.some(r=>r.id==='dsv4-breakable'));
  assert.equal((await search('diagnose_error',{query:'Error: indexer_kv_dtype invalid'},get)).items[0].id,'dsv4-indexer');
  assert.equal((await search('get_recipe',{id:'qwen35-grpo'},get)).items[0].recipe.cards,4);
 });

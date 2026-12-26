@@ -1,0 +1,48 @@
+{
+  "records": [
+    {
+      "id": "tq-sleep",
+      "category": "问题修复",
+      "project": "transferqueue",
+      "framework": "TransferQueue",
+      "model": "",
+      "chips": [],
+      "problem": "流式数据集空批次等待时间配置不生效",
+      "solution": "将写死的 1 秒替换为 TQ_STREAMING_DATASET_EMPTY_BATCH_SLEEP_INTERVAL",
+      "environment": "TransferQueue 流式数据加载器。",
+      "result": "修改已合入，空批次等待按配置读取。",
+      "limits": "原作者未做 NPU 端到端验证。",
+      "reproduce": "给等待间隔设置两个不同值，在空批次下记录两次轮询间隔。",
+      "metrics": [],
+      "verification": "已有方案",
+      "source": "https://github.com/Ascend/TransferQueue/pull/256",
+      "issues": [
+        "https://github.com/Ascend/TransferQueue/issues/255"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/Ascend/TransferQueue/pull/256",
+          "by": "NingLee",
+          "stage": "merged",
+          "date": "2026-12-08"
+        }
+      ],
+      "reviewed": "2026-12-26",
+      "recipe": {
+        "task": "dataloader",
+        "cards": null,
+        "precision": null,
+        "batch": null,
+        "sequence": null,
+        "parallel": null,
+        "versions": {},
+        "commands": [],
+        "signatures": [
+          "TQ_STREAMING_DATASET_EMPTY_BATCH_SLEEP_INTERVAL"
+        ],
+        "next": "用空批次和正常批次分别测轮询间隔及恢复时间。"
+      },
+      "strategies": []
+    }
+  ]
+}

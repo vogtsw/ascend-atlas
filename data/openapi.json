@@ -1,0 +1,103 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ascend Atlas · public static data",
+    "version": "1.5.0"
+  },
+  "servers": [
+    {
+      "url": "https://vogtsw.github.io/ascend-atlas/data"
+    }
+  ],
+  "paths": {
+    "/solutions.json": {
+      "get": {
+        "operationId": "listSolutions",
+        "responses": {
+          "200": {
+            "description": "Public records only. Filter locally.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./solutions.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/by-scene/training.json": {
+      "get": {
+        "operationId": "trainingSolutions",
+        "responses": {
+          "200": {
+            "description": "Public records only. Filter locally.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./solutions.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/by-scene/inference.json": {
+      "get": {
+        "operationId": "inferenceSolutions",
+        "responses": {
+          "200": {
+            "description": "Public records only. Filter locally.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./solutions.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/by-scene/other.json": {
+      "get": {
+        "operationId": "unclassifiedSolutions",
+        "responses": {
+          "200": {
+            "description": "Public records only. Filter locally.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./solutions.schema.json"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/diagnostics.json": {
+      "get": {
+        "operationId": "issueLeads",
+        "responses": {
+          "200": {
+            "description": "Public records only. Filter locally.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "groups",
+                    "records"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

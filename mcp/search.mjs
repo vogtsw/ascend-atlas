@@ -42,7 +42,7 @@ export async function search(name, args={}, get=read) {
   for(const [key,value] of Object.entries(args)){
     const rule=tool.inputSchema.properties[key];
     if(!Object.hasOwn(tool.inputSchema.properties,key) ||
-       (rule.type==='integer'? !Number.isInteger(value)||value<1||value>20 : typeof value!==rule.type) ||
+       (rule.type==='integer'? !Number.isInteger(value)||value<rule.minimum||value>rule.maximum : rule.type==='number'? !Number.isFinite(value)||value<=0||value>rule.maximum : typeof value!==rule.type) ||
        (rule.enum&&!rule.enum.includes(value)) || value.length>rule.maxLength)throw Error('Invalid field: '+key);
   }
   if(Object.hasOwn(solutionTools,name))return solutions(name,args,get);

@@ -41,7 +41,7 @@ def card(item):
     if fields.get('来源类型') == '公开基线':
         return reference_card(item, fields)
     issue, source = fields['原问题'], fields['方案链接'].rstrip('/')
-    if not re.fullmatch(r'https://(?:github\.com|gitcode\.com|huggingface\.co|(?:www\.)?modelscope\.cn)/[\w./%-]+', issue):
+    if not re.fullmatch(r'https://(?:github\.com|gitcode\.com|huggingface\.co|(?:www\.)?modelscope\.cn|arxiv\.org|(?:www\.)?hiascend\.com)/[\w./%~-]+(?:#[-\w.]+)?', issue):
         raise ValueError('Invalid public issue URL')
     if not re.fullmatch(r'https://(?:github\.com|gitcode\.com)/[\w.-]+/[\w./-]+', source) or issue == source:
         raise ValueError('Invalid solution link')
@@ -118,6 +118,14 @@ def apply_event(records, event):
         current['verification'] = '已失效' if '已失效' in labels else '公开资料'
         return
     current['verification'] = next((v for v in ['已失效', '已复核', '社区复现', '作者实测'] if v in labels), '已有方案')
+    if current.get('parent'):
+        base = next((r for r in records if r['id']==current['parent']), None)
+        authors = {p.get('by','').lower() for p in (base or {}).get('prs',[])}
+        authors.add((base or {}).get('contributor','').lower())
+        current['independent'] = bool(base and '独立复现' in labels and current['verification']=='已复核'
+            and current['outcome'] in ('复现成功','有提升','无提升') and current.get('sameConditions')
+            and current.get('chips') and current.get('metrics') and current['source']!=base['source']
+            and current['contributor'].lower() not in authors and base.get('verification')!='已失效' and not base.get('caution'))
     for pr in current['prs']:
         if MR.fullmatch(pr['url']):
             pr['stage'] = next((v for k,v in [('已合入','merged'),('关闭未合入','closed'),('评审中','open')] if k in labels), 'unknown')

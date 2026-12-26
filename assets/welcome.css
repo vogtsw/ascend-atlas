@@ -130,3 +130,24 @@
  .connectTop,.connectBody{padding-inline:12px}
  #connectChoices button{padding-inline:6px}
 }
+
+.labHint,#labOutput small{color:var(--muted);font-size:13px;line-height:1.65}
+.labHint{margin:5px 0 15px}
+#labForm,.labChoices,.memory{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#labForm input,.memory :is(input,select){color:#eef7ff;background:#07152a;border:1px solid #b5d6ff45;border-radius:9px;padding:10px;min-width:0;font-size:14px}
+#labForm input{flex:1}
+#labForm input::placeholder{color:#91a8c7}
+.labChoices{margin-top:12px}
+#labForm button,.labChoices button,#labOutput button{background:#243f66;color:#dfedff;border-radius:8px;padding:8px 13px;font-size:13px}
+.labChoices button{padding:5px 10px;background:#b3d5ff13;color:#bdd1eb}
+#labForm button{background:#c6e5ff;color:#102445;font-size:14px;padding:10px 20px;font-weight:600}
+#welcome #labForm button:hover{background:white;color:#102445}
+#labOutput{line-height:1.7;overflow-wrap:anywhere}
+#labOutput:not(:empty){border-top:1px solid #bad6fa29;margin-top:17px;padding-top:8px}
+#labOutput :is(a,p,button,.memory){display:block;margin-top:10px}
+#labOutput a{color:#a4d5ff}
+#labOutput .memory{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}
+.memory label{display:grid;gap:4px;min-width:0;color:#dbeafe}
+#contact .labChoices{margin:0 0 18px;gap:16px}
+#welcome .connectModes{gap:18px}
+@media(max-width:640px){#welcome .publicOnly{display:none}#welcome .connectModes{width:100%;justify-content:space-between;gap:4px}#welcome .connectModes button{font-size:13px}#labForm input{font-size:13px}#labForm button{padding-inline:12px}}

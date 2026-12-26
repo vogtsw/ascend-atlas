@@ -71,5 +71,34 @@ class TrackingTest(unittest.TestCase):
             sync.apply_event(rows, event)
 
 
+    def test_independent_requires_review_distinct_author_and_paired_evidence(self):
+        rows=[dict(id='s', source='https://github.com/a/b/pull/1', contributor='alice')]
+        item=dict(number=21,title='[方案跟踪] 验证', updated_at='2026-12-26', user={'login':'bob'},
+                  labels=[{'name':'已收录'},{'name':'已复核'},{'name':'独立复现'}],body="""- 原问题：https://github.com/a/b/pull/1
+- 方案链接：https://github.com/bob/report/pull/2
+- 方向：推理优化
+- 框架：test
+- 卡型：A3
+- 解决方法：校验
+- 复现：同一配置重复三次
+- 结果：一致
+- 实验结果：复现成功
+- 对照条件：同条件对照
+- 指标：耗时 ms
+- 基线值：10
+- 本轮值：10
+- 基线：s""")
+        event=dict(action='labeled',label={'name':'已收录'},issue=item)
+        sync.apply_event(rows,event)
+        self.assertTrue(rows[0]['independent'])
+        item['user']['login']='Alice'
+        sync.apply_event(rows,event)
+        self.assertFalse(rows[0]['independent'])
+        item['user']['login']='bob'
+        item['labels'].pop()
+        sync.apply_event(rows,event)
+        self.assertFalse(rows[0]['independent'])
+
+
 if __name__ == '__main__':
     unittest.main()

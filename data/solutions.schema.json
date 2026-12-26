@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ascend Atlas solution index",
+  "type": "object",
+  "required": [
+    "records"
+  ],
+  "properties": {
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "framework",
+          "category",
+          "model",
+          "chips",
+          "solution",
+          "verification",
+          "metrics",
+          "issues",
+          "prs"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "scene": {
+            "enum": [
+              "训练",
+              "推理"
+            ]
+          },
+          "chips": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "metric",
+                "before",
+                "after",
+                "unit"
+              ],
+              "properties": {
+                "before": {
+                  "type": "number"
+                },
+                "after": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "baselineOrigin": {
+            "const": "public"
+          },
+          "parent": {
+            "type": "string"
+          },
+          "independent": {
+            "type": "boolean"
+          },
+          "recipe": {
+            "type": "object",
+            "properties": {
+              "commands": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

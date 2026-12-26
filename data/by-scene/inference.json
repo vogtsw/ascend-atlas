@@ -1,0 +1,2138 @@
+{
+  "records": [
+    {
+      "id": "dsv4-indexer",
+      "category": "问题修复",
+      "project": "vllm",
+      "framework": "vLLM-Ascend",
+      "model": "DeepSeek-V4-Flash",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "problem": "DSpark 示例：部分版本不接受显式指定 indexer_kv_dtype 为 int8",
+      "solution": "将 --attention_config.indexer_kv_dtype int8 改为 auto",
+      "environment": "A2 / A3，DeepSeek-V4-Flash 单机、PD 分离或 KV 池示例。",
+      "result": "A2 / A3 的 DSpark 示例改用 auto，运行时仍选用 int8。仅修订文档，未重新上卡验证。",
+      "limits": "原帖未提供完整版本组合。不要推断所有版本都存在此问题，也不适用于 950DT。",
+      "reproduce": "记录 vLLM 和插件版本，按修订后的 DSpark 示例启动，核对实际缓存类型和首个请求。",
+      "metrics": [],
+      "verification": "已有方案",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/27714",
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/18388"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27714",
+          "by": "yeyida",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ],
+      "reviewed": "2026-12-26",
+      "recipe": {
+        "task": "inference",
+        "cards": null,
+        "precision": null,
+        "batch": null,
+        "sequence": null,
+        "parallel": null,
+        "versions": {},
+        "commands": [],
+        "signatures": [
+          "indexer_kv_dtype"
+        ],
+        "next": "同版本分别使用 int8 与 auto，核对校验、首个请求和输出。"
+      },
+      "scene": "推理",
+      "evidence": "文档修订",
+      "strategies": [
+        "显存与缓存",
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "mistral-wide",
+      "category": "推理优化",
+      "project": "vllm",
+      "framework": "vLLM-Ascend",
+      "model": "Mistral 5 Flash",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "长预填充时宽残差读取耗时",
+      "solution": "将广播矩阵运算改为显式批量矩阵向量乘",
+      "environment": "950DT，BF16 连续输入，宽 5632；测量 1920 行。",
+      "result": "残差读取中位耗时 758.51 → 80.57 μs，抽样输出一致。",
+      "limits": "算子数据，不是整模加速比。少于 64 行、Nano 和非连续布局走原路径。",
+      "reproduce": "对比 4c8b17926a25 与 364012a，固定检查点系数和合成输入，交错测 5 轮，每轮回放 60 次。",
+      "metrics": [
+        {
+          "metric": "残差读取耗时",
+          "before": 758.51,
+          "after": 80.57,
+          "unit": "μs"
+        }
+      ],
+      "verification": "作者实测",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28451",
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/26873"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28451",
+          "by": "do420",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ],
+      "reviewed": "2026-12-26",
+      "config": "vllm-practice-28451",
+      "recipe": {
+        "task": "inference",
+        "cards": null,
+        "precision": "BF16",
+        "batch": null,
+        "sequence": null,
+        "parallel": null,
+        "versions": {},
+        "commands": [],
+        "signatures": [],
+        "next": "在 63/64 行边界复核输出，再单测预填充耗时。"
+      },
+      "baselineOrigin": "public",
+      "scene": "推理",
+      "strategies": []
+    },
+    {
+      "id": "mistral-serving-16k",
+      "category": "推理优化",
+      "project": "vllm",
+      "framework": "vLLM-Ascend",
+      "model": "Mistral 5 Flash",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "长输入并发推理的端到端吞吐",
+      "solution": "显式批量矩阵向量乘优化宽残差读取，固定相同的 MXFP4 补丁。",
+      "environment": "4 × 950DT 96 GiB，TP4，BF16 激活、FP32 头，FULL_DECODE_ONLY，关闭 APC 和 MTP。输入 16384，输出 256，并发 4。",
+      "result": "端到端输出吞吐 36.09 → 40.39 tokens/s，首字延迟 10329.52 → 8420.60 ms。",
+      "limits": "两组均叠加 #27306 的 MXFP4 补丁。仅限此输入与并发，不能用单算子加速比代替。",
+      "reproduce": "见原 PR 的 Flash serving A/B。固定 2048 token 分块预算，在同一组卡上依次预热并分别测 3 次，取中位数。",
+      "metrics": [
+        {
+          "metric": "端到端输出吞吐",
+          "before": 36.09,
+          "after": 40.39,
+          "unit": "tokens/s"
+        },
+        {
+          "metric": "端到端 TTFT",
+          "before": 10329.52,
+          "after": 8420.6,
+          "unit": "ms"
+        }
+      ],
+      "verification": "作者实测",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28451",
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/26873"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28451",
+          "by": "do420",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ],
+      "reviewed": "2026-12-26",
+      "config": "vllm-practice-28451",
+      "recipe": {
+        "task": "inference",
+        "cards": 4,
+        "precision": "BF16",
+        "batch": null,
+        "sequence": 16384,
+        "parallel": "TP4",
+        "versions": {},
+        "commands": [],
+        "signatures": [],
+        "next": "保持卡型、精度与输入长度一致，分别核对输出一致性、TTFT 与吞吐。",
+        "concurrency": 4,
+        "outputTokens": 256
+      },
+      "baselineOrigin": "public",
+      "scene": "推理",
+      "strategies": [
+        "推理调度"
+      ]
+    },
+    {
+      "id": "kimi-kda",
+      "category": "算子优化",
+      "project": "flashkda",
+      "framework": "PyPTO-FlashKDA",
+      "model": "Kimi-Linear-48B-A3B-Instruct",
+      "chips": [
+        "910C"
+      ],
+      "problem": "KDA 解码和预填充耗时",
+      "solution": "使用 PyPTO-FlashKDA 对照 pypto-lib",
+      "environment": "910C，驱动 26.0.rc1；GLM 输入形状，预热 5 轮、测量 100 轮，取有效耗时中位数。",
+      "result": "Decode 97.2 → 23.35 μs，211 token 预填充 337.6 → 292 μs。",
+      "limits": "仅限报告中的算子与输入形状，不能代表 Kimi 整模吞吐。",
+      "reproduce": "固定原仓库提交和输入形状，分别测 decode、211 token prefill，并核对输出误差。",
+      "metrics": [
+        {
+          "metric": "Decode 耗时",
+          "before": 97.2,
+          "after": 23.35,
+          "unit": "μs"
+        },
+        {
+          "metric": "Prefill 耗时",
+          "before": 337.6,
+          "after": 292,
+          "unit": "μs"
+        }
+      ],
+      "verification": "作者实测",
+      "source": "https://github.com/CosmosMind-ai/PyPTO-FlashKDA/tree/09ceff44e09f1a968b24d0c890aff6e302cbcafd",
+      "issues": [],
+      "prs": [],
+      "reviewed": "2026-12-26",
+      "config": "pypto-kda-910c",
+      "recipe": {
+        "task": "operator",
+        "cards": null,
+        "precision": null,
+        "batch": null,
+        "sequence": null,
+        "parallel": null,
+        "versions": {},
+        "commands": [],
+        "signatures": [],
+        "next": "在真实 Kimi 输入形状下核对误差与时延。"
+      },
+      "baselineOrigin": "public",
+      "scene": "推理",
+      "strategies": []
+    },
+    {
+      "id": "kimi-situ",
+      "category": "算子优化",
+      "project": "pytorch",
+      "framework": "PyTorch · torch_npu",
+      "model": "Kimi-K3",
+      "chips": [
+        "A3"
+      ],
+      "problem": "SiTU 激活组合算子耗时",
+      "solution": "用 Ascend C 实现 SiTU-GLU，与等价 PyTorch 运算对拍",
+      "environment": "A3，随机输入，不加载整模权重。torch_npu 路径使用 8 × 512 × 22016。",
+      "result": "作者报告大形状下 SiTU 激活加速 4.45 倍，小块下 7.68 倍。",
+      "limits": "不是端到端收益；不同形状不可合并为一个加速比。",
+      "reproduce": "按原仓库 ops 说明编译算子，分别验证 aclnn 与 torch_npu 路径，在同形状下对照输出和时间。",
+      "metrics": [],
+      "verification": "作者实测",
+      "source": "https://github.com/liudun20150508/ascend-kimi-ops/blob/1b3665933e3292c70071c37f9c7587058788b3ec/ops/README.md",
+      "issues": [],
+      "prs": [],
+      "reviewed": "2026-12-26",
+      "config": "kimi-k3-situ-ascendc",
+      "recipe": {
+        "task": "operator",
+        "cards": null,
+        "precision": null,
+        "batch": null,
+        "sequence": null,
+        "parallel": null,
+        "versions": {},
+        "commands": [],
+        "signatures": [],
+        "next": "固定 dtype 和形状，检查精度，测量大小块分界点。"
+      },
+      "baselineOrigin": "public",
+      "referenceValues": [
+        {
+          "metric": "torch_npu 路径耗时",
+          "value": 0.4568,
+          "unit": "ms"
+        },
+        {
+          "metric": "torch_npu 路径带宽",
+          "value": 987,
+          "unit": "GB/s"
+        }
+      ],
+      "scene": "推理",
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "dsv4-breakable",
+      "category": "推理优化",
+      "project": "vllm",
+      "framework": "vLLM-Ascend",
+      "model": "DeepSeek-V4-Flash",
+      "chips": [
+        "A3"
+      ],
+      "problem": "Breakable ACLGraph 预分析时激活显存峰值升高，KV 池请求超时",
+      "solution": "缩短中间张量生命周期；后续修正恢复两处残差复制",
+      "environment": "4 × A3，DSpark W4A8，DP2 × TP2 + EP，4096 profile tokens，FULL_DECODE_ONLY。",
+      "result": "早期版本 DP0/TP0 激活峰值 1184.13 → 752.02 MiB，非当前版本保证。",
+      "limits": "原测试在 hc_head 最终简化前。#28572 为恢复 MTP 接受率而恢复两处复制，可能增加峰值。仍需核对调度与缓存问题。",
+      "reproduce": "使用包含 #28572 的版本，对照相同输入下的 profile_run 峰值、KV 空间与 MTP 接受率，分别测本地和 Memcache。",
+      "metrics": [
+        {
+          "metric": "历史激活峰值",
+          "before": 1184.13,
+          "after": 752.02,
+          "unit": "MiB"
+        }
+      ],
+      "verification": "作者实测",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/27646",
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/27638",
+        "https://github.com/vllm-project/vllm-ascend/issues/28550"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27646",
+          "by": "faceItCalmly",
+          "stage": "merged",
+          "date": "2026-12-25"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28572",
+          "by": "drslark",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ],
+      "reviewed": "2026-12-26",
+      "config": "vllm-practice-27646",
+      "caution": "已有后续修正，原收益需复测",
+      "recipe": {
+        "task": "inference",
+        "cards": 4,
+        "precision": "W4A8",
+        "batch": null,
+        "sequence": null,
+        "parallel": "DP2 × TP2 + EP",
+        "versions": {},
+        "commands": [],
+        "signatures": [
+          "Breakable ACLGraph",
+          "KV pool",
+          "MTP acceptance"
+        ],
+        "next": "先确认包含 #28572，再测显存峰值及 MTP 接受率。"
+      },
+      "scene": "推理",
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-hf-4d6bbed21806",
+      "config": "hf-4d6bbed21806",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3-Embedding-8B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "动态 W8A8：对照中文检索耗时、峰值显存与排序质量",
+      "solution": "动态 W8A8：对照中文检索耗时、峰值显存与排序质量",
+      "environment": "单张 910B2 64 GB、TP1、vLLM-Ascend eager；C-MTEB T2Reranking 候选分组。",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+        "cards": 1,
+        "precision": "W8A8"
+      },
+      "result": "Twu31 在单卡 TP1、eager 下量化注意力与前馈投影，嵌入和归一化保留 BF16。相对原始 BF16，每组候选平均 191.70 → 146.07 ms，采样峰值 20.32 → 13.88 GiB，组内 NDCG@10 为 0.75873 → 0.75767。不能代替全库检索指标。",
+      "verification": "作者实测",
+      "limits": "组内排序，不代表全库检索；采样峰值可能遗漏瞬时分配。",
+      "source": "https://huggingface.co/Twu31/Qwen3-Embedding-8B-Ascend-W8A8/blob/4d6bbed21806c78ad617cd29822781d6f5c5a03d/README.md",
+      "reproduce": "固定分组、seed 9101325、运行模式和 TP，对照原版 BF16 与动态 W8A8，分别记录平均耗时、采样峰值和 NDCG@10。",
+      "metrics": [
+        {
+          "metric": "每组平均耗时",
+          "before": 191.7,
+          "after": 146.07,
+          "unit": "ms"
+        },
+        {
+          "metric": "采样峰值",
+          "before": 20.32,
+          "after": 13.88,
+          "unit": "GiB"
+        },
+        {
+          "metric": "NDCG@10",
+          "before": 0.75873,
+          "after": 0.75767,
+          "unit": ""
+        }
+      ],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "量化与精度"
+      ],
+      "baselineOrigin": "public",
+      "reviewed": "2026-12-26"
+    },
+    {
+      "id": "model-sglang-practice-12287",
+      "config": "sglang-practice-12287",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Llama-3.1-8B",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "910B"
+      ],
+      "problem": "预填充分段编图：对照吞吐与准确率",
+      "solution": "预填充分段编图：对照吞吐与准确率",
+      "environment": "Ascend 910B，TP1，并发 128，GSM8K 1319 题。",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "910B、TP1、并发 128。GSM8K 共 1319 题，启用分段图后，输出吞吐从 1769.18 增至 2079.69 tok/s，准确率从 76.0% 变为 75.9%。",
+      "verification": "作者实测",
+      "limits": "历史版本的单次报告。准确率略降，不能外推至其他模型或低并发。",
+      "source": "https://github.com/sgl-project/sglang/pull/12287",
+      "reproduce": "固定 Llama-3.1-8B、评测集与并发，仅切换预填充分段图，核对准确率及总输出吞吐。",
+      "metrics": [
+        {
+          "metric": "输出吞吐",
+          "before": 1769.183,
+          "after": 2079.687,
+          "unit": "tokens/s"
+        },
+        {
+          "metric": "准确率",
+          "before": 76,
+          "after": 75.9,
+          "unit": "%"
+        }
+      ],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/12287",
+          "stage": "merged",
+          "by": "Vladimir221",
+          "date": "2026-01-13"
+        }
+      ],
+      "strategies": [
+        "算子与编图",
+        "推理调度"
+      ],
+      "baselineOrigin": "public",
+      "reviewed": "2026-12-26"
+    },
+    {
+      "id": "model-ktransformers-lab-051",
+      "generatedBy": "atlas-models-v1",
+      "config": "ktransformers-lab-051",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4-Flash",
+      "framework": "KTransformers",
+      "project": "ktransformers",
+      "chips": [
+        "A2",
+        "910B3",
+        "A3"
+      ],
+      "problem": "单个 NPU Die 与 CPU 分担 MoE 专家",
+      "solution": "单个 NPU Die 与 CPU 分担 MoE 专家",
+      "environment": "A2 / 910B3 / A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "每层 32 个专家以 W8A8 常驻 NPU，另外 224 个以 MXFP4 在 CPU 计算。按服务器 NUMA 拓扑配置线程与内存。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/kvcache-ai/ktransformers/blob/ae67a6b0d5b55a13d557dcd6ee5a8af20e8b7876/doc/en/DeepSeek-V4-Flash_tutorial_for_Ascend_NPU.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-mini-sglang-lab-060",
+      "generatedBy": "atlas-models-v1",
+      "config": "mini-sglang-lab-060",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "Qwen3-0.6B",
+      "framework": "Mini-SGLang Ascend",
+      "project": "mini-sglang",
+      "chips": [
+        "910B1"
+      ],
+      "problem": "用 FIA 配合分页 KV 缓存",
+      "solution": "用 FIA 配合分页 KV 缓存",
+      "environment": "910B1",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "TP1、eager 模式的功能验证，包含连续批处理和固定 TP2 的单独验证记录。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/Ray-RP/mini-sglang-ascend/blob/85e38863d49cb982fa87a1e70e2eaf6b3177334c/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-vllm-lab-066",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-lab-066",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Kimi-K2.6",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910C"
+      ],
+      "problem": "HiFloat8 离线量化与分片加载",
+      "solution": "HiFloat8 离线量化与分片加载",
+      "environment": "910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "TP4 / DP4 / EP16，分开校准 MLA 缓存。5 万题对照中 W4A16 为 64.140%，HiFloat8 为 64.156%。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/GCC-HiFloat/HiF8-PTQ-Kimi-K2.6/blob/b6489c2da4b93fc54329489bcce871211ac26ac7/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-sglang-lab-067",
+      "generatedBy": "atlas-models-v1",
+      "config": "sglang-lab-067",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "GLM-5.3",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A2",
+        "910B"
+      ],
+      "problem": "DSA 的 INT8 KV 缓存补丁",
+      "solution": "DSA 的 INT8 KV 缓存补丁",
+      "environment": "A2 / 910B",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "双机 TP16、NEXTN，作者报告 KV 池从 69,888 增至 344,960 tokens。该数字是缓存容量，不是吞吐。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/angliubc/sglang-ascend-glm53-int8kv/blob/4d3c278760c6cc248e52749d8b1149ed3aed04c8/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-sglang-lab-068",
+      "generatedBy": "atlas-models-v1",
+      "config": "sglang-lab-068",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "GLM-5.3",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A2",
+        "910B"
+      ],
+      "problem": "用 EP32 与 DP Attention 扩展并发",
+      "solution": "用 EP32 与 DP Attention 扩展并发",
+      "environment": "A2 / 910B",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "4 台 800T A2 共 32 卡，RoCE 组网。作者在并发 1024 下记录聚合解码 1,552 tokens/s，附部署排障表。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/angliubc/sglang-ascend-glm53-serving/blob/fd8eec377cd812615c6a9e16e174df113654f56a/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-vllm-lab-069",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-lab-069",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A2",
+        "910B3"
+      ],
+      "problem": "1214 W4A8：长 KV 量化与冷启动对照",
+      "solution": "1214 W4A8：长 KV 量化与冷启动对照",
+      "environment": "A2 / 910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "单机 8 卡，TP8 / EP8。对比预热后的解码、无缓存命中的预填充和长文本精度；兼容 1017 的说明不等于同一套成绩。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/CJYLZS/vllm-ascend-deepseek-v41-a2/blob/b33af422eaf4746da8572d14568928bc34d2a802/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-vllm-lab-070",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-lab-070",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3",
+        "910C",
+        "A2",
+        "910B3"
+      ],
+      "problem": "对照同置部署与 PD 分离",
+      "solution": "对照同置部署与 PD 分离",
+      "environment": "A3 / 910C / A2 / 910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "分别列出 A3、A2 的单流和并发测试。旧版 144K 的预填充收益不能套用到尚未完成验收的新栈。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/chiro2001/deepseek-v4.1-flash-ascend910B/blob/ab88ff84efa7970875f3f8cc38dfcb06c491b154/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-deepinfer-lab-071",
+      "generatedBy": "atlas-models-v1",
+      "config": "deepinfer-lab-071",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "DeepInfer · AutoKernel",
+      "project": "deepinfer",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "1017：单机 4P + 4D 与 HCCL 传输",
+      "solution": "1017：单机 4P + 4D 与 HCCL 传输",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "8 卡、输出 128 tokens。作者在 10 QPS 下每千请求首 token 超时从 391 降到 0，但单请求解码中位数从 122.45 降到 62.49 tokens/s。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/autokernel-sz/autokernel-deepseek-v4.1-flash-4p4d/blob/4aaa869f6602bab0a4d872414565f67b68a03255/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-vllm-lab-072",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-lab-072",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.8-27B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B2C"
+      ],
+      "problem": "双卡 W8A8：验证工具调用和投机解码",
+      "solution": "双卡 W8A8：验证工具调用和投机解码",
+      "environment": "910B2C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "两张 64 GB 卡。分别测试文本、图像、工具和长上下文；结合 draft、accepted 计数及吞吐判断投机解码是否生效。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/thjyy/ascend-qwen38-27b-field-guide/blob/ee517a9723e9c0d48fde87f533153cc17ac300b0/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-vllm-lab-073",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-lab-073",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A2",
+        "910B4"
+      ],
+      "problem": "分层 KV 卸载与高并发采样显存排查",
+      "solution": "分层 KV 卸载与高并发采样显存排查",
+      "environment": "A2 / 910B4",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "2 × 32 GB，按冷热程度在 HBM 和主机内存之间放置 KV。记录长时间运行的缓冲区增长与采样阶段瞬时 OOM。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ShabbyWhineYear/qwen4-ascend-dva-kv/blob/65f6424391bc51fa6f3f35893fb7b0b518ca5356/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-vllm-lab-074",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-lab-074",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B4-1"
+      ],
+      "problem": "Ascend C 单 token 解码图与残差投影",
+      "solution": "Ascend C 单 token 解码图与残差投影",
+      "environment": "910B4-1",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "单卡 W4A8C8，输入 80、输出 128，单流贪心 8 次中位数 74.90 tokens/s。近似筛选在固定批量 8 时有 5 条输出变化。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ruifenggong/qwen4-ascend-decode/blob/9c2bbe1769b2cc27022e0109bcfcb09bee175b04/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-pytorch-lab-075",
+      "generatedBy": "atlas-models-v1",
+      "config": "pytorch-lab-075",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "MiniCPM-V-4.6",
+      "framework": "PyTorch · torch_npu",
+      "project": "pytorch",
+      "chips": [
+        "310B4"
+      ],
+      "problem": "香橙派：改写分组卷积并常驻视觉塔",
+      "solution": "香橙派：改写分组卷积并常驻视觉塔",
+      "environment": "310B4",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "香橙派 AIpro 8 GB。作者报告初版 NPU 解码 1.19 tokens/s，改卷积后 4.94，常驻视觉塔后 5.65；不与批量聚合吞吐混用。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/Simuoss/minicpmv-ascend-orangepi/blob/3e0430b0dde204133bcd230127ce4f61f8c31aae/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-omni-h3-lab-076",
+      "generatedBy": "atlas-models-v1",
+      "config": "omni-h3-lab-076",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "MiniMax-H3-Image",
+      "framework": "vLLM-Omni · H3 社区版",
+      "project": "omni-h3",
+      "chips": [
+        "A3"
+      ],
+      "problem": "Ascend C 调制核与 Triton 的端到端对照",
+      "solution": "Ascend C 调制核与 Triton 的端到端对照",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "TP2、4K、BF16，3 个调制核在微基准中更快，但整图稳态 21.67–21.68 秒，与 Triton M4 持平。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/cassieliang6709/minimax-h3-ascend-a3/blob/47b6c904b6cebbef0c7f815eef19451deb76a354/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-ascend-h3-lab-077",
+      "generatedBy": "atlas-models-v1",
+      "config": "ascend-h3-lab-077",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "MiniMax-H3",
+      "framework": "Ascend-H3",
+      "project": "ascend-h3",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "视频推理中的稀疏注意力与算子融合",
+      "solution": "视频推理中的稀疏注意力与算子融合",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "双 910B3 的 Rust + Ascend C 路线，包含 BF16 half-124 示例。VSA 按 KV128 分块组织计算，注意区分不同实现的测试条件。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/WillWu111/MiniMax-H3-on-Ascend-NPUs/blob/43e41ac8ecc5dde1012c83915741261af1bb41f7/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-vllm-eplb-a5-20261218",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-eplb-a5-20261218",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A5"
+      ],
+      "problem": "异步 EPLB：STAIR 专家布局与 HIXL 迁移",
+      "solution": "异步 EPLB：STAIR 专家布局与 HIXL 迁移",
+      "environment": "A5",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "vLLM 官方博客。单机 8 卡、CANN 9.3.0、DP8/TP1/EP8、MXFP、MTP 5，16K 输入/1K 输出，并发 64，共 256 请求。相对关闭 EPLB，输出吞吐 562.5 → 604.5 tokens/s（+7.5%），平均 TPOT 105.6 → 97.3 ms。未验证多机或精度一致性。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://blog.vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-vllm-wide-ep-20261214",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-wide-ep-20261214",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "950"
+      ],
+      "problem": "Atlas 950 SuperPoD：DEP32 与 DEP64 稳态解码对照",
+      "solution": "Atlas 950 SuperPoD：DEP32 与 DEP64 稳态解码对照",
+      "environment": "950",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "vLLM 官方博客。TP1、Engram 均驻留 HBM，每卡并发 32，总并发 1024 → 2048。输出吞吐 5988.60 → 6604.65 tokens/s/卡（+10.29%），平均步时 17.32 → 15.80 ms。128K 模拟 KV、1K 输出，DSpark 合成接受长度 3.25；不是固定总负载的端到端对照。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://blog.vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-hf-4107d15ff66f",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-4107d15ff66f",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.5-9B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "混合 W4A8：压缩下投影，比较短答延迟和选择题得分",
+      "solution": "混合 W4A8：压缩下投影，比较短答延迟和选择题得分",
+      "environment": "910B2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "Twu31 用同一张 64 GB 卡对比 Eco-Tech W8A8 与混合 W4A8。采样峰值 19.63 → 18.11 GiB，短答均值 210.83 → 198.13 ms，选择题答对 460 → 456 / 608。基线权重名含 310P，实际测试均在 910B2。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/Twu31/Qwen3.5-9B-Ascend-Compact-Mixed-W4A8/blob/4107d15ff66f8e2e0c0dce8623d448c34004ef10/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-hf-3d94166fc2e0",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-3d94166fc2e0",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.5-4B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "紧凑 W8A8：用两套社区权重对照显存和短答耗时",
+      "solution": "紧凑 W8A8：用两套社区权重对照显存和短答耗时",
+      "environment": "910B2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "Twu31 单卡同提示词、反向调换加载顺序。相对 zhourunyu 的 W8A8，采样峰值 13.03 → 12.35 GiB，短答均值 216.70 → 205.27 ms。Eco-Tech W8A8 均值已是 205.55 ms，两者时间接近；不能把换权重的收益外推。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/Twu31/Qwen3.5-4B-Ascend-Compact-W8A8/blob/3d94166fc2e0d09b39137526d0a274e906996ffb/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-hf-48386243d3e9",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-48386243d3e9",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3-VL-8B-Instruct",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "视觉编码器保留 BF16，只量化语言层以缩短首字等待",
+      "solution": "视觉编码器保留 BF16，只量化语言层以缩短首字等待",
+      "environment": "910B2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "Twu31 单卡测试 16 条文本和 10 条单图输入。相对视觉和语言均量化的 vLLM-Ascend W8A8，语言层采用动态 W8A8 后，平均首字延迟 168.7 → 127.9 ms，固定 16 token 总耗时 363.6 → 303.0 ms。原始 BF16 首字为 127.7 ms。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/Twu31/Qwen3-VL-8B-Instruct-Ascend-LowLatency/blob/48386243d3e936515d1d9aa0f96011ba252096bd/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-hf-385aa720bb4c",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-385aa720bb4c",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.8-27B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "中间 48 层混合量化：固定长度更快，实际短答更慢",
+      "solution": "中间 48 层混合量化：固定长度更快，实际短答更慢",
+      "environment": "910B2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "Twu31 的 C-H 版在第 8–55 层用 W4A8，首尾各 8 层用 W8A8，视觉编码器保留 BF16。单卡相对 neusemi MLP W4A8，峰值少 3.34 GiB，固定 16 token 耗时少 7.94%，自然短答反而耗时多 30.17%。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/Twu31/Qwen3.8-27B-Ascend/blob/385aa720bb4c16034b4081779045b08dcb81c203/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-hf-1015a43035b6",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-1015a43035b6",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.8-27B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "310P",
+        "300I Duo"
+      ],
+      "problem": "300I Duo 长上下文：稀疏压缩权重并按实际批量分配掩码",
+      "solution": "300I Duo 长上下文：稀疏压缩权重并按实际批量分配掩码",
+      "environment": "310P / 300I Duo",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "adeepv 使用 vLLM 0.25.1、W8A8SC 和三处掩码补丁，跳过不读取掩码的阶段。单卡双芯 TP2 在约 225K 位置命中检索，输入处理耗时 1051 秒，解码约 4.5–5 tokens/s。单芯 TP1 可用约 31–32K；未打补丁不能直接套用。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/adeepv/Qwen3.8-27B-w8a8sc-Ascend310P/blob/1015a43035b631d863f7096a4c3bfb7ecdf7cb25/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-hf-a26e2200ee85",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-a26e2200ee85",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Kimodo-SOMA-RP-v1.2",
+      "framework": "PyTorch · torch_npu",
+      "project": "pytorch",
+      "chips": [
+        "910C"
+      ],
+      "problem": "动作采样：缓存投影和 DDIM 系数，合并等价引导分支",
+      "solution": "动作采样：缓存投影和 DDIM 系数，合并等价引导分支",
+      "environment": "910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "Moear 固定 CPU 文本向量和 FP32 初始噪声，90 帧、30 步，预热一次取三次中位数。文本采样 709.04 → 435.08 ms，首尾帧约束 660.35 → 397.93 ms。含采样和回传，不含加载、编码、动作修正或导出。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/Moear/Kimodo-Ascend/blob/a26e2200ee85e7faa0b779adb4ecd343f5d753ce/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-hf-587266a4a24b",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-587266a4a24b",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "NeDO",
+      "framework": "PyTorch · torch_npu",
+      "project": "pytorch",
+      "chips": [
+        "910C"
+      ],
+      "problem": "布料求解：静态图回放、邻接索引复用与特征打包",
+      "solution": "布料求解：静态图回放、邻接索引复用与特征打包",
+      "environment": "910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "Moear 单片 910C，CANN 9.2.1，torch-npu 2.12.0.post3。625 顶点、48 帧，开关 NEDO_NPU_GRAPH，本机 HTTP 三次中位数：long 8.359 → 4.441 秒，long2x 15.590 → 7.600 秒。相对昇腾参考最大顶点距离为 0 mm，物理约束仍在 CPU 计算。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/Moear/NeDO-Ascend/blob/587266a4a24b3df5656e25e3b64a512ca933d9ef/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-ms-minicpm-v47-35b-flagos",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms-minicpm-v47-35b-flagos",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniCPM-V-4.7-35B-A3B",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "910C"
+      ],
+      "problem": "FlagOS 多模态基线：双逻辑设备运行 BF16，核对图文评测",
+      "solution": "FlagOS 多模态基线：双逻辑设备运行 BF16，核对图文评测",
+      "environment": "910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "魔搭 FlagRelease：SGLang 配合 sglang-plugin-FL，TP2、eager、预填充分块 8192。EvalScope 1.11.1、批量 32，MMBench 英文 1000 条得分 91.50，MMStar 1500 条得分 75.07，无错误或空输出。为指定样本的评测结果，不代表加速。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/models/FlagRelease/MiniCPM-V-4.7-35B-A3B-BF16-ascend-FlagOS",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-ms-glm53-w8a8-flagos-express",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms-glm53-w8a8-flagos-express",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "GLM-5.3-Flash",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "910B"
+      ],
+      "problem": "W8A8 + MTP：1P1D 热前缀下的吞吐与首字延迟取舍",
+      "solution": "W8A8 + MTP：1P1D 热前缀下的吞吐与首字延迟取舍",
+      "environment": "910B",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "魔搭 FlagRelease：P、D 各 8 卡，TP8/EP8，预填充分块 8K。输入 128K、输出 1K，约 95% 热前缀，每档 32 请求。并发 8 → 32，聚合输出 481.7 → 728.1 tokens/s，首字 P50 2.52 → 18.67 秒。非冷启动，不能当作单用户速度。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/models/FlagRelease/GLM-5.3-Flash-W8A8-ascend-FlagOS-Express",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-vllm-practice-28572",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-practice-28572",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "MTP 接受率回退：恢复注意力和 FFN 前的两处残差副本",
+      "solution": "MTP 接受率回退：恢复注意力和 FFN 前的两处残差副本",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "drslark 在 A3 四卡、W4A8、TP2 × PCP2 + EP、无缓存池条件下对照。原始运行首个草稿位置接受率 26.71%，仅恢复两处副本后为 71.43%。四条短提示词；清理时容器停止，未确认最终 pytest 状态。可能增加激活峰值，不能将差异完全归因于 #27646。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28572",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/28550"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28572",
+          "date": "2026-12-26",
+          "stage": "merged",
+          "by": "drslark"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-vllm-practice-17498",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-practice-17498",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A2"
+      ],
+      "problem": "0731 BF16：修复 ModelSlim 全 FLOAT 权重丢失哈希路由表",
+      "solution": "0731 BF16：修复 ModelSlim 全 FLOAT 权重丢失哈希路由表",
+      "environment": "A2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "liyu119 在 releases/v0.26.0rc 的非量化 MoE 路径向 select_experts 透传 tid2eid，避免误按 logits 选专家。作者在 A2 手测服务可启动、未见乱码；未给精度或性能对照。主线已由独立路由器处理，不能直接照搬该分支补丁。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/17498",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-vllm-issue-13741-dspark",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-issue-13741-dspark",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.5-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B4"
+      ],
+      "problem": "DSpark 排障：用 eager 对照定位旧版图回放的输出退化",
+      "solution": "DSpark 排障：用 eager 对照定位旧版图回放的输出退化",
+      "environment": "910B4",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "Nom1rako 在 910B4、CANN 9.2.0、vLLM-Ascend cd0ee6d 下测试 BF16 + DSpark。V1 在 FULL_DECODE_ONLY、并发 128 时出现重复输出；改为 NONE 后 200 题子集准确率 96.50%。不要使用有退化的 V1 长序列吞吐作基线，也不要把子集当成全量成绩。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/issues/13741#issuecomment-6558084440",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/13741"
+      ],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-hf-417af525be4b",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-417af525be4b",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "0731：动态 W8A8 的长上下文首字延迟",
+      "solution": "0731：动态 W8A8 的长上下文首字延迟",
+      "environment": "910B2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "社区修改版权重 v2，非官方精度基线。8 × 910B2，vLLM-Ascend 0.32.0rc1，TP8 + EP。8K、32K、128K 输入的首字延迟分别为 1.374、3.773、14.346 秒。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/liruilong/deepseek-v4-flash-0731-w8a8-ascend910b2-v2/blob/417af525be4b5e7c059e17f99922694645e35218/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-hf-c869c51f4bd5",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-c869c51f4bd5",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "GLM-5.3-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "W4A4 专家量化：稀疏 MLA 缓存精度怎么选",
+      "solution": "W4A4 专家量化：稀疏 MLA 缓存精度怎么选",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "启动示例为 4 个 950DT，评测为 TP1/DEP8、MTP3。GPQA 平均四次，W4A4 相对 W8A8 在 FP8 KV 下低 1.89 个百分点，在 FP4 KV 下低 0.25 个百分点。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/DaoCloud/GLM-5.3-Flash-W4A4-Ascend-Exp/blob/c869c51f4bd530d8dc50b3d0b0e50d9f0895b19f/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-hf-3ee9e92cebe1",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-3ee9e92cebe1",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "GigaChat3.1-10B-A1.8B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "W8A8 与 ACL 图：按并发区分解码速度和总吞吐",
+      "solution": "W8A8 与 ACL 图：按并发区分解码速度和总吞吐",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "910B3，vLLM-Ascend 0.30.0、CANN 9.2.1。单路解码 103.6 tok/s，四路总吞吐 329.5 tok/s。原文对比旧版注意力补丁和新版运行环境。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/Bentuzzi/GigaChat3.1-10B-A1.8B-W8A8-Ascend910B/blob/3ee9e92cebe1da51bc18d0c8650538f0eeb8e5f9/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-hf-82bf63a72ecc",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-82bf63a72ecc",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.8-27B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "310P",
+        "300I",
+        "Duo"
+      ],
+      "problem": "310P3 双芯：前缀缓存和工具调用排障",
+      "solution": "310P3 双芯：前缀缓存和工具调用排障",
+      "environment": "310P / 300I / Duo",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "Atlas 300I Duo，TP2、W8A8 动态量化。作者在 2K–192K 做了 77 次测试，192K 下复用前缀时首字延迟最高加速约 48 倍；冷启动不能套用。工具调用需配置 GDN 开关。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/tsii42/Qwen3.8-27B-W8A8-Dynamic-Ascend-310P-vLLM/blob/82bf63a72ecc8d3a9d9b0abcc50fa7390011ebc0/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-hf-892c1eedd6e5",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-892c1eedd6e5",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Xing4.1-Preview",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A3",
+        "910C"
+      ],
+      "problem": "FlagOS：单机 W8A8 服务与评测复现",
+      "solution": "FlagOS：单机 W8A8 服务与评测复现",
+      "environment": "A3 / 910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "16 个 910C 设备，SGLang 0.5.11、CANN 8.5.0。按镜像启动和验证接口，作者报告 Math-500 为 94.40，GPQA Diamond 为 89.18。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/FlagRelease/Xing4.1-Preview-W8A8-ascend-FlagOS/blob/892c1eedd6e5450410fca725b4efe6c7a019b5e6/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-hf-9b2d4fe9f9c0",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-9b2d4fe9f9c0",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-M3.1-Flash",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A3",
+        "910C"
+      ],
+      "problem": "W8A8 多模态服务：开启 DP Attention",
+      "solution": "W8A8 多模态服务：开启 DP Attention",
+      "environment": "A3 / 910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "16 个 910C 设备，SGLang 0.5.20、CANN 9.0。TP16、DP4、EP16，附镜像启动和多模态评估；MMBench EN 为 91，MMStar 为 72.33。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/FlagRelease/MiniMax-M3.1-Flash-W8A8-ascend-FlagOS-Express/blob/9b2d4fe9f9c00434f55b2d458fa07b3b6d995f06/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-hf-6ee86f9ed3be",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-6ee86f9ed3be",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Hy4-Flash",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A3",
+        "910C"
+      ],
+      "problem": "混元 Flash：按数据并行组切分预填充",
+      "solution": "混元 Flash：按数据并行组切分预填充",
+      "environment": "A3 / 910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "单机 16 个 910C 设备，W8A8 无 MTP。Attention DP16、专家 EP16，各组预填充分块 2048，解码捕获批量 1、2、4。验证机空缓存加载与编图约 338 秒。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/FlagRelease/Hy4-flash-INT8-ascend-FlagOS/blob/6ee86f9ed3be084cb5e0f8de1d85b85d26e29cf8/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-hf-2ceb1a8c75c2",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-2ceb1a8c75c2",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A3",
+        "910C"
+      ],
+      "problem": "1202 BF16：双逻辑设备部署与解码图分档",
+      "solution": "1202 BF16：双逻辑设备部署与解码图分档",
+      "environment": "A3 / 910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "两个 64 GiB 的 910C 逻辑设备，TP2、Ascend Attention 后端。解码图按 1、2、4、8、16、32、48 分档，附 HCCL 环境和接口校验。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/FlagRelease/Qwen4-35B-A3B-BF16-ascend-FlagOS/blob/2ceb1a8c75c25b006f2d081b719be587485808a5/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-hf-dc8d42d990dd",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-dc8d42d990dd",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3",
+        "910B2"
+      ],
+      "problem": "PLE 表压到 INT4：用少量解码速度换 KV 空间",
+      "solution": "PLE 表压到 INT4：用少量解码速度换 KV 空间",
+      "environment": "A3 / 910B2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "A3 双 Die、TP2 + EP、72% 内存预算，每 Die 可用 KV 从 20.03 增至 25.40 GiB，热解码从 47.61 降至 45.49 tok/s。另附单 910B2 对照。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/Twu31/Qwen4-35B-A3B-Ascend-W4A8-PLE-INT4/blob/dc8d42d990ddb925205ea8c6ea1bd9a1358b418e/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-hf-12d92e843aca",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-12d92e843aca",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Hy4",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A3",
+        "910C"
+      ],
+      "problem": "混元 W8A8：跨两机的注意力和专家并行",
+      "solution": "混元 W8A8：跨两机的注意力和专家并行",
+      "environment": "A3 / 910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "同一超节点内两机各 16 个 910C Die，通过 HCCS 互联。Attention DP8 × TP4，MoE EP32，预填充 eager、解码回放图，关闭 MTP 和前缀缓存。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/FlagRelease/Hy4-W8A8-ascend-FlagOS/blob/12d92e843acad1e24f1a4ae0952d0088ccb83bec/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-hf-8e11f7fe4bea",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-8e11f7fe4bea",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-M2.7",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A3",
+        "910C"
+      ],
+      "problem": "八设备部署：固定设备编号与专家并行",
+      "solution": "八设备部署：固定设备编号与专家并行",
+      "environment": "A3 / 910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "910C 设备 4–11，TP8、EP8、Ascend Attention 后端。附 FlagOS 容器、服务命令及评测，Math-500 为 95.20，MMLU 为 91.23。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/FlagRelease/MiniMax-M2.7-ascend-FlagOS/blob/8e11f7fe4bea6332b3bf126b31593c01a4f4888c/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-hf-bda36d4031d5",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-bda36d4031d5",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "GLM-5.3-Flash",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A3",
+        "910C"
+      ],
+      "problem": "BF16 多模态服务：TP16 与 EP16 联合部署",
+      "solution": "BF16 多模态服务：TP16 与 EP16 联合部署",
+      "environment": "A3 / 910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "16 个 910C 设备，SGLang 0.5.17、CANN 9.0，附 FlagOS 镜像和复现参数。MMBench EN 为 92、MMStar 为 71.33，可与原文基线对照。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/FlagRelease/GLM-5.3-Flash-BF16-ascend-FlagOS/blob/bda36d4031d5eb3026b094a9595d2f7cbaf0af51/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-sglang-practice-48539",
+      "generatedBy": "atlas-models-v1",
+      "config": "sglang-practice-48539",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "GLM-5.2",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A2",
+        "910B4"
+      ],
+      "problem": "按主机缓存命中成本调度：比较单请求与整队耗时",
+      "solution": "按主机缓存命中成本调度：比较单请求与整队耗时",
+      "environment": "A2 / 910B4",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "回放相同请求，分开记录首字延迟、输出吞吐和准确率。"
+      },
+      "result": "4 机各 8 个 910B4-1，预填充和解码各 TP16。固定组 72 条请求平均首字延迟 12.147 → 8.719 秒。独立队列测试中单请求均值变短，但整队完成时间 13.63 → 22.05 ms。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/48539",
+      "reproduce": "先查看来源，核对版本、数据与设备。回放相同请求，分开记录首字延迟、输出吞吐和准确率。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/48539",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "INBreezefall"
+        }
+      ],
+      "strategies": [
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-sglang-practice-51026",
+      "generatedBy": "atlas-models-v1",
+      "config": "sglang-practice-51026",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Ideogram 4",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "910B3",
+        "910B4"
+      ],
+      "problem": "BF16 权重布局检查和单卡出图对照",
+      "solution": "BF16 权重布局检查和单卡出图对照",
+      "environment": "910B3 / 910B4",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "单卡 TP1、torch_sdpa、1024 × 1024。12 步预设下 910B4 为 15.67 秒，910B3 为 13.80 秒。两套环境分别用 CANN 9.0.0 和 9.1.0，不能单独归因于硬件。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/51026",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/51026",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "vitaly-vitaly"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-sglang-practice-45612",
+      "generatedBy": "atlas-models-v1",
+      "config": "sglang-practice-45612",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiMo-V2-Flash",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A3"
+      ],
+      "problem": "双机分离预填充和解码：W8A8 与 EAGLE",
+      "solution": "双机分离预填充和解码：W8A8 与 EAGLE",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "SGLang 0.5.22，A3 两机，预填充 TP8/DP2、解码 TP16。随机输入 16K、输出 1K，128 条请求、并发上限 32。作者测得输出 572.6 tok/s，单 token 时间中位数 39.70 ms。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/45612",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-hf-cac16f1189cb",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-cac16f1189cb",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Kimi-Linear-48B-A3B-Instruct",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910C",
+        "A3"
+      ],
+      "problem": "FlagOS 双设备部署：TP2 与预填充设置",
+      "solution": "FlagOS 双设备部署：TP2 与预填充设置",
+      "environment": "910C / A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "镜像标注 910C、vLLM 0.13.0。示例指定两个可见设备，关闭分块预填充，使用 eager 模式，上下文上限 30000。附启动命令与 AIME 等评测对照。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/FlagRelease/Kimi-Linear-48B-A3B-Instruct-ascend-FlagOS/blob/cac16f1189cb76108522a3a14b77e7bcea40dd49/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-hf-0c8e2ba456dc",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-0c8e2ba456dc",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Llama-3-8B-Instruct",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910C",
+        "A3"
+      ],
+      "problem": "FlagOS 部署：限制批处理 token 数并验证接口",
+      "solution": "FlagOS 部署：限制批处理 token 数并验证接口",
+      "environment": "910C / A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "镜像标注 910C、vLLM 0.13.0。示例使用 eager 模式和 2048 个批处理 token 的上限。作者报告 MMLU-Pro 为 0.1658，低于原始对照 0.204。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/FlagRelease/Meta-Llama-3-8B-Instruct-ascend-FlagOS/blob/0c8e2ba456dc12e550b92f5fa3c37bd174184138/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-leapquant-kimi48b",
+      "generatedBy": "atlas-models-v1",
+      "config": "leapquant-kimi48b",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Kimi-Linear-48B-A3B-Instruct",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "LeapQuant · Triton 量化前后精度对照",
+      "solution": "LeapQuant · Triton 量化前后精度对照",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "作者公开的 f_kimi48b 基线与 Triton 结果（window=16，rank=4），每组各 200 题。答对题数：GSM8K 182 → 181，CMMLU 136 → 136。仅为抽样精度，不代表整套评测或吞吐收益。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/yanghaocsg/LeapQuant-NPU/tree/0afe865840dbdc494a3881050b4c0b50604e050a/e2e",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-leapquant-35b",
+      "generatedBy": "atlas-models-v1",
+      "config": "leapquant-35b",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.5-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "LeapQuant · Triton 量化前后精度对照",
+      "solution": "LeapQuant · Triton 量化前后精度对照",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "作者公开的 f_35b 基线与 Triton 结果（window=16，rank=4），每组各 200 题。答对题数：GSM8K 195 → 190，CMMLU 166 → 164。仅为抽样精度，不代表整套评测或吞吐收益。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/yanghaocsg/LeapQuant-NPU/tree/0afe865840dbdc494a3881050b4c0b50604e050a/e2e",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "算子与编图"
+      ]
+    }
+  ]
+}

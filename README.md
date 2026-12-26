@@ -121,3 +121,20 @@ python tools/atlas.py check
 社区模式受到 [琥珀核](https://cngpu.org/) 的启发。欢迎大家一起共建和推广国产卡的经验和方法。这里按软件、模型和场景组织，允许先收录公开线索，再分级核验。每个项目的 `links` 指向上游文档、仓库或 PR。初始模型配置来自 [vLLM-Ascend 模型支持表](https://docs.vllm.ai/projects/ascend/en/latest/user_guide/support_matrix/supported_models.html) 与 [verl 昇腾模型与算法支持表](https://verl.readthedocs.io/en/latest/ascend_tutorial/zh/model_support/model_and_algorithm_support.html)，具体链接固定到上游 Git 提交。更多配置来自 MindIE-LLM 支持表、SGLang 昇腾部署教程、VeOmni NPU 示例及 verl-ascend-recipe 训练报告。“仅功能支持”按上游表的标记收录，不代表性能验证。DeepSeek-V4-Flash A3 的脚本名按 [A2/A3 说明](https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/DeepSeek-V4-Flash/A2andA3/readme.md) 校正。上游 PR 状态以原链接为准，作者不代表本站成员或背书。
 
 本站原创代码采用 [MIT](LICENSE)。项目名称、商标、第三方资料与上游代码的权利归各自权利人。
+
+## 在自己的设备上做实验
+
+[免安装体验](https://vogtsw.github.io/ascend-atlas/)只在浏览器中匹配关键词、查排障线索和计算显存下限。网站没有托管 Agent 或算力。可复制任务交给本地 Agent，或按 [MCP 接入指南](mcp/README.md) 安装只读工具。
+
+1. 在[启动脚本](https://vogtsw.github.io/ascend-atlas/#people?stage=有启动命令)选择方案，下载实验计划。无卡用户可查[公开基线](https://vogtsw.github.io/ascend-atlas/#people?stage=公开基线)，或补充原作者报告。
+2. 在计划的 device 中填写已知条件，例如 `{"chip":"910C","cards":8,"cann":"9.0"}`。在相同版本的仓库根目录运行 `node tools/experiment.mjs plan.json`，换成真实文件名。只核对来源、命令、版本和所填条件，不探测或占用设备。
+3. 确认设备授权、脚本、数据、依赖、节点与逻辑 NPU 拓扑后，由开发者或本地 Agent 运行。固定测试集、精度与负载，保留原始日志。Ray 提交成功不等于训练完成；至少核对首步、最终退出状态、性能与精度。
+4. 在原仓库提交代码。把本轮公开证据链接、环境、单项改动和结果写入 draft。用 `node tools/experiment.mjs plan.json --preview` 或网页「继续实验」生成脱敏预览。失败也可投稿，不用网络数据代替本地对照。本人确认后通过 GitHub 提交。维护者审核后，在[实验记录](https://vogtsw.github.io/ascend-atlas/#people?stage=实验记录)及原方案下跟踪。
+
+### 数据维护
+
+每日工作流运行 `python tools/build_evidence.py`，从已公开的模型目录、Issue 标题和 PR 关联更新索引及分片。手工方案按 config 优先，自动条目标记 generatedBy；修改自动条目请调整源目录或升级为手工方案。经验索引和启动脚本不自动进入性能基线。Issue 关闭不代表解决，诊断线索不含私有分析、原始日志或评论。
+
+给合格的跟踪帖加「已收录」。独立复现需维护者核对不同贡献者、独立公开报告、同条件原始数值与版本，并加「已复核」「独立复现」两个标签。失败、回退、单组值及公开资料都不计作独立复现。更正审核内容需移除再添加「已收录」重新审核。
+
+静态只读接口：[OpenAPI](data/openapi.json) · [方案 JSON Schema](data/solutions.schema.json) · [训练](data/by-scene/training.json) · [推理](data/by-scene/inference.json) · [排障索引](data/diagnostics.json)。仅支持 GET，筛选在客户端完成。

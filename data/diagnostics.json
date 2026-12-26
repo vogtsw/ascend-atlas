@@ -1,0 +1,2849 @@
+{
+  "notice": "仅按公开标题和明确关联的 PR 检索。关闭或合入均不代表复测成功。",
+  "groups": [
+    {
+      "name": "显存不足",
+      "check": "区分权重加载、长序列、并发增大与运行后持续增长。记录峰值、进程占用和触发阶段；训练只减微批量，推理只减并发做对照。"
+    },
+    {
+      "name": "集合通信",
+      "check": "核对各进程设备、rank 表和网络配置。检查首个异常，区分通信错误与其他进程先退出。"
+    },
+    {
+      "name": "超时或卡住",
+      "check": "定位所有进程共同完成的最后一步，缩小输入并区分单机和多机。"
+    },
+    {
+      "name": "精度异常",
+      "check": "固定权重、随机种子和输入，保留首个分歧位置，分别对照量化、图模式与采样设置。"
+    },
+    {
+      "name": "环境或导入",
+      "check": "核对 Python 环境、驱动、CANN、torch 与 torch_npu 的兼容版本和实际加载路径。"
+    },
+    {
+      "name": "启动或执行失败",
+      "check": "保留首个底层错误码、版本和最小启动参数，先复测单请求或单步。"
+    },
+    {
+      "name": "性能回退",
+      "check": "固定请求与环境，排除预热和编译开销，对照两个提交的原始测量值。"
+    }
+  ],
+  "records": [
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/21208",
+      "title": "[Doc]: Feedback for `/zh-cn/latest/tutorials/models/DeepSeek-V4.1-Flash.html`",
+      "updated": "2026-12-26T07:28:01Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Doc] Clarify SWA replay flag compatibility for DeepSeek-V4.1-Flash",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28420",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/28550",
+      "title": "[Bug][CI] DeepSeek V4 MTP acceptance regressed from 0.709 to 0.452 on main (a3-4 dsv4_pcp2 pool case fails for every PR that selects it)",
+      "updated": "2026-12-26T07:16:05Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": [
+        {
+          "title": "[BugFix][Model] Restore DeepSeek V4 residual clones to recover MTP acceptance",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28572",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/26785",
+      "title": "[CI] Several E2E PR tests occupy 2/4-card runners but use fewer cards than allocated",
+      "updated": "2026-12-26T04:52:49Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[CI] Right-size E2E and nightly runner allocation",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28238",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/14989",
+      "title": "[Doc]: Feedback for `/zh-cn/latest/tutorials/models/Qwen3.5-27B-Qwen3.6-27B.html`",
+      "updated": "2026-12-26T04:47:21Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Doc] Use host network for Qwen3.5/3.6 27B Atlas 300I Duo container",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27619",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/18388",
+      "title": "[Doc]: Feedback for `/zh-cn/latest/tutorials/models/DeepSeek-V4-Flash.html`",
+      "updated": "2026-12-26T03:28:16Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[BugFix] Avoid invalid indexer dtype in DSpark examples",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27714",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/14826",
+      "title": "[Doc][Bug]: 使用Qwen3.5-Dense一节中【服务部署】小节中提供的启动命令启动服务时报错",
+      "updated": "2026-12-26T03:11:04Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Doc] Clarify Qwen3.5-Dense 310P-only dtype guidance for Atlas 800I A2/A3",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27670",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/12907",
+      "title": "[Doc]: Qwen3.6-27B-W8A8 example fails with float16 on Ascend 910B4-1",
+      "updated": "2026-12-26T02:48:16Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Doc] Use BF16 mamba cache dtype and clarify 310P-only FP16 guidance",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27681",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/14636",
+      "title": "[Doc]: 针对淬火行动文档: 文档流程补充：多模态模型测试与精度测试与压测问题",
+      "updated": "2026-12-26T02:46:54Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": [
+        {
+          "title": "[Feature] Add multimodal load benchmark example",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27530",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/14419",
+      "title": "[Doc]: Feedback for `/zh-cn/latest/tutorials/models/Qwen3.8-27B.html`",
+      "updated": "2026-12-26T02:44:50Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Doc] Clarify Qwen3.8-27B Atlas 800I A2 SKU requirements",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27678",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/18585",
+      "title": "[Doc]: Feedback for `/zh-cn/v0.30.0rc1/user_guide/release_notes.html`",
+      "updated": "2026-12-26T02:42:22Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Doc] Correct DeepSeek TurboQuant support in the v0.30.0rc1 release notes",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28298",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/27989",
+      "title": "[Misc]: cleanup if kv_cache_config is None",
+      "updated": "2026-12-26T01:04:50Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Refactor][KV Pool] Require KVCacheConfig in AscendStore and remove None fallbacks",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28282",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/27601",
+      "title": "[Doc]: Two shared Engram guides are missing from the site navigation",
+      "updated": "2026-12-25T07:32:25Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Doc] Add the shared Engram guides to the site navigation",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27604",
+          "stage": "merged",
+          "date": "2026-12-25"
+        }
+      ]
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/modelscope/ms-swift/issues/10636",
+      "title": "Support fused mHC operators for GLM5.3-Flash pretraining on Ascend NPUs",
+      "updated": "2026-12-24T02:08:02Z",
+      "framework": "ms-swift",
+      "project": "swift",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "Add NPU support for GLM5.3-Flash mHC operators",
+          "url": "https://github.com/modelscope/ms-swift/pull/10637",
+          "stage": "merged",
+          "date": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/verl-project/verl-ascend-recipe/issues/78",
+      "title": "[Q3 社区任务9] 基于FSDP2+vllm_ascend完成Qwen3-8B的LoRA-RL（merge）训练",
+      "updated": "2026-12-19T05:42:09Z",
+      "framework": "verl",
+      "project": "verl",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "feat(recipe): add Qwen3-8B LoRA merge FSDP2 NPU recipe",
+          "url": "https://github.com/verl-project/verl-ascend-recipe/pull/116",
+          "stage": "merged",
+          "date": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/verl-project/verl-ascend-recipe/issues/76",
+      "title": "[Q3 社区任务7] 基于FSDP2+vllm_ascend完成Qwen3.5-2B的R1V/长思维链RL训练",
+      "updated": "2026-12-19T05:42:08Z",
+      "framework": "verl",
+      "project": "verl",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "feat(grpo): add Qwen3.5-2B Open-R1 Ascend recipe",
+          "url": "https://github.com/verl-project/verl-ascend-recipe/pull/146",
+          "stage": "merged",
+          "date": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/Ascend/TransferQueue/issues/255",
+      "title": "[Bug] TQ_STREAMING_DATASET_EMPTY_BATCH_SLEEP_INTERVAL has no effect, empty-batch sleep hardcoded to 1s",
+      "updated": "2026-12-08T04:07:58Z",
+      "framework": "TransferQueue",
+      "project": "transferqueue",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[fix] Use TQ_STREAMING_DATASET_EMPTY_BATCH_SLEEP_INTERVAL for empty-batch sleep",
+          "url": "https://github.com/Ascend/TransferQueue/pull/256",
+          "stage": "merged",
+          "date": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/24053",
+      "title": "[Doc]: Feedback for `/zh-cn/v0.32.0rc/tutorials/models/DeepSeek-V4-Flash.html`",
+      "updated": "2026-12-25T12:42:18Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Doc] Raise gpu-memory-utilization to 0.95 in the A2 single-node DeepSeek-V4-Flash recipe",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25504",
+          "stage": "closed",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/modelscope/ms-swift/issues/10806",
+      "title": "[Feature] 为 Hy4-flash (hy_v4_flash) 补充 v4 内置支持并修复 v5 loader/template",
+      "updated": "2026-12-25T07:39:12Z",
+      "framework": "ms-swift",
+      "project": "swift",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[model] hy_v4_flash: add built-in v4 support and fix v5 loader/template",
+          "url": "https://github.com/modelscope/ms-swift/pull/10807",
+          "stage": "closed",
+          "date": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/21974",
+      "title": "[Bug][Upstream]: test_structured_output_manager case failed: tests/v1/structured_output/test_structured_output_manager.py",
+      "updated": "2026-12-25T03:20:25Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[BugFix][StructuredOutput] Drop the stale outlines accept_tokens override",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22178",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/21973",
+      "title": "[Bug][Upstream]: test_hisparse_connector case failed: tests/v1/kv_connector/unit/test_hisparse_connector.py",
+      "updated": "2026-12-25T03:20:25Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[BugFix][KV Cache] Forward the KV cache group role to the manager factory",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22136",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/22284",
+      "title": "[Bug][Upstream]: AttributeError on SimpleNamespace config stubs in Ascend KV-cache patches (4 upstream cases)",
+      "updated": "2026-12-25T03:20:22Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[BugFix][Scheduler] Fall back to upstream mamba split when no VllmConfig is attached",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22294",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/15931",
+      "title": "[Doc] GLM-5.3-Flash functional-verification example: max_completion_tokens silently ignored on /v1/completions, non-reproducible output",
+      "updated": "2026-12-25T01:26:21Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Doc][BugFix] Fix max_completion_tokens usage in GLM-5.3-Flash verification example",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/15938",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/27464",
+      "title": "[Bug]: Qwen4Exp leaks NPU memory in prefill through the RoPE buffer cache (Qwen4ExpPreparedInputAdapter.prepare_positions)",
+      "updated": "2026-12-24T08:49:49Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[BugFix][Qwen4Exp] Bound the RoPE buffer cache in the prepared input adapter",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27600",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/8773",
+      "title": "[Doc]: qwen35-27B vllm-ascend 文档改进建议",
+      "updated": "2026-12-23T08:00:45Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Doc][Misc] Clarify NPU device mappings and Docker container lifetime",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/15533",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/23685",
+      "title": "[Bug]: KimiK3 / KimiLinear — NaN in hidden states when chunked prefill spans multiple chunks: uninitialized block_residual in the attn_res path",
+      "updated": "2026-12-23T07:23:25Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": [
+        {
+          "title": "[BugFix][Model] Zero-init block_residual in KimiK3 attn_res path to fix chunked-prefill NaN",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23691",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/23616",
+      "title": "[Doc]: Qwen model tutorials omit --tool-call-parser / --enable-auto-tool-choice, so clients that send tool_choice: \"auto\" get HTTP 400",
+      "updated": "2026-12-23T07:03:44Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Doc] Add a function calling section to the Qwen3.8-27B tutorial",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23733",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/22994",
+      "title": "[Doc]: vLLM Ascend (中文) Qwen3.8-Flash-Next的模型教程章节的Ascend 950DT系列的容器启动脚本缺少““-v /etc/hccl_rootinfo.json:/etc/hccl_rootinfo.json \\””",
+      "updated": "2026-12-23T04:04:29Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": [
+        {
+          "title": "[Doc] Add the missing 950DT hccl_rootinfo mount to Qwen3.8-Flash-Next",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24967",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/20180",
+      "title": "[Bug]: DeepSeek V4.1 --mm-encoder-only fails in ComplexExpRotaryEmbedding due to meta/NPU device mismatch",
+      "updated": "2026-12-22T12:10:51Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[BugFix][MoE] Allocate EPLB load counters directly on NPU",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21326",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/23967",
+      "title": "[Bug]: DSA SAS metadata buffer size is hard-coded, breaking DeepSeek-V4 on A5 with CANN 9.2.x",
+      "updated": "2026-12-22T12:09:50Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[BugFix][Attention] Adapt DSA SAS metadata buffer to actual operator plan size",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24029",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/24677",
+      "title": "[Doc]: HCCL_EXEC_TIMEOUT inconsistencies: 204/2040 values re-introduced after #23163 (PD tutorials, Kimi K3.1 Pro, recipes, SIT configs, zh_CN)",
+      "updated": "2026-12-21T14:47:12Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "集合通信",
+        "超时或卡住"
+      ],
+      "prs": [
+        {
+          "title": "[Doc] Align remaining HCCL_EXEC_TIMEOUT examples with 3600",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24766",
+          "stage": "draft",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/19466",
+      "title": "[Doc]: Feedback for `/en/latest/user_guide/support_matrix/index.html`",
+      "updated": "2026-12-21T09:44:53Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Doc][Misc] Link the Matrix pages from the Support Matrix landing page",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/20010",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/10698",
+      "title": "[Doc]: [向我开炮]Quick Start 容器启动脚本缺少非 root用户执行指引",
+      "updated": "2026-12-21T09:44:01Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Doc] Mount the model cache from $HOME so non-root users can start containers",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26483",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/kvcache-ai/Mooncake/issues/6083",
+      "title": "[Bug]: MOONCAKE_OFFLOAD_BUCKET_DIRECT_WRITE=aligned: every bucket write fails with EFAULT on Ascend (aclrtMallocHost host segments)",
+      "updated": "2026-12-21T06:33:14Z",
+      "framework": "Mooncake",
+      "project": "mooncake",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Bugfix][Store] Copy aligned direct values after an O_DIRECT EFAULT",
+          "url": "https://github.com/kvcache-ai/Mooncake/pull/6124",
+          "stage": "open",
+          "date": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/25236",
+      "title": "[Bug]: Runtime Guard writes KV dump and report files using unsanitized req_id paths",
+      "updated": "2026-12-19T07:11:26Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Bugfix] keep Runtime Guard req_id paths inside dump_root and report_dir",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26671",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/21366",
+      "title": "GDN (Qwen3.5/linear-attention) decode kernels dominate step time at small batch on Ascend 950DT: RecurrentGatedDeltaRule ~180us/layer plus multi-ms stable argsort/cumsum in gdn_attn_builder",
+      "updated": "2026-12-15T00:23:20Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Performance] Stage mixed spec query start loc cumsum on cpu",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21388",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/22987",
+      "title": "[Bug]: GDNAttentionMetadataBuilder.build() called with num_actual_reqs kwarg that vllm core signature does not accept",
+      "updated": "2026-12-15T00:21:16Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[BugFix][Worker] Only pass num_actual_reqs to GDN builders that accept it",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23181",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/22986",
+      "title": "[Bug]: AscendKimiK3 models construct KimiK3DeltaAttention unconditionally for all linear-attn layers, breaking Kimi-Linear (no full-rank gate)",
+      "updated": "2026-12-15T00:21:04Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[BugFix][Kimi] Dispatch KDA layers by full-rank gate so Kimi-Linear builds",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23029",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/13338",
+      "title": "[Bug]: PD load balance proxy drops prefiller active_tokens after shared-scheduler refactor",
+      "updated": "2026-12-11T12:23:55Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[BugFix][ExampleProxy] Restore prefiller active_tokens accounting in PD load balance proxy",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27290",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/15008",
+      "title": "[Doc]: Feedback for `/zh-cn/latest/tutorials/models/Qwen3.5-Dense.html`",
+      "updated": "2026-12-04T18:53:42Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Doc][Feature] Add Atlas A2/A3 deployment reference for Qwen3.5-Dense",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/15532",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/23270",
+      "title": "[Bug]: `check_health` uses a vLLM logical rank as an `npu-smi` card ID",
+      "updated": "2026-11-30T01:22:49Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[BugFix][Worker] check_health 中应查询卡 ID 而非逻辑 rank",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/23276",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/11658",
+      "title": "[Bug][Upstream]: TypeError: argument of type 'Mock' is not iterable",
+      "updated": "2026-11-28T13:54:51Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[BugFix][SpecDecode] Preserve Eagle3 initializer compatibility",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/11839",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/17856",
+      "title": "[Bug][310P] recurrent_gated_delta_rule_v310 aborts the whole batch output when accepted_prev > current query length (MTP + structured output)",
+      "updated": "2026-11-24T02:15:25Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Ops][BugFix] Preserve recurrent GDN state rows for ragged MTP on 310P",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/21864",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/20211",
+      "title": "[Bug]: prefix cache metrics stay at zero when enable_balance_scheduling is on",
+      "updated": "2026-11-02T13:25:57Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Attention][BugFix] Record prefix cache stats when balance scheduling admits a request",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/20285",
+          "stage": "closed",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/19823",
+      "title": "[Bug]: finegrained_tp_config mixes two \"disabled\" conventions (0 = off vs 1 = off); mlp_tensor_parallel_size is checked inconsistently across its own call sites",
+      "updated": "2026-10-30T09:58:58Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Misc] Add complementary fine-grained TP regression tests",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/19873",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/16359",
+      "title": "[Bug][Upstream]: RuntimeError: npu_chunk_gated_delta_rule:../third_party/op-plugin/op_plugin/ops/opapi/ChunkGatedDeltaRuleKernelNpuOpApi.cpp:57 NPU function error: call aclnnChunkGatedDeltaRule failed, error code is 161002",
+      "updated": "2026-10-30T02:55:43Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": [
+        {
+          "title": "[BugFix][Ops] Cast q/k/v/beta to bf16 around npu_chunk_gated_delta_rule for fp16 models",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/17486",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/14274",
+      "title": "[Bug]: [310P] KV cache sizing double-counts device-global HBM usage",
+      "updated": "2026-10-28T13:42:33Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[BugFix][310P] Avoid double-counting shared device memory",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/15331",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/17388",
+      "title": "[Bug]: enable_dsa_cp=true fails GLM-5.3-Flash prefill startup in sfa_cp during cudagraph capture",
+      "updated": "2026-10-27T13:05:25Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[BugFix][CP] Guard None cos/sin in sfa_cp with a clear error for enable_dsa_cp",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/17469",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/17991",
+      "title": "[Bug]: FA3 crashes with mixed prefill and speculative-decoding batches",
+      "updated": "2026-10-15T01:13:24Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": [
+        {
+          "title": "[BugFix][Attention] Fix FA3 mixed speculative decode and prefill batches",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/18070",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/13924",
+      "title": "[Bug]: BF16 model crashes with enable_fused_mc2=1 under CANN 9.1 (regression from #11701)",
+      "updated": "2026-10-08T06:44:17Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败",
+        "性能回退"
+      ],
+      "prs": [
+        {
+          "title": "[Bugfix][MoE] Add BF16 MegaMoe regression coverage",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/15837",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/25581",
+      "title": "[Bug]: `enable_fused_mc2=2` crashes on any prefill batch with 256–16383 tokens (`aclnnMatmulReduceScatterV2`, 507018)",
+      "updated": "2026-12-26T06:54:13Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/sgl-project/sglang/issues/46581",
+      "title": "[Bug]  [NPU] PP + NEXTN produces garbled output with NPU Graph enabled on GLM-5.2",
+      "updated": "2026-12-26T00:15:25Z",
+      "framework": "SGLang",
+      "project": "sglang",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/Ascend/pytorch/issues/221",
+      "title": "[npugraph_ex][Static Kernel] 临时图采集跨图等待事件触发 107024，DeepSeek V4.1 首请求超时",
+      "updated": "2026-12-25T11:52:50Z",
+      "framework": "PyTorch · torch_npu",
+      "project": "pytorch",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/27495",
+      "title": "[Patch Sunset] Remove the TP HCCL initialization barrier for FA3 on Ascend A2",
+      "updated": "2026-12-25T07:11:18Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/26402",
+      "title": "[Bug][Upstream]: granite-4.0-h-tiny server fails to start in time (EngineCore startup hang) case failed: tests/entrypoints/tool_parsers/test_granite4_tool_parser.py",
+      "updated": "2026-12-25T03:20:17Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住",
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/27268",
+      "title": "[Bug]: MRv2 EPLB with redundant experts silently drops or double-executes routed experts on Ascend A2/310P AllGather paths",
+      "updated": "2026-12-24T14:37:19Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/23325",
+      "title": "[Bug][A3] P profile_run at max_num_batched_tokens=12288 crashes with AI Core MTE fault (halHostRegister ret=65534, aicore retCode 0x26)",
+      "updated": "2026-12-24T12:51:50Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/27979",
+      "title": "[Bug]: TQ4 SFA attention leaves padded query rows unwritten (NaN) under FULL-graph decode",
+      "updated": "2026-12-24T06:05:28Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/sgl-project/sglang/issues/46312",
+      "title": "[Bug] DeepSeek AWQ checkpoints fail to load on CUDA: ModuleNotFoundError: No module named 'sglang.kernel_api_logging'",
+      "updated": "2026-12-24T00:14:58Z",
+      "framework": "SGLang",
+      "project": "sglang",
+      "symptoms": [
+        "环境或导入"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/22544",
+      "title": "[Bug]: DeepSeek V4.1 multimodal prefill hangs when MRV2 PCP ranks have zero local tokens",
+      "updated": "2026-12-23T07:31:27Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/21122",
+      "title": "[Bug] HCCL Error 19 during DeepSeek-V4-Flash initialization: Fixed by configuring loopback interface inside Docker container / 单机部署 HCCL Error 19 解决方案",
+      "updated": "2026-12-23T07:30:52Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/27751",
+      "title": "[Bug]: MiniMax-M3.1-Flash-W4A8 + A2 两节点混布，multistream_overlap_shared_expert 自检对 bf16 判定过严致启动失败（同 rank 三次复现）",
+      "updated": "2026-12-23T07:10:21Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/27648",
+      "title": "[Bug]: Sparse FlashDecode MLA split-merge kernels divide by `dSum == 0` (`0.0 / 0.0 = NaN`) on zero-valid-KV query rows (`arch22` & `arch35`)",
+      "updated": "2026-12-23T07:00:41Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/27274",
+      "title": "[Bug]: Batch-invariant Triton addmm propagates NaN and Inf from input when beta is 0",
+      "updated": "2026-12-23T06:52:34Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/27304",
+      "title": "[Bug]: MoE LoRA with DP > 1 misroutes tokens in AllGather and diverges W8A8 collectives",
+      "updated": "2026-12-23T06:52:17Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/20181",
+      "title": "[Bug][Upstream]: AssertionError: vllm:iteration_tokens_total_sum expected value of 200 did not match found value 184.0",
+      "updated": "2026-12-23T06:50:20Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/23275",
+      "title": "[Bug]: A5 operator nightly segfaults in QLI V2 LocalCandidates due to missing ACLNN arguments",
+      "updated": "2026-12-23T06:36:17Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/23033",
+      "title": "[Bug]: Ascend 950DT机器，Qwen3.8-Flash-Next模型在function call场景存在精度问题",
+      "updated": "2026-12-23T06:15:54Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/20121",
+      "title": "[Bug]: Direct curl request to Decode node hangs the Decode instance in A3 PD-disaggregated deployment",
+      "updated": "2026-12-23T06:11:33Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/20339",
+      "title": "[Bug]: vLLM-Ascend engine crash leaves dp-rpc-port 12321 occupied, preventing in-container restart",
+      "updated": "2026-12-23T06:10:56Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/23867",
+      "title": "[Bug]: `MemcacheBackend` unchunked bulk GET/PUT exceeds HCOM `host_tcp` 512-segment queue depth and deadlocks under non-layerwise KV Cache Pool",
+      "updated": "2026-12-23T05:49:57Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/26641",
+      "title": "[Bug]: vLLM service may hang when Mooncake evicts a KV block after a cache hit",
+      "updated": "2026-12-23T04:50:06Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/25255",
+      "title": "[Bug]: NPU error 507057 near max sequence length with MTP enabled causes EngineCore crash",
+      "updated": "2026-12-23T04:26:04Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/13256",
+      "title": "[Bug][Upstream]: tests/config/test_speculative_draft_hf_overrides.py:107: AssertionError  assert out is text_config",
+      "updated": "2026-12-23T03:13:59Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/13741",
+      "title": "[Test][MRV2] Qwen3.5-35B-A3B DSpark 精度和性能对比 v2 vs v1",
+      "updated": "2026-12-23T01:52:40Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/22526",
+      "title": "[RFC]: Investigate FA3 scheduler registration hang after model profiling",
+      "updated": "2026-12-23T01:00:12Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/sgl-project/sglang/issues/45510",
+      "title": "[Bug] --max-queued-requests 0 with priority scheduling crashes the scheduler on an empty queue",
+      "updated": "2026-12-23T00:14:53Z",
+      "framework": "SGLang",
+      "project": "sglang",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/21335",
+      "title": "[Doc]: Feedback for `/en/v0.30.0/tutorials/models/DeepSeek-V4-Flash.html`，启动模型报HCCL函数错误：hcclGetRootInfo(&hcclID)，错误代码为19（调用网络API失败）",
+      "updated": "2026-12-22T11:59:09Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/20220",
+      "title": "[Bug][Upstream]: AssertionError: assert 'length' == 'stop'   E                E             - stop   E             + length",
+      "updated": "2026-12-22T07:14:22Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/20212",
+      "title": "[Bug][Upstream]: AssertionError: assert {'passed': 0,...rors': 1, ...} == {'passed': 0,...rors': 0, ...}",
+      "updated": "2026-12-22T07:14:15Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/12627",
+      "title": "[Bug][Upstream]: assert t.block_stride > 0  AssertionError: assert 0 > 0",
+      "updated": "2026-12-22T07:13:58Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/27349",
+      "title": "[Performance]: Avoid expanded BF16 activations in AllGather MoE routing with MXFP4",
+      "updated": "2026-12-22T07:04:42Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/26864",
+      "title": "[Bug]: Qwen4 DFlash2 fails to start on vLLM 0.34.0 — is_dflash_window is always False (KVCacheGroupSpec has no manager_config)",
+      "updated": "2026-12-22T00:07:56Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/14919",
+      "title": "[Doc]: 310P 支持跑w4a4,w4a8这种精度的大模型吗？像Qwen或者Deepseek这种",
+      "updated": "2026-12-21T03:50:45Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/23201",
+      "title": "[Bug] draft_model speculative decoding crashes at engine init: 'function' object has no attribute 'update_draft_model_metadata'",
+      "updated": "2026-12-19T17:57:08Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/kvcache-ai/Mooncake/issues/6010",
+      "title": "[Bug] Ascend 910C: consumer reports a segfault during SSD-backed KV reads with promotion_on_hit enabled",
+      "updated": "2026-12-18T07:29:52Z",
+      "framework": "Mooncake",
+      "project": "mooncake",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/22697",
+      "title": "[Bug]: dispatch_ffn_combine tiling failure (EZ1008) crashes prefill EngineCore on GLM-5.3 W8A8C8 A3 PCP16/DCP16 — all 16 ranks fail synchronously on a 64-request/16963-token batch",
+      "updated": "2026-12-17T18:43:46Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/verl-project/verl/issues/9309",
+      "title": "FP8_BLOCK rollout weight export raises `ValueError` on CUDA for weights whose shape is not a multiple of 128 (DeepSeek-V3/R1, Kimi-K2, Moonlight MLA; GPT-OSS), although the docs say such layers stay BF16",
+      "updated": "2026-12-17T02:11:42Z",
+      "framework": "verl",
+      "project": "verl",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/26175",
+      "title": "[Bug]: AssertionError: Missing Core save block table on AscendStore async-load KV hit",
+      "updated": "2026-12-16T02:41:45Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/21286",
+      "title": "enable_super_kernel + enable_static_kernel crashes at startup with AI Core Error 271 (mxfp8 KV + MTP)",
+      "updated": "2026-12-15T00:23:34Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/23399",
+      "title": "MLA decode: FIA reads KV rows beyond actual_seq_kvlen, so NaN rows in unwritten cache blocks poison speculative verify batches",
+      "updated": "2026-12-15T00:22:05Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/25902",
+      "title": "[Bug]: V2 Triton warmup hangs on Ascend when TP ranks compute different max_num_tokens from rank-local free memory",
+      "updated": "2026-12-14T14:59:50Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/sgl-project/sglang/issues/42672",
+      "title": "[Bug] NPU HiCache: MHATokenToKVPoolHost crashes when the device k_buffer is a single tensor (since #40326)",
+      "updated": "2026-12-14T00:21:47Z",
+      "framework": "SGLang",
+      "project": "sglang",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/modelscope/ms-swift/issues/10013",
+      "title": "[NPU][Megatron GRPO] 开启 PP 后 P2P 通信在 HcclGroupEnd 报错并导致进程崩溃",
+      "updated": "2026-12-13T00:11:00Z",
+      "framework": "ms-swift",
+      "project": "swift",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/18209",
+      "title": "[Bug]: Fine-grained TP process groups use the wrong rank layout under pipeline_parallel_size > 1 (silent hang)",
+      "updated": "2026-12-09T13:42:41Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/25319",
+      "title": "[Bug][Qwen4] --language-model-only crashes Qwen4-35B-A3B on 950DT (AscendRotaryEmbedding has no attribute 'mrope_section')",
+      "updated": "2026-12-09T07:57:32Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/21486",
+      "title": "[0.32.0RC vLLM-Ascend][A3] Intermittent, low-probability D-node service hang during GLM-5.3-Flash W8A8 stress testing",
+      "updated": "2026-12-09T02:06:33Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/21485",
+      "title": "[0.32.0RC vLLM-Ascend][A5] GLM-5.3-Flash pooling D-node throughput regression of up to 50% in multi-prefix scenarios",
+      "updated": "2026-12-09T02:06:18Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/15658",
+      "title": "[Performance]: [v0.26.0rc][MiniMax-M2.7] Regression in A3 single-node and possible variation in double-node cases",
+      "updated": "2026-12-09T02:06:08Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/15649",
+      "title": "[Performance]: [v0.26.0rc][DeepSeek-V4-Flash] Pooling regression for 128K input and 1K output",
+      "updated": "2026-12-09T02:05:07Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/15651",
+      "title": "[Performance]: [DeepSeek-V3.2-W8A8] Partial regression in A3 single-node mixed deployment",
+      "updated": "2026-12-09T02:04:25Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/15296",
+      "title": "[Performance]: Qwen3-235B accuracy and performance issues on releases/v0.26.0rc",
+      "updated": "2026-12-09T02:04:09Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/25158",
+      "title": "[Bug]: A5 HCCL E2E cold reference can time out during first-use compilation",
+      "updated": "2026-12-08T11:28:35Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/Ascend/pytorch/issues/206",
+      "title": "[Bug] TASK_QUEUE_ENABLE=1 can deadlock between NPU task queue and caching allocator",
+      "updated": "2026-12-08T03:27:46Z",
+      "framework": "PyTorch · torch_npu",
+      "project": "pytorch",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/24874",
+      "title": "[Bug][Compilation] npugraph_ex patch leaks on aborted compile, corrupts the compile cache and crashes with \"too many values to unpack\"",
+      "updated": "2026-12-08T02:31:19Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/23400",
+      "title": "MLA: FIA emits all-NaN output on speculative verify batches (TND_NTD, sparse_mode=3) with verified-clean q/k",
+      "updated": "2026-12-08T01:25:50Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/verl-project/verl/issues/8797",
+      "title": "[perf] Precomputing flash-attention cu_seq_lens kwargs: 150x isolated win but +62% update-phase regression under FSDP1 + param_offload",
+      "updated": "2026-12-08T01:24:47Z",
+      "framework": "verl",
+      "project": "verl",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/21529",
+      "title": "MTP acceptance regression on v0.32.0rc-a5 vs v0.30.0-a5 (Qwen3.8-27B, mxfp8 KV, same CLI): 49% -> 41.6%",
+      "updated": "2026-12-08T01:23:23Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常",
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/21412",
+      "title": "enable_static_kernel crashes with ScatterPaKvCache AI Core errcode 271 when --kv-cache-dtype mxfp8 (CANN 9.2.1)",
+      "updated": "2026-12-08T01:23:02Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/modelscope/ms-swift/issues/10703",
+      "title": "[Bug] examples/train/grpo/plugin/treepo 无法运行：从 swift.rewards 导入未导出的 MultiTurnScheduler 触发 ImportError",
+      "updated": "2026-12-06T18:46:29Z",
+      "framework": "ms-swift",
+      "project": "swift",
+      "symptoms": [
+        "环境或导入"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/22797",
+      "title": "[Bug]: KDAStateCopyPlan._launch crashes with \"launch expects 21 arguments, got 18\" — triton-ascend CompiledKernel direct-launch path signature drift",
+      "updated": "2026-12-04T11:13:58Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/kvcache-ai/Mooncake/issues/4654",
+      "title": "[Ascend Transport] Intermittent one-sided put failure (~2%): remote-buffer registration races transfer dispatch (\"Can't find remoteBuffer\", E19999 HcclBatchPut)",
+      "updated": "2026-12-04T03:22:20Z",
+      "framework": "Mooncake",
+      "project": "mooncake",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/9220",
+      "title": "[Bug]: DeepSeek-V4-Flash-W8A8 PD Disaggration intermittent error when transferring KVCache, resulting garbled inference result",
+      "updated": "2026-12-03T09:08:09Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/deepspeedai/DeepSpeed/issues/8990",
+      "title": "[BUG] zero_quantized_nontrainable_weights corrupts frozen weights and crashes ZeRO-3 fetches",
+      "updated": "2026-12-03T08:23:38Z",
+      "framework": "DeepSpeed",
+      "project": "deepspeed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/kvcache-ai/Mooncake/issues/5436",
+      "title": "[A5/850E 单机 8 卡] Mooncake v0.3.11.post1 + CANN 9.2.0：`ub_ctp` 通道建链超时（PutEnd 无法完成）",
+      "updated": "2026-12-03T04:01:03Z",
+      "framework": "Mooncake",
+      "project": "mooncake",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/24223",
+      "title": "[Bug]: W8A8/W4A8 shared-expert path crashes at TP8 when 2 * moe_intermediate_size / tp is not divisible by 64",
+      "updated": "2026-12-02T13:32:23Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/23593",
+      "title": "[Bug]: DyntraLB _lb_pause_request leaks ModelRunner v2 req_states slot and crashes with AssertionError: No free indices",
+      "updated": "2026-12-02T06:56:26Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/8858",
+      "title": "[Bug]: kvpool layerwise loading crashes when use_layerwise=true",
+      "updated": "2026-12-02T01:27:33Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/16315",
+      "title": "[Bug]: Preemption thrashing deadlock with async scheduling + kv pool (fix upstreamed in vllm PR #49675)",
+      "updated": "2026-12-02T01:26:59Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/15222",
+      "title": "[Bug][v0.26.0rc] DeepSeek-V4-Flash TTFT regression with prefix cache and KV Pool",
+      "updated": "2026-12-01T11:48:37Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/9873",
+      "title": "[Bug] Qwen 3.5 397b DP=2 with TP=8 on Ascend 910_9391 causes HCCL vector core exception (AIV AllGather MTE out-of-range)",
+      "updated": "2026-12-01T08:30:18Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/23035",
+      "title": "[Bug]: MRv2 EPLB drops or accumulates owner-side expert load across idle and mixed-phase DP ranks on non-AllGather paths",
+      "updated": "2026-12-01T05:10:17Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/6671",
+      "title": "[Bug]: vllm-ascend 0.14.0rc1-a3镜像使用tp1,dp2方式运行qwen3-30b-a3b存在精度问题",
+      "updated": "2026-11-30T17:30:30Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/13983",
+      "title": "[Bug]: 0.23.0 8月10日日构建版本 + glm-5.2 w4a8c8模型，开启enable_sparse_sfa_c8有精度问题（简单curl一条就乱码），注w8a8c8量化权重没问题（更新：9月2日，现网部署的w8c8a8权重发现了乱码的精度问题）",
+      "updated": "2026-11-30T06:32:18Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/23579",
+      "title": "[Bug]: HiSparse + AscendStore fails to start with TP > 1 and PCP=1 after #22109",
+      "updated": "2026-11-28T16:04:07Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/12623",
+      "title": "[Bug][Upstream]: RuntimeError: npu_fusion_attention_v3_symint:../third_party/op-plugin/op_plugin/ops/opapi/FlashAttentionKernelNpuOpApi.cpp:2073 NPU function error: call aclnnFlashAttentionScore failed, error code is 161001",
+      "updated": "2026-11-28T13:56:05Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/10104",
+      "title": "[Bug][Upstream]: vLLM hangs when running tests/models/language/pooling_mteb_test/test_qwen3_reranker.py",
+      "updated": "2026-11-28T13:55:41Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/12626",
+      "title": "[Bug][Upstream]: AssertionError: assert 'bailing_hybrid' == 'bailing_hybrid_mtp'",
+      "updated": "2026-11-28T13:54:22Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/23490",
+      "title": "[Bug]: Qwen3.5-4B (hybrid GDN+full, single-layer MTP) enabling speculative decoding (qwen3_5_mtp, K=3) gives no decode TPS gain or even severe regression under concurrency on 310P3 and 910B (vllm-ascend v0.30.0)",
+      "updated": "2026-11-27T03:34:13Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/23207",
+      "title": "[Bug]: Cross-host EP32 INT64 HCCL AllReduce fails with CANN 9.2.1: error 507018 / AICPU 0x2a",
+      "updated": "2026-11-26T13:01:55Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/20342",
+      "title": "[bug]:[v0.26.0][qwen3.8-flash-next] ASCEND_ENABLE_USE_FABRIC_MEM=1 with AscendStoreConnector hangs at graph capture (EI0002 under eager)",
+      "updated": "2026-11-24T12:11:36Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/15985",
+      "title": "[Bug][v0.26.0rc1]: Known Issues for DeepSeek-V4-Flash/Pro service hang on A3",
+      "updated": "2026-11-24T12:01:20Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/12692",
+      "title": "[Bug] NPU OOM on long-sequence + multimodal workload after ~37min.Reproducible on community v0.20.2rc1",
+      "updated": "2026-11-24T11:51:10Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "显存不足"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/12674",
+      "title": "[Bug] qwen3.5-397b (Mamba+MTP) crashes on first request: TypeError: dynamic_func() got multiple values for argument 'block_size' in mamba_utils postprocess triton kernel",
+      "updated": "2026-11-24T11:49:55Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/21396",
+      "title": "[Bug][Quantization][A5] W4A8-MXFP4 MoE down_proj scale reshape crashes on odd TP scale-group count",
+      "updated": "2026-11-24T10:36:22Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/6424",
+      "title": "[Bug] vLLM-Ascend: bge-m3推理请求客户端卡死，服务端显示200 OK",
+      "updated": "2026-11-24T09:01:16Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/verl-project/verl/issues/7787",
+      "title": "[RFC] Delta weight sync on Ascend NPU (HCCL transport)",
+      "updated": "2026-11-24T03:49:02Z",
+      "framework": "verl",
+      "project": "verl",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/22653",
+      "title": "[Bug]: [KV Transfer] Non-layerwise Mooncake KV pool + DCP>1 fails on long prompts: DlHcclBatchPut hccl_result=1 → -800 (A3, v0.30.0)",
+      "updated": "2026-11-24T02:59:56Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/17084",
+      "title": "[CANN 9.2.0] aclnnFusedInferAttentionScoreV4 decode crash: keyRope stride-view invalid offset (int32 overflow signature) on Kimi-K3 W4A8 TP16",
+      "updated": "2026-11-24T02:15:14Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/16914",
+      "title": "[Bug] MegaMoe on Kimi K3 (A3, PD-disaggregated 4P4D) produces garbled output and vector-core crash (acl error 507035)",
+      "updated": "2026-11-24T02:15:06Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常",
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/16567",
+      "title": "[Bug]:[main] Per-request EngineDeadError tracebacks accumulate stack frames and flood logs after a worker crash",
+      "updated": "2026-11-24T02:15:01Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/20099",
+      "title": "[Bug][Upstream]: AssertionError  assert self.host_manager is not None",
+      "updated": "2026-11-23T08:00:17Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/20095",
+      "title": "[Bug][Upstream]:AssertionError: assert 'queued' == 'completed'",
+      "updated": "2026-11-23T02:53:39Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/22413",
+      "title": "[Bug]: Fix KDA RecoverSSM small-norm accuracy regression and restore skipped tests",
+      "updated": "2026-11-20T10:22:40Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常",
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/kvcache-ai/Mooncake/issues/5688",
+      "title": "[Bug]: [TENT] Setting the system clock back fails in-flight RDMA slices with \"transfer timeout (software)\"",
+      "updated": "2026-11-20T10:01:14Z",
+      "framework": "Mooncake",
+      "project": "mooncake",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/Ascend/TransferQueue/issues/218",
+      "title": "[Bug][Mooncakeclient]: Mooncake transfer timeout is treated as a successful put",
+      "updated": "2026-11-20T03:29:47Z",
+      "framework": "TransferQueue",
+      "project": "transferqueue",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/17202",
+      "title": "[Bug] mega_moe_max_tokens=6144 (previous default) hard-crashes with HCCL 507057 on first prefill (A3, EP16, Kimi-K3)",
+      "updated": "2026-11-20T02:44:13Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "集合通信",
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/sgl-project/sglang/issues/40393",
+      "title": "[Bug] 0.5.20: `--quantization humming` crashes at weight load — `BlockQuantScaleParameter` has no attribute `format_ue8m0`",
+      "updated": "2026-11-20T00:16:02Z",
+      "framework": "SGLang",
+      "project": "sglang",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/8153",
+      "title": "[Bug]: Qwen3.5-397B-A17B-w8a8 service crash when doing multimodel perf test",
+      "updated": "2026-11-19T02:08:37Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/19658",
+      "title": "[Bug]: 4机A2 PD分离部署的DSV4.1 1017在调用responses接口时出现D节点推理超时挂死问题",
+      "updated": "2026-11-18T14:38:31Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/16889",
+      "title": "[Bug]: FIA decode mask regression persists on v0.23.0",
+      "updated": "2026-11-18T11:43:42Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/1704",
+      "title": "[Bug]: DIST Call hccl api failed error occurred during PP in the ray cluster.",
+      "updated": "2026-11-18T07:48:50Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/pytorch/torchtitan/issues/5854",
+      "title": "FLUX: tensor_parallel_degree / expert_parallel_degree > 1 are silently ignored and fail later as OOM",
+      "updated": "2026-11-18T05:40:03Z",
+      "framework": "TorchTitan",
+      "project": "torchtitan",
+      "symptoms": [
+        "显存不足"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/12892",
+      "title": "[Bug]:  MLAPO path crashes with AttributeError when a pure-prefill batch arrives at a decode-only (kv_consumer) instance in PD disaggregated deployments",
+      "updated": "2026-11-17T11:31:35Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/hw-native-sys/pto-isa/issues/435",
+      "title": "[Bug][A2A3] TREM/TREMS HIGH_PRECISION returns NaN for finite FP32 inputs where k*divisor is near FLT_MAX (HpFusedSub Veltkamp overflow)",
+      "updated": "2026-11-17T08:42:00Z",
+      "framework": "PTO Tile Library",
+      "project": "pto",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/4379",
+      "title": "[Bug]: The Qwen3 - Next - 80B - A3B - Instruct model is deployed on 8 cards of the 910B with 64G memory, and out - of - memory (OOM) occurs.",
+      "updated": "2026-11-16T07:28:35Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "显存不足"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/3717",
+      "title": "[Bug]: [shm_broadcast.py:466] No available shared memory broadcast block found in 60 seconds. This typically happens when some processes are hanging or doing some time-consuming work (e.g. compilation).",
+      "updated": "2026-11-16T03:46:24Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/sgl-project/sglang/issues/50436",
+      "title": "[NPU][Docs] Accuracy evaluation fails when `--model` points to a read-only weights directory",
+      "updated": "2026-11-14T05:29:14Z",
+      "framework": "SGLang",
+      "project": "sglang",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/sgl-project/sglang/issues/39343",
+      "title": "按照指导操作后，A5仍然无法拉起dsv4.1，报错如下：ValueError: The checkpoint you are trying to load has model type deepseek_v41 but Transformers does not recognize this architecture.",
+      "updated": "2026-11-14T00:16:30Z",
+      "framework": "SGLang",
+      "project": "sglang",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/20608",
+      "title": "[MRV2] Qwen3.6-35B-A3B prefill TTFT regression: host ACLNN workspace/tiling is not reused",
+      "updated": "2026-11-12T14:17:04Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/20153",
+      "title": "[MRV2] Complete Qwen3.6 adaptation on Model Runner v2 and ensure accuracy/performance parity with MRV1",
+      "updated": "2026-11-12T14:17:00Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/21641",
+      "title": "[Feature]: 310P运行Qwen3.8-27B-w8a8-310p，出现DIST call hccl api failed",
+      "updated": "2026-11-12T08:30:16Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/21064",
+      "title": "[Bug]: Boolean env vars COMPILE_CUSTOM_KERNELS / VERBOSE raise unclear ValueError for true/false or empty values",
+      "updated": "2026-11-09T10:45:06Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/10908",
+      "title": "[Bug]: Qwen3_5 (GDN) + prefix caching + MTP crashes on first request — triton-ascend cannot compile postprocess_mamba_fused_kernel (PtrOffsetInfo::AxisInfo assertion)",
+      "updated": "2026-11-09T10:01:20Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/20622",
+      "title": "[Test][MRV2] DeepSeek V3.2 accuracy nondeterminism and batch=4 performance regression",
+      "updated": "2026-11-02T12:24:28Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常",
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/20666",
+      "title": "[Test][MRV2] DeepSeek V3.2 accuracy and performance parity with MRV1",
+      "updated": "2026-11-02T12:24:23Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/20569",
+      "title": "[Bug]:在Atlas 650E上，单机两卡使用vllm-ascend0.30.RC2部署Qwen3.6-35B-A3B报错HCCLALLGather",
+      "updated": "2026-11-02T12:08:56Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/19226",
+      "title": "[Bug][Kimi-K3] Decode nodes hang & die: engines stop stepping, then ERR00100 / rtEventSynchronize task timeout (stream wait timeout 340s)",
+      "updated": "2026-11-02T11:44:22Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/18099",
+      "title": "[bug]:[v0.26][glm5.2+kvoffload]PD-sep decode ranks crash: HYBM VA address overlap",
+      "updated": "2026-11-02T11:43:10Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/19713",
+      "title": "[Test][MRV2] DeepSeek V3.2 accuracy and performance parity with MRV1",
+      "updated": "2026-11-02T11:26:47Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/10499",
+      "title": "[Bug][Upstream]: AssertionError: reasoning tokens (99) exceeded thinking_token_budget (5)",
+      "updated": "2026-10-31T01:23:57Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/Ascend/MindSpeed-MM/issues/11",
+      "title": "[Bug][FSDP2] pyproject 固定 transformers==4.57.0 与模型代码不兼容：ImportError: cannot import name 'initialization' from 'transformers'",
+      "updated": "2026-10-30T02:09:33Z",
+      "framework": "MindSpeed-MM",
+      "project": "mindspeed-mm",
+      "symptoms": [
+        "环境或导入"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/20047",
+      "title": "[Bug] MC2 MoE operator vector core timeout (507034) on A2 dual-HCCS-ring single-node EP16 during cudagraph capture",
+      "updated": "2026-10-28T02:59:31Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/hw-native-sys/pto-isa/issues/388",
+      "title": "[CI][A5] MGATHER GM2L1 BF16 smoke process crashes with SIGSEGV after ~154 seconds",
+      "updated": "2026-10-28T01:04:44Z",
+      "framework": "PTO Tile Library",
+      "project": "pto",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/19727",
+      "title": "[Bug]: Prefix caching + M-RoPE models crash with balance scheduling — BalanceScheduler/DyntraLB omit uses_mrope in NewRequestData.from_request",
+      "updated": "2026-10-27T12:23:19Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/19934",
+      "title": "[Bug]: DeepSeek V4.1 aclrtHostRegisterV2 fails with device kernel OOM at TP1",
+      "updated": "2026-10-27T07:36:37Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "显存不足"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/sgl-project/sglang/issues/36423",
+      "title": "[Bug][NPU] ModelSlim W8A8 checkpoint of Qwen3.8-27B (GDN hybrid) loads with garbage weights: fused in_proj_qkvz scheme unresolved, vision encoder forced unquantized; NPU quant matmul crashes on 3-D vision input",
+      "updated": "2026-10-27T00:27:06Z",
+      "framework": "SGLang",
+      "project": "sglang",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/19173",
+      "title": "[Bug]: 0.30版本kimi-k3 PD分离 俩张重复高精度2k*2k图片输入会导致prefill 卡死，请求超时prefill瘫痪。",
+      "updated": "2026-10-26T07:01:36Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住",
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/19357",
+      "title": "[Bug]: npu_hc_pre_v3 accuracy problem.",
+      "updated": "2026-10-26T03:49:43Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/areal-project/AReaL/issues/1786",
+      "title": "[BUG] Megatron weight-residency calls torch.cuda.* directly, so ascend/NPU backends crash (torch.cuda.synchronize) or leak device memory (torch.cuda.empty_cache)",
+      "updated": "2026-10-26T02:59:42Z",
+      "framework": "AReaL",
+      "project": "areal",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/18710",
+      "title": "[Bug]: 0.30.0rc1 kimi-k3精度异常，回答中英文混杂乱码",
+      "updated": "2026-10-23T07:19:11Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/14545",
+      "title": "[Bug]: DeepSeek-V4-Pro在A2服务器PD部署场景Prefill实例默认不配blocksize，decode侧配置了blocksize情况下，proxy调用会乱码",
+      "updated": "2026-10-22T06:27:20Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/16976",
+      "title": "[Bug]: GLM-5.3-w8a8c8 with parameter \"enable_sparse_sfa_c8: true\" which deployed on vllm-ascend:0.26.0rc1 &vllm-ascend:v0.26.0rc2 has garbled text problem",
+      "updated": "2026-10-22T06:25:23Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/kvcache-ai/Mooncake/issues/4247",
+      "title": "[Bug]: Ascend sync batch outer timeout returns before transfer quiescence without a retained handle",
+      "updated": "2026-10-22T01:46:47Z",
+      "framework": "Mooncake",
+      "project": "mooncake",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/6394",
+      "title": "[Bug]:Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton.language.target_info'",
+      "updated": "2026-10-20T13:57:09Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "环境或导入"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/16932",
+      "title": "[Bug]: EngineCore crash when a KV connector's class name differs from its kv_connector registration name",
+      "updated": "2026-10-20T08:43:44Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/17169",
+      "title": "[Bug]: A3 TP8 BF16 AllReduce is batch-shape dependent for identical local partials",
+      "updated": "2026-10-20T06:29:25Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/18898",
+      "title": "[Bug][KVPool][MRV2] Mamba align 模式从 KVPool 恢复前缀后输出乱码",
+      "updated": "2026-10-19T02:27:22Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/ggml-org/llama.cpp/issues/28312",
+      "title": "Eval bug: segfault when using \"Ubuntu x64 (Vulkan)\" build",
+      "updated": "2026-10-19T01:28:33Z",
+      "framework": "llama.cpp",
+      "project": "llamacpp",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/redai-studio/Relax/issues/360",
+      "title": "[Bug] Ray-native scale-out hangs for multi-node replicas",
+      "updated": "2026-10-16T07:09:29Z",
+      "framework": "Relax",
+      "project": "relax",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/16085",
+      "title": "[Bug]: 0.26.0rc1 GLM5.3 dcp=8 and sfa-c8 true 的场景 必定精度异常，出现乱码",
+      "updated": "2026-10-15T10:00:47Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/16015",
+      "title": "[Bug]: 0.26.0rc1 GLM5.3 w8a8c8 部署pd分离 512K场景 sfac8 && dcp16 开启，长输入请求乱码",
+      "updated": "2026-10-15T09:35:06Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/16773",
+      "title": "[Bug]: 0.27.0rc1 测试kimi-k3 推理发生segfault",
+      "updated": "2026-10-15T09:34:07Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/huggingface/trl/issues/7662",
+      "title": "`activation_offloading=True` crashes on Trainium: `torch.cuda.Stream` is used for every non-XPU/NPU accelerator",
+      "updated": "2026-10-14T16:01:13Z",
+      "framework": "Hugging Face TRL",
+      "project": "trl",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/18173",
+      "title": "[Bug]: Multi-branch allOf JSON schema silently disables guided decoding (garbled output) — xgrammar falls back to AnySpec, and the guidance fallback is defeated by the V1 single-backend lock",
+      "updated": "2026-10-14T07:28:11Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/14567",
+      "title": "[Bug]: enable_flashcomm1=true causes DP padding that routes padding token 0 to rank0, leading to TTFT performance regression on Ascend 910A3 for Kimi-K3",
+      "updated": "2026-10-14T06:49:26Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/17923",
+      "title": "[Bug]: KV-pool lookup server thread dies silently on any handler exception, hanging the scheduler indefinitely",
+      "updated": "2026-10-14T02:38:02Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/16484",
+      "title": "[Bug][A5][GLM DSpark] Runtime state changes can break compiled accuracy",
+      "updated": "2026-10-14T01:14:16Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/16954",
+      "title": "[Doc]: GLM-5 & GLM-5.1文档latest中A3PD分离配置    --kv-cache-dtype int8 \\     --attention_config.indexer_kv_dtype int8 \\ 服务启动失败",
+      "updated": "2026-10-13T12:59:40Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/18509",
+      "title": "[Bug]:  【kv-pool】lookup 只查 dcp0 导致假命中，但是load是查询所有dcp的，导致load失败，大量500（不开启重计算）、或进入失败重计算（特性耦合问题，重计算也可能有精度问题，现网我们是修改重计算不存store防止精度问题）",
+      "updated": "2026-10-13T08:31:37Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/verl-project/verl/issues/8220",
+      "title": "【Q3众测】A5一键安装脚本执行失败",
+      "updated": "2026-10-13T07:21:58Z",
+      "framework": "verl",
+      "project": "verl",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/13478",
+      "title": "[Bug]: Deepseek-V4-Flash-0731-kvpool压测问题，128K上下文压测90K输入1K输出请求卡住",
+      "updated": "2026-10-13T07:13:45Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/ggml-org/llama.cpp/issues/28726",
+      "title": "Eval bug: OpenVINO backend crashes with STATUS_ILLEGAL_INSTRUCTION due to AVX-512",
+      "updated": "2026-10-13T02:22:08Z",
+      "framework": "llama.cpp",
+      "project": "llamacpp",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/17476",
+      "title": "[Bug]: Deepseek V4 Flash 0731 BF16 weights converted by msmodelslim lose accuracy when `quant_model_description.json` is present",
+      "updated": "2026-10-10T09:20:34Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/sgl-project/sglang/issues/34211",
+      "title": "[Bug] [NPU] (v0.5.17)Eco-Tech/Qwen3.6-35B-A3B-w8a8 Model Served with four 910B: ValueError: Unsupported ModelSlim MoE schemes for layer mtp.layers.0.mlp.experts: W13='FLOAT', W2='FLOAT'",
+      "updated": "2026-10-10T00:31:41Z",
+      "framework": "SGLang",
+      "project": "sglang",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/17904",
+      "title": "[Bug]: dispatch_ffn_combine uses uninitialized rankSize when GE topology is missing, causing 400+ GiB workspace OOM",
+      "updated": "2026-10-09T12:22:23Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "显存不足"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/16072",
+      "title": "[Bug]: GLM-5.3-Flash-w8a8长序列（1M）推理启动成功，AIME2026精度测试后台崩溃",
+      "updated": "2026-10-09T12:08:42Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/14296",
+      "title": "[bug]:[v0.26rc][glm5.2] enable_dsa_cp causes engine startup hang (vector core timeout); disabling dsa_cp launches normally",
+      "updated": "2026-10-09T06:58:07Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/hw-native-sys/pto-isa/issues/341",
+      "title": "[Bug Report]: Suspected A2/A3 network1 regression after PTO-ISA pin update (VEC UB out-of-bounds)",
+      "updated": "2026-10-09T02:38:32Z",
+      "framework": "PTO Tile Library",
+      "project": "pto",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/17642",
+      "title": "[Bug]: DeepSeek V4 fails to start on Ascend 910B with default config after #15514 — aclnnScatterNdUpdateSk dtype mismatch (int8 vs bf16)",
+      "updated": "2026-10-08T09:04:55Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/pytorch/torchtitan/issues/2189",
+      "title": "RuntimeError: \"Cannot redistribute to Partial\" when increasing sequence length from 4k to 8k with MoE",
+      "updated": "2026-10-07T06:02:26Z",
+      "framework": "TorchTitan",
+      "project": "torchtitan",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/16473",
+      "title": "[Usage]: This document on AISBench accuracy testing contains multiple misleading statements.",
+      "updated": "2026-10-06T19:09:04Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/sgl-project/sglang/issues/33782",
+      "title": "[Bug][Ascend NPU] MTP (NEXTN) crashes on glm-ocr",
+      "updated": "2026-10-06T00:31:01Z",
+      "framework": "SGLang",
+      "project": "sglang",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    }
+  ]
+}

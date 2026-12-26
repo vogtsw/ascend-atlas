@@ -4,7 +4,7 @@
  const el=selector=>root.querySelector(selector);
  const all=selector=>[...root.querySelectorAll(selector)];
  const skill='https://vogtsw.github.io/ascend-atlas/skills/ascend-atlas/SKILL.md';
- const pkg='https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.4.0.tgz';
+ const pkg='https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.5.0.tgz';
  const args=['-y','--package='+pkg,'ascend-atlas-mcp'];
  const config={command:'npx',args};
  const cases=[
@@ -17,13 +17,15 @@
  const formats=[
   ['Claude Code','claude mcp add --transport stdio ascend-atlas -- npx '+args.join(' ')],
   ['Codex','codex mcp add ascend-atlas -- npx '+args.join(' ')],
-  ['Cursor / JSON',JSON.stringify({mcpServers:{'ascend-atlas':config}},null,2)]
+  ['Cursor / JSON',JSON.stringify({mcpServers:{'ascend-atlas':config}},null,2)],
+  ['OpenCode',JSON.stringify({mcp:{'ascend-atlas':{type:'local',command:['npx',...args],enabled:true}}},null,2)],
+  ['Gemini CLI','gemini mcp add ascend-atlas npx '+args.join(' ')]
  ];
  const labels=all('[data-en]').map(node=>[node,node.textContent]);
  const box=el('#connectText'), choices=el('#connectChoices'), copy=el('#connectCopy');
  const selected={skill:0,mcp:0};
  const drafts=new Map();
- let lang='zh',mode='skill',timer;
+ let lang='zh',mode='lab',timer;
  try{if(localStorage.getItem('atlas-welcome-lang')==='en')lang='en'}catch{}
  const l=(zh,en)=>lang==='zh'?zh:en;
  const draftKey=()=>lang+selected.skill;
@@ -33,7 +35,7 @@
  }
  function caption(){
    clearTimeout(timer);
-   copy.querySelector('span').textContent=mode==='skill'?l('复制指令','Copy prompt'):selected.mcp===2?l('复制配置','Copy config'):l('复制命令','Copy command');
+   copy.querySelector('span').textContent=mode==='skill'?l('复制指令','Copy prompt'):[2,3].includes(selected.mcp)?l('复制配置','Copy config'):l('复制命令','Copy command');
    copy.disabled=!box.value.trim();
  }
  function choose(){
@@ -41,8 +43,9 @@
    all('#connectChoices button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
    el('#connectHelp').textContent=prompt?
      l('修改示例，复制给 Codex、Claude Code 等可联网的 Agent。','Edit an example and send it to a web-enabled agent like Codex or Claude Code.'):
+     index===3?l('将配置合并进 opencode.json 的 mcp 字段，重启 OpenCode。','Merge the mcp entry into opencode.json and restart OpenCode.'):
      index===2?l('将配置合并到 Cursor 的 mcp.json，重启客户端。需安装 Node.js 18+。','Merge this into Cursor’s mcp.json and restart. Requires Node.js 18+.'):
-     l('在终端运行命令，为 '+formats[index][0]+' 添加 15 个本地只读工具。需安装 Node.js 18+。','Run this in a terminal to add 15 local tools to '+formats[index][0]+'. Requires Node.js 18+.');
+     l('在终端运行命令，为 '+formats[index][0]+' 添加 18 个本地只读工具。需安装 Node.js 18+。','Run this in a terminal to add 18 local tools to '+formats[index][0]+'. Requires Node.js 18+.');
    box.readOnly=!prompt;
    box.setAttribute('aria-label',prompt?l('Agent 指令','Agent prompt'):l('MCP 配置','MCP configuration'));
    box.value=prompt?(drafts.get(draftKey())??(l('请读取 ','Read ')+skill+'\n'+cases[index][lang==='zh'?2:3])):formats[index][1];
@@ -55,6 +58,9 @@
    if(!root.hidden)document.title=l('Ascend Atlas · 面向 Agent 的昇腾训练与推理社区','Ascend Atlas · Training and inference on Ascend');
    all('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
    all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+   el('#localLab').hidden=mode!=='lab';
+   el('#connectSetup').hidden=mode==='lab';
+   if(mode==='lab')return;
    el('#skillFile').hidden=mode!=='skill';
    el('#mcpDocs').hidden=mode!=='mcp';
    choices.setAttribute('aria-label',mode==='skill'?l('示例','Examples'):l('客户端','Client'));

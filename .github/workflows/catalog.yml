@@ -12,8 +12,11 @@ jobs:
       - run: python3 tools/atlas.py check
       - run: node --check assets/site.js
       - run: node --check assets/welcome.js
+      - run: node --check assets/playground.js
+      - run: node --check tools/experiment.mjs
       - run: node --check mcp/server.mjs
       - run: node --check assets/community.js
+      - run: python3 tools/build_evidence.py
       - run: node --test tools/*.test.js
       - run: python3 tools/test_sync_solutions.py
       - run: python3 -m py_compile tools/sync_prs.py

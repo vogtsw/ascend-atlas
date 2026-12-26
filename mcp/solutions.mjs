@@ -1,9 +1,15 @@
 // Public, reviewed cases. A PR status is never a verification level.
+import {estimate,diagnose,experimentPlan} from './lab.mjs';
 import {referenceDraft} from './reference.mjs';
 const field={type:'string',maxLength:180};
-const filters={id:field,scene:{type:'string',enum:['训练','推理'],description:'Only records with this explicit usage scene.'},model:field,framework:field,chip:field,category:field,verification:field,publicOnly:{type:'boolean',description:'Require a public benchmark with traceable source, not a local reproduction.'}};
+const filters={strategy:field,id:field,scene:{type:'string',enum:['训练','推理'],description:'Only records with this explicit usage scene.'},model:field,framework:field,chip:field,category:field,verification:field,publicOnly:{type:'boolean',description:'Require a public benchmark with traceable source, not a local reproduction.'}};
 const resources={...filters,task:field,cards:{type:'integer',minimum:1,maximum:99999},precision:field,cann:field,torch_npu:field,version:field};
 export const solutionTools={
+  estimate_resources:['Static memory lower bound. Use total parameters in billions, not active MoE size. Excludes activations and KV cache.',{
+    parametersB:{type:'number',exclusiveMinimum:0,maximum:100000},memoryGiB:{type:'number',exclusiveMinimum:0,maximum:10000},cards:resources.cards,
+    precision:{type:'string',enum:['FP32','FP16','BF16','INT8','INT4']},mode:{type:'string',enum:['inference','adamw']},sharding:{type:'string',enum:['full','replicated']}}],
+  get_reproduction:['Read the local experiment plan and approved trial evidence by solution id. No execution.',{id:field}],
+  get_updates:['Recent public issue and PR changes, optionally since YYYY-MM-DD, filtered by keyword.',{since:field}],
   prepare_reference:['Draft an unpublished citation without local hardware. Cite one measured value and unit, source and conditions. Never count this as an independent run.',{
     id:field,model:field,framework:field,chip:field,category:field,metric:field,value:{...field,description:'Numeric string, e.g. 131.72'},unit:field,
     source:{type:'string',maxLength:350},setup:{type:'string',maxLength:350},notes:{type:'string',maxLength:350}
@@ -15,7 +21,7 @@ export const solutionTools={
   }],
   get_recipe:['Read a solution by id including its baseline, setup, verification, next experiment and trial reports. Missing commands are unknown. Never auto-run third party code.',{id:field}],
   check_compatibility:['Check a recipe id against chip, available cards, task and versions. Missing conditions are unknown; not a runtime guarantee.',resources],
-  recommend_solution:['Shortlist non-expired evidence for the given model, framework, chip, card count and task. Does not claim a fastest solution.',resources],
+  recommend_solution:['Shortlist non-expired evidence for the given model, framework, chip, card count and task. Does not claim a fastest solution.',{...resources,objective:{type:'string',enum:['maximize_throughput']}}],
   diagnose_error:['Use query for a short sanitized symptom. Matches specific documented signatures, not a confirmed diagnosis. 文档修订 means a documentation change, not a verified fix.',filters],
   compare_benchmarks:['Compare paired results for one solution id. No cross-environment ranking.',filters],
   search_solutions:['Find fixes, recipes and reported benchmarks. Cite source, environment and limits. Check caution and follow-up PRs.',filters],
@@ -32,23 +38,40 @@ function compatibility(r,args){
     if(value==null||Array.isArray(value)&&!value.length)unknown.push(key);
     else if(key==='cards'?request<value:key==='chip'?!value.some(v=>norm(v)===norm(request)||request==='950'&&v.startsWith('950')):norm(value)!==norm(request))conflicts.push(key);
   }
-  return {status:conflicts.length?'条件不符':unknown.length||!args.chip||!args.cards?'信息不足':'所填条件匹配',unknown,conflicts,
+  if(args.cards&&recipe.devices){unknown.push('物理卡与逻辑设备映射');if(args.cards<recipe.devices)conflicts.push('需核对逻辑设备数')}
+  return {requiredDevices:recipe.devices||null,status:conflicts.length?'条件不符':unknown.length||!args.chip||!args.cards?'信息不足':'所填条件匹配',unknown,conflicts,
     note:'仅检查记录中的条件。未核对显存、驱动和未提供的软件版本，不能保证运行。'};
 }
 const norm=v=>String(v??'').normalize('NFKC').toLowerCase()
   .replace(/(?:deepseek|ds)[\s_-]*v?4(?:\.([01]))?(?=$|[\s_-]|flash|pro)/g,(_,minor)=>'deepseekv4.'+(minor||'0'))
   .replace(/[\s_-]+/g,'');
 export async function solutions(name,args,get){
-  if(['get_recipe','check_compatibility','compare_benchmarks'].includes(name)&&!args.id)throw Error('Missing field: id');
+  if(name==='estimate_resources')return estimate(args);
+  if(name==='get_updates'){
+    if(args.since&&!/^\d{4}-\d{2}-\d{2}$/.test(args.since))throw Error('Use YYYY-MM-DD');
+    const [issues,progress]=await Promise.all([get('issues'),get('progress')]);
+    const changes=[...issues.records,...progress.records].map(r=>({...r,day:(r.updated||r.date).slice(0,10)}))
+      .filter(r=>r.day>=(args.since||'')&&norm(r.title+' '+r.url+' '+r.project).includes(norm(args.query)))
+      .sort((a,b)=>b.day.localeCompare(a.day));
+    return {total:changes.length,items:changes.slice(0,args.limit||5),incomplete:!!(issues.failed?.length||progress.failed?.length)};
+  }
+  if(['get_recipe','get_reproduction','check_compatibility','compare_benchmarks'].includes(name)&&!args.id)throw Error('Missing field: id');
   if(name==='diagnose_error'&&!args.query?.trim())throw Error('Use a sanitized error keyword');
   const {records}=await get('solutions');
+  if(name==='get_reproduction'){
+    const base=records.find(r=>r.id===args.id);
+    if(!base)throw Error('Unknown solution');
+    const trials=records.filter(r=>r.parent===args.id);
+    return {plan:experimentPlan(base),total:trials.length,items:trials.slice(0,args.limit||5),
+      verified:trials.filter(r=>r.independent===true&&r.verification==='已复核').length};
+  }
   if(name==='prepare_reference')return referenceDraft(args,records);
   if(name==='prepare_experiment'){
     const base=records.find(r=>r.id===args.id);
     if(!base)throw Error('Unknown baseline id');
-    const missing=['source','change','setup','result','outcome'].filter(k=>!args[k]?.trim());
+    const missing=['source','chip','change','setup','result','outcome'].filter(k=>!args[k]?.trim());
     if(missing.length)return {published:false,missing};
-    if(args.source===(base.issues[0]||base.source)||!/^https:\/\/(github\.com|gitcode\.com)\/[\w.-]+\/[\w./-]+$/.test(args.source))throw Error('Use a public GitHub or GitCode link');
+    if(args.source===base.source||args.source===(base.issues[0]||base.source)||!/^https:\/\/(github\.com|gitcode\.com)\/[\w.-]+\/[\w./-]+$/.test(args.source))throw Error('Use a public GitHub or GitCode link');
     if(Object.values(args).some(v=>/[\r\n]|(?:token|password|secret|api[_-]?key)\s*[:=]|gh[pousr]_|github_pat_|-----BEGIN|\b(?:10|127|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d+\.\d+\b/i.test(String(v))))throw Error('Remove credentials, internal IPs and line breaks');
     const single=args.after&&!args.before;
     if([args.metric,args.before,args.after].some(Boolean)&&(!args.metric?.trim()||!(single?[args.after]:[args.before,args.after]).every(v=>v?.trim()&&Number.isFinite(Number(v)))))throw Error('Include metric with units and numeric measurement');
@@ -66,6 +89,7 @@ export async function solutions(name,args,get){
   const words=(args.query||'').trim().replace(/\b(deepseek|ds)\s+v?4(?!\d)/gi,'DeepSeek-V4')
     .split(/\s+/).map(t=>t.startsWith('https://')?t.toLowerCase():norm(t));
   const matchesFilters=r=>{
+    if(args.strategy&&!r.strategies?.includes(args.strategy))return false;
     if(args.scene&&r.scene!==args.scene)return false;
     if(args.category&&args.category!==r.category||args.verification&&args.verification!==r.verification)return false;
     if(args.framework&&![r.framework,r.project].some(f=>norm(f)===norm(args.framework)))return false;
@@ -78,17 +102,34 @@ export async function solutions(name,args,get){
     if(args.publicOnly&&(r.baselineOrigin!=='public'||unsafe(r)))return false;
     if(args.id&&args.id!==r.id)return false;
     if(comparing&&(!r.metrics.length||unsafe(r)||r.sameConditions===false||r.verification==='已有方案'))return false;
-    if(name==='recommend_solution'&&(unsafe(r)||r.evidence==='文档修订'||r.referenceFor||r.verification==='公开资料'||compatibility(r,args).conflicts.length||args.task&&!r.recipe?.task))return false;
+    if(name==='recommend_solution'&&(unsafe(r)||r.evidence==='文档修订'||r.referenceFor||r.verification==='公开资料'||compatibility(r,args).conflicts.length||args.task&&!r.recipe?.task||args.task&&args.cards&&!r.recipe?.cards&&!r.recipe?.devices))return false;
     if(name==='diagnose_error')return r.recipe?.signatures.some(s=>norm(args.query).includes(norm(s)));
     const urls=[r.source,r.post,...r.issues,...r.prs.map(p=>p.url)].filter(Boolean);
     const nums=urls.map(u=>'#'+u.split('/').pop());
-    const line=norm([r.id,r.model,r.project,r.framework,r.chips,r.scene,r.category,r.evidence,r.problem,r.solution,r.environment,
+    const line=norm([r.id,r.model,r.project,r.framework,r.chips,r.scene,r.category,r.evidence,r.strategies,r.recipe?.task,r.problem,r.solution,r.environment,
       r.result,r.limits,r.verification,r.caution,r.contributor,r.baselineOrigin==='public'?'公开基线':'',
       ...(r.referenceValues||[]).map(m=>m.metric),...r.metrics.map(m=>m.metric),...urls,...r.prs.map(p=>p.by)].join(' '));
     return words.every(w=>/^#\d+$/.test(w)?nums.includes(w):w.startsWith('https://')?
       urls.some(url=>url.toLowerCase()===w):line.includes(w));
   });
+  if(name==='recommend_solution'&&args.objective){
+    const signals=r=>[...r.metrics,...(r.referenceValues||[])].filter(m=>/吞吐|throughput/i.test(m.metric)&&r.baselineOrigin==='public');
+    rows.sort((a,b)=>Number(!!signals(b).length)-Number(!!signals(a).length));
+    for(const [i,r] of rows.entries())rows[i]={...r,throughputEvidence:signals(r)};
+  }
   const result={total:rows.length,items:rows.slice(0,args.limit||5)};
+  if(name==='diagnose_error'){
+    try{Object.assign(result,diagnose(await get('diagnostics'),args))}
+    catch{Object.assign(result,{leads:[],incomplete:true})}
+  }
+  if(args.objective)result.ranking='优先列出有吞吐证据的候选；条件与口径不同，不宣称跨报告最快。';
+  if(name==='recommend_solution'&&args.task&&!rows.length){
+    result.alternatives=records.filter(r=>!unsafe(r)&&r.recipe?.commands?.length&&norm(r.recipe.task)===norm(args.task)&&
+      (!args.framework||[r.framework,r.project].some(v=>norm(v)===norm(args.framework)))&&(!args.scene||args.scene===r.scene)&&
+      (!args.model||norm(r.model).includes(norm(args.model)))&&(!args.publicOnly||r.baselineOrigin==='public'))
+      .map(r=>({id:r.id,model:r.model,environment:r.environment,source:r.source,compatibility:compatibility(r,args)}))
+      .sort((a,b)=>Number(a.compatibility.conflicts.includes('chip'))-Number(b.compatibility.conflicts.includes('chip'))||a.compatibility.conflicts.length-b.compatibility.conflicts.length).slice(0,3);
+  }
   if(['check_compatibility','recommend_solution'].includes(name)){
     result.items=result.items.map(r=>({...r,compatibility:compatibility(r,args)}));
   }

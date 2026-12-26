@@ -1,0 +1,1234 @@
+{
+  "records": [
+    {
+      "id": "glm53-mhc",
+      "category": "训练优化",
+      "project": "swift",
+      "framework": "ms-swift",
+      "model": "GLM-5.3-Flash",
+      "chips": [
+        "910B2C"
+      ],
+      "problem": "预训练时多路残差合并开销较高",
+      "solution": "用 CANN 融合 mHC 算子替换原生计算",
+      "environment": "8 × 910B2C，BF16，随机初始化 4 层、32 专家，序列 8192，全局批量 8。",
+      "result": "Swift 总用时减少 4.2%，Megatron 减少 3.6%。",
+      "limits": "每种配置只跑一次，含启动、分析及保存。不能外推到完整模型。",
+      "reproduce": "固定初始权重、数据和种子，分别用 Swift ZeRO-3、Megatron TP4。每条路径仅切换 mHC 融合，跑 33 步。",
+      "metrics": [
+        {
+          "metric": "Swift 总用时",
+          "before": 154.13,
+          "after": 147.66,
+          "unit": "s"
+        },
+        {
+          "metric": "Megatron 总用时",
+          "before": 207.58,
+          "after": 200.09,
+          "unit": "s"
+        }
+      ],
+      "verification": "作者实测",
+      "source": "https://github.com/modelscope/ms-swift/pull/10637",
+      "issues": [
+        "https://github.com/modelscope/ms-swift/issues/10636"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/modelscope/ms-swift/pull/10637",
+          "by": "Rain-HTP",
+          "stage": "merged",
+          "date": "2026-12-08"
+        }
+      ],
+      "reviewed": "2026-12-26",
+      "config": "swift-practice-10637",
+      "recipe": {
+        "task": "pretrain",
+        "cards": 8,
+        "precision": "BF16",
+        "batch": 8,
+        "sequence": 8192,
+        "parallel": "Swift ZeRO-3 / Megatron TP4",
+        "versions": {},
+        "commands": [],
+        "signatures": [],
+        "next": "在真实层数下固定配置重复三次，同时核对损失与每步耗时。"
+      },
+      "baselineOrigin": "public",
+      "scene": "训练",
+      "strategies": [
+        "算子与编图",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "qwen35-grpo",
+      "category": "训练优化",
+      "project": "verl",
+      "framework": "verl",
+      "model": "Qwen3.5-2B",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "在四卡环境复现 Open-R1 GRPO",
+      "solution": "使用 verl 的 FSDP2 配方与数学答案奖励",
+      "environment": "4 × 910B3，BF16，FSDP2=4，TP1 采样，批量 64，每题 5 个回答。",
+      "result": "完成 100 步，单卡平均 131.72 tokens/s，首末各 10 步平均奖励 0.260625 → 0.349063。",
+      "limits": "训练过程记录，不是两种实现的对照加速。",
+      "reproduce": "按原 PR 准备 Open-R1 数据，使用 grpo/qwen3.5-2b 下的训练脚本，核对 100 步奖励与退出状态。",
+      "metrics": [],
+      "verification": "作者实测",
+      "source": "https://github.com/verl-project/verl-ascend-recipe/pull/146",
+      "issues": [
+        "https://github.com/verl-project/verl-ascend-recipe/issues/76"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/verl-project/verl-ascend-recipe/pull/146",
+          "by": "SkyTD256",
+          "stage": "merged",
+          "date": "2026-12-15"
+        }
+      ],
+      "reviewed": "2026-12-26",
+      "config": "verl-practice-146",
+      "recipe": {
+        "task": "GRPO",
+        "cards": 4,
+        "precision": "BF16",
+        "batch": 64,
+        "sequence": null,
+        "parallel": "FSDP2=4, rollout TP1",
+        "versions": {},
+        "commands": [
+          "bash \"$RECIPE_ROOT/grpo/qwen3.5-2b/run_qwen3_5_2b_openr1_fsdp2_npu.sh\" ray_kwargs.ray_init.num_cpus=48 +ray_kwargs.ray_init.object_store_memory=20000000000 +ray_kwargs.ray_init.include_dashboard=False"
+        ],
+        "signatures": [
+          "Open-R1"
+        ],
+        "next": "固定数据与种子，仅调整 rollout 并发，对比有效吞吐和奖励。",
+        "requires": "先按原 PR 配置设备、数据、模型、日志、Ray 路径及 100 步训练参数；RECIPE_ROOT 指向已核对的仓库。此处仅为入口，不能直接运行。"
+      },
+      "baselineOrigin": "public",
+      "referenceValues": [
+        {
+          "metric": "单卡平均训练吞吐",
+          "value": 131.72,
+          "unit": "tokens/s"
+        },
+        {
+          "metric": "四卡聚合训练吞吐",
+          "value": 526.88,
+          "unit": "tokens/s"
+        },
+        {
+          "metric": "平均步时",
+          "value": 571.27,
+          "unit": "s"
+        }
+      ],
+      "scene": "训练",
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "qwen3-lora-grpo",
+      "category": "训练优化",
+      "project": "verl",
+      "framework": "verl",
+      "model": "Qwen3-8B",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "GRPO 合并 LoRA 后的吞吐与精度参考",
+      "solution": "FSDP2 训练，vLLM-Ascend 采样，复用 verl 权重合并。",
+      "environment": "单机 4 × 910B3，100 步历史训练。按总 token 数除以累计步时和卡数计算。",
+      "result": "每卡 655.51 tokens/s。GSM8K 第 80 步为 89.08%，最终为 80.67%。",
+      "limits": "不是作业墙钟吞吐。后期精度下降原因未定；历史镜像曾无法下载。不能和其他模型直接比较。",
+      "reproduce": "见原 PR 的固定版本报告、完整训练日志及 grpo/lora_rl_merge/ 配置。复查补丁和统计窗口。",
+      "metrics": [],
+      "verification": "作者实测",
+      "source": "https://github.com/verl-project/verl-ascend-recipe/pull/116",
+      "issues": [
+        "https://github.com/verl-project/verl-ascend-recipe/issues/78"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/verl-project/verl-ascend-recipe/pull/116",
+          "by": "xchencehn",
+          "stage": "merged",
+          "date": "2026-12-02"
+        }
+      ],
+      "reviewed": "2026-12-26",
+      "config": "verl-practice-116",
+      "recipe": {
+        "task": "GRPO",
+        "cards": 4,
+        "precision": null,
+        "batch": null,
+        "sequence": null,
+        "parallel": "FSDP2",
+        "versions": {
+          "verl": "bc72e38edba78e778bfbd462638f9634b9140a76",
+          "vllm-ascend": "a43c8cc8057f490ed1df2c6ed66253e2d7817da4 + 采样器补丁"
+        },
+        "commands": [],
+        "signatures": [],
+        "next": "检查权重合并和末段精度变化，分开报告训练步与端到端吞吐。"
+      },
+      "baselineOrigin": "public",
+      "referenceValues": [
+        {
+          "metric": "单卡训练吞吐",
+          "value": 655.51,
+          "unit": "tokens/s"
+        },
+        {
+          "metric": "最终 GSM8K 准确率",
+          "value": 80.67,
+          "unit": "%"
+        }
+      ],
+      "scene": "训练",
+      "strategies": [
+        "训练与采样",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-verl-093",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-093",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen2.5-7B-Instruct",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "problem": "DAPO · FSDP · vllm",
+      "solution": "DAPO · FSDP · vllm",
+      "environment": "A2 / A3 · 默认 1 节点 × 16 个逻辑 NPU。",
+      "recipe": {
+        "task": "DAPO",
+        "commands": [
+          "bash recipe/dapo/run_dapo_qwen2.5_7b_npu.sh"
+        ],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+        "nodes": 1,
+        "devicesPerNode": 16,
+        "devices": 16,
+        "revision": "fa64d1c166404985e7e35fe935db1260d7059555",
+        "prerequisites": "将固定版本 verl-recipe 放在 verl 根目录的 recipe/。准备 DAPO Math 17K / AIME 2024、权重、Ray 集群和 runtime_env.yaml。在 verl 根目录设 MODEL_PATH、TRAIN_FILE、TEST_FILE、RAY_ADDRESS。"
+      },
+      "result": "原仓库提供启动脚本，未在本站实测。",
+      "evidence": "启动脚本",
+      "verification": "已有方案",
+      "limits": "按原项目的版本和条件使用。逻辑设备数不能直接换算成物理卡数。",
+      "source": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen2.5_7b_npu.sh",
+      "reproduce": "将固定版本 verl-recipe 放在 verl 根目录的 recipe/。准备 DAPO Math 17K / AIME 2024、权重、Ray 集群和 runtime_env.yaml。在 verl 根目录设 MODEL_PATH、TRAIN_FILE、TEST_FILE、RAY_ADDRESS。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-verl-094",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-094",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen2.5-VL-3B-Instruct",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "A2"
+      ],
+      "problem": "DAPO · FSDP2 · vllm",
+      "solution": "DAPO · FSDP2 · vllm",
+      "environment": "A2 · 默认 1 节点 × 8 个逻辑 NPU。",
+      "recipe": {
+        "task": "DAPO",
+        "commands": [
+          "bash recipe/dapo/run_dapo_qwen2.5_vl_3b_fsdp2_npu.sh"
+        ],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+        "nodes": 1,
+        "devicesPerNode": 8,
+        "devices": 8,
+        "revision": "fa64d1c166404985e7e35fe935db1260d7059555",
+        "prerequisites": "将固定版本 verl-recipe 放在 verl 根目录的 recipe/。准备 Geo3K、权重、Ray 集群和 runtime_env.yaml。在 verl 根目录设 MODEL_PATH、TRAIN_FILE、TEST_FILE、RAY_ADDRESS。"
+      },
+      "result": "原仓库提供启动脚本，未在本站实测。",
+      "evidence": "启动脚本",
+      "verification": "已有方案",
+      "limits": "按原项目的版本和条件使用。逻辑设备数不能直接换算成物理卡数。",
+      "source": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen2.5_vl_3b_fsdp2_npu.sh",
+      "reproduce": "将固定版本 verl-recipe 放在 verl 根目录的 recipe/。准备 Geo3K、权重、Ray 集群和 runtime_env.yaml。在 verl 根目录设 MODEL_PATH、TRAIN_FILE、TEST_FILE、RAY_ADDRESS。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-verl-097",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-097",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen2.5-VL-7B-Instruct",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "A2"
+      ],
+      "problem": "DAPO · FSDP2 · vllm",
+      "solution": "DAPO · FSDP2 · vllm",
+      "environment": "A2 · 默认 1 节点 × 8 个逻辑 NPU。",
+      "recipe": {
+        "task": "DAPO",
+        "commands": [
+          "bash recipe/dapo/run_dapo_qwen2.5_vl_7b_fsdp2_npu.sh"
+        ],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+        "nodes": 1,
+        "devicesPerNode": 8,
+        "devices": 8,
+        "revision": "fa64d1c166404985e7e35fe935db1260d7059555",
+        "prerequisites": "将固定版本 verl-recipe 放在 verl 根目录的 recipe/。准备 Geo3K、权重、Ray 集群和 runtime_env.yaml。在 verl 根目录设 MODEL_PATH、TRAIN_FILE、TEST_FILE、RAY_ADDRESS。"
+      },
+      "result": "原仓库提供启动脚本，未在本站实测。",
+      "evidence": "启动脚本",
+      "verification": "已有方案",
+      "limits": "按原项目的版本和条件使用。逻辑设备数不能直接换算成物理卡数。",
+      "source": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen2.5_vl_7b_fsdp2_npu.sh",
+      "reproduce": "将固定版本 verl-recipe 放在 verl 根目录的 recipe/。准备 Geo3K、权重、Ray 集群和 runtime_env.yaml。在 verl 根目录设 MODEL_PATH、TRAIN_FILE、TEST_FILE、RAY_ADDRESS。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-verl-099",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-099",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen2.5-32B",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "problem": "DAPO · FSDP · vllm",
+      "solution": "DAPO · FSDP · vllm",
+      "environment": "A2 / A3 · 默认 2 节点 × 16 个逻辑 NPU。",
+      "recipe": {
+        "task": "DAPO",
+        "commands": [
+          "bash recipe/dapo/run_dapo_qwen2.5_32b_npu.sh"
+        ],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+        "nodes": 2,
+        "devicesPerNode": 16,
+        "devices": 32,
+        "revision": "fa64d1c166404985e7e35fe935db1260d7059555",
+        "prerequisites": "将固定版本 verl-recipe 放在 verl 根目录的 recipe/。准备 DAPO Math 17K / AIME 2024、权重、Ray 集群和 runtime_env.yaml。在 verl 根目录设 MODEL_PATH、TRAIN_FILE、TEST_FILE、RAY_ADDRESS。"
+      },
+      "result": "原仓库提供启动脚本，未在本站实测。",
+      "evidence": "启动脚本",
+      "verification": "已有方案",
+      "limits": "按原项目的版本和条件使用。逻辑设备数不能直接换算成物理卡数。",
+      "source": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen2.5_32b_npu.sh",
+      "reproduce": "将固定版本 verl-recipe 放在 verl 根目录的 recipe/。准备 DAPO Math 17K / AIME 2024、权重、Ray 集群和 runtime_env.yaml。在 verl 根目录设 MODEL_PATH、TRAIN_FILE、TEST_FILE、RAY_ADDRESS。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-verl-100",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-100",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen2.5-32B",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "problem": "DAPO · FSDP2 · vllm · 4K",
+      "solution": "DAPO · FSDP2 · vllm · 4K",
+      "environment": "A2 / A3 · 默认 1 节点 × 16 个逻辑 NPU。",
+      "recipe": {
+        "task": "DAPO",
+        "commands": [
+          "bash recipe/dapo/run_dapo_qwen2.5_32b_fsdp2_4k_npu.sh"
+        ],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+        "nodes": 1,
+        "devicesPerNode": 16,
+        "devices": 16,
+        "revision": "fa64d1c166404985e7e35fe935db1260d7059555",
+        "prerequisites": "将固定版本 verl-recipe 放在 verl 根目录的 recipe/。准备 DAPO Math 17K / AIME 2024、权重、Ray 集群和 runtime_env.yaml。在 verl 根目录设 MODEL_PATH、TRAIN_FILE、TEST_FILE、RAY_ADDRESS。"
+      },
+      "result": "原仓库提供启动脚本，未在本站实测。",
+      "evidence": "启动脚本",
+      "verification": "已有方案",
+      "limits": "按原项目的版本和条件使用。逻辑设备数不能直接换算成物理卡数。",
+      "source": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen2.5_32b_fsdp2_4k_npu.sh",
+      "reproduce": "将固定版本 verl-recipe 放在 verl 根目录的 recipe/。准备 DAPO Math 17K / AIME 2024、权重、Ray 集群和 runtime_env.yaml。在 verl 根目录设 MODEL_PATH、TRAIN_FILE、TEST_FILE、RAY_ADDRESS。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-verl-102",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-102",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen2.5-VL-32B-Instruct",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "problem": "DAPO · FSDP2 · vllm",
+      "solution": "DAPO · FSDP2 · vllm",
+      "environment": "A2 / A3 · 默认 1 节点 × 16 个逻辑 NPU。",
+      "recipe": {
+        "task": "DAPO",
+        "commands": [
+          "bash recipe/dapo/run_dapo_qwen2.5_vl_32b_fsdp2_npu.sh"
+        ],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+        "nodes": 1,
+        "devicesPerNode": 16,
+        "devices": 16,
+        "revision": "fa64d1c166404985e7e35fe935db1260d7059555",
+        "prerequisites": "将固定版本 verl-recipe 放在 verl 根目录的 recipe/。准备 Geo3K、权重、Ray 集群和 runtime_env.yaml。在 verl 根目录设 MODEL_PATH、TRAIN_FILE、TEST_FILE、RAY_ADDRESS。"
+      },
+      "result": "原仓库提供启动脚本，未在本站实测。",
+      "evidence": "启动脚本",
+      "verification": "已有方案",
+      "limits": "按原项目的版本和条件使用。逻辑设备数不能直接换算成物理卡数。",
+      "source": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen2.5_vl_32b_fsdp2_npu.sh",
+      "reproduce": "将固定版本 verl-recipe 放在 verl 根目录的 recipe/。准备 Geo3K、权重、Ray 集群和 runtime_env.yaml。在 verl 根目录设 MODEL_PATH、TRAIN_FILE、TEST_FILE、RAY_ADDRESS。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-verl-103",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-103",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3-4B",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "problem": "GRPO · FSDP · vllm",
+      "solution": "GRPO · FSDP · vllm",
+      "environment": "A2 / A3 · 默认 1 节点 × 8 个逻辑 NPU。",
+      "recipe": {
+        "task": "GRPO",
+        "commands": [
+          "DEVICE=npu bash examples/grpo_trainer/run_qwen3_4b_fsdp.sh"
+        ],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+        "nodes": 1,
+        "devicesPerNode": 8,
+        "devices": 8,
+        "revision": "0cdfe250d1318722924b2d517f823770f4296776",
+        "prerequisites": "在固定版本 verl 根目录准备 GSM8K、权重和 Ray，设置 MODEL_PATH、TRAIN_FILE、TEST_FILE，核对 torch_npu 及可见设备。"
+      },
+      "result": "原仓库提供启动脚本，未在本站实测。",
+      "evidence": "启动脚本",
+      "verification": "已有方案",
+      "limits": "按原项目的版本和条件使用。逻辑设备数不能直接换算成物理卡数。",
+      "source": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/grpo_trainer/run_qwen3_4b_fsdp.sh",
+      "reproduce": "在固定版本 verl 根目录准备 GSM8K、权重和 Ray，设置 MODEL_PATH、TRAIN_FILE、TEST_FILE，核对 torch_npu 及可见设备。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-verl-110",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-110",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3-8B-Base",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "problem": "DAPO · FSDP · vllm",
+      "solution": "DAPO · FSDP · vllm",
+      "environment": "A2 / A3 · 默认 1 节点 × 8 个逻辑 NPU。",
+      "recipe": {
+        "task": "DAPO",
+        "commands": [
+          "bash recipe/dapo/run_dapo_qwen3_8b_base_npu.sh"
+        ],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+        "nodes": 1,
+        "devicesPerNode": 8,
+        "devices": 8,
+        "revision": "fa64d1c166404985e7e35fe935db1260d7059555",
+        "prerequisites": "将固定版本 verl-recipe 放在 verl 根目录的 recipe/。准备 DAPO Math 17K / AIME 2024、权重、Ray 集群和 runtime_env.yaml。在 verl 根目录设 MODEL_PATH、TRAIN_FILE、TEST_FILE、RAY_ADDRESS。"
+      },
+      "result": "原仓库提供启动脚本，未在本站实测。",
+      "evidence": "启动脚本",
+      "verification": "已有方案",
+      "limits": "按原项目的版本和条件使用。逻辑设备数不能直接换算成物理卡数。",
+      "source": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen3_8b_base_npu.sh",
+      "reproduce": "将固定版本 verl-recipe 放在 verl 根目录的 recipe/。准备 DAPO Math 17K / AIME 2024、权重、Ray 集群和 runtime_env.yaml。在 verl 根目录设 MODEL_PATH、TRAIN_FILE、TEST_FILE、RAY_ADDRESS。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-verl-111",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-111",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3-14B-Base",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "problem": "DAPO · FSDP · vllm",
+      "solution": "DAPO · FSDP · vllm",
+      "environment": "A2 / A3 · 默认 2 节点 × 16 个逻辑 NPU。",
+      "recipe": {
+        "task": "DAPO",
+        "commands": [
+          "bash recipe/dapo/run_dapo_qwen3_14b_base_npu.sh"
+        ],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+        "nodes": 2,
+        "devicesPerNode": 16,
+        "devices": 32,
+        "revision": "fa64d1c166404985e7e35fe935db1260d7059555",
+        "prerequisites": "将固定版本 verl-recipe 放在 verl 根目录的 recipe/。准备 DAPO Math 17K / AIME 2024、权重、Ray 集群和 runtime_env.yaml。在 verl 根目录设 MODEL_PATH、TRAIN_FILE、TEST_FILE、RAY_ADDRESS。"
+      },
+      "result": "原仓库提供启动脚本，未在本站实测。",
+      "evidence": "启动脚本",
+      "verification": "已有方案",
+      "limits": "按原项目的版本和条件使用。逻辑设备数不能直接换算成物理卡数。",
+      "source": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen3_14b_base_npu.sh",
+      "reproduce": "将固定版本 verl-recipe 放在 verl 根目录的 recipe/。准备 DAPO Math 17K / AIME 2024、权重、Ray 集群和 runtime_env.yaml。在 verl 根目录设 MODEL_PATH、TRAIN_FILE、TEST_FILE、RAY_ADDRESS。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-verl-112",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-112",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3-30B-A3B",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "problem": "DAPO · FSDP · vllm",
+      "solution": "DAPO · FSDP · vllm",
+      "environment": "A2 / A3 · 默认 2 节点 × 16 个逻辑 NPU。",
+      "recipe": {
+        "task": "DAPO",
+        "commands": [
+          "bash recipe/dapo/run_dapo_qwen3_30b_fsdp_6k_npu.sh"
+        ],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+        "nodes": 2,
+        "devicesPerNode": 16,
+        "devices": 32,
+        "revision": "fa64d1c166404985e7e35fe935db1260d7059555",
+        "prerequisites": "将固定版本 verl-recipe 放在 verl 根目录的 recipe/。准备 DAPO Math 17K / AIME 2024、权重、Ray 集群和 runtime_env.yaml。在 verl 根目录设 MODEL_PATH、TRAIN_FILE、TEST_FILE、RAY_ADDRESS。"
+      },
+      "result": "原仓库提供启动脚本，未在本站实测。",
+      "evidence": "启动脚本",
+      "verification": "已有方案",
+      "limits": "按原项目的版本和条件使用。逻辑设备数不能直接换算成物理卡数。",
+      "source": "https://github.com/verl-project/verl-recipe/blob/fa64d1c166404985e7e35fe935db1260d7059555/dapo/run_dapo_qwen3_30b_fsdp_6k_npu.sh",
+      "reproduce": "将固定版本 verl-recipe 放在 verl 根目录的 recipe/。准备 DAPO Math 17K / AIME 2024、权重、Ray 集群和 runtime_env.yaml。在 verl 根目录设 MODEL_PATH、TRAIN_FILE、TEST_FILE、RAY_ADDRESS。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-verl-118",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-118",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3-32B",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "problem": "GRPO · FSDP · vllm",
+      "solution": "GRPO · FSDP · vllm",
+      "environment": "A2 / A3 · 默认 4 节点 × 8 个逻辑 NPU。",
+      "recipe": {
+        "task": "GRPO",
+        "commands": [
+          "bash examples/ascend_extras/grpo_trainer/run_qwen3_32b_fsdp.sh"
+        ],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+        "nodes": 4,
+        "devicesPerNode": 8,
+        "devices": 32,
+        "revision": "0cdfe250d1318722924b2d517f823770f4296776",
+        "prerequisites": "在固定版本 verl 根目录准备 GSM8K、权重和 Ray，设置 MODEL_PATH、TRAIN_FILE、TEST_FILE，核对 torch_npu 及可见设备。"
+      },
+      "result": "原仓库提供启动脚本，未在本站实测。",
+      "evidence": "启动脚本",
+      "verification": "已有方案",
+      "limits": "按原项目的版本和条件使用。逻辑设备数不能直接换算成物理卡数。",
+      "source": "https://github.com/verl-project/verl/blob/0cdfe250d1318722924b2d517f823770f4296776/examples/ascend_extras/grpo_trainer/run_qwen3_32b_fsdp.sh",
+      "reproduce": "在固定版本 verl 根目录准备 GSM8K、权重和 Ray，设置 MODEL_PATH、TRAIN_FILE、TEST_FILE，核对 torch_npu 及可见设备。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-verl-ext-006",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-ext-006",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3.8-Flash-Next",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "910C"
+      ],
+      "problem": "GRPO · VeOmni · vLLM",
+      "solution": "GRPO · VeOmni · vLLM",
+      "environment": "910C · 默认 4 节点 × 16 个逻辑 NPU。",
+      "recipe": {
+        "task": "GRPO",
+        "commands": [
+          "model_path=\"${model_path:?}\" data_path=\"${data_path:?}\" output_path=\"${output_path:?}\" bash \"${RECIPE_DIR:?}/examples/run_qwen3_8_flash_next_veomni.sh\""
+        ],
+        "signatures": [],
+        "versions": {
+          "framework": "592cba13531a32b69eccd490a04b795a89587854 + patch",
+          "vllm_ascend": "0.32.0rc1"
+        },
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+        "nodes": 4,
+        "devicesPerNode": 16,
+        "devices": 64,
+        "revision": "609a47105d8351c1254f458be8b23abd40927729",
+        "prerequisites": "按原文为 verl 应用补丁，准备 Geo3K、完整 PLE 权重和四节点 Ray；在 verl 根目录设好 RECIPE_DIR、model_path、data_path、output_path。"
+      },
+      "result": "四节点示例，安装前需应用配套补丁。",
+      "evidence": "启动脚本",
+      "verification": "已有方案",
+      "limits": "按原项目的版本和条件使用。逻辑设备数不能直接换算成物理卡数。",
+      "source": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/Qwen3.8-Flash-Next/readme.md",
+      "reproduce": "按原文为 verl 应用补丁，准备 Geo3K、完整 PLE 权重和四节点 Ray；在 verl 根目录设好 RECIPE_DIR、model_path、data_path、output_path。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-swift-lab-029",
+      "generatedBy": "atlas-models-v1",
+      "config": "swift-lab-029",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1（文本）",
+      "framework": "ms-swift",
+      "project": "swift",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "冻结 Engram 词表并卸载至 CPU",
+      "solution": "冻结 Engram 词表并卸载至 CPU",
+      "environment": "950DT",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "双机 16 卡、40 层、序列长 256，历史版本跑了 10 步 LoRA。当前脚本已更换卸载参数，未重跑双机。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/examples/v4/ascend/train/deepseek_v41/README_CN.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-relax-lab-040",
+      "generatedBy": "atlas-models-v1",
+      "config": "relax-lab-040",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3.5-9B",
+      "framework": "Relax",
+      "project": "relax",
+      "chips": [
+        "910C"
+      ],
+      "problem": "MTP 联合训练与 THD 布局",
+      "solution": "MTP 联合训练与 THD 布局",
+      "environment": "910C",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "特性表列出 4 卡 MTP 路径。文档标为 DAPO，脚本注释写 GRPO，复现前请核对损失函数和设备映射。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/redai-studio/Relax/blob/ebf7385fe7e50ab77567c4b42d20efd96cd78f8c/docker/npu-training.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-openclaw-rl-lab-043",
+      "generatedBy": "atlas-models-v1",
+      "config": "openclaw-rl-lab-043",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3-4B",
+      "framework": "OpenClaw-RL",
+      "project": "openclaw-rl",
+      "chips": [
+        "A2",
+        "910B"
+      ],
+      "problem": "GRPO + Top-K OPD 双节点分工",
+      "solution": "GRPO + Top-K OPD 双节点分工",
+      "environment": "A2 / 910B",
+      "recipe": {
+        "task": "GRPO",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "训练节点拆分 actor 与 SGLang 采样，再用独立节点托管奖励模型。原文含权重转换、启动顺序和排障记录。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/Birfy/openclaw-rl-ascend/blob/da903924c046b0478c563ddb8cabc831d0c8f45d/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-mindspeed-lab-061",
+      "generatedBy": "atlas-models-v1",
+      "config": "mindspeed-lab-061",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4-Flash",
+      "framework": "MindSpeed",
+      "project": "mindspeed",
+      "chips": [
+        "910C",
+        "A3"
+      ],
+      "problem": "运筹优化领域续训与自蒸馏 SFT",
+      "solution": "运筹优化领域续训与自蒸馏 SFT",
+      "environment": "910C / A3",
+      "recipe": {
+        "task": "SFT",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "CloudMatrix384 上的全参后训练实践：从求解器验证数据到 4K CPT、8K SFT，并附评测流程。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/SLAI-AITP-Team/SLAI-T-Rex/blob/5195d56ad52dd00ebe78428812fed09f374088ce/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-mindspeed-lab-062",
+      "generatedBy": "atlas-models-v1",
+      "config": "mindspeed-lab-062",
+      "category": "算子优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4-Pro",
+      "framework": "MindSpeed",
+      "project": "mindspeed",
+      "chips": [
+        "910C",
+        "A3"
+      ],
+      "problem": "AuraKernel 稀疏注意力与专家并行",
+      "solution": "AuraKernel 稀疏注意力与专家并行",
+      "environment": "910C / A3",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "作者报告整套训练系统 MFU 为 34.22%。包含稀疏注意力、RMSNorm 和索引器梯度等优化，不是单个算子的加速比。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/SLAI-AITP-Team/SLAI-T-Rex/blob/5195d56ad52dd00ebe78428812fed09f374088ce/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-pytorch-lab-063",
+      "generatedBy": "atlas-models-v1",
+      "config": "pytorch-lab-063",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "π0.5",
+      "framework": "PyTorch · torch_npu",
+      "project": "pytorch",
+      "chips": [
+        "910B1"
+      ],
+      "problem": "OpenPI 四卡训练：选择性重计算与梯度校验",
+      "solution": "OpenPI 四卡训练：选择性重计算与梯度校验",
+      "environment": "910B1",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "4 卡 HCCL/DDP、LIBERO 小样本。报告短测从 1.3038 降至 1.1715 秒/步，含梯度对照与断点恢复，不代表完整任务收敛。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/Wanch9/pi05-npu/blob/f5f31388d501c701318b10f69313016890d4999e/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-swift-lab-064",
+      "generatedBy": "atlas-models-v1",
+      "config": "swift-lab-064",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3.8-27B",
+      "framework": "ms-swift",
+      "project": "swift",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "单卡 BF16 LoRA 的显存与验证损失",
+      "solution": "单卡 BF16 LoRA 的显存与验证损失",
+      "environment": "910B2",
+      "recipe": {
+        "task": "LoRA",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "冻结原权重，rank 4、长度 128，32 条训练样本跑 8 次更新。作者记录峰值分配 51.56 GiB；未计驱动显存。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/WildPickledPepper/qwen27b-ascend-training/blob/227686703a22f83e15b2a86dd619a98ec9449289/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-swift-lab-065",
+      "generatedBy": "atlas-models-v1",
+      "config": "swift-lab-065",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3.8-27B",
+      "framework": "ms-swift",
+      "project": "swift",
+      "chips": [
+        "910C"
+      ],
+      "problem": "HiFloat8 量化感知训练与导出",
+      "solution": "HiFloat8 量化感知训练与导出",
+      "environment": "910C",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "16 卡、FSDP2 + LoRA。八项等权准确率 89.36% → 92.78%，属于训练与量化的综合结果，不能归因于量化本身。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/GCC-HiFloat/HiF8-QAT-Qwen3.8-27B/blob/7777ce81acbd4932adc17cdb8ecc7d8952845feb/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-pytorch-grpo-parity-20261215",
+      "generatedBy": "atlas-models-v1",
+      "config": "pytorch-grpo-parity-20261215",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "PyTorch · torch_npu",
+      "project": "pytorch",
+      "chips": [
+        "950"
+      ],
+      "problem": "1017：GPU 采样与 Atlas 950 训练的 GRPO 对数概率对齐",
+      "solution": "1017：GPU 采样与 Atlas 950 训练的 GRPO 对数概率对齐",
+      "environment": "950",
+      "recipe": {
+        "task": "GRPO",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "vLLM 官方博客。4 GPU 运行 vLLM 0.31.0 采样，8 张 Atlas 950 用 PyTorch 2.10.0、torch_npu 2.10.0.post7 训练。40 层 LoRA rank 4，GSM8K 两步 32 条回复，共 3466 个采样 token，更新前的对数概率逐位相同。不代表反向梯度相同或长期收敛。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://blog.vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-verl-adaptive-spec-151",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-adaptive-spec-151",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3.5-9B",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [],
+      "problem": "AdaptiveSpec 动态投机深度：DAPO-Math 与 APPS 采样吞吐",
+      "solution": "AdaptiveSpec 动态投机深度：DAPO-Math 与 APPS 采样吞吐",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": "DAPO",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "huyuluku，verl-ascend-recipe #151。BF16、4 个 TP2 引擎，每轮 32 条输入各采样 8 次。DAPO-Math 三次吞吐中位数从 K12 的 1676.80 升至 1896.73 tokens/s（+13.12%）；APPS 合并统计相对 K7 提升 11.02%，同时总输出减少 8.03%。仅计生成，未标明具体卡型。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/verl-project/verl-ascend-recipe/blob/778c0804cfe61e8d74bbd75ea066a5b4e85cd279/adaptive_spec/PERFORMANCE.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-verl-dapo-ews-142",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-dapo-ews-142",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3.5-9B-Base",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "910"
+      ],
+      "problem": "DAPO 预测长度调度：D2 + EWS 与 FCFS 的采样回放对照",
+      "solution": "DAPO 预测长度调度：D2 + EWS 与 FCFS 的采样回放对照",
+      "environment": "910",
+      "recipe": {
+        "task": "DAPO",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "huyuluku，verl-ascend-recipe #142。Ascend 910、vLLM 0.19.1、vLLM-Ascend 0.19.1rc1，4 个 TP2 引擎，256 请求。两台主机回放相同长度轨迹，D2 + EWS 比 FCFS 提升 12.21% 和 13.96%，但未见过的 Group A 输入下降 3.20%。不是在线训练总吞吐。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/verl-project/verl-ascend-recipe/blob/970be9e689f77dddfae09e7ab2fc83595e2a8018/dapo_predictor/PERFORMANCE.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-swift-practice-10807",
+      "generatedBy": "atlas-models-v1",
+      "config": "swift-practice-10807",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Hy4-Flash",
+      "framework": "ms-swift",
+      "project": "swift",
+      "chips": [
+        "910"
+      ],
+      "problem": "混元 Flash：FSDP2 全量权重两步冒烟",
+      "solution": "混元 Flash：FSDP2 全量权重两步冒烟",
+      "environment": "910",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "PR 实验，8 × Ascend 910，BF16 训练、FP32 归约。第二步峰值已分配 56.36 GiB、预留 56.92 GiB。仅验证短流程，不能说明长期收敛。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/modelscope/ms-swift/pull/10807",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/modelscope/ms-swift/issues/10806"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/modelscope/ms-swift/pull/10807",
+          "date": "2026-12-24",
+          "stage": "closed",
+          "by": "max-star-rgb"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-veomni-practice-1705",
+      "generatedBy": "atlas-models-v1",
+      "config": "veomni-practice-1705",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "VeOmni",
+      "project": "veomni",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "多模态 RL：逐步导出权重与 R3 路由回放",
+      "solution": "多模态 RL：逐步导出权重与 R3 路由回放",
+      "environment": "950DT",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "PR 实验，8 机 × 8 个 950DT，verl + vLLM-Ascend，Geo3K 同步训练 50 步。第 10–50 步 Actor 峰值分配稳定在 33.21 GiB，预留 39.04 GiB。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ByteDance-Seed/VeOmni/pull/1705",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1705",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "wuxibin89"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-veomni-practice-1616",
+      "generatedBy": "atlas-models-v1",
+      "config": "veomni-practice-1616",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "VeOmni",
+      "project": "veomni",
+      "chips": [
+        "A3",
+        "A5"
+      ],
+      "problem": "冻结 PLE，检查 GRPO 训练与采样的一致性",
+      "solution": "冻结 PLE，检查 GRPO 训练与采样的一致性",
+      "environment": "A3 / A5",
+      "recipe": {
+        "task": "GRPO",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "TP4 采样、R3 回放。A3 用 16 个逻辑设备跑 500 步，461 步平均对数概率差低于 0.01；A5 用 8 个设备跑 485 步，全部低于 0.01。副本数与优化器设置不同。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ByteDance-Seed/VeOmni/pull/1616",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1616",
+          "date": "2026-12-25",
+          "stage": "merged",
+          "by": "JeffDamon"
+        }
+      ],
+      "strategies": [
+        "训练与采样"
+      ]
+    }
+  ]
+}

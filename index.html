@@ -8,12 +8,13 @@
 <title>Ascend Atlas · 面向 Agent 的昇腾训练与推理社区</title>
 <link rel="alternate" type="text/markdown" title="Ascend Atlas Agent Skill" href="skills/ascend-atlas/SKILL.md">
 <link rel="icon" href="assets/mark.svg">
-<link rel="stylesheet" href="assets/site.css?v=28">
-<link rel="stylesheet" href="assets/welcome.css?v=24">
-<script defer src="assets/welcome.js?v=28"></script>
+<link rel="stylesheet" href="assets/site.css?v=29">
+<link rel="stylesheet" href="assets/welcome.css?v=29">
+<script defer src="assets/welcome.js?v=29"></script>
 <script defer src="assets/catalog.js?v=21"></script>
 <script defer src="assets/community.js?v=26"></script>
-<script defer src="assets/site.js?v=28"></script>
+<script defer src="assets/site.js?v=29"></script>
+<script defer src="assets/playground.js?v=29"></script>
 </head>
 <body>
 <main id="welcome">
@@ -28,18 +29,26 @@
  <div class="skyKicker"><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M8 3Q8.9 10 15 11Q8.9 12 8 19Q7.1 12 1 11Q7.1 10 8 3M15 0Q15.6 4 19 4.5Q15.6 5 15 9Q14.4 5 11 4.5Q14.4 4 15 0"/></svg>AGENT FIRST</div>
  <h1>Ascend Atlas</h1>
  <p class="skyTitle" data-en="An Ascend AI community built for agents">面向 Agent 的昇腾训练与推理社区</p>
- <p class="skyIntro" data-en="Find training and inference recipes, compare benchmarks and learn from real deployments.">查询适配方案，对比实测结果，分析社区优化经验。</p>
+ <p class="skyIntro" data-en="Public data and tools. Your agent and experiments run on your hardware.">本站提供公开数据与工具，Agent 和实验在你的设备上运行。</p>
  <a class="skyEnter" href="#projects"><span data-en="Explore community">进入社区</span><i data-i="arrow"></i></a>
 </div>
 <section class="connect" aria-label="Agent 接入">
  <div class="connectTop">
   <div class="connectModes" role="group" aria-label="Agent integrations">
+   <button data-mode="lab" aria-pressed="false" data-en="Try it">免安装体验</button>
    <button data-mode="skill" aria-pressed="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M10 4Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 4Z"/><path d="M19 1v8M15 5h8"/></svg>Agent Skill</button>
    <button data-mode="mcp" aria-pressed="false"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m7 6-3 3a4.2 4.2 0 0 0 6 6l5-5m2 8 3-3a4.2 4.2 0 0 0-6-6l-5 5M14 4l2-2m2 4 2-2M4 20l2-2m2 4 2-2"/></svg>MCP</button>
   </div>
   <small class="publicOnly"><b></b><span data-en="Read-only · No API key">公开只读 · 无需 API Key</span></small>
  </div>
- <div class="connectBody">
+ <div id="localLab" class="connectBody" hidden>
+  <div class="connectCaption"><h2 data-en="Search public records">查询公开记录</h2><a href="#people?stage=公开基线" data-en="Benchmarks →">公开基线 →</a></div>
+  <p data-en="Local keyword search. No messages or logs are sent." class="labHint">浏览器本地匹配关键词，不上传输入。可复制任务交给自己的 Agent。</p>
+  <form id="labForm"><input id="labQuery" maxlength="180" required aria-label="查询任务" placeholder="例如：8 张 910C 用 verl 做 GRPO"><button data-en="Search">查询</button></form>
+  <div class="labChoices"><button data-example="8 张 910C 用 verl 做 GRPO">verl GRPO</button><button data-example="NPU out of memory">NPU OOM</button><button data-example="indexer_kv_dtype">indexer_kv_dtype</button><button type="button" id="labEstimate" data-en="Memory calculator">显存估算</button></div>
+  <div id="labOutput" aria-live="polite"></div>
+ </div>
+ <div class="connectBody" id="connectSetup">
   <div class="connectCaption">
    <h2 data-en="Connect your agent">接入你的 Agent</h2>
    <a id="skillFile" href="skills/ascend-atlas/SKILL.md" download="SKILL.md"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-en="Download SKILL.md">下载 SKILL.md</span></a>
@@ -57,6 +66,7 @@
 <div class="skyFoot"><span data-en="Independent open-source community">独立开源社区</span><span>·</span><a href="#contact"><span data-en="Contact us">联系我们</span><i data-i="down"></i></a></div>
 <section id="contact" aria-labelledby="contactTitle">
  <div>
+  <div class="labChoices"><a href="#tasks" data-en="Ask or request">提问与需求</a><a href="#models?tab=优化经验" data-en="Share results">分享实测</a><a href="#people" data-en="Continue a trial">接力实验</a></div>
   <h2 id="contactTitle" data-en="Contact us">联系我们</h2>
   <p data-en="Scan with WeChat to join the Ascend Training &amp; Infra group.">微信扫码加入「昇腾训练与 infra 交流群」</p>
   <p class="contactNote" data-en="Valid before Jan 2, 2027. If the code expires, email us to join.">二维码在 2027 年 1 月 2 日前有效，失效后请邮件联系。</p>
