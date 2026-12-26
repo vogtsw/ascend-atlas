@@ -12341,6 +12341,77 @@
       "note": "历史 !723 在 CANN 9.1.0 双卡用合成数据交叉测试 EP、TP 与 16、17 tokens，四组通过，最大绝对误差不超过 0.00016684。修订版增加逐行核对 Top-K 分数、ID 唯一性和空通信分片的断言，只做 CPU 辅助检查。未测完整权重与性能。",
       "scene": "推理",
       "guide": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/723"
+    },
+    {
+      "id": "gh41-25455",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "DSpark 动态负载均衡：检查草稿副本、专家数量和融合 MC2 回写（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25455",
+      "note": "W4A8、TP4×DP4、EP16、DSpark5。目标和草稿专家为 384/128，需分开还原统计量。单用此补丁且开融合 MC2，接受率仅 33.55%，关闭后为 56.07%。叠加 #27565 并开启草稿负载均衡、增加 16 个草稿副本，六组负载输出吞吐平均提高 10.8%，TPOT 平均降低 5.4%；32K 并发 4 吞吐反降 1.9%。多项同时变动，测试顺序也不同。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/pull/27565",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh41-56288",
+      "project": "sglang",
+      "name": "MiMo-V2.5",
+      "route": "W8A8 专家权重转 NZ 时 OOM：先复制单个专家，再为预填充启用分段图（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/56288",
+      "note": "unbind 的视图共享整块存储，直接转 NZ 可能按整组专家分配。先逐专家 clone；预填充用 fused_op，解码用 low_latency 时仍须保留堆叠权重。TP16、注意力 DP4，32 请求、524K tokens、并发 8，相对 alltoallv，融合加分段图使预填充 12897→22801 tok/s，平均首 token 延迟 9.6→5.4 秒。GSM8K 抽测 196/200。未标 Pro。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh41-28293",
+      "project": "vllm",
+      "name": "GLM-5.4",
+      "route": "128K 流水线并行：固定 TP 比首 token，单独调专家预取与显存预算（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28293",
+      "note": "单机 W8A8C8、eager。TP4 PP4 用 16 个逻辑设备，CPU 预取卸载策略由每 3 组卸载 1 组改为每 5 组卸载 2 组，显存比例 0.94→0.91。两条 128K 输入仍因 KV 容量排队，但未再触发分配重试。固定 TP4，PP1 和 PP4 首 token 100/100 相同；8 条四 token 续写仅 6 条完全一致。换 TP16 基线则首 token 仅 94/100 一致。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh41-28372",
+      "project": "vllm",
+      "name": "GLM-5.4",
+      "route": "MXFP4 + FP8 启动：先核对张量头和混合 KV 页布局（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28372",
+      "note": "8 卡 TP8+EP，Inferact 2c3a081f，配合 #28115 的 6ec168506 和 vLLM cd32c411e0。预检 118980 个张量头，加载 142 个分片和 256 个路由专家，每 rank 模型 49.79 GiB。关闭 MTP、前缀缓存和 FlashComm1 后完成解码图捕获；16 并发短请求通过。0.35.0 镜像在该组合下拒绝混合 KV 页。历史整套精度未复测。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh41-25444",
+      "project": "vllm",
+      "name": "Kimi-K3.1-Pro",
+      "route": "KDA 预填充：在 chunk32 内做 Q/K 归一化和 beta 激活（草案）",
+      "status": "社区实践",
+      "chips": [
+        "950PR"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25444",
+      "note": "Kimi KDA 共用路径，单卡 CANN 9.2.0、BF16、头维 128、FP32 状态；beta 已处理时回退 chunk64。12 项算子验证通过。早期同接口版本 T=24576、12 头，预热 5 次后取 20 次中位数，适配层 chunk64→32 为 2693.592→1772.265 μs。两组均内置 Q/K 归一化，未加载模型权重，不代表整模提速。",
+      "scene": "推理",
+      "topic": "算子优化"
     }
   ],
   "pulls": [

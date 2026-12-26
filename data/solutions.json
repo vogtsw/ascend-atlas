@@ -14676,6 +14676,210 @@
         "并行与通信",
         "推理调度"
       ]
+    },
+    {
+      "id": "model-gh41-25455",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh41-25455",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "DSpark 动态负载均衡：检查草稿副本、专家数量和融合 MC2 回写（在审）",
+      "solution": "DSpark 动态负载均衡：检查草稿副本、专家数量和融合 MC2 回写（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "W4A8、TP4×DP4、EP16、DSpark5。目标和草稿专家为 384/128，需分开还原统计量。单用此补丁且开融合 MC2，接受率仅 33.55%，关闭后为 56.07%。叠加 #27565 并开启草稿负载均衡、增加 16 个草稿副本，六组负载输出吞吐平均提高 10.8%，TPOT 平均降低 5.4%；32K 并发 4 吞吐反降 1.9%。多项同时变动，测试顺序也不同。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/25455",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25455",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "hualimin"
+        }
+      ],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-gh41-56288",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh41-56288",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiMo-V2.5",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A3"
+      ],
+      "problem": "W8A8 专家权重转 NZ 时 OOM：先复制单个专家，再为预填充启用分段图（在审）",
+      "solution": "W8A8 专家权重转 NZ 时 OOM：先复制单个专家，再为预填充启用分段图（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "unbind 的视图共享整块存储，直接转 NZ 可能按整组专家分配。先逐专家 clone；预填充用 fused_op，解码用 low_latency 时仍须保留堆叠权重。TP16、注意力 DP4，32 请求、524K tokens、并发 8，相对 alltoallv，融合加分段图使预填充 12897→22801 tok/s，平均首 token 延迟 9.6→5.4 秒。GSM8K 抽测 196/200。未标 Pro。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/56288",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/56288",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "iridiumine"
+        }
+      ],
+      "strategies": [
+        "显存与缓存",
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-gh41-28293",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh41-28293",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "GLM-5.4",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "128K 流水线并行：固定 TP 比首 token，单独调专家预取与显存预算（在审）",
+      "solution": "128K 流水线并行：固定 TP 比首 token，单独调专家预取与显存预算（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "单机 W8A8C8、eager。TP4 PP4 用 16 个逻辑设备，CPU 预取卸载策略由每 3 组卸载 1 组改为每 5 组卸载 2 组，显存比例 0.94→0.91。两条 128K 输入仍因 KV 容量排队，但未再触发分配重试。固定 TP4，PP1 和 PP4 首 token 100/100 相同；8 条四 token 续写仅 6 条完全一致。换 TP16 基线则首 token 仅 94/100 一致。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28293",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-gh41-28372",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh41-28372",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "GLM-5.4",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "MXFP4 + FP8 启动：先核对张量头和混合 KV 页布局（在审）",
+      "solution": "MXFP4 + FP8 启动：先核对张量头和混合 KV 页布局（在审）",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "8 卡 TP8+EP，Inferact 2c3a081f，配合 #28115 的 6ec168506 和 vLLM cd32c411e0。预检 118980 个张量头，加载 142 个分片和 256 个路由专家，每 rank 模型 49.79 GiB。关闭 MTP、前缀缓存和 FlashComm1 后完成解码图捕获；16 并发短请求通过。0.35.0 镜像在该组合下拒绝混合 KV 页。历史整套精度未复测。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28372",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28372",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "muma378"
+        }
+      ],
+      "strategies": [
+        "显存与缓存",
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-gh41-25444",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh41-25444",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "Kimi-K3.1-Pro",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "950PR"
+      ],
+      "problem": "KDA 预填充：在 chunk32 内做 Q/K 归一化和 beta 激活（草案）",
+      "solution": "KDA 预填充：在 chunk32 内做 Q/K 归一化和 beta 激活（草案）",
+      "environment": "950PR",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "Kimi KDA 共用路径，单卡 CANN 9.2.0、BF16、头维 128、FP32 状态；beta 已处理时回退 chunk64。12 项算子验证通过。早期同接口版本 T=24576、12 头，预热 5 次后取 20 次中位数，适配层 chunk64→32 为 2693.592→1772.265 μs。两组均内置 Q/K 归一化，未加载模型权重，不代表整模提速。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/25444",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25444",
+          "date": "2026-12-26",
+          "stage": "draft",
+          "by": "zzy1205"
+        }
+      ],
+      "strategies": []
     }
   ]
 }
