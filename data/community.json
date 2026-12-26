@@ -1,6 +1,51 @@
 {
-  "updated": "2026-12-26T10:42:21.225Z",
+  "updated": "2026-12-26T10:51:22.447Z",
   "items": [
+    {
+      "number": 38,
+      "title": "[社区提问:vllm] 910B 上启动 Qwen3-TTS，为什么命令行不识别 --stage-configs-path？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/23559\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】Atlas 800I A2、vLLM-Omni 0.18.0、Qwen3-TTS-12Hz-1.7B-CustomVoice。命令行解析阶段即退出，示例命令和报错里的配置路径还不一致。未见回复。\n\n哪组 vLLM、vLLM-Omni 和 Ascend 插件版本能识别该参数？请贴入口程序路径、版本和可用的最小启动命令。"
+    },
+    {
+      "number": 37,
+      "title": "[社区提问:vllm] 910B3 部署 GLM-4.7-Flash 时，TND 布局的 256 维 Q/K/V 应走哪个算子？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B3\n- 链接：https://modelscope.cn/models/ZhipuAI/GLM-4.7-Flash/feedback/issueDetail/65857\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】魔搭原帖中 vLLM-Ascend 报 queryD、keyD、valueD 都为 256，不满足当时所选算子的维度约束。未见跟帖，缺软件版本和启动命令。\n\n请分享能跑通的 vLLM-Ascend、CANN 版本和启动参数，以及实际走到的 attention 后端。新版是否仍触发同一检查？"
+    },
+    {
+      "number": 36,
+      "title": "[社区提问:torchair] Qwen3.5 单步解码编译报 weakref，如何找到真正失败的节点？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：TorchAir\n- 卡型：910 A3\n- 链接：https://gitcode.com/Ascend/torchair/issues/1098\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】原帖为 910 A3、CANN 8.5.0、torch 与 torch_npu 2.11.0。torch.compile(backend=\"npu\") 报错指向 position_ids.expand(3,-1,-1)，但单测 expand 通过，StaticCache 预填充也与 eager 一致。未见回复。\n\n有没有人能给出触发 weakref 的最小解码图，或说明哪个 TorchAir 版本可正常编译？"
+    },
+    {
+      "number": 35,
+      "title": "[社区提问:triton] 910B3 上 RMSNorm 为什么小输入慢于 Torch，大输入却更快？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：Triton-Ascend\n- 卡型：910B3\n- 链接：https://gitcode.com/Ascend/triton-ascend/issues/471\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】Triton-Ascend 3.2.1、CANN 9.0.0。FP16 下，4096×1024 的 Triton/Torch 耗时为 0.324/0.141 ms，25384×4096 为 1.743/3.334 ms。原帖未见回复。\n\n排除首次编译和调优时间后，性能在哪些尺寸发生反转？哪些分块参数能改善小输入延迟，同时保持精度？\n\n关联讨论：https://github.com/vogtsw/ascend-atlas/issues/14"
+    },
+    {
+      "number": 34,
+      "title": "[社区提问:vllm] Qwen4 补齐到 64 行后，前 60 行的 GEMM 结果在 910B3 上也会变吗？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B2 / 910B3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/28681\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】原帖为 910B2 单卡，Qwen4-35B-A3B W4A8 中的 BF16 投影层。原作者固定输入和权重，补齐后前 60 行中 28/122880 个元素不同，最大绝对差 0.5；同尺寸重复运行一致。已有复现脚本和修复原型。\n\n想征集 910B3 跨版本对照：哪些 CANN 和 torch_npu 组合也出现差异？误差能否传到最终 token？\n\n关联讨论：https://github.com/vogtsw/ascend-atlas/issues/2"
+    },
     {
       "number": 29,
       "title": "[社区提问:vllm] A2 上的 Embedding 和 Rerank 服务，Prometheus 应该看哪些指标？",
