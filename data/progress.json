@@ -1,7 +1,81 @@
 {
-  "since": "2026-12-26T14:47:43Z",
+  "since": "2026-12-26T14:53:16Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28757",
+      "title": "[BugFix][Recipe] Bind the A3 single-node preset to 0.0.0.0",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28657",
+          "title": "[Bug][Recipe][Doc]: Qwen4-35B-A3B Ascend 910C W4A8C8 recipe binds --host 127.0.0.1, blocking external access"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27566",
+      "title": "[BugFix][QFA] Fix static-kernel graph capture failure with INT8 KV cache",
+      "by": "nicokickcpython",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/21473",
+      "title": "[Bugfix] Avoid out-of-bounds slice in _swiglu_quant_kernel tail block",
+      "by": "huangwei021230",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/21472",
+          "title": "[Bug]: `_swiglu_quant_kernel` tail block slices past the end of `out` when `HALF_COLS % COL_BLOCK_SIZE != 0`"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28312",
+      "title": "[Feature][Model] Support context parallelism, MTP draft replay and EPLB for GLM-5.4 on Ascend",
+      "by": "vrooml",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28085",
+          "title": "[RFC]: Support GLM-5.4 on vLLM Ascend"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28755",
+      "title": "[BugFix][Worker] Log worker -> rank -> NPU device binding for crash attribution",
+      "by": "RonnieWang0223",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28516",
+      "title": "[BugFix][KV Transfer] Handle unequal Mamba speculative scratch counts in MooncakeLayerwiseConnector",
+      "by": "yangsiqt",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28324",
+      "title": "[Doc][Recipe] Align GLM-5.3 Ascend labels, descriptions and runbooks with the naming spec",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
@@ -27,20 +101,6 @@
         {
           "url": "https://github.com/vllm-project/vllm-ascend/issues/28085",
           "title": "[RFC]: Support GLM-5.4 on vLLM Ascend"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28757",
-      "title": "[BugFix][Recipe] Bind the A3 single-node preset to 0.0.0.0",
-      "by": "haidiniao",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28657",
-          "title": "[Bug][Recipe][Doc]: Qwen4-35B-A3B Ascend 910C W4A8C8 recipe binds --host 127.0.0.1, blocking external access"
         }
       ]
     },
@@ -200,22 +260,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28516",
-      "title": "[BugFix][KV Transfer] Handle unequal Mamba speculative scratch counts in MooncakeLayerwiseConnector",
-      "by": "yangsiqt",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28755",
-      "title": "[BugFix][Worker] Log worker -> rank -> NPU device binding for crash attribution",
-      "by": "RonnieWang0223",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28290",
       "title": "[Doc][Recipe] Align GLM-5.3-Flash Ascend labels, descriptions and runbooks with the naming spec",
       "by": "JosephYouNew",
@@ -235,14 +279,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28518",
       "title": "[BugFix][PCP][DSA] Keep short prefills out of decode split under PCP",
       "by": "yangsiqt",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28324",
-      "title": "[Doc][Recipe] Align GLM-5.3 Ascend labels, descriptions and runbooks with the naming spec",
-      "by": "JosephYouNew",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -640,20 +676,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/21473",
-      "title": "[Bugfix] Avoid out-of-bounds slice in _swiglu_quant_kernel tail block",
-      "by": "huangwei021230",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/21472",
-          "title": "[Bug]: `_swiglu_quant_kernel` tail block slices past the end of `out` when `HALF_COLS % COL_BLOCK_SIZE != 0`"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26667",
       "title": "[Feature][EPLB] Share expert replicas across MoE layers online in Model Runner V2",
       "by": "sokosad",
@@ -681,14 +703,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27265",
       "title": "[Performance][Model] Validate FULL_DECODE_ONLY for Muse Glimmer 1.5 text-only decode on Ascend 950DT (3/N)",
       "by": "tgrhn",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27566",
-      "title": "[BugFix][QFA] Fix static-kernel graph capture failure with INT8 KV cache",
-      "by": "nicokickcpython",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -885,20 +899,6 @@
       "by": "pb19834141522-a11y",
       "stage": "open",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28312",
-      "title": "[Feature][Model] Support context parallelism, MTP draft replay and EPLB for GLM-5.4 on Ascend",
-      "by": "vrooml",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28085",
-          "title": "[RFC]: Support GLM-5.4 on vLLM Ascend"
-        }
-      ]
     },
     {
       "project": "vllm",
