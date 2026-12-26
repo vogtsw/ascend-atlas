@@ -1,32 +1,182 @@
 {
-  "since": "2026-12-26T15:16:36Z",
+  "since": "2026-12-26T15:22:32Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T15:16:36Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T15:16:36Z",
-    "verl-project/verl": "2026-12-26T15:16:36Z",
-    "sgl-project/sglang": "2026-12-26T15:16:36Z",
-    "kvcache-ai/Mooncake": "2026-12-26T15:16:36Z",
-    "Ascend/TransferQueue": "2026-12-26T15:16:36Z",
-    "Ascend/pytorch": "2026-12-26T15:16:36Z",
-    "modelscope/ms-swift": "2026-12-26T15:16:36Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T15:16:36Z",
-    "LMCache/LMCache": "2026-12-26T15:16:36Z",
-    "hw-native-sys/pto-isa": "2026-12-26T15:16:36Z",
-    "ggml-org/llama.cpp": "2026-12-26T15:16:36Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T15:16:36Z",
-    "Ascend/MindSpeed": "2026-12-26T15:16:36Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T15:16:36Z",
-    "Ascend/MindIE-LLM": "2026-12-26T15:16:36Z"
+    "vllm-project/vllm-ascend": "2026-12-26T15:22:32Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T15:22:32Z",
+    "verl-project/verl": "2026-12-26T15:22:32Z",
+    "sgl-project/sglang": "2026-12-26T15:22:32Z",
+    "kvcache-ai/Mooncake": "2026-12-26T15:22:32Z",
+    "Ascend/TransferQueue": "2026-12-26T15:22:32Z",
+    "Ascend/pytorch": "2026-12-26T15:22:32Z",
+    "modelscope/ms-swift": "2026-12-26T15:22:32Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T15:22:32Z",
+    "LMCache/LMCache": "2026-12-26T15:22:32Z",
+    "hw-native-sys/pto-isa": "2026-12-26T15:22:32Z",
+    "ggml-org/llama.cpp": "2026-12-26T15:22:32Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T15:22:32Z",
+    "Ascend/MindSpeed": "2026-12-26T15:22:32Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T15:22:32Z",
+    "Ascend/MindIE-LLM": "2026-12-26T15:22:32Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "zhenwenqi2024",
+      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
+      "updated_at": "2026-12-26T15:22:29Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/21053"
+      ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24803",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "Liuchenbing-2026",
+      "title": "[Feature][LoRA] Enable Qwen4Exp inference LoRA support on Ascend",
+      "updated_at": "2026-12-26T15:22:19Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/24816"
+      ]
+    },
+    {
+      "url": "https://github.com/verl-project/verl/pull/8887",
+      "framework": "verl",
+      "stage": "open",
+      "author": "wanhaozhang",
+      "title": "[vllm, perf] feat: preallocate SHM payload pages during weight sync",
+      "updated_at": "2026-12-26T15:22:00Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27577",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "Esir98",
+      "title": "[Feature][HiSparse] Support multi-node colocated prefill and decode with AscendStore",
+      "updated_at": "2026-12-26T15:21:33Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28768",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "tahffo68hk-hash",
+      "title": "[Bugfix] Close uncached DEALER sockets on setup failure and isolate dealer cleanup in SFA PD send thread",
+      "updated_at": "2026-12-26T15:21:27Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28767",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "tahffo68hk-hash",
+      "title": "[Bugfix] Always unregister the resized-image receive buffer on shutdown errors in MemcacheResizedTensorStore",
+      "updated_at": "2026-12-26T15:21:10Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28766",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "tahffo68hk-hash",
+      "title": "[Bugfix] Isolate shutdown errors in PhashSSIMCacheMatcher so store and index are always released",
+      "updated_at": "2026-12-26T15:20:34Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28765",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "tahffo68hk-hash",
+      "title": "[Bugfix] Fix MooncakeHeartbeatThread lost-wakeup race, shutdown request cleanup, and _close_peer error isolation",
+      "updated_at": "2026-12-26T15:19:53Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28763",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "tahffo68hk-hash",
+      "title": "[Bugfix] Ensure ZeroMQ context cleanup on init/close errors and reset REQ socket on msgpack.UnpackException in similarity_index_service",
+      "updated_at": "2026-12-26T15:19:44Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28764",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "tahffo68hk-hash",
+      "title": "[Bugfix] Initialize sock before try in ElasticClient, reject bool shape dims, and guard UTF-8 decode in _recv_json_message",
+      "updated_at": "2026-12-26T15:19:14Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/20493",
+      "framework": "vLLM-Ascend",
+      "stage": "draft",
+      "author": "wanhaozhang",
+      "title": "[Feature][MoE] Add CatCCOS MegaMoE backend for Qwen3 on Ascend A5",
+      "updated_at": "2026-12-26T15:18:33Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/225"
+      ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/20494",
+      "framework": "vLLM-Ascend",
+      "stage": "draft",
+      "author": "wanhaozhang",
+      "title": "[Feature][MoE] Add CatCCOS MegaMoE backend for DeepSeek-V4-Flash on Ascend A5",
+      "updated_at": "2026-12-26T15:18:29Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/20495",
+      "framework": "vLLM-Ascend",
+      "stage": "draft",
+      "author": "wanhaozhang",
+      "title": "[Feature][MoE] Add CatCCOS MegaMoE backend on Atlas A2 and A3",
+      "updated_at": "2026-12-26T15:18:24Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/23263",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "LZZhang-HW",
+      "title": "[Feature][HiSparse] Unify Ascend sparse-cache layouts with GLM-5.3-Flash",
+      "updated_at": "2026-12-26T15:18:05Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28760",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "tahffo68hk-hash",
+      "title": "[Bugfix] Isolate ActionQueue worker queues across restarts, guard _stopping in finally, and retain dedupe_key during inline fallback",
+      "updated_at": "2026-12-26T15:18:03Z",
+      "references": []
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28761",
       "framework": "vLLM-Ascend",
       "stage": "open",
       "author": "tahffo68hk-hash",
       "title": "[Bugfix] Terminate zmq.Context on init/close errors in LookupKeyClient/Server and handle ZMQError in reset()",
-      "updated_at": "2026-12-26T15:16:32Z",
+      "updated_at": "2026-12-26T15:17:27Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28762",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "tahffo68hk-hash",
+      "title": "[Bugfix] Synchronize RequestIoSnapshotManager._instance and _cache access with locks",
+      "updated_at": "2026-12-26T15:17:24Z",
       "references": []
     },
     {
@@ -36,15 +186,6 @@
       "author": "AndyLi429",
       "title": "[Fix] distributed: Migrate remaining SRT reduce-scatter calls",
       "updated_at": "2026-12-26T15:16:23Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28760",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "tahffo68hk-hash",
-      "title": "[Bugfix] Isolate ActionQueue worker queues across restarts, guard _stopping in finally, and retain dedupe_key during inline fallback",
-      "updated_at": "2026-12-26T15:16:18Z",
       "references": []
     },
     {
@@ -66,15 +207,6 @@
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/20602"
       ]
-    },
-    {
-      "url": "https://github.com/verl-project/verl/pull/8887",
-      "framework": "verl",
-      "stage": "open",
-      "author": "wanhaozhang",
-      "title": "[vllm, perf] feat: preallocate SHM payload pages during weight sync",
-      "updated_at": "2026-12-26T15:12:39Z",
-      "references": []
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28115",
@@ -148,15 +280,6 @@
       ]
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/23263",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "LZZhang-HW",
-      "title": "[Feature][HiSparse] Unify Ascend sparse-cache layouts with GLM-5.3-Flash",
-      "updated_at": "2026-12-26T15:02:40Z",
-      "references": []
-    },
-    {
       "url": "https://github.com/sgl-project/sglang/pull/58390",
       "framework": "SGLang",
       "stage": "open",
@@ -182,17 +305,6 @@
       "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
       "updated_at": "2026-12-26T14:57:14Z",
       "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "zhenwenqi2024",
-      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "updated_at": "2026-12-26T14:56:42Z",
-      "references": [
-        "https://github.com/vllm-project/vllm-ascend/issues/21053"
-      ]
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/24279",
@@ -2557,17 +2669,6 @@
       "updated_at": "2026-12-26T09:48:27Z",
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/24662"
-      ]
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/24803",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "Liuchenbing-2026",
-      "title": "[Feature][LoRA] Enable Qwen4Exp inference LoRA support on Ascend",
-      "updated_at": "2026-12-26T09:48:26Z",
-      "references": [
-        "https://github.com/vllm-project/vllm-ascend/issues/24816"
       ]
     },
     {
@@ -15927,15 +16028,6 @@
       "author": "LongCatchen",
       "title": "[Test] disaggregation: add PD combo unit tests (no CI register)",
       "updated_at": "2026-12-26T03:58:23Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27577",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "Esir98",
-      "title": "[Feature][HiSparse] Support multi-node colocated prefill and decode with AscendStore",
-      "updated_at": "2026-12-26T03:57:56Z",
       "references": []
     },
     {
