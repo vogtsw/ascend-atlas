@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-26T12:54:56.777Z",
+  "updated": "2026-12-26T12:55:54.488Z",
   "items": [
+    {
+      "number": 38,
+      "title": "[社区提问:vllm] 910B 上启动 Qwen3-TTS，为什么命令行不识别 --stage-configs-path？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 1,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/23559\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】Atlas 800I A2、vLLM-Omni 0.18.0、Qwen3-TTS-12Hz-1.7B-CustomVoice。命令行解析阶段即退出，示例命令和报错里的配置路径还不一致。未见回复。\n\n哪组 vLLM、vLLM-Omni 和 Ascend 插件版本能识别该参数？请贴入口程序路径、版本和可用的最小启动命令。"
+    },
     {
       "number": 42,
       "title": "[社区提问:mindspeed-mm] MindSpeed-MM 开启 neat_packing 后，如何避免 attention_mask 分片类型冲突？",
@@ -99,15 +108,6 @@
       },
       "comments": 0,
       "body": "- 框架：vLLM-Ascend\n- 卡型：910B × 2\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/28641\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】原帖 TP2 配置请求 1048576 tokens，KV 需 23.73 GiB，可用 13.36 GiB。改到 262144 已能启动，571392 是引擎估算值。\n\n固定 MTP、并发和显存利用率后，可启动长度与能完成长输入生成的长度分别是多少？"
-    },
-    {
-      "number": 38,
-      "title": "[社区提问:vllm] 910B 上启动 Qwen3-TTS，为什么命令行不识别 --stage-configs-path？",
-      "user": {
-        "login": "vogtsw"
-      },
-      "comments": 0,
-      "body": "- 框架：vLLM-Ascend\n- 卡型：910B\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/23559\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】Atlas 800I A2、vLLM-Omni 0.18.0、Qwen3-TTS-12Hz-1.7B-CustomVoice。命令行解析阶段即退出，示例命令和报错里的配置路径还不一致。未见回复。\n\n哪组 vLLM、vLLM-Omni 和 Ascend 插件版本能识别该参数？请贴入口程序路径、版本和可用的最小启动命令。"
     },
     {
       "number": 37,
