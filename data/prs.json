@@ -1,22 +1,22 @@
 {
-  "since": "2026-12-26T19:24:39Z",
+  "since": "2026-12-26T19:28:01Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T19:24:39Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T19:24:39Z",
-    "verl-project/verl": "2026-12-26T19:24:39Z",
-    "sgl-project/sglang": "2026-12-26T19:24:39Z",
-    "kvcache-ai/Mooncake": "2026-12-26T19:24:39Z",
-    "Ascend/TransferQueue": "2026-12-26T19:24:39Z",
-    "Ascend/pytorch": "2026-12-26T19:24:39Z",
-    "modelscope/ms-swift": "2026-12-26T19:24:39Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T19:24:39Z",
-    "LMCache/LMCache": "2026-12-26T19:24:39Z",
-    "hw-native-sys/pto-isa": "2026-12-26T19:24:39Z",
-    "ggml-org/llama.cpp": "2026-12-26T19:24:39Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T19:24:39Z",
-    "Ascend/MindSpeed": "2026-12-26T19:24:39Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T19:24:39Z",
-    "Ascend/MindIE-LLM": "2026-12-26T19:24:39Z"
+    "vllm-project/vllm-ascend": "2026-12-26T19:28:01Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T19:28:01Z",
+    "verl-project/verl": "2026-12-26T19:28:01Z",
+    "sgl-project/sglang": "2026-12-26T19:28:01Z",
+    "kvcache-ai/Mooncake": "2026-12-26T19:28:01Z",
+    "Ascend/TransferQueue": "2026-12-26T19:28:01Z",
+    "Ascend/pytorch": "2026-12-26T19:28:01Z",
+    "modelscope/ms-swift": "2026-12-26T19:28:01Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T19:28:01Z",
+    "LMCache/LMCache": "2026-12-26T19:28:01Z",
+    "hw-native-sys/pto-isa": "2026-12-26T19:28:01Z",
+    "ggml-org/llama.cpp": "2026-12-26T19:28:01Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T19:28:01Z",
+    "Ascend/MindSpeed": "2026-12-26T19:28:01Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T19:28:01Z",
+    "Ascend/MindIE-LLM": "2026-12-26T19:28:01Z"
   },
   "failed": [],
   "records": [
@@ -26,7 +26,7 @@
       "stage": "open",
       "author": "zhenwenqi2024",
       "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "updated_at": "2026-12-26T19:21:43Z",
+      "updated_at": "2026-12-26T19:27:25Z",
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/21053"
       ]
@@ -37,7 +37,7 @@
       "stage": "open",
       "author": "submitter-dev",
       "title": "[Misc]feat: adapt to vLLM main (a2bf3a18)",
-      "updated_at": "2026-12-26T19:17:37Z",
+      "updated_at": "2026-12-26T19:27:09Z",
       "references": []
     },
     {
