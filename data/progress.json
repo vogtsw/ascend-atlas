@@ -1,5 +1,5 @@
 {
-  "since": "2026-12-26T20:22:49Z",
+  "since": "2026-12-26T20:28:47Z",
   "failed": [],
   "records": [
     {
@@ -15,22 +15,6 @@
           "title": "[RFC]: standardize KV cache allocation process"
         }
       ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28789",
-      "title": "[Doc][Recipe] Standardize Qwen4-35B-A3B overlay labels, descriptions and runbooks",
-      "by": "johnyu2007428-cmyk",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28787",
-      "title": "[Doc][Recipe] Standardize Qwen3.6 overlay labels, descriptions and runbooks",
-      "by": "johnyu2007428-cmyk",
-      "stage": "open",
-      "date": "2026-12-26"
     },
     {
       "project": "vllm",
@@ -50,8 +34,8 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28785",
-      "title": "[Doc][Recipe] Standardize Qwen3-VL instruct overlay labels and descriptions",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28787",
+      "title": "[Doc][Recipe] Standardize Qwen3.6 overlay labels, descriptions and runbooks",
       "by": "johnyu2007428-cmyk",
       "stage": "open",
       "date": "2026-12-26"
@@ -66,8 +50,24 @@
     },
     {
       "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28785",
+      "title": "[Doc][Recipe] Standardize Qwen3-VL instruct overlay labels and descriptions",
+      "by": "johnyu2007428-cmyk",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28783",
       "title": "[Doc][Recipe] Update Qwen3-30B-A3B Ascend overlay labels and measured runbook",
+      "by": "johnyu2007428-cmyk",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28789",
+      "title": "[Doc][Recipe] Standardize Qwen4-35B-A3B overlay labels, descriptions and runbooks",
       "by": "johnyu2007428-cmyk",
       "stage": "open",
       "date": "2026-12-26"
