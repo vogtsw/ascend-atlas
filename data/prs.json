@@ -1,22 +1,22 @@
 {
-  "since": "2026-12-26T17:06:21Z",
+  "since": "2026-12-26T17:12:38Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T17:06:21Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T17:06:21Z",
-    "verl-project/verl": "2026-12-26T17:06:21Z",
-    "sgl-project/sglang": "2026-12-26T17:06:21Z",
-    "kvcache-ai/Mooncake": "2026-12-26T17:06:21Z",
-    "Ascend/TransferQueue": "2026-12-26T17:06:21Z",
-    "Ascend/pytorch": "2026-12-26T17:06:21Z",
-    "modelscope/ms-swift": "2026-12-26T17:06:21Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T17:06:21Z",
-    "LMCache/LMCache": "2026-12-26T17:06:21Z",
-    "hw-native-sys/pto-isa": "2026-12-26T17:06:21Z",
-    "ggml-org/llama.cpp": "2026-12-26T17:06:21Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T17:06:21Z",
-    "Ascend/MindSpeed": "2026-12-26T17:06:21Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T17:06:21Z",
-    "Ascend/MindIE-LLM": "2026-12-26T17:06:21Z"
+    "vllm-project/vllm-ascend": "2026-12-26T17:12:38Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T17:12:38Z",
+    "verl-project/verl": "2026-12-26T17:12:38Z",
+    "sgl-project/sglang": "2026-12-26T17:12:38Z",
+    "kvcache-ai/Mooncake": "2026-12-26T17:12:38Z",
+    "Ascend/TransferQueue": "2026-12-26T17:12:38Z",
+    "Ascend/pytorch": "2026-12-26T17:12:38Z",
+    "modelscope/ms-swift": "2026-12-26T17:12:38Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T17:12:38Z",
+    "LMCache/LMCache": "2026-12-26T17:12:38Z",
+    "hw-native-sys/pto-isa": "2026-12-26T17:12:38Z",
+    "ggml-org/llama.cpp": "2026-12-26T17:12:38Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T17:12:38Z",
+    "Ascend/MindSpeed": "2026-12-26T17:12:38Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T17:12:38Z",
+    "Ascend/MindIE-LLM": "2026-12-26T17:12:38Z"
   },
   "failed": [],
   "records": [
@@ -26,7 +26,16 @@
       "stage": "open",
       "author": "JosephYouNew",
       "title": "[Doc][Recipe] Align Step-5-Preview Ascend labels, descriptions and runbooks with the naming spec",
-      "updated_at": "2026-12-26T17:05:49Z",
+      "updated_at": "2026-12-26T17:11:02Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "JosephYouNew",
+      "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
+      "updated_at": "2026-12-26T17:07:05Z",
       "references": []
     },
     {
@@ -36,15 +45,6 @@
       "author": "JosephYouNew",
       "title": "[Doc][Recipe] Align Tencent overlay labels, descriptions and runbooks with the Ascend tutorial",
       "updated_at": "2026-12-26T17:03:03Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "JosephYouNew",
-      "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
-      "updated_at": "2026-12-26T17:01:46Z",
       "references": []
     },
     {
