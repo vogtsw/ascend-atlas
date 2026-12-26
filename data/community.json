@@ -1,6 +1,42 @@
 {
-  "updated": "2026-12-26T06:08:53.648Z",
+  "updated": "2026-12-26T06:09:06.645Z",
   "items": [
+    {
+      "number": 15,
+      "title": "[社区提问:vllm] DeepSeek-V4.1-Flash 直连正常，走 PD 代理为何返回 500？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：A3-560T\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/25928\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】非超节点环境中直连 P、D 正常，关闭 dp_shared_memory 后代理仍失败。评论指出端点信息交换异常早于 TransferSync 失败。\n\n按同一请求 ID 对齐代理、P、D 三端时间，检查是否收到对端建链请求。请给出网络拓扑、软件版本和最早失败阶段。\n\n以上为原帖记录，本站未独立复测。"
+    },
+    {
+      "number": 14,
+      "title": "[社区提问:triton] RMSNorm 使用 autotune，如何降低首次运行开销？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：Triton-Ascend\n- 卡型：910B3\n- 链接：https://gitcode.com/Ascend/triton-ascend/issues/470\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】原帖用 Triton 3.2.1、CANN 9.0.0 测试，首次 3638.408 ms，后续约 0.38–0.47 ms。作者关注多 shape 的首次调用代价。属于旧版本记录。\n\n先在当前版本复测。固定 shape 与变化 shape 分开，比较固定配置和自动调优，标明编译缓存状态和候选数。\n\n以上为原帖记录，本站未独立复测。"
+    },
+    {
+      "number": 13,
+      "title": "[社区提问:other] Conv2D v2 的 tiling key 缺失与执行超时分别在哪些用例出现？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：CANN ops-nn\n- 卡型：960DT\n- 链接：https://gitcode.com/cann/ops-nn/issues/13872\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】原帖在 Ascend 960DT、CANN 9.3.0 上记录 FP16 NCHW 用例。一个现象是 0x11c8 未匹配到 kernel，另有超时记录；作者已分析分块与同步逻辑。\n\n有同版本的复测记录吗？请按两类用例分别记录 shape、实际 key、构建版本、精度和耗时。\n\n以上为原帖记录，本站未独立复测。"
+    },
+    {
+      "number": 12,
+      "title": "[社区提问:pytorch] torch-npu 2.10.0 编译时模板文件为什么触发语法错误？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：PyTorch · torch_npu\n- 卡型：\n- 链接：https://gitcode.com/Ascend/pytorch/issues/7164\n\n### 问题与目标\n【外部求助整理 · 待补信息 · 2026-12-26】日志显示 torchnpugen 模板中的占位符触发 SyntaxError，最终 pyc compile failed。自动分配负责人不表示问题已经解决。\n\n补齐源码分支、Python 和 PyTorch 版本、操作系统、构建入口及最小命令。确认用的是项目构建脚本还是全目录编译。\n\n以上为原帖记录，本站未独立复测。"
+    },
     {
       "number": 11,
       "title": "[社区提问:swift] Megatron-SWIFT 给 MoE 注入 LoRA 时能用哪些模块？",
