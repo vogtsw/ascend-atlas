@@ -415,19 +415,20 @@ function modelRows(items){
 const slugOf=r=>r.url.split('/').slice(3,5).join('/');
 const priority=r=>r.result?0:r.plan?1:r.issues?.length?2:3;
 function progressRow(r){
- if(!r.issues?.length)return prRow(r);
  const num=url=>'#'+url.split('/').pop();
+ const issues=(r.issues||[]).map(i=>ext(i.url,num(i.url)+' '+i.title)).join('');
  return `<article class="chain">
-   <div><small>${esc(slugOf(r))}</small>${r.issues.map(i=>ext(i.url,num(i.url)+' '+i.title)).join('')}</div>
-   <div><small>${r.plan?'方案摘要':'方案 · PR 标题'}</small>${esc(r.plan||r.title)}</div>
-   <div><div class="tags">${ext(r.url,'PR '+num(r.url),'accent')}${badge(statusNames[r.stage])}</div>
-     <small>${ext('https://github.com/'+r.by,'@'+r.by)} · ${esc(r.date)}</small></div>
-   <div>${r.result?esc(r.result):'<span class="muted">暂无可核对数据</span>'}</div>
+   <div class="chainIssue"><button data-project="${esc(r.project)}">${esc(slugOf(r))}</button>
+     ${issues||'<span class="chainEmpty">未关联 Issue</span>'}</div>
+   <div class="chainPlan">${r.plan?`<small>方案摘要</small>${esc(r.plan)}`:ext(r.url,r.title)}</div>
+   <div class="chainPR"><div class="tags">${ext(r.url,'PR '+num(r.url),'accent')}${badge(statusNames[r.stage])}</div>
+     <small>${ext('https://github.com/'+r.by,'@'+r.by)} · <time>${esc(r.date)}</time></small></div>
+   <div class="chainResult">${r.result?esc(r.result):'<span class="chainEmpty" title="暂无可核对数据" aria-label="暂无可核对数据">—</span>'}</div>
  </article>`;
 }
 function progressList(items){
  const {selected,pager}=paginate(items);
- const header=selected.some(r=>r.issues?.length)?'<div class="chain chainHead"><span>Issue</span><span>解决方案</span><span>PR · 合入状态</span><span>性能收益 · 作者实测</span></div>':'';
+ const header='<div class="chain chainHead"><span>仓库 · Issue</span><span>解决方案 / PR 标题</span><span>PR · 合入状态</span><span>性能收益 · 作者实测</span></div>';
  return `<div class="prs">${pager}${header}${selected.map(progressRow).join('')}${pager}</div>`;
 }
 async function loadProgress(){

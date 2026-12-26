@@ -200,22 +200,31 @@ a svg{width:15px;height:15px}
 [data-filter="repository"]{max-width:235px;text-overflow:ellipsis}
 .pr{padding:20px;gap:24px}
 .pr+.pr{border-top:1px solid var(--line)}
-.chain{display:grid;grid-template-columns:1.15fr 1fr .82fr 1.17fr;gap:20px;padding:18px 20px;font-size:14px;line-height:1.65;overflow-wrap:anywhere;border-top:1px solid var(--line)}
+.chain{display:grid;grid-template-columns:1.1fr 1.25fr minmax(178px,.85fr) 1fr;gap:20px;padding:16px 20px;font-size:14px;line-height:1.65;overflow-wrap:anywhere}
+.chain+.chain,.chain+.pager,.pager+.chain{border-top:1px solid var(--line)}
 .chainHead{background:var(--bg);font-weight:600;color:var(--gray);padding-block:10px;font-size:13px}
+.chainHead:first-child{border-radius:var(--radius) var(--radius) 0 0}
 .chain:not(.chainHead):hover{background:#fffbf9}
-.chain small{display:block;color:var(--gray);font-size:12px;margin-bottom:4px}
-.chain>div:first-child>a{display:block;font-weight:600}
-.chain .tags{flex-wrap:wrap;margin:0 0 6px}
-.chain>div:last-child{font-size:13px}
-.chain+.pr,.chain+.pager{border-top:1px solid var(--line)}
+.chain>div{min-width:0}
+.chain small,.chainIssue button,.chainEmpty{display:block;color:var(--gray);font-size:12px}
+.chainIssue button{max-width:100%;overflow-wrap:anywhere;margin-bottom:4px}
+.chainIssue button:hover{color:var(--accent)}
+.chainIssue a{display:block;font-weight:600}
+.chainPlan>a svg{display:none}
+.chainPlan small,.chainPR .tags{margin-bottom:4px}
+.chainPR .accent,.chainPR time{white-space:nowrap}
+.chainResult{font-size:13px}
 @media(max-width:900px){
  .chain{grid-template-columns:1fr 1fr;gap:12px}
- .chainHead{display:none}
- .chain>div:last-child:before{display:block;content:"性能收益 · 作者实测";font-size:12px;color:var(--gray)}
+ .chainHead,.chainResult:has(.chainEmpty){display:none}
+ .chainPlan>a:before{content:"PR 标题";display:block;font-size:12px;color:var(--gray)}
+ .chainResult:before{display:block;content:"性能收益 · 作者实测";font-size:12px;color:var(--gray)}
 }
 @media(max-width:600px){
- .chain{grid-template-columns:1fr;padding:16px}
- .chain>div:nth-child(3){display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+ .chain{grid-template-columns:1fr;padding:16px;gap:10px}
+ .chainIssue .chainEmpty{display:none}
+ .chainPR{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+ .chainPR .tags{margin:0}
 }
 .author{gap:10px;min-width:230px;font-weight:600}
 .author span{height:34px;width:34px;background:#fff1e9;color:var(--accent);text-transform:uppercase;font:600 14px var(--sans)}

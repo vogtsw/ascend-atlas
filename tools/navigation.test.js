@@ -33,6 +33,13 @@ test('navigation replaces task cards with PRs and papers even when no live feed 
   assert.ok(content().includes(reviewed.url));
   assert.ok(content().includes(reviewed.issues[0].url));
   assert.match(content(),/已合入/);
+  // Unlinked PRs used to switch to the author list and drop the column headers.
+  const plain=progress.records.find(r=>r.stage==='merged'&&!r.issues?.length);
+  navigate('#people?tab=已合入&repository='+encodeURIComponent(plain.url.split('/').slice(3,5).join('/'))+'&q=%23'+plain.url.split('/').pop());
+  assert.ok(content().includes(plain.url));
+  assert.match(content(),/class="chain chainHead"/);
+  assert.match(content(),/未关联 Issue/);
+  assert.doesNotMatch(content(),/class="pr"/);
   assert.doesNotMatch(content(),/class="card task"/);
   assert.doesNotMatch(select('#activity').innerHTML,/data-task=/);
   navigate('#papers');
