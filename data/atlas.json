@@ -12909,6 +12909,92 @@
       "scene": "训练",
       "guide": "https://github.com/verl-project/verl/blob/ad41dbe426cb5217fada2c6dddf5fcf485f73c8c/examples/ascend_extras/grpo_trainer/run_deepseek_v4_1_flash_fsdp_turbo.sh",
       "topic": "训练优化"
+    },
+    {
+      "id": "git47-tt1124",
+      "project": "torchtitan",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "纯文本 HF 导出：保存成功后再打开每个 safetensors 分片",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/cann/torchtitan-npu/merge_requests/1124",
+      "note": "未启用 MTP 的纯文本训练沿用原始索引时，未加载的视觉与 MTP 键会被写成空条目。A3 简化配置中 dcp_save 返回成功，读回仍报错。合并分片前过滤 fqn_to_index_mapping 中未使用的两类键，修复后文件可读，所测文本权重与原值完全一致。只适用于省略对应模块的导出。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/cann/torchtitan-npu/issues/186",
+      "topic": "训练优化"
+    },
+    {
+      "id": "git47-mm3349",
+      "project": "mindspeed-mm",
+      "name": "GLM-5.3-Flash",
+      "route": "打包 SFT 报 arange 需要数字：在 Triton KDA 入口压平文档边界",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/merge_requests/3349",
+      "note": "文本 SFT、packing=true、micro_batch_size=1。若 prepare_chunk_indices 收到列表，检查 cu_seqlens 是否仍为 [1,N+1]。在解码层循环前 reshape(-1) 并转 int64，保留整理器给损失计算用的二维格式。原配置复测通过索引准备阶段。未覆盖 Ascend C 路径或完整训练收敛。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/MindSpeed-MM/issues/820",
+      "topic": "训练优化"
+    },
+    {
+      "id": "git47-tt1389",
+      "project": "torchtitan",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "LoRA 续训：用相同裁剪后梯度对照 AdamW 和 NovaSwap 状态",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/cann/torchtitan-npu/merge_requests/1389",
+      "note": "dev_0.4.0 分支。16 个设备从第 1030 步恢复 40 层共 800 个 LoRA 张量。两套优化器各自复制恢复状态，用同一份第 1032 步的 BF16 裁剪后梯度更新一次。计数均到 1031，FP32 主权重、两阶矩与 BF16 权重的跨 rank 最大绝对差均为 0。只验证单步恢复与搬运，不代表长程训练等价。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "git47-tt1342",
+      "project": "torchtitan",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "BF16 文本按文档切分：用 CP1 对照连续切分和 HeadTail（单卡模拟）",
+      "status": "社区实践",
+      "chips": [
+        "950PR"
+      ],
+      "url": "https://gitcode.com/cann/torchtitan-npu/merge_requests/1342",
+      "note": "dev_0.4.0 分支，单张 950PR 模拟 rank，EP2、2048 tokens、相同初值。两种 CP2 切分与 CP1 对照 50 步，V4.1 的 loss、梯度范数和索引器损失最大偏差分别为 0.0676%、4.0469% 和 1.4615%。不含多卡 HCCL、百万上下文吞吐或图文 SFT 验证。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "git47-mm3696",
+      "project": "mindspeed-mm",
+      "name": "Qwen4-Exp",
+      "route": "TLA GDN：分开测前向、含状态重建的反向和整步时间",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/merge_requests/3696",
+      "note": "以 Ascend C 为基线，gdn_implementation=tla，BF16、批量 12、4096 tokens。单卡前向耗时降 31.60%，反向仅降 0.31%，合计 24.653→21.847 ms。8 卡 EP8、64 个路由专家，初始化权重并强制均衡，第 3–12 步中位耗时固定长度降 1.05%，COCO 动态长度降 1.18%。未测真实路由下的收敛。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/MindSpeed-MM/issues/974",
+      "topic": "算子优化"
+    },
+    {
+      "id": "git47-sft03",
+      "project": "torchtitan",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "4K 图文与文本 SFT：按分支选择数据加载器，先用 8P 调试",
+      "status": "有配方",
+      "chips": [
+        "A3",
+        "A5"
+      ],
+      "url": "https://gitcode.com/cann/torchtitan-npu/blob/0.3.0/examples/deepseek_v4_1/readme.md",
+      "note": "0.3.0 分支复用 CPT 脚本并切换 vision_language_dataloader.sft。单机 8P 调试为 DP8/EP8、全局批量 64；多机 128P 为 DP128/EP128、全局批量 1024。两者 4K、微批 1、CP1。核对时 master 指南提示 V4.1 图文 SFT 加载器尚未迁移，不能直接套用 V4 的 chat_dataloader。以上是配方，不是吞吐实测。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/cann/torchtitan-npu/blob/master/docs/feature_guides/deepseek_sft.md"
     }
   ],
   "pulls": [
