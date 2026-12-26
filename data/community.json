@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-26T04:09:13.373Z",
+  "updated": "2026-12-26T04:09:36.237Z",
   "items": [
+    {
+      "number": 4,
+      "title": "[社区提问:other] Qwen3.8-27B 用 3 张 910B3 做 LoRA 训练，为什么 microbatch=1 仍会单卡 OOM？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：Transformers / PEFT · GSPO 训练\n- 卡型：910B3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/25298\n\n### 问题与目标\nGSPO 训练首个有效步，LoRA student 前向就 OOM。3 张 910B3 中，0 号卡已分配 60.41 / 60.96 GiB，再申请 16 MiB 失败。同机合并 LoRA 后双卡推理正常。\n\n原环境装了 flash-linear-attention 0.5.2，没装 causal-conv1d，堆栈进入 torch_chunk_gated_delta_rule。已设 microbatch=1、启用可扩展显存段并在 PEFT 层开启梯度检查点，但还没确认实际调用的 decoder 是否启用了重计算。\n\n有同学在昇腾上跑通过这条训练路径吗？想请教如何确认 GDN 实际使用的后端，以及检查点应该挂在哪一层。欢迎分享卡数、序列长度、依赖版本和训练前向的各卡峰值显存。"
+    },
     {
       "number": 3,
       "title": "[社区提问:other] Qwen4-35B-A3B 的 LoRA 覆盖 GDN 后，能否在昇腾完成训练并直接加载推理？",
