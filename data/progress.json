@@ -1,7 +1,23 @@
 {
-  "since": "2026-12-26T17:12:38Z",
+  "since": "2026-12-26T17:15:48Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
+      "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
+      "by": "q664171689",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28776",
+      "title": "[Doc][Recipe] Align PaddleOCR-VL Ascend label and description with the naming spec",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28775",
@@ -618,14 +634,6 @@
       "title": "[Feature][EPD] Support Mooncake Store transport in ECMooncakeConnector",
       "by": "anysources",
       "stage": "draft",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
-      "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
-      "by": "q664171689",
-      "stage": "open",
       "date": "2026-12-26"
     },
     {

@@ -1,25 +1,43 @@
 {
-  "since": "2026-12-26T17:12:38Z",
+  "since": "2026-12-26T17:15:48Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T17:12:38Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T17:12:38Z",
-    "verl-project/verl": "2026-12-26T17:12:38Z",
-    "sgl-project/sglang": "2026-12-26T17:12:38Z",
-    "kvcache-ai/Mooncake": "2026-12-26T17:12:38Z",
-    "Ascend/TransferQueue": "2026-12-26T17:12:38Z",
-    "Ascend/pytorch": "2026-12-26T17:12:38Z",
-    "modelscope/ms-swift": "2026-12-26T17:12:38Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T17:12:38Z",
-    "LMCache/LMCache": "2026-12-26T17:12:38Z",
-    "hw-native-sys/pto-isa": "2026-12-26T17:12:38Z",
-    "ggml-org/llama.cpp": "2026-12-26T17:12:38Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T17:12:38Z",
-    "Ascend/MindSpeed": "2026-12-26T17:12:38Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T17:12:38Z",
-    "Ascend/MindIE-LLM": "2026-12-26T17:12:38Z"
+    "vllm-project/vllm-ascend": "2026-12-26T17:15:48Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T17:15:48Z",
+    "verl-project/verl": "2026-12-26T17:15:48Z",
+    "sgl-project/sglang": "2026-12-26T17:15:48Z",
+    "kvcache-ai/Mooncake": "2026-12-26T17:15:48Z",
+    "Ascend/TransferQueue": "2026-12-26T17:15:48Z",
+    "Ascend/pytorch": "2026-12-26T17:15:48Z",
+    "modelscope/ms-swift": "2026-12-26T17:15:48Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T17:15:48Z",
+    "LMCache/LMCache": "2026-12-26T17:15:48Z",
+    "hw-native-sys/pto-isa": "2026-12-26T17:15:48Z",
+    "ggml-org/llama.cpp": "2026-12-26T17:15:48Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T17:15:48Z",
+    "Ascend/MindSpeed": "2026-12-26T17:15:48Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T17:15:48Z",
+    "Ascend/MindIE-LLM": "2026-12-26T17:15:48Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "q664171689",
+      "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
+      "updated_at": "2026-12-26T17:15:32Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28776",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "JosephYouNew",
+      "title": "[Doc][Recipe] Align PaddleOCR-VL Ascend label and description with the naming spec",
+      "updated_at": "2026-12-26T17:14:03Z",
+      "references": []
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28775",
       "framework": "vLLM-Ascend",
@@ -646,15 +664,6 @@
       "author": "anysources",
       "title": "[Feature][EPD] Support Mooncake Store transport in ECMooncakeConnector",
       "updated_at": "2026-12-26T15:34:52Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "q664171689",
-      "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
-      "updated_at": "2026-12-26T15:34:03Z",
       "references": []
     },
     {
