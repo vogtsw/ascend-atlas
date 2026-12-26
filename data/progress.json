@@ -1,12 +1,12 @@
 {
-  "since": "2026-12-26T16:44:18Z",
+  "since": "2026-12-26T16:53:39Z",
   "failed": [],
   "records": [
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27574",
-      "title": "[Misc]feat: adapt to vLLM main (628f5ce8)",
-      "by": "submitter-dev",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28774",
+      "title": "[Doc][Recipe] Align Tencent overlay labels, descriptions and runbooks with the Ascend tutorial",
+      "by": "JosephYouNew",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -23,6 +23,22 @@
           "title": "[RFC]: standardize KV cache allocation process"
         }
       ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27566",
+      "title": "[BugFix][QFA] Fix static-kernel graph capture failure with INT8 KV cache",
+      "by": "nicokickcpython",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27574",
+      "title": "[Misc]feat: adapt to vLLM main (628f5ce8)",
+      "by": "submitter-dev",
+      "stage": "open",
+      "date": "2026-12-26"
     },
     {
       "project": "sglang",
@@ -431,14 +447,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28240",
       "title": "[Doc][Recipe] Align GLM-5.4 Ascend PD preset labels, descriptions and runbooks",
       "by": "JosephYouNew",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27566",
-      "title": "[BugFix][QFA] Fix static-kernel graph capture failure with INT8 KV cache",
-      "by": "nicokickcpython",
       "stage": "open",
       "date": "2026-12-26"
     },
