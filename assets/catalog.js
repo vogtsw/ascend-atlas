@@ -12814,6 +12814,102 @@ window.ATLAS = {
       "note": "单机 16 逻辑设备，v0.32.0rc1-a3、DP4×TP4、DSpark7，批次上限 8192。开启 multistream_overlap_shared_expert，20K 输入、并发 64 输出吞吐 1714.6→1844.7 tok/s，TPOT 中位数 24.8→21.7 ms；并发 8 吞吐反降。250K 输入、输出上限 64 的单请求 TTFT 20.9→48.7 秒。输入按字符构造，长文每组仅 1 条。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "sft46-llamafactory11106",
+      "project": "llamafactory",
+      "name": "Qwen4-35B-A3B",
+      "route": "GDN 前反向：按 V 头数展开 Q/K，避免回退到逐块循环（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B2"
+      ],
+      "url": "https://github.com/hiyouga/LlamaFactory/pull/11106",
+      "note": "CANN 8.3.RC2、Triton-Ascend 3.6.0。BF16、B=1、T=2048、D=128，Q/K 16 头对齐 V 的 32 头，在查询所在设备执行。GDN 前反向从 PyTorch 参考的 597.0 ms 降至 12.3 ms，前向平均差 1.41e−5，五项梯度相对均差最大低于 0.57%。仅算子计时，未报告整步加速。",
+      "scene": "训练",
+      "topic": "算子优化"
+    },
+    {
+      "id": "sft46-torchturbo37",
+      "project": "torchturbo",
+      "name": "Ling-3.1-flash",
+      "route": "BF16 SFT：反量化后先核对首步梯度，再启用 MoE 异步通信（在审）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://github.com/inclusionAI/TorchTurbo/pull/37",
+      "note": "ms-swift 路径。转换 54 个分片、107393 个张量后确认无残留 FP8；50 步稳定性检查梯度完整。全数据训练完成 78 步，loss 0.8917→0.5358，非有限值为 0，报告峰值 24.26 GiB。路由偏置限幅 0.1，需观察饱和；GMM 折叠和原位置换未开。未注明实测卡型。",
+      "scene": "训练",
+      "guide": "https://github.com/inclusionAI/TorchTurbo/blob/a414cc38e4ecd7135f1c3a6fc7dc57c6a4b531f5/scripts/runs/bailing_v3/ling31_swift_sft.sh",
+      "topic": "训练优化"
+    },
+    {
+      "id": "sft46-ms-swift10743",
+      "project": "swift",
+      "name": "Qwen4-35B-A3B",
+      "route": "FSDP2 LoRA：限定语言层路径，避免给冻结分支误挂适配器（在审）",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/pull/10743",
+      "note": "8/16 NPU 配方，NGRAM_EMBEDDING_CPU_OFFLOAD=1 将 PLE 表放在主机。显式模块列表按后缀匹配，可能误选视觉、索引器或 MTP 投影；改用锚定语言层的 --target_regex。模拟模块树误选数 18→0，预期 15 项全部匹配。只验证匹配与脚本语法，未测整模吞吐与收敛。",
+      "scene": "训练",
+      "guide": "https://github.com/modelscope/ms-swift/blob/76ec0d8fd6975cc8d19ed115409a45fb93d7e231/examples/ascend/train/qwen4_moe/qwen4_moe_35b_lora_fsdp2.sh"
+    },
+    {
+      "id": "sft46-relax1483",
+      "project": "relax",
+      "name": "Qwen4-35B-A3B",
+      "route": "950DT 八卡图文 SFT：启动前校验 40 层与 FSDP 分片计划（在审）",
+      "status": "有配方",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/redai-studio/Relax/pull/1483",
+      "note": "A5 专用构建与 FSDPTurbo 补丁。脚本检查 40 层、8 个 FSDP rank，CP1，序列和每卡 token 上限均 40960，全局批量默认 128，图像默认最多 1024 tokens。默认 50 步是启动参数，未见真机结果或显存数据。",
+      "scene": "训练",
+      "guide": "https://github.com/redai-studio/Relax/blob/d4faf986e86e280cf142ef44791876f92ee2aa8c/scripts/training/sft/run-qwen4-35B-A3B-sft-fsdp-turbo-8xnpu.sh"
+    },
+    {
+      "id": "sft46-relax1139",
+      "project": "relax",
+      "name": "Qwen3.8-Flash-Next",
+      "route": "同置多模态 GRPO：打包后同步切分路由回放与视觉特征",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://github.com/redai-studio/Relax/pull/1139",
+      "note": "256 NPU 示例，训练 FSDP256、EP16、Ulysses CP4、分块损失与视觉负载均衡；推理每引擎 16 NPU、TP16、注意力 DP2、EP16。OpenR1MM 奖励。等价拓扑来自内部环境，合入版本相关 CPU 测试 50 项通过，尚缺该提交的 NPU 端到端复测。",
+      "scene": "训练",
+      "guide": "https://github.com/redai-studio/Relax/blob/3e9c8c1dbf24bea0bff7219ae51ef2ac034f11fa/examples/models/qwen3.8-flash-next/scripts/run-qwen38-flash-next-rl-fsdp-turbo.sh"
+    },
+    {
+      "id": "sft46-veomni1469",
+      "project": "veomni",
+      "name": "Qwen4-Exp",
+      "route": "QSA 选块：比较稳定训练区间，剔除首次加载与采集开销（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1469",
+      "note": "CANN 9.2.1，qsa_indexer_implementation=npu_ascendc 以 LightningIndexerV2 替代 eager。打包变长单算子约 5 倍。Geo3K、16 专家缩模、EP8、BF16、8K，两组各 200 步，逐步 loss 一致；第 101–200 步用时 611 与 612 秒。总耗时差主要来自首次加载和采集落盘，未见稳定整步提速。",
+      "scene": "训练",
+      "topic": "算子优化"
+    },
+    {
+      "id": "sft46-verl9104",
+      "project": "verl",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "DAPO 文本 GRPO：按文档打包，分块计算熵并卸载优化器（草案）",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://github.com/verl-project/verl/pull/9104",
+      "note": "FSDP-Turbo，packed TND、CP4 KV-AllGather、分块 log-prob 和熵。AdamWSwap 将优化器状态放主机，Engram 也在主机。作者报告 4×910C、每卡 64 GB、主机 2 TB，DAPO-17k、批量 64、每题 8 条、提示/回答上限 2K/6K。随附 4 节点×16 启动脚本，不能视为同一实测规模。吞吐单位不明，不作横比。",
+      "scene": "训练",
+      "guide": "https://github.com/verl-project/verl/blob/ad41dbe426cb5217fada2c6dddf5fcf485f73c8c/examples/ascend_extras/grpo_trainer/run_deepseek_v4_1_flash_fsdp_turbo.sh",
+      "topic": "训练优化"
     }
   ],
   "pulls": [
