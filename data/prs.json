@@ -1,25 +1,34 @@
 {
-  "since": "2026-12-26T20:00:52Z",
+  "since": "2026-12-26T20:03:15Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T20:00:52Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T20:00:52Z",
-    "verl-project/verl": "2026-12-26T20:00:52Z",
-    "sgl-project/sglang": "2026-12-26T20:00:52Z",
-    "kvcache-ai/Mooncake": "2026-12-26T20:00:52Z",
-    "Ascend/TransferQueue": "2026-12-26T20:00:52Z",
-    "Ascend/pytorch": "2026-12-26T20:00:52Z",
-    "modelscope/ms-swift": "2026-12-26T20:00:52Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T20:00:52Z",
-    "LMCache/LMCache": "2026-12-26T20:00:52Z",
-    "hw-native-sys/pto-isa": "2026-12-26T20:00:52Z",
-    "ggml-org/llama.cpp": "2026-12-26T20:00:52Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T20:00:52Z",
-    "Ascend/MindSpeed": "2026-12-26T20:00:52Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T20:00:52Z",
-    "Ascend/MindIE-LLM": "2026-12-26T20:00:52Z"
+    "vllm-project/vllm-ascend": "2026-12-26T20:03:15Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T20:03:15Z",
+    "verl-project/verl": "2026-12-26T20:03:15Z",
+    "sgl-project/sglang": "2026-12-26T20:03:15Z",
+    "kvcache-ai/Mooncake": "2026-12-26T20:03:15Z",
+    "Ascend/TransferQueue": "2026-12-26T20:03:15Z",
+    "Ascend/pytorch": "2026-12-26T20:03:15Z",
+    "modelscope/ms-swift": "2026-12-26T20:03:15Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T20:03:15Z",
+    "LMCache/LMCache": "2026-12-26T20:03:15Z",
+    "hw-native-sys/pto-isa": "2026-12-26T20:03:15Z",
+    "ggml-org/llama.cpp": "2026-12-26T20:03:15Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T20:03:15Z",
+    "Ascend/MindSpeed": "2026-12-26T20:03:15Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T20:03:15Z",
+    "Ascend/MindIE-LLM": "2026-12-26T20:03:15Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28782",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "submitter-dev",
+      "title": "[Misc]feat: adapt to vLLM main (a2bf3a18)",
+      "updated_at": "2026-12-26T20:01:37Z",
+      "references": []
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
       "framework": "vLLM-Ascend",
@@ -49,15 +58,6 @@
       "author": "liangkw16",
       "title": "[BugFix][Triton] Bound Q RMSNorm tail stores to each core's row range",
       "updated_at": "2026-12-26T19:55:58Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28782",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "submitter-dev",
-      "title": "[Misc]feat: adapt to vLLM main (a2bf3a18)",
-      "updated_at": "2026-12-26T19:37:18Z",
       "references": []
     },
     {

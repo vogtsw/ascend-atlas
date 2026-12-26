@@ -1,7 +1,15 @@
 {
-  "since": "2026-12-26T20:00:52Z",
+  "since": "2026-12-26T20:03:15Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28782",
+      "title": "[Misc]feat: adapt to vLLM main (a2bf3a18)",
+      "by": "submitter-dev",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
@@ -35,14 +43,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27215",
       "title": "[BugFix][Triton] Bound Q RMSNorm tail stores to each core's row range",
       "by": "liangkw16",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28782",
-      "title": "[Misc]feat: adapt to vLLM main (a2bf3a18)",
-      "by": "submitter-dev",
       "stage": "open",
       "date": "2026-12-26"
     },
