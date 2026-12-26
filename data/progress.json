@@ -1,7 +1,15 @@
 {
-  "since": "2026-12-26T17:33:50Z",
+  "since": "2026-12-26T17:38:02Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28551",
+      "title": "[Feature][A5] Support 28-core DeepSeek V4.1 FlashInfer 3-op MLA, MegaMHC, and MegaMoE",
+      "by": "zyz111222",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
     {
       "project": "sglang",
       "url": "https://github.com/sgl-project/sglang/pull/60297",
@@ -17515,14 +17523,6 @@
       "by": "1u363",
       "stage": "open",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28551",
-      "title": "[Feature][A5] Support 28-core DeepSeek V4.1 FlashInfer 3-op MLA, MegaMHC, and MegaMoE",
-      "by": "zyz111222",
-      "stage": "draft",
-      "date": "2026-12-25"
     },
     {
       "project": "sglang",

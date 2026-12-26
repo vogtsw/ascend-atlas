@@ -1,25 +1,34 @@
 {
-  "since": "2026-12-26T17:33:50Z",
+  "since": "2026-12-26T17:38:02Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T17:33:50Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T17:33:50Z",
-    "verl-project/verl": "2026-12-26T17:33:50Z",
-    "sgl-project/sglang": "2026-12-26T17:33:50Z",
-    "kvcache-ai/Mooncake": "2026-12-26T17:33:50Z",
-    "Ascend/TransferQueue": "2026-12-26T17:33:50Z",
-    "Ascend/pytorch": "2026-12-26T17:33:50Z",
-    "modelscope/ms-swift": "2026-12-26T17:33:50Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T17:33:50Z",
-    "LMCache/LMCache": "2026-12-26T17:33:50Z",
-    "hw-native-sys/pto-isa": "2026-12-26T17:33:50Z",
-    "ggml-org/llama.cpp": "2026-12-26T17:33:50Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T17:33:50Z",
-    "Ascend/MindSpeed": "2026-12-26T17:33:50Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T17:33:50Z",
-    "Ascend/MindIE-LLM": "2026-12-26T17:33:50Z"
+    "vllm-project/vllm-ascend": "2026-12-26T17:38:02Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T17:38:02Z",
+    "verl-project/verl": "2026-12-26T17:38:02Z",
+    "sgl-project/sglang": "2026-12-26T17:38:02Z",
+    "kvcache-ai/Mooncake": "2026-12-26T17:38:02Z",
+    "Ascend/TransferQueue": "2026-12-26T17:38:02Z",
+    "Ascend/pytorch": "2026-12-26T17:38:02Z",
+    "modelscope/ms-swift": "2026-12-26T17:38:02Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T17:38:02Z",
+    "LMCache/LMCache": "2026-12-26T17:38:02Z",
+    "hw-native-sys/pto-isa": "2026-12-26T17:38:02Z",
+    "ggml-org/llama.cpp": "2026-12-26T17:38:02Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T17:38:02Z",
+    "Ascend/MindSpeed": "2026-12-26T17:38:02Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T17:38:02Z",
+    "Ascend/MindIE-LLM": "2026-12-26T17:38:02Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28551",
+      "framework": "vLLM-Ascend",
+      "stage": "draft",
+      "author": "zyz111222",
+      "title": "[Feature][A5] Support 28-core DeepSeek V4.1 FlashInfer 3-op MLA, MegaMHC, and MegaMoE",
+      "updated_at": "2026-12-26T17:34:28Z",
+      "references": []
+    },
     {
       "url": "https://github.com/sgl-project/sglang/pull/60297",
       "framework": "SGLang",
@@ -17949,15 +17958,6 @@
       "updated_at": "2026-12-25T23:50:37Z",
       "references": [],
       "context_only": true
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28551",
-      "framework": "vLLM-Ascend",
-      "stage": "draft",
-      "author": "zyz111222",
-      "title": "[Feature][A5] Support 28-core DeepSeek V4.1 FlashInfer 3-op MLA, MegaMHC, and MegaMoE",
-      "updated_at": "2026-12-25T23:31:02Z",
-      "references": []
     },
     {
       "url": "https://github.com/sgl-project/sglang/pull/61664",
