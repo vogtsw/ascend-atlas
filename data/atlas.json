@@ -9103,6 +9103,132 @@
       "scene": "训练",
       "guide": "https://github.com/mindspore-ai/hyper-parallel/pull/2170",
       "topic": "训练优化"
+    },
+    {
+      "id": "vllm-serving-28167",
+      "project": "vllm",
+      "name": "Hy4.1-Flash",
+      "route": "BF16 DFly：六个验证位置最多放五个候选",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28167",
+      "note": "fuse012 还需按检查点块大小和校正槽位限制 K。旧集成版本 a9d2ac3 在 4 卡同置 DP4/TP1/EP、词表头 TP4，FP8 KV、CPU 卸载 Engram、K=5、并发 64 下，GSM8K 抽测 100 请求答对 98，接受率 62.86%，含目标 token 的平均接受长度 4.143。非新主干复测，无速度对照。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-serving-28049",
+      "project": "vllm",
+      "name": "Mistral 5 Flash",
+      "route": "422B 预热时 HCCL 超时：关闭合成预热并保留解码图",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28049",
+      "note": "NemoChonk-Flash-422B-A24B-Preview，TP4、打包 MXFP4 专家和 BF16 激活，关闭前缀缓存与 MTP。V2 合成解码预热遇到 all-gather 超时，改用 --kernel-config '{\"enable_jit_warmup\":false}'，仍以 FULL_DECODE_ONLY 捕获回放。19 条生成与 7 条检索均与 eager 逐 token 相同，覆盖 2048 边界；默认预热仍未验证。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-serving-27089",
+      "project": "vllm",
+      "name": "NemoChonk-Nano-95B-A7B-Preview",
+      "route": "长上下文：对照 eager 和解码图的首字与逐 token 延迟",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27089",
+      "note": "真实权重 TP4、BF16、分块预填充 2048，关闭前缀缓存与推测解码。128K 输入、32 输出、单并发，eager→图的 TPOT 为 264.39→93.21 ms，首字 29.649→29.670 秒；并发 4 时 TPOT 407.45→364.80 ms。两组各预热后仅测一批，用不同卡组和临时兼容补丁，不能外推到稳态。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-serving-27913",
+      "project": "vllm",
+      "name": "NemoChonk-Nano-95B-A7B-Preview",
+      "route": "原生 MTP 三候选：核对缓存状态与不同请求长度的收益",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27913",
+      "note": "TP4 BF16、FULL_DECODE_ONLY，按接受长度同时选择卷积历史与递归状态。预热两批后测三轮，输入/输出 128/512、并发 4，含预填充的总输出中位数 43.47→387.88 tokens/s；4096/128 同并发开启后各轮在 50.61–151.49 间波动。包含缓存路径改动；初测 148 个提取答案一致，但完整序列仅 172/190 一致。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-serving-27100",
+      "project": "vllm",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "16K 纯预填充：保留 INT8 转置视图以重叠矩阵乘和 ReduceScatter（草稿）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27100",
+      "note": "W8A8 同置，8 卡 TP4/DP2、EP 与 FlashComm1。保留 ND 权重转置步幅，匹配自定义 TP4 内核，不转 NZ。输入 16384、输出 1、并发 16，三组种子各测 32 请求。请求吞吐中位数 1.0109→1.0341 请求/秒，P50 首字 15.575→15.114 秒。仅集成版 5cb3ae89a，公开分支更新后未复测。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "sgl-kernel-npu-serving-1324",
+      "project": "sgl-kernel-npu",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "DSpark 混合长短请求停滞：排查打包 TopK 图回放（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/pull/1324",
+      "note": "直接查页且容量超过 TopK 时，短行和空行也执行一次点积循环，再用有效页或空哨兵覆盖候选。384 组混合输入与按长度分组的原实现一致。TP16、EP16、注意力 DP4，并发 64、输入/输出 3500/1024，修改后三轮各完成 100 请求，合计 1002.87 输出 tokens/s。基线超时，不计算加速比，根因未确定。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "sglang-serving-58567",
+      "project": "sglang",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "QuaRot 目标模型接受长度接近 1：核对草稿权重与专家激活（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/58567",
+      "note": "直接读取原始 dspark 目录，按 TP 分片折入旋转矩阵；MXFP8 专家保留分离布局的 SwiGLU-OAI。拆分前版本 bf3718a308，8 卡 TP8、BF16 草稿 KV、7 候选，GSM8K 答对 1262/1319，平均接受长度 3.899。未固定采样种子，图回放偶发 207005，重试才完成；无吞吐对照。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "sglang-serving-61836",
+      "project": "sglang",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "稀疏验证：融合索引 Q/K 的归一化和 RoPE（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/61836",
+      "note": "TP8/EP1、ModelSlim MXFP8、BF16 KV、DSpark 7+1。针对连续 8/64/256/512 行，共用 RMSNorm 发射并旋转前 64 通道，不改主 QKV。含预填充的输出中位数，短请求 BS64（16 入、128 出）1969.78→2014.29 tokens/s，混合 BS64 为 986.68→1004.80；长输入 BS4 仅增 0.35%。对照基线已含稀疏选页优化。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "sglang-serving-61833",
+      "project": "sglang",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "稀疏验证：主 QKV 和索引投影共享一次 MXFP8 激活量化（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/61833",
+      "note": "TP8/EP1、DSpark 7+1，沿用已融合索引 Q/K 的基线。连续 BF16 输入宽 6144 时复用 E4M3 与块缩放，权重缩放独立；LoRA 替换层后重查条件。短请求 BS64 含预填充输出 2014.29→2032.77 tokens/s，混合 BS64 为 1004.80→1004.19。局部验证步更快，混合请求吞吐基本持平。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [
