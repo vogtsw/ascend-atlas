@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-26T13:23:43.837Z",
+  "updated": "2026-12-26T13:31:19.474Z",
   "items": [
+    {
+      "number": 43,
+      "title": "[社区提问:triton] Conformer 分块注意力中，autotune 为何比手工指定相同块更慢？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 1,
+      "body": "- 框架：Triton-Ascend\n- 卡型：昇腾（型号待补充）\n- 链接：https://gitcode.com/Ascend/triton-ascend/issues/476\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】Triton-Ascend 3.2.2、CANN 8.5.0。手动 128×128 约 655 μs，同一分块在 autotune 中约 1548 μs；原文又称最终选中 64×128。未见回复。\n\n候选计时和最终执行计时是否一致？固定输入后，调优缓存命中了哪组参数？"
+    },
     {
       "number": 34,
       "title": "[社区提问:vllm] Qwen4 补齐到 64 行后，前 60 行的 GEMM 结果在 910B3 上也会变吗？",
@@ -90,15 +99,6 @@
       },
       "comments": 0,
       "body": "- 框架：vLLM-Ascend\n- 卡型：910B4 × 8\n- 链接：https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next/feedback/issueDetail/100746\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集对应环境实测】魔搭用户求部署和测试结果，未给具体错误，未见跟帖。与 Atlas #9 的 300I DUO 环境不同。\n\n请给出镜像版本、量化格式、并行方式、最小启动命令，以及相同输入输出长度与并发下的首字延迟和吞吐。"
-    },
-    {
-      "number": 43,
-      "title": "[社区提问:triton] Conformer 分块注意力中，autotune 为何比手工指定相同块更慢？",
-      "user": {
-        "login": "vogtsw"
-      },
-      "comments": 0,
-      "body": "- 框架：Triton-Ascend\n- 卡型：昇腾（型号待补充）\n- 链接：https://gitcode.com/Ascend/triton-ascend/issues/476\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】Triton-Ascend 3.2.2、CANN 8.5.0。手动 128×128 约 655 μs，同一分块在 autotune 中约 1548 μs；原文又称最终选中 64×128。未见回复。\n\n候选计时和最终执行计时是否一致？固定输入后，调优缓存命中了哪组参数？"
     },
     {
       "number": 41,
