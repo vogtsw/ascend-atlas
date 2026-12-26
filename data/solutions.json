@@ -15439,6 +15439,218 @@
       ],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-ms44-100609",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms44-100609",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A2",
+        "910B4"
+      ],
+      "problem": "W4A8 单机 8 卡：对照 TP4/DP2 和 TP2/DP4 的单请求解码",
+      "solution": "W4A8 单机 8 卡：对照 TP4/DP2 和 TP2/DP4 的单请求解码",
+      "environment": "A2 / 910B4",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "800I A2，8×32 GB，镜像 qwen4-35b-a3b。帖子附 204800 上下文上限、MTP3、CPU 图像归一化的配置。作者粗测单并发 TP4/DP2 约 81 tok/s，TP2/DP4 约 75 tok/s。未给出提示长度与重复次数，不能据此判断多用户总吞吐。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/models/Eco-Tech/Qwen4-35B-A3B-w4a8/feedback/issueDetail/100609",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-ms44-100256",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms44-100256",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B4"
+      ],
+      "problem": "图片答非所问：固定原图和提示，先切换到 CPU 归一化",
+      "solution": "图片答非所问：固定原图和提示，先切换到 CPU 归一化",
+      "environment": "910B4",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "实验镜像移除不识别的 --mamba-cache-mode align 后能启动，但回答与图片不符。魔搭提问者确认加 --no-mm-device-do-normalize 后恢复；GitHub #24945 也提供原图复测。适用于该版本的图像预处理排查，不代表所有视觉错误都由缓存配置引起。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/models/Eco-Tech/Qwen4-35B-A3B-w4a8/feedback/issueDetail/100256",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-ms44-100040",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms44-100040",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B4"
+      ],
+      "problem": "旧版 W4A8 缺失对话模板：先核对模型目录，再压测服务",
+      "solution": "旧版 W4A8 缺失对话模板：先核对模型目录，再压测服务",
+      "environment": "910B4",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "8×32 GB、TP4/DP2，早期下载缺少 chat_template.jinja，回帖称已补齐文件。用户从原模型补齐模板后，使用 qwen4-35b-a3b 镜像和 HDK 26.1.1，vllm bench serve 配置 8 RPS，500 请求全部成功，实际 2.38 请求/秒，输出吞吐 520.36 tok/s。无补齐前的速度对照。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/models/Eco-Tech/Qwen4-35B-A3B-w4a8/feedback/issueDetail/100040",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-ms44-101336",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms44-101336",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "310P"
+      ],
+      "problem": "310P 社区适配：先跑 FP16，再用 ModelSlim 自量化 W8A8",
+      "solution": "310P 社区适配：先跑 FP16，再用 ModelSlim 自量化 W8A8",
+      "environment": "310P",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "作者在 vLLM-Ascend 上适配并使用 W8A8 压缩权重，初报单路 16 tok/s，4 路和 8 路聚合分别约 58 和 86 tok/s。跟帖更新单路约 20 tok/s、多路峰值 80–90 tok/s，未启用 MTP。未披露卡数、输入长度和完整优化参数，仅作社区观察。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/models/Eco-Tech/Qwen4-35B-A3B-w4a8/feedback/issueDetail/101336",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-ms44-101708",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms44-101708",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Swift-Qwen4-35B-A3B",
+      "framework": "llama.cpp",
+      "project": "llamacpp",
+      "chips": [
+        "310P",
+        "300I Duo"
+      ],
+      "problem": "300I Duo 上的 W8 专家：区分单请求 MTP 解码与多槽位吞吐",
+      "solution": "300I Duo 上的 W8 专家：区分单请求 MTP 解码与多槽位吞吐",
+      "environment": "310P / 300I Duo",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "回放相同请求，分开记录首字延迟、输出吞吐和准确率。"
+      },
+      "result": "Swift 变体沿用 Qwen4exp 架构，专家 INT8 按通道缩放，稠密层加载时转 W8，需要定制 CANN 后端与 Strata 算子。短上下文，开 MTP 单请求解码约 25–27 tok/s；关 MTP、统一 KV、6 路聚合约 47–50 tok/s。两组并发不同，不能据此计算 MTP 增益。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/models/Eco-Tech/Qwen4-35B-A3B-w4a8/feedback/issueDetail/101708",
+      "reproduce": "先查看来源，核对版本、数据与设备。回放相同请求，分开记录首字延迟、输出吞吐和准确率。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-gh44-ds1017",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh44-ds1017",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3",
+        "910C"
+      ],
+      "problem": "1017 W8A8：用双前缀检查亲和路由是否只压到一个 DP 副本",
+      "solution": "1017 W8A8：用双前缀检查亲和路由是否只压到一个 DP 副本",
+      "environment": "A3 / 910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "单机 8×910C，DP2/TP8、DSpark5、外部前缀路由。约 2K 输入、256 输出、并发 32，单热前缀总吞吐 1831.6 tok/s，两条长前缀分别落在两个副本时为 2253.4 tok/s。测于批次上限 16384 和 1M 上下文；当前默认 4096 和 360448 未复测。两组负载不同，非代码加速比。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/kennylbj/vllm-ascend-deepseek-v41-a3/blob/e37ce92a7cb201d56abb388a212632d1239d32a5/docs/performance.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
     }
   ]
 }
