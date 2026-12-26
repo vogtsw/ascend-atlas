@@ -10405,6 +10405,341 @@
         }
       ],
       "strategies": []
+    },
+    {
+      "id": "model-gh51-sglang-49522",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh51-sglang-49522",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Unlimited-OCR",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A3"
+      ],
+      "problem": "保留完整图文提示，生成区使用 128 token 环形 KV（在审）",
+      "solution": "保留完整图文提示，生成区使用 128 token 环形 KV（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "启用 --uocr-ring-swa 和 FIA 解码，固定写槽，避免生成越长越频繁重建块表。OmniDocBench v1.6 前 100 页，A3 单芯、TP1、并发 1、页长 128、关闭 Radix 缓存，两组均开重叠调度。解码 135.5→180.6 tok/s，总耗时 1416.6→1107.2 秒。另测全量 1651 页，切换重叠调度有 148 页输出不完全一致。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/49522",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/sgl-project/sglang/issues/43519"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/49522",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "chaijiacheng888"
+        }
+      ],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-gh51-sglang-58735",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh51-sglang-58735",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Unlimited-OCR-2",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A3"
+      ],
+      "problem": "SR-SWA 改用 Torch 路由和注意力，融合视觉注意力（在审）",
+      "solution": "SR-SWA 改用 Torch 路由和注意力，融合视觉注意力（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "针对 507034 与 507015，约束解码页索引并清零全掩码行。显式设置 --cuda-graph-max-bs-decode，FIA 页长至少 16。单卡 BF16、32 份三页文档、固定 3000 token，融合视觉注意力后端到端 762.5→804.1 tok/s。另测 MarathonDocBench 并发 32，100 份中 6 份超时后单独重试，未计入吞吐。变基后尚待 NPU 复验。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/58735",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/sgl-project/sglang/issues/43519"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/58735",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "chaijiacheng888"
+        }
+      ],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-gh51-vllm-plugin-fl-784",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh51-vllm-plugin-fl-784",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Unlimited-OCR",
+      "framework": "vLLM Plugin FL",
+      "project": "vllm-plugin-fl",
+      "chips": [
+        "910C"
+      ],
+      "problem": "TP1 异步调度：按头存储 KV、预打包专家权重并融合 Top-6（在审）",
+      "solution": "TP1 异步调度：按头存储 KV、预打包专家权重并融合 Top-6（在审）",
+      "environment": "910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "vLLM 0.24、BF16、单芯，启用 ocr_tp1_optimized 和异步调度，块长 256。版本 5727126 并发 64，2048² 图像配 1K/4K/16K 文本，各 1024 请求，输出吞吐分别为 2107.6/1663.7/793.1 tok/s。OmniDocBench v1.5 总分 92.952 来自另一版本 771c88f，含 14 个截断和 2 个空页。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/flagos-ai/vllm-plugin-FL/pull/784",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "并行与通信",
+        "算子与编图",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-gh51-vllm-28295",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh51-vllm-28295",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-M3.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3",
+        "950DT"
+      ],
+      "problem": "按负载选择 NZ 权重布局：分别评估共享专家和 BF16 输出头",
+      "solution": "按负载选择 NZ 权重布局：分别评估共享专家和 BF16 输出头",
+      "environment": "A3 / 950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "模式 1 打包融合 FP8 权重，模式 2 额外处理 BF16 头。950DT 单机 8 卡、TP4/DP2/EP8、DSpark 7、合成接受长度 4.67。并发 64 时从模式 1 切换至 2，聊天输入/输出 357/128 吞吐下降 4.91%，777/256 提升 5.12%。两侧均含补丁。A3 W4A8 仅算子对照，LM head 在 M=32、128、256 时中位耗时下降 9.3%–16.9%。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28295",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28295",
+          "date": "2026-12-26",
+          "stage": "merged",
+          "by": "bzncu"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-gh51-vllm-28026",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh51-vllm-28026",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "MiniMax-M3.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "Indexer CP 页候选按头交换：大包用 AllToAll，小包保留 AllGather（在审）",
+      "solution": "Indexer CP 页候选按头交换：大包用 AllToAll，小包保留 AllGather（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "连续且可等分的头布局按每个进程节省的接收字节选路。早期 A3 HCCL 原型，TP4、4 头、K=16，320 个查询 token 时每进程接收缓冲 640→160 KiB，交换 11.738→9.684 μs。104 token 时 AllToAll 反而慢 0.7%。模型联测同时改了 QKV 布局，不能单独归因。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28026",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28026",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "XuMinhan"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-gh51-vllm-26775",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh51-vllm-26775",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "MiniMax-M3.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "稀疏层 QK 归一化、RoPE 与缓存写入分块（在审）",
+      "solution": "稀疏层 QK 归一化、RoPE 与缓存写入分块（在审）",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "回放相同请求，分开记录首字延迟、输出吞吐和准确率。"
+      },
+      "result": "双机各 8 卡、TP4、每进程 1 个 KV 头、输入 1024 输出 2048 token。3dafe17 对照 8163b83，并发 64/88 时端到端输出吞吐分别提升 2.91%/3.34%。采用合成投机接受，未包含后续多头路径或 #27944。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/26775",
+      "reproduce": "先查看来源，核对版本、数据与设备。回放相同请求，分开记录首字延迟、输出吞吐和准确率。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26775",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "yingyingzizi"
+        }
+      ],
+      "strategies": [
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-gh51-vllm-28579",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh51-vllm-28579",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-M3.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "双机同置 MC2 启动报 561000：两端都开启 RoCE",
+      "solution": "双机同置 MC2 启动报 561000：两端都开启 RoCE",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "W4A8、两台 Atlas 800I A2 各 8 卡、DP4×TP4/EP16。若 profile_run 阶段 HcclAllocComResourceByTiling 失败且建链超时，两节点均设置 HCCL_INTRA_ROCE_ENABLE=1。上游验证健康检查与聊天请求均返回 200，双端日志未再出现建链错误。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28579",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/28437"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28579",
+          "date": "2026-12-26",
+          "stage": "merged",
+          "by": "BlackScorpio19921109"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-gh51-vllm-28382",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh51-vllm-28382",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-M3.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A2"
+      ],
+      "problem": "A2 六机 PD 分离：INT8 KV 跳过首尾各三层并调整解码批量",
+      "solution": "A2 六机 PD 分离：INT8 KV 跳过首尾各三层并调整解码批量",
+      "environment": "A2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "W4A8，1P1D 实例共 48 卡，预填充占 2 机、解码占 4 机。两端 INT8 KV 跳过 0、1、2、57、58、59 层。预填充批量、调度和长提示阈值均设 16384；解码并发上限 64、批 token 1024、Indexer DCP 交错粒度 128。已部署运行，未给出单项加速比。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28382",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28382",
+          "date": "2026-12-26",
+          "stage": "merged",
+          "by": "BlackScorpio19921109"
+        }
+      ],
+      "strategies": [
+        "显存与缓存",
+        "量化与精度",
+        "并行与通信"
+      ]
     }
   ]
 }

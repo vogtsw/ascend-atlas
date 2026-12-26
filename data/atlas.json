@@ -13287,6 +13287,133 @@
       "note": "预计算 latents、img_ids、prompt_embeds 和 txt_ids，微批 1，使用梯度累积扩大有效批量。上游给出的验证配置为单机 8 卡、256×256、300 步；未验证 CP、多机和 1024×1024，未给出可对照的加速数值。",
       "scene": "训练",
       "guide": "https://gitcode.com/Ascend/FSDPTraining/blob/47288f43333447aee3c56e55c2d5d2055051d180/examples/flux3_image_klein/README.md"
+    },
+    {
+      "id": "gh51-sglang-49522",
+      "project": "sglang",
+      "name": "Unlimited-OCR",
+      "route": "保留完整图文提示，生成区使用 128 token 环形 KV（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/49522",
+      "note": "启用 --uocr-ring-swa 和 FIA 解码，固定写槽，避免生成越长越频繁重建块表。OmniDocBench v1.6 前 100 页，A3 单芯、TP1、并发 1、页长 128、关闭 Radix 缓存，两组均开重叠调度。解码 135.5→180.6 tok/s，总耗时 1416.6→1107.2 秒。另测全量 1651 页，切换重叠调度有 148 页输出不完全一致。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh51-sglang-58735",
+      "project": "sglang",
+      "name": "Unlimited-OCR-2",
+      "route": "SR-SWA 改用 Torch 路由和注意力，融合视觉注意力（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/58735",
+      "note": "针对 507034 与 507015，约束解码页索引并清零全掩码行。显式设置 --cuda-graph-max-bs-decode，FIA 页长至少 16。单卡 BF16、32 份三页文档、固定 3000 token，融合视觉注意力后端到端 762.5→804.1 tok/s。另测 MarathonDocBench 并发 32，100 份中 6 份超时后单独重试，未计入吞吐。变基后尚待 NPU 复验。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh51-vllm-plugin-fl-784",
+      "project": "vllm-plugin-fl",
+      "name": "Unlimited-OCR",
+      "route": "TP1 异步调度：按头存储 KV、预打包专家权重并融合 Top-6（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://github.com/flagos-ai/vllm-plugin-FL/pull/784",
+      "note": "vLLM 0.24、BF16、单芯，启用 ocr_tp1_optimized 和异步调度，块长 256。版本 5727126 并发 64，2048² 图像配 1K/4K/16K 文本，各 1024 请求，输出吞吐分别为 2107.6/1663.7/793.1 tok/s。OmniDocBench v1.5 总分 92.952 来自另一版本 771c88f，含 14 个截断和 2 个空页。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh51-vllm-28295",
+      "project": "vllm",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "按负载选择 NZ 权重布局：分别评估共享专家和 BF16 输出头",
+      "status": "社区实践",
+      "chips": [
+        "A3",
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28295",
+      "note": "模式 1 打包融合 FP8 权重，模式 2 额外处理 BF16 头。950DT 单机 8 卡、TP4/DP2/EP8、DSpark 7、合成接受长度 4.67。并发 64 时从模式 1 切换至 2，聊天输入/输出 357/128 吞吐下降 4.91%，777/256 提升 5.12%。两侧均含补丁。A3 W4A8 仅算子对照，LM head 在 M=32、128、256 时中位耗时下降 9.3%–16.9%。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh51-vllm-28026",
+      "project": "vllm",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "Indexer CP 页候选按头交换：大包用 AllToAll，小包保留 AllGather（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28026",
+      "note": "连续且可等分的头布局按每个进程节省的接收字节选路。早期 A3 HCCL 原型，TP4、4 头、K=16，320 个查询 token 时每进程接收缓冲 640→160 KiB，交换 11.738→9.684 μs。104 token 时 AllToAll 反而慢 0.7%。模型联测同时改了 QKV 布局，不能单独归因。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "gh51-vllm-26775",
+      "project": "vllm",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "稀疏层 QK 归一化、RoPE 与缓存写入分块（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26775",
+      "note": "双机各 8 卡、TP4、每进程 1 个 KV 头、输入 1024 输出 2048 token。3dafe17 对照 8163b83，并发 64/88 时端到端输出吞吐分别提升 2.91%/3.34%。采用合成投机接受，未包含后续多头路径或 #27944。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "gh51-vllm-28579",
+      "project": "vllm",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "双机同置 MC2 启动报 561000：两端都开启 RoCE",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28579",
+      "note": "W4A8、两台 Atlas 800I A2 各 8 卡、DP4×TP4/EP16。若 profile_run 阶段 HcclAllocComResourceByTiling 失败且建链超时，两节点均设置 HCCL_INTRA_ROCE_ENABLE=1。上游验证健康检查与聊天请求均返回 200，双端日志未再出现建链错误。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/issues/28437",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh51-vllm-28382",
+      "project": "vllm",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "A2 六机 PD 分离：INT8 KV 跳过首尾各三层并调整解码批量",
+      "status": "社区实践",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28382",
+      "note": "W4A8，1P1D 实例共 48 卡，预填充占 2 机、解码占 4 机。两端 INT8 KV 跳过 0、1、2、57、58、59 层。预填充批量、调度和长提示阈值均设 16384；解码并发上限 64、批 token 1024、Indexer DCP 交错粒度 128。已部署运行，未给出单项加速比。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh51-vllm-28494",
+      "project": "vllm",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "A3 单机基线命令检查：TP4 还需配 DP4 和专家并行",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28494",
+      "note": "生成命令时选 ascend_910c 与 ascend_w4a8，确认同时包含 --tensor-parallel-size 4、--data-parallel-size 4 和 --enable-expert-parallel，覆盖 16 个 NPU。A2 用 ascend_w4a8_a2，950DT 用 ascend_w4a4。硬件与变体不匹配时接口返回 422。仅为部署配方。",
+      "scene": "推理"
     }
   ],
   "pulls": [
