@@ -31,6 +31,10 @@ test('community tasks support known and new frameworks and reject misleading lin
   const input={type:'task',project:'sglang',title:'Report',description:'Details',link:'https://gitcode.com/example/bench/issues/1'};
   const post=issue(input);
   assert.equal(task(post).name,'SGLang');
+  assert.equal(task(post).task.kind,'社区任务');
+  const question=task({...issue({...input,type:'question'}),comments:4});
+  assert.equal(question.task.kind,'社区提问');
+  assert.equal(question.comments,4);
   assert.equal(task(post).link,input.link);
   assert.equal(task(issue({...input,project:'other',framework:'New'})).name,'New');
   assert.throws(()=>issue({...input,link:'https://github.com.example.org/a/b'}));

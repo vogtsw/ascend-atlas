@@ -10,9 +10,9 @@
 
 维护者核对原文后更新 `data/atlas.json` 的 `papers`（title、date、url、tags），方向取自 `paperTags`。按原文链接去重，重新生成离线数据并合入，再关闭 Issue。
 
-## 发布任务
+## 社区提问与任务
 
-在[问题与任务](https://vogtsw.github.io/ascend-atlas/#tasks)点击“发布任务”，选择框架或填“其他框架”，写清现象和验收目标。可附 GitHub / GitCode 的仓库、Issue 或 PR 链接。保留标题前缀和正文字段，发布到 GitHub 后刷新网页，在“社区发布”查看。关闭 Issue 即从开放任务移除。
+在[问题与任务](https://vogtsw.github.io/ascend-atlas/#tasks)点击“提问”说明环境、现象和已尝试的方法，或点“发布任务”写清目标和验收标准。选择框架或填“其他框架”。可附 GitHub / GitCode 的仓库、Issue 或 PR 链接。保留标题前缀和正文字段，发布到 GitHub 后刷新网页，在“社区提问”或“社区任务”查看。参与者可在原帖回复或认领。关闭帖子后可从“全部社区讨论”查看。跟踪其他开源仓库的问题请到 [Issue 追踪](https://vogtsw.github.io/ascend-atlas/#people)。
 
 Agent 可按 [README](README.md#agent-投稿) 生成相同的任务或实测投稿。
 

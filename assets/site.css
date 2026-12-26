@@ -193,8 +193,14 @@ a svg{width:15px;height:15px}
 .issueRow:hover{background:#fffbf9}
 .issueRow>div{overflow-wrap:anywhere}
 .issueRow .badge{justify-self:start}
-.issueRow div span,.issueRow small,.pager{font-size:12px;color:var(--gray)}
-.issueRow a{display:block;font-size:15px;font-weight:550;margin-top:4px}
+.issueRow>div>span,.issueRow small,.pager{font-size:12px;color:var(--gray)}
+.issueRow>div>a{display:block;font-size:15px;font-weight:550;margin-top:4px}
+.issueUpdates{margin-top:8px;font-size:13px}
+.issueUpdates summary{cursor:pointer;color:var(--accent);font-weight:550;width:fit-content}
+.issueUpdates section{margin-top:10px;padding:12px 14px;border-left:3px solid #ffd7bf;background:var(--bg);border-radius:0 8px 8px 0}
+.issueUpdates a{flex:1 1 240px;font-weight:550}
+.issueUpdates p{margin-top:6px;color:#515661}
+.issueUpdates strong{margin-right:5px;color:var(--ink)}
 .pager{display:flex;align-items:center;justify-content:center;gap:16px;padding:12px}
 .pager button:disabled{opacity:.45;cursor:default}
 [data-filter="repository"]{max-width:235px;text-overflow:ellipsis}
@@ -351,8 +357,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  .issueRow small{text-align:right;font-size:11px}
  .issueRow br{display:none}
  .issueRow a{font-size:14px}
- [data-page="tasks"] #filters label{flex:1}
- [data-page="tasks"] #filters select{width:100%;text-overflow:ellipsis}
+ :is([data-page="tasks"],[data-page="people"]) #filters label{flex:1}
+ :is([data-page="tasks"],[data-page="people"]) #filters select{width:100%;text-overflow:ellipsis}
 
  .modelHead{display:none}
  .modelGroup:first-of-type{border:0}

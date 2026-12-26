@@ -11,6 +11,7 @@ test('navigation replaces task cards with PRs and papers even when no live feed 
     return elements.get(key);
   };
   const location={hash:'#tasks'};
+  const history={replaceState(_,__,hash){location.hash=hash}};
   const listeners={};
   const window={ATLAS:require('../data/atlas.json'),scrollTo(){},
     addEventListener(key,fn){listeners[key]=fn}};
@@ -20,16 +21,25 @@ test('navigation replaces task cards with PRs and papers even when no live feed 
   const progress=require('../data/progress.json');
   const fetch=async url=>({ok:true,json:async()=>url.endsWith('progress.json')?progress:archive});
   runInNewContext(readFileSync(require.resolve('../assets/site.js'),'utf8'),{
-    window,document,location,URLSearchParams,URL,fetch,community:{issues:pending,progress:pending}
+    window,document,location,history,URLSearchParams,URL,fetch,community:{issues:pending,progress:pending}
   });
   const content=()=>select('#content').innerHTML;
   const navigate=hash=>{location.hash=hash;listeners.hashchange()};
   assert.match(content(),/data-claims=/);
+  assert.match(select('#activity').innerHTML,/data-question/);
+  assert.doesNotMatch(select('#tabs').innerHTML,/Issue/);
   navigate('#people');
   await new Promise(resolve=>setImmediate(resolve));
-  assert.match(content(),/class="chain"/);
+  assert.match(content(),/class="issueRow"/);
+  assert.doesNotMatch(select('#activity').innerHTML,/data-task=|data-question/);
   const reviewed=progress.records.find(r=>r.result&&r.stage==='merged');
+  navigate('#people?q=%23'+reviewed.issues[0].url.split('/').pop());
+  assert.match(content(),/class="issueUpdates"/);
+  assert.ok(content().includes(reviewed.url));
+  assert.ok(content().includes(reviewed.issues[0].url));
+  assert.ok(content().includes(reviewed.result));
   navigate('#people?tab=有实测&q=%23'+reviewed.issues[0].url.split('/').pop());
+  assert.match(content(),/class="chain"/);
   assert.ok(content().includes(reviewed.url));
   assert.ok(content().includes(reviewed.issues[0].url));
   assert.match(content(),/已合入/);
@@ -62,6 +72,7 @@ test('navigation replaces task cards with PRs and papers even when no live feed 
   navigate('#models?tab=优化经验&status=训练优化&q=ruifenggong');
   assert.match(content(),/没有找到匹配记录/);
   navigate('#tasks?tab=Issue&period=历史精选');
+  assert.match(location.hash,/^#people/);
   assert.match(content(),/\/issues\/\d+/);
   assert.doesNotMatch(content(),/data-claims=/);
   navigate('#tasks?tab=Issue');

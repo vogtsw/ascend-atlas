@@ -32,15 +32,15 @@ const community = (() => {
   }
   function task(item) {
     if (item.pull_request || !valid(item)) return;
-    const match=/^\[社区任务:([a-z0-9-]+)\]\s*(.+)$/.exec(item.title);
+    const match=/^\[(社区任务|社区提问):([a-z0-9-]+)\]\s*(.+)$/.exec(item.title);
     if (!match) return;
-    const [,id,title]=match, body=(item.body||'').replace(/\r/g,'');
+    const [,kind,id,title]=match, body=(item.body||'').replace(/\r/g,'');
     const project=find(id), name=project?.name||field(body,'框架');
     const link=field(body,'链接'), chip=field(body,'卡型');
     const description=body.split('\n### 问题与目标\n')[1]?.trim();
     if ((!project && id!=='other') || !name || !description || (link && !taskLink(link))) return;
     return {id,name:name.slice(0,70),group:project?.group||'其他',chips:chip?[chip.slice(0,40)]:[],
-      issue:item.number, by:item.user.login, link, task:{kind:'社区发布',title:title.slice(0,120),accept:description.slice(0,350)}};
+      issue:item.number, by:item.user.login, link, comments:Number.isSafeInteger(item.comments)?item.comments:0, task:{kind,title:title.slice(0,120),accept:description.slice(0,350)}};
   }
   // Canonical IDs make an arXiv PDF and its versioned abstract one submission.
   function paperURL(link){
@@ -89,16 +89,17 @@ const community = (() => {
       if(old)lines.push('- 原记录：'+old);
       return {title:(old?'[论文更正] ':'[论文投稿] ')+r.title.slice(0,160),body:lines.join('\n')};
     }
-    if(input.type==='task'){
+    if(input.type==='task'||input.type==='question'){
       const id=text('project',80), p=find(id);
       if (!p && id!=='other') throw Error('请检查框架编号');
       const name=p?.name||text('framework',70);
       const link=text('link',350,false);
       if(link&&!taskLink(link))throw Error('请使用 GitHub 或 GitCode 的 HTTPS 仓库、Issue 或 PR 链接');
-      return {title:'[社区任务:'+id+'] '+text('title',100),
+      const kind=input.type==='question'?'社区提问':'社区任务';
+      return {title:'['+kind+':'+id+'] '+text('title',100),
         body:['- 框架：'+name,'- 卡型：'+text('chip',40,false),'- 链接：'+link,'','### 问题与目标',text('description',1200,true,true)].join('\n')};
     }
-    if (input.type!=='run') throw Error('type 应为 run、task 或 paper');
+    if (input.type!=='run') throw Error('type 应为 run、task、question 或 paper');
     let model=models.find(m=>m.id===input.config);
     if(input.config==='new'){
       const project=find(input.project);
