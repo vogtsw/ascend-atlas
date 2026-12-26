@@ -1313,6 +1313,225 @@ window.ATLAS = {
         "https://github.com/CosmosMind-ai/PyPTO-FlashKDA",
         "https://github.com/CosmosMind-ai/PyPTO-FlashKDA/tree/09ceff44e09f1a968b24d0c890aff6e302cbcafd/benchmarks/evidence"
       ]
+    },
+    {
+      "id": "mindspore",
+      "name": "MindSpore",
+      "group": "训练微调",
+      "status": "已适配",
+      "summary": "昇腾原生支持的深度学习训练与推理框架",
+      "chips": [],
+      "detail": "MindSpore 原生支持昇腾 NPU，覆盖训练与推理；官方提供 PyTorch 迁移工具 MSAdapter 的资料。适配范围需按 MindSpore、CANN 与硬件版本配套表核对。",
+      "links": [
+        "https://gitcode.com/mindspore/mindspore",
+        "https://www.mindspore.cn/"
+      ],
+      "alias": "MindSpore"
+    },
+    {
+      "id": "mindspeed-llm",
+      "name": "MindSpeed-LLM",
+      "group": "训练微调",
+      "status": "已适配",
+      "summary": "基于 MindSpeed 的大语言模型分布式训练套件",
+      "chips": [],
+      "detail": "在 MindSpeed 与 Megatron-LM 之上提供预训练、指令微调、权重转换、在线推理与评估脚本；安装和拉分支时需核对 CANN、PyTorch 与 MindSpeed 的配套版本。",
+      "links": [
+        "https://gitcode.com/Ascend/MindSpeed-LLM"
+      ],
+      "alias": "MindSpeed / MindSpeed-LLM"
+    },
+    {
+      "id": "mindie-sd",
+      "name": "MindIE-SD",
+      "group": "推理服务",
+      "status": "已适配",
+      "summary": "扩散模型推理加速套件",
+      "chips": [],
+      "detail": "MindIE SD 面向 Stable Diffusion 等扩散模型提供昇腾端到端推理与性能优化，包含并行、CPU 卸载、量化与算子融合等特性；支持模型与版本以官方文档为准。",
+      "links": [
+        "https://gitcode.com/Ascend/MindIE-SD",
+        "https://www.hiascend.com/document/detail/zh/mindie/latest/mindiesd/sddev/docs/zh/features/cpu_offload.md"
+      ],
+      "alias": "MindIE SD"
+    },
+    {
+      "id": "msmodelslim",
+      "name": "msModelSlim",
+      "group": "训练微调",
+      "status": "配套工具",
+      "summary": "昇腾模型量化与压缩工具",
+      "chips": [],
+      "detail": "MindStudio ModelSlim（msModelSlim）提供 W8A8、W4A8、MXFP8/MXFP4 等量化流程和模型适配样例，量化权重可配合 vLLM-Ascend 等推理框架使用。",
+      "links": [
+        "https://gitcode.com/Ascend/msmodelslim",
+        "https://www.hiascend.com/document/detail/en/mindstudio/2600/TITools/msModelSlim/docs/en/getting_started/install_guide.md"
+      ],
+      "alias": "MindStudio ModelSlim / msModelSlim"
+    },
+    {
+      "id": "torchair",
+      "name": "TorchAir",
+      "group": "推理服务",
+      "status": "配套工具",
+      "summary": "PyTorch 昇腾图模式编译与执行扩展",
+      "chips": [],
+      "detail": "基于 torch_npu，将 PyTorch FX 图转换为 GE 计算图，并提供昇腾 NPU 上的图模式推理编译与执行能力；需按 TorchAir 版本配套表使用。",
+      "links": [
+        "https://gitcode.com/Ascend/torchair",
+        "https://www.hiascend.com/document/detail/zh/Pytorch/730/modthirdparty/torchairuseguide/torchair_00004.html"
+      ],
+      "alias": "TorchAir"
+    },
+    {
+      "id": "op-plugin",
+      "name": "OpPlugin",
+      "group": "训练微调",
+      "status": "配套工具",
+      "summary": "torch_npu 的 PyTorch 算子适配插件",
+      "chips": [],
+      "detail": "Ascend Extension for PyTorch（torch_npu）的算子适配子仓，提供算子实现与注册；分支需与 torch_npu 版本配套，常见于自定义算子适配与算子问题定位。",
+      "links": [
+        "https://gitcode.com/Ascend/op-plugin"
+      ],
+      "alias": "torch_npu / OpPlugin"
+    },
+    {
+      "id": "tilelang-ascend",
+      "name": "TileLang-Ascend",
+      "group": "算子开发",
+      "status": "已适配",
+      "summary": "面向昇腾 NPU 的 TileLang 算子开发 DSL",
+      "chips": [],
+      "detail": "TileLang 的昇腾后端，基于 TVM 编译栈支持 GEMM、向量与注意力等自定义算子开发；社区已有真机性能与算子缺陷跟踪。",
+      "links": [
+        "https://github.com/tile-ai/tilelang-ascend"
+      ],
+      "alias": "TileLang-Ascend"
+    },
+    {
+      "id": "ucm",
+      "name": "UCM",
+      "group": "环境与调度",
+      "status": "已适配",
+      "summary": "KV Cache 持久化与跨请求复用",
+      "chips": [],
+      "detail": "Unified Cache Management 持久化 KV Cache 并复用可复用前缀，减少重复 Prefill；MindIE Motor 的 KV 池化集成 UCM Connector，也提供 vLLM/SGLang 接入资料。",
+      "links": [
+        "https://github.com/ModelEngine-Group/unified-cache-management"
+      ],
+      "alias": "UCM / Unified Cache Management"
+    },
+    {
+      "id": "flaggems",
+      "name": "FlagGems",
+      "group": "算子开发",
+      "status": "已适配",
+      "summary": "Triton 实现的多后端大模型算子库",
+      "chips": [],
+      "detail": "用 Triton 实现大模型常用算子，官方平台表把 Ascend 列为支持平台；需配合 triton-ascend/FlagTree 后端与相应 CANN 版本。",
+      "links": [
+        "https://github.com/flagos-ai/FlagGems",
+        "https://docs.flagos.io/projects/FlagGems/zh-cn/latest/overview/platforms.html"
+      ],
+      "alias": "FlagGems"
+    },
+    {
+      "id": "flagtree",
+      "name": "FlagTree",
+      "group": "算子开发",
+      "status": "已适配",
+      "summary": "多芯片统一 Triton 编译器",
+      "chips": [],
+      "detail": "FlagTree 为昇腾 NPU 提供 Triton 编译后端，Triton-TLE 可通过 FlagTree 接入昇腾；也可作为 FlagGems 等算子库的编译基础。",
+      "links": [
+        "https://github.com/flagos-ai/FlagTree",
+        "https://docs.flagos.io/projects/FlagTree/zh-cn/latest/"
+      ],
+      "alias": "FlagTree"
+    },
+    {
+      "id": "flagscale",
+      "name": "FlagScale",
+      "group": "训练微调",
+      "status": "已适配",
+      "summary": "多芯片大模型训练、推理与服务平台",
+      "chips": [],
+      "detail": "FlagScale 与 FlagOS 插件配合，官方需求页列出 Ascend 训练端到端验证配置；覆盖训练、推理与服务，具体硬件能力取决于所用插件与 CANN 版本。",
+      "links": [
+        "https://github.com/flagos-ai/FlagScale",
+        "https://docs.flagos.io/projects/FlagScale/en/latest/getting_started/requirements.html"
+      ],
+      "alias": "FlagScale"
+    },
+    {
+      "id": "flagcx",
+      "name": "FlagCX",
+      "group": "环境与调度",
+      "status": "部分适配",
+      "summary": "跨芯片通信库",
+      "chips": [],
+      "detail": "提供多芯片可适配的通信接口，构建选项包含 USE_ASCEND；Ascend 设备支持与 CI 仍在完善，使用前需核对分支与构建配置。",
+      "links": [
+        "https://github.com/flagos-ai/FlagCX",
+        "https://docs.flagos.io/projects/FlagCX/en/latest/build.html"
+      ],
+      "alias": "FlagCX"
+    },
+    {
+      "id": "xllm",
+      "name": "xLLM",
+      "group": "推理服务",
+      "status": "已适配",
+      "summary": "面向 LLM/VLM/DiT 的高性能推理引擎",
+      "chips": [
+        "A3"
+      ],
+      "detail": "官方文档提供昇腾 A3 上 DeepSeek-V4 等模型的部署步骤，覆盖镜像、权重、投机解码与 MTP 配置；不同模型的支持范围以文档为准。",
+      "links": [
+        "https://github.com/jd-opensource/xllm",
+        "https://docs.xllm-ai.com/en/cookbook/autoregressive_models/deepseek/deepseek_v4/"
+      ],
+      "alias": "xLLM"
+    },
+    {
+      "id": "cann-recipes-infer",
+      "name": "CANN Recipes · Infer",
+      "group": "推理服务",
+      "status": "配套工具",
+      "summary": "CANN 推理优化实践与模型样例",
+      "chips": [],
+      "detail": "覆盖 DeepSeek、Qwen、GLM、Hunyuan 等模型在昇腾上的推理优化样例，提供统一执行入口和组件，可作为模型部署与性能调优的参考。",
+      "links": [
+        "https://gitcode.com/cann/cann-recipes-infer"
+      ],
+      "alias": "CANN Recipes / Infer"
+    },
+    {
+      "id": "cann-recipes-train",
+      "name": "CANN Recipes · Train",
+      "group": "训练微调",
+      "status": "配套工具",
+      "summary": "CANN 训练优化实践与样例",
+      "chips": [],
+      "detail": "覆盖 CPT、SFT、RL 等训练场景，提供昇腾 NPU 训练优化方案与参考脚本，适合对照模型训练性能与精度问题。",
+      "links": [
+        "https://gitcode.com/cann/cann-recipes-train"
+      ],
+      "alias": "CANN Recipes / Train"
+    },
+    {
+      "id": "mind-cluster",
+      "name": "MindCluster",
+      "group": "环境与调度",
+      "status": "配套工具",
+      "summary": "昇腾训练集群调度与运维",
+      "chips": [],
+      "detail": "提供集群训练任务调度、日志与性能监控等能力，与 CANN 及训练框架配合；版本与组件需按官方文档部署。",
+      "links": [
+        "https://gitcode.com/Ascend/mind-cluster"
+      ],
+      "alias": "MindCluster"
     }
   ],
   "models": [
