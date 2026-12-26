@@ -1,25 +1,34 @@
 {
-  "since": "2026-12-26T20:03:15Z",
+  "since": "2026-12-26T20:08:09Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T20:03:15Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T20:03:15Z",
-    "verl-project/verl": "2026-12-26T20:03:15Z",
-    "sgl-project/sglang": "2026-12-26T20:03:15Z",
-    "kvcache-ai/Mooncake": "2026-12-26T20:03:15Z",
-    "Ascend/TransferQueue": "2026-12-26T20:03:15Z",
-    "Ascend/pytorch": "2026-12-26T20:03:15Z",
-    "modelscope/ms-swift": "2026-12-26T20:03:15Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T20:03:15Z",
-    "LMCache/LMCache": "2026-12-26T20:03:15Z",
-    "hw-native-sys/pto-isa": "2026-12-26T20:03:15Z",
-    "ggml-org/llama.cpp": "2026-12-26T20:03:15Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T20:03:15Z",
-    "Ascend/MindSpeed": "2026-12-26T20:03:15Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T20:03:15Z",
-    "Ascend/MindIE-LLM": "2026-12-26T20:03:15Z"
+    "vllm-project/vllm-ascend": "2026-12-26T20:08:09Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T20:08:09Z",
+    "verl-project/verl": "2026-12-26T20:08:09Z",
+    "sgl-project/sglang": "2026-12-26T20:08:09Z",
+    "kvcache-ai/Mooncake": "2026-12-26T20:08:09Z",
+    "Ascend/TransferQueue": "2026-12-26T20:08:09Z",
+    "Ascend/pytorch": "2026-12-26T20:08:09Z",
+    "modelscope/ms-swift": "2026-12-26T20:08:09Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T20:08:09Z",
+    "LMCache/LMCache": "2026-12-26T20:08:09Z",
+    "hw-native-sys/pto-isa": "2026-12-26T20:08:09Z",
+    "ggml-org/llama.cpp": "2026-12-26T20:08:09Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T20:08:09Z",
+    "Ascend/MindSpeed": "2026-12-26T20:08:09Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T20:08:09Z",
+    "Ascend/MindIE-LLM": "2026-12-26T20:08:09Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27000",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "liser0019",
+      "title": "[Performance][HiSparse] Optimize KV cache management for decode on Ascend 950",
+      "updated_at": "2026-12-26T20:07:51Z",
+      "references": []
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28782",
       "framework": "vLLM-Ascend",
@@ -58,15 +67,6 @@
       "author": "liangkw16",
       "title": "[BugFix][Triton] Bound Q RMSNorm tail stores to each core's row range",
       "updated_at": "2026-12-26T19:55:58Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27000",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "liser0019",
-      "title": "[Performance][HiSparse] Optimize KV cache management for decode on Ascend 950",
-      "updated_at": "2026-12-26T19:32:39Z",
       "references": []
     },
     {

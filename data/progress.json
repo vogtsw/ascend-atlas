@@ -1,7 +1,15 @@
 {
-  "since": "2026-12-26T20:03:15Z",
+  "since": "2026-12-26T20:08:09Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27000",
+      "title": "[Performance][HiSparse] Optimize KV cache management for decode on Ascend 950",
+      "by": "liser0019",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28782",
@@ -43,14 +51,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27215",
       "title": "[BugFix][Triton] Bound Q RMSNorm tail stores to each core's row range",
       "by": "liangkw16",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27000",
-      "title": "[Performance][HiSparse] Optimize KV cache management for decode on Ascend 950",
-      "by": "liser0019",
       "stage": "open",
       "date": "2026-12-26"
     },
