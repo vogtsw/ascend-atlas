@@ -1,13 +1,81 @@
 {
-  "since": "2026-12-26T16:09:12Z",
+  "since": "2026-12-26T16:14:26Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
+      "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24803",
+      "title": "[Feature][LoRA] Enable Qwen4Exp inference LoRA support on Ascend",
+      "by": "Liuchenbing-2026",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/24816",
+          "title": "[RFC]: Support Qwen4Exp / Qwen4-MoE LoRA inference on Ascend"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27739",
+      "title": "[Refactor][Attention] Remove pre-profiling FA3 scheduler warmup",
+      "by": "sunny-rain-63",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28769",
+      "title": "[Doc][Recipe] Align GLM-4.7 Ascend labels, descriptions and runbooks with the naming spec",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28773",
       "title": "[Performance] Reuse INT8 C8 GBSA schedules for Qwen4 grouped prefill",
       "by": "Hansenwuwuwu",
       "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
+      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
+      "by": "zhenwenqi2024",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/21053",
+          "title": "[RFC]: standardize KV cache allocation process"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/23263",
+      "title": "[Feature][HiSparse] Unify Ascend sparse-cache layouts with GLM-5.3-Flash",
+      "by": "LZZhang-HW",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "transferqueue",
+      "url": "https://github.com/Ascend/TransferQueue/pull/273",
+      "title": "[feat] Add an optional NIXL/UCX payload transfer backend for SimpleStorage",
+      "by": "shun001",
+      "stage": "merged",
       "date": "2026-12-26"
     },
     {
@@ -58,33 +126,11 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
-      "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
-      "by": "JosephYouNew",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26162",
       "title": "[Feature][MoE] Serve absent decode experts with resident substitutes",
       "by": "shuaiqi361",
       "stage": "open",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
-      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "by": "zhenwenqi2024",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/21053",
-          "title": "[RFC]: standardize KV cache allocation process"
-        }
-      ]
     },
     {
       "project": "vllm",
@@ -119,14 +165,6 @@
       "date": "2026-12-26"
     },
     {
-      "project": "transferqueue",
-      "url": "https://github.com/Ascend/TransferQueue/pull/273",
-      "title": "[feat] Add an optional NIXL/UCX payload transfer backend for SimpleStorage",
-      "by": "shun001",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27823",
       "title": "[Feature] Add hybrid paged-verify backend for head_dim=512 MTP layers",
@@ -147,28 +185,6 @@
       "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1713",
       "title": "fix(deepseek_v3): cast pid_b to int64 in _bmm_kernel when large tensor flags are set",
       "by": "aplatogg",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/24803",
-      "title": "[Feature][LoRA] Enable Qwen4Exp inference LoRA support on Ascend",
-      "by": "Liuchenbing-2026",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/24816",
-          "title": "[RFC]: Support Qwen4Exp / Qwen4-MoE LoRA inference on Ascend"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28769",
-      "title": "[Doc][Recipe] Align GLM-4.7 Ascend labels, descriptions and runbooks with the naming spec",
-      "by": "JosephYouNew",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -354,14 +370,6 @@
       "title": "[Feature][MoE] Add CatCCOS MegaMoE backend on Atlas A2 and A3",
       "by": "wanhaozhang",
       "stage": "draft",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/23263",
-      "title": "[Feature][HiSparse] Unify Ascend sparse-cache layouts with GLM-5.3-Flash",
-      "by": "LZZhang-HW",
-      "stage": "open",
       "date": "2026-12-26"
     },
     {
@@ -16506,14 +16514,6 @@
       "title": "[Refactor][Test] Separate E2E runners and model evaluators from pytest discovery",
       "by": "zhangxinyuehfad",
       "stage": "merged",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27739",
-      "title": "[Refactor][Attention] Remove pre-profiling FA3 scheduler warmup",
-      "by": "sunny-rain-63",
-      "stage": "open",
       "date": "2026-12-26"
     },
     {
