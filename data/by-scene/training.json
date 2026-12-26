@@ -716,6 +716,42 @@
       ]
     },
     {
+      "id": "model-verl-ext-011",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-ext-011",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen2.5-7B",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "A2",
+        "910B"
+      ],
+      "problem": "GMPO 四卡训练：分开配置组内优势和序列级策略损失",
+      "solution": "GMPO 四卡训练：分开配置组内优势和序列级策略损失",
+      "environment": "A2 / 910B",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "GSM8K + MATH，adv_estimator=grpo，loss_mode=geo_mean。Megatron actor TP4，vLLM-Ascend 生成侧 4 个 TP1 副本。4 张 910B 跑完 100 步，四卡总吞吐均值 955.0863 token/s，首尾各 10 步平均训练奖励 0.4469→0.8193，不代表测试集准确率。默认权重同步桶 1152 MB，先检查共享内存容量。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/verl_ascend_practice/reports/gmpo/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
       "id": "model-swift-lab-029",
       "generatedBy": "atlas-models-v1",
       "config": "swift-lab-029",

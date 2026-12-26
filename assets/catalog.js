@@ -4846,13 +4846,17 @@ window.ATLAS = {
       "id": "verl-ext-011",
       "project": "verl",
       "name": "Qwen2.5-7B",
-      "route": "GMPO · Megatron",
-      "status": "有配方",
+      "route": "GMPO 四卡训练：分开配置组内优势和序列级策略损失",
+      "status": "社区实践",
       "chips": [
         "A2",
         "910B"
       ],
-      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/verl_ascend_practice/reports/gmpo/README.md"
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/609a47105d8351c1254f458be8b23abd40927729/verl_ascend_practice/reports/gmpo/README.md",
+      "guide": "https://www.hiascend.com/developer/blog/details/02207229409414903027",
+      "topic": "训练优化",
+      "scene": "训练",
+      "note": "GSM8K + MATH，adv_estimator=grpo，loss_mode=geo_mean。Megatron actor TP4，vLLM-Ascend 生成侧 4 个 TP1 副本。4 张 910B 跑完 100 步，四卡总吞吐均值 955.0863 token/s，首尾各 10 步平均训练奖励 0.4469→0.8193，不代表测试集准确率。默认权重同步桶 1152 MB，先检查共享内存容量。"
     },
     {
       "id": "verl-ext-012",
@@ -13415,6 +13419,84 @@ window.ATLAS = {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28494",
       "note": "生成命令时选 ascend_910c 与 ascend_w4a8，确认同时包含 --tensor-parallel-size 4、--data-parallel-size 4 和 --enable-expert-parallel，覆盖 16 个 NPU。A2 用 ascend_w4a8_a2，950DT 用 ascend_w4a4。硬件与变体不匹配时接口返回 422。仅为部署配方。",
       "scene": "推理"
+    },
+    {
+      "id": "blog52-2392",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1017 W8A8 四机分离：对齐两侧 Mooncake 拓扑和调度预算",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02207229489667830038",
+      "note": "Atlas 800T A2，v0.30.0rc2。两机预填充 DP4×TP4，每批 8192 token、16 序列；两机解码 DP8×TP2，每批 400 token、32 序列。MooncakeHybridConnector 两侧填写相同拓扑并分别设为生产端和消费端。DSpark 5 步，解码主模型 FULL_DECODE_ONLY，草稿 eager。1048576 是配置上限，未给满长压测。",
+      "scene": "推理"
+    },
+    {
+      "id": "blog52-2290",
+      "project": "mindie",
+      "name": "Qwen3-8B",
+      "route": "300I Duo 双芯：用首字延迟和聚合吞吐选择并发",
+      "status": "社区实践",
+      "chips": [
+        "300I",
+        "Duo"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02207229616526009073",
+      "note": "MindIE 2.3.0、CANN 8.5.0、FP16，worldSize=2 与 npuDeviceIds 数量一致。max_tokens=128，并发 1/4/8/16 的首字延迟中位数 120/155/186/340 ms，聚合约 27/88/144/190 token/s。从 8 路升至 16 路时单路解码约 18→12 token/s。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "blog52-2276",
+      "project": "pytorch",
+      "name": "Chandra-OCR-2",
+      "route": "5.3B 单卡前向：区分已分配和预留显存",
+      "status": "仅功能支持",
+      "chips": [
+        "910B2"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02208229659025651060",
+      "note": "输入形状 [1,512]，输出 logits 为 [1,512,248320]。64 GB 卡上前向后分配 17.54 GB、预留 18.45 GB。该读数不是长文档峰值；高分辨率图像另测分辨率与生成长度上限。原帖未报告 OCR 准确率或端到端速度。",
+      "scene": "推理"
+    },
+    {
+      "id": "blog52-2350",
+      "project": "cann-recipes-infer",
+      "name": "Kimi-K3.1-Pro",
+      "route": "100K 预填充 CP2：对齐 DSA 分片、KDA 顺序与解码缓存归属",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://www.hiascend.com/developer/blog/details/02206229539715797053",
+      "note": "已合入的 32 进程配置：Attention TP16×CP2，KDA TP 同为 16，预填充微批 1，关闭分块预填充。DSA 使用 Zigzag 分配，KDA 递归状态保持原始顺序。解码按两个 16 进程组接手请求。上游勾选了 CPU 测试，完整权重目标 NPU 验证仍未勾选；指南中的 CP1 性能不能套用。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/cann/cann-recipes-infer/merge_requests/1252"
+    },
+    {
+      "id": "blog52-2396",
+      "project": "vllm",
+      "name": "GLM-5.3-Flash",
+      "route": "双机 W8A8 同置：每机一个 DP 副本，主模型解码图配 MTP2",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02207229485529259037",
+      "note": "Atlas 800T A2、v0.30.0rc2，DP2×TP8 并开启专家并行，两个节点起始 rank 分别为 0 和 1，从节点使用 --headless。并发上限 128、批 token 8192。主模型使用 FULL_DECODE_ONLY，deepseek_mtp 草稿 2 步走 eager。1024K 是配置上限，未给满长压测。",
+      "scene": "推理"
+    },
+    {
+      "id": "blog52-2518",
+      "project": "vllm",
+      "name": "Qwen3-VL-8B-Instruct",
+      "route": "多图请求排障：先核算视觉 token，再查 PD 两侧的块大小",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://www.hiascend.com/developer/blog/details/02195229254874663114",
+      "note": "若文本正常而图片报错，先检查 preprocessor_config.json 并用内嵌图像排除远程读取问题。用最大图片组合从日志核算视觉 token 占用，配合 --limit-mm-per-prompt 限制张数。Mooncake 传输时核对两端 block-size，并检查 RDMA 是否回退到 TCP。未提供量化提速结果。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [

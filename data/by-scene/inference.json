@@ -10740,6 +10740,73 @@
         "量化与精度",
         "并行与通信"
       ]
+    },
+    {
+      "id": "model-blog52-2290",
+      "generatedBy": "atlas-models-v1",
+      "config": "blog52-2290",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3-8B",
+      "framework": "MindIE-LLM",
+      "project": "mindie",
+      "chips": [
+        "300I",
+        "Duo"
+      ],
+      "problem": "300I Duo 双芯：用首字延迟和聚合吞吐选择并发",
+      "solution": "300I Duo 双芯：用首字延迟和聚合吞吐选择并发",
+      "environment": "300I / Duo",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "回放相同请求，分开记录首字延迟、输出吞吐和准确率。"
+      },
+      "result": "MindIE 2.3.0、CANN 8.5.0、FP16，worldSize=2 与 npuDeviceIds 数量一致。max_tokens=128，并发 1/4/8/16 的首字延迟中位数 120/155/186/340 ms，聚合约 27/88/144/190 token/s。从 8 路升至 16 路时单路解码约 18→12 token/s。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02207229616526009073",
+      "reproduce": "先查看来源，核对版本、数据与设备。回放相同请求，分开记录首字延迟、输出吞吐和准确率。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-blog52-2518",
+      "generatedBy": "atlas-models-v1",
+      "config": "blog52-2518",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3-VL-8B-Instruct",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [],
+      "problem": "多图请求排障：先核算视觉 token，再查 PD 两侧的块大小",
+      "solution": "多图请求排障：先核算视觉 token，再查 PD 两侧的块大小",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "若文本正常而图片报错，先检查 preprocessor_config.json 并用内嵌图像排除远程读取问题。用最大图片组合从日志核算视觉 token 占用，配合 --limit-mm-per-prompt 限制张数。Mooncake 传输时核对两端 block-size，并检查 RDMA 是否回退到 TCP。未提供量化提速结果。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02195229254874663114",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
     }
   ]
 }
