@@ -1,22 +1,22 @@
 {
-  "since": "2026-12-26T20:22:49Z",
+  "since": "2026-12-26T20:28:47Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T20:22:49Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T20:22:49Z",
-    "verl-project/verl": "2026-12-26T20:22:49Z",
-    "sgl-project/sglang": "2026-12-26T20:22:49Z",
-    "kvcache-ai/Mooncake": "2026-12-26T20:22:49Z",
-    "Ascend/TransferQueue": "2026-12-26T20:22:49Z",
-    "Ascend/pytorch": "2026-12-26T20:22:49Z",
-    "modelscope/ms-swift": "2026-12-26T20:22:49Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T20:22:49Z",
-    "LMCache/LMCache": "2026-12-26T20:22:49Z",
-    "hw-native-sys/pto-isa": "2026-12-26T20:22:49Z",
-    "ggml-org/llama.cpp": "2026-12-26T20:22:49Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T20:22:49Z",
-    "Ascend/MindSpeed": "2026-12-26T20:22:49Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T20:22:49Z",
-    "Ascend/MindIE-LLM": "2026-12-26T20:22:49Z"
+    "vllm-project/vllm-ascend": "2026-12-26T20:28:47Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T20:28:47Z",
+    "verl-project/verl": "2026-12-26T20:28:47Z",
+    "sgl-project/sglang": "2026-12-26T20:28:47Z",
+    "kvcache-ai/Mooncake": "2026-12-26T20:28:47Z",
+    "Ascend/TransferQueue": "2026-12-26T20:28:47Z",
+    "Ascend/pytorch": "2026-12-26T20:28:47Z",
+    "modelscope/ms-swift": "2026-12-26T20:28:47Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T20:28:47Z",
+    "LMCache/LMCache": "2026-12-26T20:28:47Z",
+    "hw-native-sys/pto-isa": "2026-12-26T20:28:47Z",
+    "ggml-org/llama.cpp": "2026-12-26T20:28:47Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T20:28:47Z",
+    "Ascend/MindSpeed": "2026-12-26T20:28:47Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T20:28:47Z",
+    "Ascend/MindIE-LLM": "2026-12-26T20:28:47Z"
   },
   "failed": [],
   "records": [
@@ -26,28 +26,10 @@
       "stage": "open",
       "author": "zhenwenqi2024",
       "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "updated_at": "2026-12-26T20:22:29Z",
+      "updated_at": "2026-12-26T20:28:18Z",
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/21053"
       ]
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28789",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "johnyu2007428-cmyk",
-      "title": "[Doc][Recipe] Standardize Qwen4-35B-A3B overlay labels, descriptions and runbooks",
-      "updated_at": "2026-12-26T20:21:46Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28787",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "johnyu2007428-cmyk",
-      "title": "[Doc][Recipe] Standardize Qwen3.6 overlay labels, descriptions and runbooks",
-      "updated_at": "2026-12-26T20:21:07Z",
-      "references": []
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28786",
@@ -55,7 +37,7 @@
       "stage": "open",
       "author": "johnyu2007428-cmyk",
       "title": "[Doc][Recipe] Add Qwen3.5-122B-A10B overlay and standardize Qwen3.5 overlay metadata",
-      "updated_at": "2026-12-26T20:20:33Z",
+      "updated_at": "2026-12-26T20:27:35Z",
       "references": []
     },
     {
@@ -64,16 +46,16 @@
       "stage": "open",
       "author": "johnyu2007428-cmyk",
       "title": "[Doc][Recipe] Standardize Qwen3.8 overlay labels, descriptions and runbooks",
-      "updated_at": "2026-12-26T20:20:33Z",
+      "updated_at": "2026-12-26T20:27:20Z",
       "references": []
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28785",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28787",
       "framework": "vLLM-Ascend",
       "stage": "open",
       "author": "johnyu2007428-cmyk",
-      "title": "[Doc][Recipe] Standardize Qwen3-VL instruct overlay labels and descriptions",
-      "updated_at": "2026-12-26T20:20:14Z",
+      "title": "[Doc][Recipe] Standardize Qwen3.6 overlay labels, descriptions and runbooks",
+      "updated_at": "2026-12-26T20:26:57Z",
       "references": []
     },
     {
@@ -82,7 +64,16 @@
       "stage": "open",
       "author": "johnyu2007428-cmyk",
       "title": "[Doc][Recipe] Standardize Qwen3-ASR-1.7B and Qwen3-Next-80B-A3B-Instruct overlay metadata",
-      "updated_at": "2026-12-26T20:20:11Z",
+      "updated_at": "2026-12-26T20:25:38Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28785",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "johnyu2007428-cmyk",
+      "title": "[Doc][Recipe] Standardize Qwen3-VL instruct overlay labels and descriptions",
+      "updated_at": "2026-12-26T20:25:18Z",
       "references": []
     },
     {
@@ -91,7 +82,16 @@
       "stage": "open",
       "author": "johnyu2007428-cmyk",
       "title": "[Doc][Recipe] Update Qwen3-30B-A3B Ascend overlay labels and measured runbook",
-      "updated_at": "2026-12-26T20:19:54Z",
+      "updated_at": "2026-12-26T20:25:00Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28789",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "johnyu2007428-cmyk",
+      "title": "[Doc][Recipe] Standardize Qwen4-35B-A3B overlay labels, descriptions and runbooks",
+      "updated_at": "2026-12-26T20:21:46Z",
       "references": []
     },
     {
