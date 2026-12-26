@@ -6900,7 +6900,7 @@
       ],
       "status": "社区实践",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28451",
-      "note": "公开 PR，点击标题查看原作者的实现、验证条件及讨论。",
+      "note": "950DT 上使用真实读系数与合成 BF16 激活，2048 行时算子中位耗时 807.80 → 86.28 µs；Nano 宽度回退。Flash 服务另测 4 卡 TP4、MXFP4、关闭 APC 和 MTP，4096 输入、单并发冷 TTFT 995.81 → 813.64 ms，生成 256 tokens 的 TPOT 同为 42.85 ms。",
       "topic": "算子优化",
       "scene": "推理"
     },
@@ -8163,6 +8163,189 @@
       "url": "https://www.hiascend.com/zh/developer/techArticles/20261223-3",
       "note": "昇腾 A3 超节点，ms-swift 与 DeepSpeed。先检查分片权重、图像路径和训练日志，再验证导出目录可加载。批量评估失败时从 failed_samples.log 回查 sample_id、images、ground_truth；多卡不稳定时先用单卡验证样本。文章提供训练与评估流程，未给出同条件性能对照。",
       "scene": "训练"
+    },
+    {
+      "id": "vl-practice-19769",
+      "project": "vllm",
+      "name": "NVIDIA-Nemotron-3-Nano-4B-BF16",
+      "route": "Mamba-2：SketchSSM 缩减状态读取（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/19769",
+      "note": "需配合 vLLM #61124。21 层 Mamba-2、平均秩 8、窗口 16、FP32 状态缓存、FULL_DECODE_ONLY。输入 1024、生成 512、B16，三轮对照：稠密到 SketchSSM 每步 209.0 → 82.3 ms，含预填充整请求加速 2.05 倍。GSM8K 三种子均值 82.18% → 82.16%，非逐项等价。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm/pull/61124",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vl-practice-11656",
+      "project": "vllm",
+      "name": "NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "route": "混合 Mamba 与 MoE：长上下文状态复用检查（在审）",
+      "status": "仅功能支持",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/11656",
+      "note": "8 × 64 GiB，BF16、TP8、FP32 Mamba 状态，分块预填充，每批最多 1024 tokens、4 个序列。启动时启用批次不变模式。eager 和 FULL_DECODE_ONLY 各 22/22 请求内容匹配，包括并发 1/2/4 与每种模式各一次 1048448 tokens 输入。只验证指定内容，不代表长文本综合准确率。",
+      "scene": "推理"
+    },
+    {
+      "id": "vl-practice-26710",
+      "project": "vllm",
+      "name": "NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "route": "结构化决策：单卡 BF16 服务与原生结果核对",
+      "status": "有配方",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26710",
+      "note": "单卡 CANN 9.3.0、TP1、eager，关闭前缀缓存与分块预填充，上下文及每批上限 32768 tokens，最多 32 序列。公开 JevBench 211/231 与官方 BF16 总分相同；另测 16 个请求，与 Transformers 的 48 个首选项全一致，但最大概率差为 0.016443。",
+      "scene": "推理",
+      "guide": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16"
+    },
+    {
+      "id": "vl-practice-7702",
+      "project": "vllm",
+      "name": "Llama-4-Scout-17B-16E-Instruct",
+      "route": "旧版 MoE 路由参数不匹配与注意力报错 507034（已关闭未合入）",
+      "status": "社区实践",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/7702",
+      "note": "历史分支移除路由函数多余的 global_num_experts 参数，对 TND 布局调整 actual_seq_lengths_q 和 sparse_mode。作者报告 A2、TP4 的 GSM8K 前 100 题平均准确率 0.94。后续 #7964 补充 V1 与滑窗兼容，仍因冲突和长期未更新而关闭。仅供旧版本排障。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/pull/7964",
+      "topic": "推理优化"
+    },
+    {
+      "id": "veomni-gemma4-1710",
+      "project": "veomni",
+      "name": "Gemma-4-26B-A4B",
+      "route": "缩减模型：融合 GeGLU 与加权 RMSNorm 的梯度风险（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1710",
+      "note": "4 卡 BF16、FSDP2、CANN 9.3.0。随机初始化 6 层文本模型，融合 tanh-GELU 专家并修复混精 RMSNorm 后，4K 文本步时 7.1465 → 1.3944 秒，40 步末 loss 相对差 0.138%。加 2 层视觉、固定权重测 20 步，梯度范数最大相对差 18.160%，未过 5% 门槛。多模态默认仍用 eager，非官方 26B 权重。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "vl-practice-26862",
+      "project": "vllm",
+      "name": "Gemma-4-12B-it",
+      "route": "图像注意力：恢复双向可见性后的精度和时延（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26862",
+      "note": "BF16，关闭思考。按图像边界重算滑窗层的预填充行，依赖 #26717，并结合 #27245 验证。双卡 FULL_DECODE_ONLY，512 道 SEEDBench_IMG 准确率 54.69% → 78.52%；另测 8 路图片请求、无前缀命中，TTFT 328.77 → 369.81 ms，聚合输出 187.34 → 174.67 tok/s。未覆盖 PCP / DCP。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vl-gemma4-27297-e2b",
+      "project": "vllm",
+      "name": "Gemma-4-E2B-it",
+      "route": "多模态服务：双卡并发基线与单卡图模式显存",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/27297",
+      "note": "完整 E2B 权重，Atlas A3 双卡 TP2，文本、图像、音频和混合请求，16 并发连续三轮输出 617.6–635.3 tok/s，音频 TTFT 中位数 229 ms。另测单卡加载与推理 HBM 峰值，eager 为 15950 MB，FULL_DECODE_ONLY 为 16687 MB。两组测试卡数不同。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vl-gemma4-27297-e4b",
+      "project": "vllm",
+      "name": "Gemma-4-E4B-it",
+      "route": "多模态服务：双卡并发基线与单卡图模式显存",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/27297",
+      "note": "完整 E4B 权重，Atlas A3 双卡 TP2，文本、图像、音频和混合请求，16 并发连续三轮输出 429.8–454.5 tok/s，音频 TTFT 中位数 269 ms。另测单卡加载与推理 HBM 峰值，eager 为 21377 MB，FULL_DECODE_ONLY 为 23986 MB。两组测试卡数不同。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vl-practice-28506",
+      "project": "vllm",
+      "name": "NemoChonk-Nano-95B-A7B-Preview",
+      "route": "128K 热前缀：同一次前向复用稀疏页映射",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28506",
+      "note": "TP4、BF16、FULL_DECODE_ONLY，开前缀缓存、关 MTP。仅当前向元数据和块大小一致时复用。每次命中 130816 个输入 tokens、输出 256；两组卡各 6 对请求，TPOT 分别为 15.120 → 14.988、15.113 → 14.959 ms，12 对贪心输出完全一致。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vl-practice-28043",
+      "project": "vllm",
+      "name": "NemoChonk-Nano-95B-A7B-Preview",
+      "route": "GDP 混合前缀缓存：分别测冷启动与共享前缀（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28043",
+      "note": "单机 4 卡 TP4，真实权重。8192 共享 tokens 加 137 后缀，开启缓存前后热 TTFT 766.81 → 118.65 ms，但冷 8192 输入从 649.49 升到 756.64 ms。再开内部检查点后冷 / 热为 645.79 / 122.13 ms。按连续修订比较，同机还有其他负载。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vl-practice-28520",
+      "project": "vllm",
+      "name": "NemoChonk-Nano-95B-A7B-Preview",
+      "route": "GDP 预填充：将 64 通道补齐延后到输出核（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28520",
+      "note": "TP4 eager、分块 4096，关闭前缀缓存和投机，单请求输出 1 token，每档 10 轮配对。值向量及递归状态保留 64 通道，输出核才补齐到 128。32768 输入下，Nano BF16 首字中位数 2994.87 → 2913.28 ms，Flash MXFP4 为 6943.84 → 6854.54 ms。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vl-practice-28537",
+      "project": "vllm",
+      "name": "Mistral 5 Flash",
+      "route": "原生 MoE 分发：保留路由语义并减少输入重排（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28537",
+      "note": "TP4 eager、分块 4096，关闭前缀缓存与投机，单请求生成 1 token，预热后交替测 8 轮。用 npu_moe_init_routing_v2 分组并生成累计偏移。16K 输入下 Flash MXFP4 专家 TTFT 3447.71 → 3424.82 ms，Nano BF16 为 1476.93 → 1461.05 ms。小于 64 行回退。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vl-practice-28527",
+      "project": "vllm",
+      "name": "Mistral 5 Flash",
+      "route": "宽残差写入融合：分开测读、写与组合收益（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28527",
+      "note": "4 卡 TP4 eager、分块 4096，关前缀缓存与投机。Flash MXFP4，16K 输入、单请求输出 1 token，8 轮 TTFT 中位数：基线 3449.17、只融合写 3395.97、只优化读 2712.84、读写组合 2657.95 ms。Nano BF16 只融合写为 1476.86 → 1431.16 ms。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [

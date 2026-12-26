@@ -5341,6 +5341,449 @@
         "并行与通信",
         "算子与编图"
       ]
+    },
+    {
+      "id": "model-vl-practice-19769",
+      "generatedBy": "atlas-models-v1",
+      "config": "vl-practice-19769",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "NVIDIA-Nemotron-3-Nano-4B-BF16",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "Mamba-2：SketchSSM 缩减状态读取（在审）",
+      "solution": "Mamba-2：SketchSSM 缩减状态读取（在审）",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "需配合 vLLM #61124。21 层 Mamba-2、平均秩 8、窗口 16、FP32 状态缓存、FULL_DECODE_ONLY。输入 1024、生成 512、B16，三轮对照：稠密到 SketchSSM 每步 209.0 → 82.3 ms，含预填充整请求加速 2.05 倍。GSM8K 三种子均值 82.18% → 82.16%，非逐项等价。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/19769",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/19769",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "curnane-lab"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-vl-practice-7702",
+      "generatedBy": "atlas-models-v1",
+      "config": "vl-practice-7702",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Llama-4-Scout-17B-16E-Instruct",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A2"
+      ],
+      "problem": "旧版 MoE 路由参数不匹配与注意力报错 507034（已关闭未合入）",
+      "solution": "旧版 MoE 路由参数不匹配与注意力报错 507034（已关闭未合入）",
+      "environment": "A2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "历史分支移除路由函数多余的 global_num_experts 参数，对 TND 布局调整 actual_seq_lengths_q 和 sparse_mode。作者报告 A2、TP4 的 GSM8K 前 100 题平均准确率 0.94。后续 #7964 补充 V1 与滑窗兼容，仍因冲突和长期未更新而关闭。仅供旧版本排障。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/7702",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-veomni-gemma4-1710",
+      "generatedBy": "atlas-models-v1",
+      "config": "veomni-gemma4-1710",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Gemma-4-26B-A4B",
+      "framework": "VeOmni",
+      "project": "veomni",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "缩减模型：融合 GeGLU 与加权 RMSNorm 的梯度风险（在审）",
+      "solution": "缩减模型：融合 GeGLU 与加权 RMSNorm 的梯度风险（在审）",
+      "environment": "910B3",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "4 卡 BF16、FSDP2、CANN 9.3.0。随机初始化 6 层文本模型，融合 tanh-GELU 专家并修复混精 RMSNorm 后，4K 文本步时 7.1465 → 1.3944 秒，40 步末 loss 相对差 0.138%。加 2 层视觉、固定权重测 20 步，梯度范数最大相对差 18.160%，未过 5% 门槛。多模态默认仍用 eager，非官方 26B 权重。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ByteDance-Seed/VeOmni/pull/1710",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1710",
+          "date": "2026-12-26",
+          "stage": "draft",
+          "by": "Zhuzhzzz"
+        }
+      ],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-vl-practice-26862",
+      "generatedBy": "atlas-models-v1",
+      "config": "vl-practice-26862",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Gemma-4-12B-it",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "图像注意力：恢复双向可见性后的精度和时延（在审）",
+      "solution": "图像注意力：恢复双向可见性后的精度和时延（在审）",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "BF16，关闭思考。按图像边界重算滑窗层的预填充行，依赖 #26717，并结合 #27245 验证。双卡 FULL_DECODE_ONLY，512 道 SEEDBench_IMG 准确率 54.69% → 78.52%；另测 8 路图片请求、无前缀命中，TTFT 328.77 → 369.81 ms，聚合输出 187.34 → 174.67 tok/s。未覆盖 PCP / DCP。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/26862",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/26861"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26862",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "Byter-s"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-vl-gemma4-27297-e2b",
+      "generatedBy": "atlas-models-v1",
+      "config": "vl-gemma4-27297-e2b",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Gemma-4-E2B-it",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "多模态服务：双卡并发基线与单卡图模式显存",
+      "solution": "多模态服务：双卡并发基线与单卡图模式显存",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "完整 E2B 权重，Atlas A3 双卡 TP2，文本、图像、音频和混合请求，16 并发连续三轮输出 617.6–635.3 tok/s，音频 TTFT 中位数 229 ms。另测单卡加载与推理 HBM 峰值，eager 为 15950 MB，FULL_DECODE_ONLY 为 16687 MB。两组测试卡数不同。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/issues/27297",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/27297"
+      ],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "算子与编图",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-vl-gemma4-27297-e4b",
+      "generatedBy": "atlas-models-v1",
+      "config": "vl-gemma4-27297-e4b",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Gemma-4-E4B-it",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "多模态服务：双卡并发基线与单卡图模式显存",
+      "solution": "多模态服务：双卡并发基线与单卡图模式显存",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "完整 E4B 权重，Atlas A3 双卡 TP2，文本、图像、音频和混合请求，16 并发连续三轮输出 429.8–454.5 tok/s，音频 TTFT 中位数 269 ms。另测单卡加载与推理 HBM 峰值，eager 为 21377 MB，FULL_DECODE_ONLY 为 23986 MB。两组测试卡数不同。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/issues/27297",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/27297"
+      ],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "算子与编图",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-vl-practice-28506",
+      "generatedBy": "atlas-models-v1",
+      "config": "vl-practice-28506",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "NemoChonk-Nano-95B-A7B-Preview",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "128K 热前缀：同一次前向复用稀疏页映射",
+      "solution": "128K 热前缀：同一次前向复用稀疏页映射",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "TP4、BF16、FULL_DECODE_ONLY，开前缀缓存、关 MTP。仅当前向元数据和块大小一致时复用。每次命中 130816 个输入 tokens、输出 256；两组卡各 6 对请求，TPOT 分别为 15.120 → 14.988、15.113 → 14.959 ms，12 对贪心输出完全一致。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28506",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/26873"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28506",
+          "date": "2026-12-26",
+          "stage": "merged",
+          "by": "do420"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-vl-practice-28043",
+      "generatedBy": "atlas-models-v1",
+      "config": "vl-practice-28043",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "NemoChonk-Nano-95B-A7B-Preview",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "GDP 混合前缀缓存：分别测冷启动与共享前缀（在审）",
+      "solution": "GDP 混合前缀缓存：分别测冷启动与共享前缀（在审）",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "单机 4 卡 TP4，真实权重。8192 共享 tokens 加 137 后缀，开启缓存前后热 TTFT 766.81 → 118.65 ms，但冷 8192 输入从 649.49 升到 756.64 ms。再开内部检查点后冷 / 热为 645.79 / 122.13 ms。按连续修订比较，同机还有其他负载。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28043",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28043",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "dwoai22"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-vl-practice-28520",
+      "generatedBy": "atlas-models-v1",
+      "config": "vl-practice-28520",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "NemoChonk-Nano-95B-A7B-Preview",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "GDP 预填充：将 64 通道补齐延后到输出核（在审）",
+      "solution": "GDP 预填充：将 64 通道补齐延后到输出核（在审）",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "TP4 eager、分块 4096，关闭前缀缓存和投机，单请求输出 1 token，每档 10 轮配对。值向量及递归状态保留 64 通道，输出核才补齐到 128。32768 输入下，Nano BF16 首字中位数 2994.87 → 2913.28 ms，Flash MXFP4 为 6943.84 → 6854.54 ms。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28520",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/26873"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28520",
+          "date": "2026-12-25",
+          "stage": "draft",
+          "by": "tgrhn"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-vl-practice-28537",
+      "generatedBy": "atlas-models-v1",
+      "config": "vl-practice-28537",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Mistral 5 Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "原生 MoE 分发：保留路由语义并减少输入重排（在审）",
+      "solution": "原生 MoE 分发：保留路由语义并减少输入重排（在审）",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "TP4 eager、分块 4096，关闭前缀缓存与投机，单请求生成 1 token，预热后交替测 8 轮。用 npu_moe_init_routing_v2 分组并生成累计偏移。16K 输入下 Flash MXFP4 专家 TTFT 3447.71 → 3424.82 ms，Nano BF16 为 1476.93 → 1461.05 ms。小于 64 行回退。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28537",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28537",
+          "date": "2026-12-25",
+          "stage": "open",
+          "by": "tgrhn"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-vl-practice-28527",
+      "generatedBy": "atlas-models-v1",
+      "config": "vl-practice-28527",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Mistral 5 Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "宽残差写入融合：分开测读、写与组合收益（在审）",
+      "solution": "宽残差写入融合：分开测读、写与组合收益（在审）",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "4 卡 TP4 eager、分块 4096，关前缀缓存与投机。Flash MXFP4，16K 输入、单请求输出 1 token，8 轮 TTFT 中位数：基线 3449.17、只融合写 3395.97、只优化读 2712.84、读写组合 2657.95 ms。Nano BF16 只融合写为 1476.86 → 1431.16 ms。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28527",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/26873"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28527",
+          "date": "2026-12-25",
+          "stage": "open",
+          "by": "tgrhn"
+        }
+      ],
+      "strategies": [
+        "算子与编图"
+      ]
     }
   ]
 }

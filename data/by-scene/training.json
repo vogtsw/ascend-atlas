@@ -2400,6 +2400,48 @@
       "strategies": [
         "训练与采样"
       ]
+    },
+    {
+      "id": "model-veomni-gemma4-1710",
+      "generatedBy": "atlas-models-v1",
+      "config": "veomni-gemma4-1710",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Gemma-4-26B-A4B",
+      "framework": "VeOmni",
+      "project": "veomni",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "缩减模型：融合 GeGLU 与加权 RMSNorm 的梯度风险（在审）",
+      "solution": "缩减模型：融合 GeGLU 与加权 RMSNorm 的梯度风险（在审）",
+      "environment": "910B3",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "4 卡 BF16、FSDP2、CANN 9.3.0。随机初始化 6 层文本模型，融合 tanh-GELU 专家并修复混精 RMSNorm 后，4K 文本步时 7.1465 → 1.3944 秒，40 步末 loss 相对差 0.138%。加 2 层视觉、固定权重测 20 步，梯度范数最大相对差 18.160%，未过 5% 门槛。多模态默认仍用 eager，非官方 26B 权重。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ByteDance-Seed/VeOmni/pull/1710",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1710",
+          "date": "2026-12-26",
+          "stage": "draft",
+          "by": "Zhuzhzzz"
+        }
+      ],
+      "strategies": [
+        "算子与编图"
+      ]
     }
   ]
 }
