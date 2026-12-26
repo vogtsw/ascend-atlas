@@ -15088,6 +15088,90 @@
       "scene": "推理",
       "guide": "https://github.com/vllm-project/vllm-ascend/pull/17921",
       "topic": "推理优化"
+    },
+    {
+      "id": "gc71-qwen35-dense",
+      "project": "fsdpturbo",
+      "name": "Qwen3.5-27B",
+      "route": "FSDP2 全参训练：融合 Causal Conv1D/GDN 与逐层重计算",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/blob/64a857956aec27cb1d52e2316b2bfbe2a3ff086f/examples/qwen3_5/config.yaml",
+      "note": "GitCode 配置将 Qwen3.5-27B 设为 BF16，使用 flash_attention_2、fused causal conv1d/GDN；FSDP=16、TP=1、Ulysses CP=1，并对语言层和视觉块启用逐层重计算。配置是链路与显存基线，未提供端到端吞吐、收敛或卡型信息。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc71-qwen35-moe",
+      "project": "fsdpturbo",
+      "name": "Qwen3.5-35B-A3B",
+      "route": "MoE 训练：FSDP+EP、GDN/Conv 融合与 Ulysses CP 补丁",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/blob/64a857956aec27cb1d52e2316b2bfbe2a3ff086f/examples/qwen3_5_moe/config.yaml",
+      "note": "配置使用 BF16、flash_attention_2、fused causal conv1d/GDN，FSDP=16、EP=16、专家 FSDP=1；通过 full_attention 与 GatedDeltaNet 的 CP patch、CP-aware loss 及 all2all fused expert dispatch 组织 MoE 训练，语言层和视觉块启用重计算。原仓库未给完整模型性能实测。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc71-qwen38-cp",
+      "project": "fsdpturbo",
+      "name": "Qwen3.8-Flash-Next",
+      "route": "混合注意力长序列训练：QSA/GDN 的 Ulysses 与 KV-AllGather CP",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/blob/64a857956aec27cb1d52e2316b2bfbe2a3ff086f/examples/qwen3_8/README.md",
+      "note": "示例为 QSA 全注意力与 GatedDeltaNet 线性注意力安装 CP-aware forward 和 loss；默认 Ulysses=2，可单独或组合 KV-AllGather，组合 CP 组大小为两者乘积。QSA query 可分块，且可选只收集被选中的 KV；需按实际进程数调整 FSDP/EP/VP。默认 4 节点×16 进程，未提供吞吐或显存实测。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc71-dsv41-tnd",
+      "project": "fsdpturbo",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "图文训练：TND/BSND、融合 Indexer 与稀疏注意力布局",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/blob/64a857956aec27cb1d52e2316b2bfbe2a3ff086f/examples/deepseek_v41/README.md",
+      "note": "训练示例固定拆分的 DeepSeek-V4.1-Flash 参考实现，统一用 FSDP2、TP/EP 管理并行；TND 支持逐文档 actual_seq_len、融合 lightning indexer 和 query 分块，BSND 适合带 padding 的对照。TND 仅支持 ascendc SparseFlashMla，含屏蔽 token 的滑窗路径有限制；这是配置与功能指南，未提供整模吞吐或收敛结果。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc71-kimi-k3-cp",
+      "project": "fsdpturbo",
+      "name": "Kimi-K3",
+      "route": "多模态 MoE 训练：先融合图文再做 KDA/Ulysses CP 切分",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/blob/64a857956aec27cb1d52e2316b2bfbe2a3ff086f/examples/kimi_k3/README.md",
+      "note": "Kimi K3 示例默认 Ulysses=2，并为 MLA 全注意力、KDA 和 causal-LM loss 安装 CP patch；图像 token 必须先与文本融合再按 CP rank 切分，避免序列长度错位。AscendC KDA 面向 use_cache=false 训练，CP 度需整除 KDA 和 query head 数；文档未给端到端性能。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc71-kimi-k31",
+      "project": "fsdpturbo",
+      "name": "Kimi-K3.1-Pro",
+      "route": "DSA/KDA MoE 训练：SFA、分组专家与激活交换约束",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/blob/64a857956aec27cb1d52e2316b2bfbe2a3ff086f/examples/kimi_k31_pro/README.md",
+      "note": "示例使用 FSDP=16、EP=8、专家数据并行=2、CP=1，配合分组专家矩阵乘、custom EP fused dispatch、非重入整层重计算和本地激活交换。SFA 的 AscendC 路径通过 torch_npu 稀疏注意力接口，index_topk=2048 满足 1024 倍数约束；KDA 可用重计算换显存。未提供完整模型性能实测。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc71-minimax31",
+      "project": "fsdpturbo",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "稀疏注意力训练：Lightning Indexer 分块、零同步融合与重计算缓存",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/blob/64a857956aec27cb1d52e2316b2bfbe2a3ff086f/examples/minimax_m3_1_flash/README.md",
+      "note": "默认单机 8 卡 FSDP+EP，路由专家数 128 时 EP 必须整除 128；可选择 CANN minimax_sparse_attention_split_kv，要求 head_dim=128 且不支持含 padding 的 batch。index_chunk_size=2048 用于长序列分块，enable_msa_fast_opt 开启零同步 CSR/BNKQ 与索引重计算缓存；flash_attention_2 路径可跳过不消费的 Indexer。文档未报告端到端吞吐。",
+      "scene": "训练",
+      "topic": "训练优化"
     }
   ],
   "pulls": [
