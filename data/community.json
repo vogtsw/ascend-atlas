@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-26T11:43:56.753Z",
+  "updated": "2026-12-26T12:54:56.777Z",
   "items": [
+    {
+      "number": 42,
+      "title": "[社区提问:mindspeed-mm] MindSpeed-MM 开启 neat_packing 后，如何避免 attention_mask 分片类型冲突？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 1,
+      "body": "- 框架：MindSpeed-MM\n- 卡型：910B3\n- 链接：https://gitcode.com/Ascend/MindSpeed-MM/issues/843\n- 领域：后训练\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】26.2.0 训练环境，cutoff_len=65536，多进程预处理时不同分片推断出 int8 和 int64。作者已有最小复现和原因分析，维护方表示核查。\n\n哪个版本已统一分片类型？显式指定 features 后，超过 127 的样本编号能否完整保留？"
+    },
     {
       "number": 23,
       "title": "[社区提问:other] Omni-Reason-1 A3：原生 VAE 的 Conv3d 全零，是否可复测或修复？",
@@ -63,15 +72,6 @@
       },
       "comments": 0,
       "body": "- 框架：Triton-Ascend\n- 卡型：昇腾（型号待补充）\n- 链接：https://gitcode.com/Ascend/triton-ascend/issues/476\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】Triton-Ascend 3.2.2、CANN 8.5.0。手动 128×128 约 655 μs，同一分块在 autotune 中约 1548 μs；原文又称最终选中 64×128。未见回复。\n\n候选计时和最终执行计时是否一致？固定输入后，调优缓存命中了哪组参数？"
-    },
-    {
-      "number": 42,
-      "title": "[社区提问:mindspeed-mm] MindSpeed-MM 开启 neat_packing 后，如何避免 attention_mask 分片类型冲突？",
-      "user": {
-        "login": "vogtsw"
-      },
-      "comments": 0,
-      "body": "- 框架：MindSpeed-MM\n- 卡型：910B3\n- 链接：https://gitcode.com/Ascend/MindSpeed-MM/issues/843\n- 领域：后训练\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】26.2.0 训练环境，cutoff_len=65536，多进程预处理时不同分片推断出 int8 和 int64。作者已有最小复现和原因分析，维护方表示核查。\n\n哪个版本已统一分片类型？显式指定 features 后，超过 127 的样本编号能否完整保留？"
     },
     {
       "number": 41,
