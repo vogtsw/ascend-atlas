@@ -1,0 +1,36 @@
+name: Community snapshot
+on:
+  issues:
+  issue_comment:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/community.yml', 'tools/community_snapshot.js', 'assets/community.js']
+permissions:
+  issues: read
+  contents: write
+concurrency: community-snapshot
+jobs:
+  snapshot:
+    if: github.repository == 'vogtsw/ascend-atlas' && !github.event.issue.pull_request
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: node tools/community_snapshot.js
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/community.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh public community posts"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

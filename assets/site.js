@@ -231,7 +231,7 @@ function renderFilters(){
  }else if(page==='papers'){
    filters.push(select('status','全部年份',uniq(papers.map(p=>p.date.slice(0,4))).sort().reverse()));
  }else if(page==='models'){
-   filters.push(select('framework','全部框架',eligible.filter(p=>models.some(m=>m.project===p.id)||state.framework===p.name).map(p=>p.name)),
+   filters.push(select('framework','全部框架',projects.filter(p=>models.some(m=>m.project===p.id)||state.framework===p.name).map(p=>p.name).sort((a,b)=>a.localeCompare(b,'en'))),
      practiceTab()?select('status','全部方向',['训练优化','推理优化','算子优化']):select('status','全部状态',uniq(['有社区实测','社区自报',...models.map(m=>m.status)])));
  }else if(page==='projects')filters.push(select('group','全部领域',groups));
  else filters.push(select('status','全部领域',page==='tasks'?[...groups,'其他']:groups));
@@ -300,6 +300,25 @@ function taskCard(p) {
 const feeds={issues:{},prs:{}};
 const feed=()=>page==='people'?feeds.prs:feeds.issues;
 let openClaims=[];
+const justPublished=new Map();
+function displayPosts(items){
+ const f=feeds.issues;
+ f.items=items;
+ for(const item of items)justPublished.delete(item.number);
+ const issues=[...justPublished.values(),...items];
+ const indexed=new Map(window.ATLAS.papers.map(p=>[p.url,p]));
+ for(const item of issues){
+   const paper=community.paper(item);
+   if(paper&&!indexed.has(paper.url))indexed.set(paper.url,paper);
+ }
+ papers=[...indexed.values()];
+ pending=issues.map(community.report).filter(Boolean);
+ models=[...pending.map(r=>r.proposal).filter(Boolean),...window.ATLAS.models];
+ tasks=[...issues.map(community.task).filter(Boolean),...catalogTasks];
+ openClaims=issues.filter(i=>/^\[Atlas-[a-z0-9-]+\]\s*认领/.test(i.title));
+ renderStats();
+ renderFilters();
+}
 async function syncFeed(){
  const f=feed();
  if(f.busy)return;
@@ -319,20 +338,13 @@ async function syncFeed(){
      renderStats();
      if(page==='people')renderFilters();
    }else{
-     const issues=await community.issues();
+     const {items,updated}=await community.issues();
      f.loaded=true;
-     const indexed=new Map(window.ATLAS.papers.map(p=>[p.url,p]));
-     for(const item of issues){
-       const paper=community.paper(item);
-       if(paper&&!indexed.has(paper.url))indexed.set(paper.url,paper);
+     displayPosts(items);
+     if(updated){
+       f.message='社区快照 · '+new Date(updated).toLocaleString('zh-CN',{hour12:false});
+       return;
      }
-     papers=[...indexed.values()];
-     pending=issues.map(community.report).filter(Boolean);
-     models=[...pending.map(r=>r.proposal).filter(Boolean),...window.ATLAS.models];
-     tasks=[...issues.map(community.task).filter(Boolean),...catalogTasks];
-     renderStats();
-     renderFilters();
-     openClaims=issues.filter(i=>/^\[Atlas-[a-z0-9-]+\]\s*认领/.test(i.title));
    }
    f.message=(partial?'部分同步':'已同步')+' · '+new Date().toLocaleTimeString('zh-CN');
  }catch{
@@ -588,7 +600,7 @@ function guide(){
  <h3>模型适配</h3><p>按训练或推理选择框架，点击教程或脚本查看配置。卡型按来源标注，社区实测单独记录实际用卡。</p>
  <h3>优化经验</h3><p>只收录有明确模型与昇腾环境的公开实践。点击标题看原文，点击仓库名查代码。性能数据来自原作者，单算子结果不代表端到端收益。</p>
  <h3>真机复现标准</h3><p>需公开代码版本、芯片型号及数量、驱动与 CANN 版本、复现命令、输入规格和可核验结果。性能优化需同条件基线与正确性对照。模拟、预测与真机数据分开。</p>
- <h3>如何共建</h3><p>在模型适配页选择“分享实测”，填写公开仓库和结果，到 GitHub 确认发布。可在问题与任务中查看进度和发起认领。自报需独立复核后才计入真机复现。</p>
+ <h3>如何共建</h3><p>在模型适配页选择“分享实测”，填写公开仓库和结果，预览后确认发布。可在问题与任务中查看进度和发起认领。自报需独立复核后才计入真机复现。</p>
  <p>有问题或建议？请联系 <a class="accent" href="mailto:947254956@qq.com">947254956@qq.com</a></p>${ext(repo+'/blob/main/CONTRIBUTING.md','查看完整贡献指南','goto')}`);
 }
 const atlasHome='https://vogtsw.github.io/ascend-atlas/';
@@ -605,7 +617,7 @@ function quickStart(mode){
  const steps=sharing?[
    ['找到对应方案','在「模型适配」展开模型，点对应方案的「分享实测」。没有合适的方案就点「补充模型」。'],
    ['写清复现条件','填公开代码链接、卡型和卡数、软件版本、命令和结果。没跑通也能写明失败位置。'],
-   ['确认后再公开','生成预览，点「前往 GitHub」确认发布 Issue。回到模型页刷新即可查看自报记录。']
+   ['确认后再公开','预览后按提示登录并确认发布。回到模型页刷新即可查看自报记录。']
  ]:[
    ['搜索模型','在「模型适配」输入模型名或版本，例如 Qwen4。选择训练、推理或「优化经验」。'],
    ['按设备筛选','选择框架和卡型，例如 A3。点模型行展开方案，点经验标题看原文。'],
@@ -628,12 +640,53 @@ function quickStart(mode){
  </section>`);
 }
 function preview(title,body){
- const link=issue(title,body);
- const long=link.length>7500;
- $('#preview').innerHTML=`<h3>投稿预览</h3><pre>${esc(title+'\n\n'+body)}</pre>
- <p>${long?'内容较长，请复制正文并粘贴到 GitHub。':''}在 GitHub 确认发布后才会公开。</p>
- <div class="dactions">${ext(long?issue(title,''):link,'前往 GitHub','primary')}<button class="outline" data-copy>复制正文</button></div>`;
- $('#preview').scrollIntoView({block:'end'});
+ const link=issue(title,body), long=link.length>7500, direct=publisher.ready;
+ const box=$('#preview'), form=$('#entry');
+ box.innerHTML=`<h3>投稿预览</h3><pre>${esc(title+'\n\n'+body)}</pre>
+ <p>公开发布到本站 GitHub Issues。${direct?'登录后请在本页确认。':'请前往 GitHub 确认发布。'}${long?'跳转发布时请先复制正文，再粘贴到 GitHub。':''}</p>
+ <div class="dactions">${direct?'<button class="primary" data-login>用 GitHub 登录</button>':''}
+ ${ext(long?issue(title,''):link,'前往 GitHub',direct?'outline':'primary')}<button class="outline" data-copy>复制正文</button></div>
+ <p role="status"></p>`;
+ box.querySelector('[data-copy]').onclick=e=>copy(e.currentTarget,body);
+ box.scrollIntoView({block:'end'});
+ if(!direct)return;
+ const button=box.querySelector('[data-login]'), message=box.querySelector('[role=status]');
+ let auth;
+ button.onclick=async()=>{
+   if(button.disabled)return;
+   button.disabled=true;
+   const sending=!!auth;
+   try{
+     if(!sending){
+       message.innerHTML='请在新窗口登录。<button class="accent" data-cancel>取消登录</button>';
+       message.querySelector('button').onclick=()=>preview(title,body);
+       auth=await publisher.login(button);
+       button.textContent='确认公开发布';
+       message.textContent='已授权。确认后将用你的 GitHub 账号发布。';
+       return;
+     }
+     message.textContent='正在发布…';
+     form.inert=true;
+     box.querySelector('a').hidden=true;
+     const item=await publisher.publish(auth,title,body);
+     justPublished.set(item.number,item);
+     form.hidden=true;
+     form.style.display='none';
+     box.innerHTML=`<h3 role="status">已发布 · #${item.number}</h3>${ext(repo+'/issues/'+item.number,'查看原帖','primary')}`;
+     displayPosts(feeds.issues.items||[]);
+     render();
+     box.scrollIntoView({block:'end'});
+   }catch(error){
+     auth=null;
+     button.textContent='重新登录';
+     const fallback=box.querySelector('a');
+     if(fallback)fallback.hidden=false;
+     message.innerHTML=esc(error.message)+' '+ext(repo+'/issues','查看帖子','accent');
+   }finally{
+     form.inert=false;
+     button.disabled=false;
+   }
+ };
 }
 function wireForm(base){
  const form=$('#entry');
@@ -662,7 +715,7 @@ function paperForm(correct){
  <fieldset class="paperTags"><legend>研究方向（可多选）</legend>
  ${paperTags.map(t=>`<label><input name="tags" type="checkbox" value="${t}" ${!correct&&state.tab===t?'checked':''}>${t}</label>`).join('')}
  </fieldset>
- <small>请填写与昇腾相关的论文。投稿在 GitHub 确认发布，更正经核对后生效。</small>
+ <small>请填写与昇腾相关的论文。投稿保存在本站 GitHub Issues，更正经核对后生效。</small>
  <button class="primary">预览投稿 ${icon('arrow')}</button></form><div id="preview"></div>`);
  const fields=$('#entry').elements;
  if(correct)fields.original.onchange=()=>{
@@ -683,7 +736,7 @@ function taskForm(id,question=false){
  <label>卡型（选填）<input name="chip" maxlength="40" list="chips" value="${esc(state.chip)}" placeholder="如 A3 或 910B"><datalist id="chips">${chips.map(c=>`<option>${esc(c)}</option>`).join('')}</datalist></label>
  <label>GitHub / GitCode 链接（选填）<input type="url" name="link" maxlength="350" placeholder="仓库、Issue 或 PR 的 https:// 链接"></label>
  <label>${question?'问题描述':'任务要求'}<textarea name="description" required rows="5" maxlength="1200" placeholder="${question?'描述使用环境、报错和已尝试的方法。':'说明当前问题、期望结果和验收标准。'}"></textarea></label>
- <small>在 GitHub 确认发布后，大家可在原帖${question?'回复和讨论':'认领和更新进度'}。</small>
+ <small>公开发布后，大家可在原帖${question?'回复和讨论':'认领和更新进度'}。</small>
  <button class="primary">预览${question?'问题':'任务'} ${icon('arrow')}</button></form><div id="preview"></div>`);
  const fields=$('#entry').elements;
  fields.project.onchange=()=>{
@@ -719,7 +772,7 @@ function runForm(m,modelName){
  wireForm({type:'run',config:extra?'new':m.id});
 }
 function submitForm(p){
- openPanel('提交适配',`<p>新增项目、纠正旧记录，或分享真机实测。填完后可预览并在 GitHub 确认提交。</p>
+ openPanel('提交适配',`<p>新增项目、纠正旧记录，或分享真机实测。预览后确认公开发布。</p>
  <form id="entry">
  <label>项目名称<input required maxlength="70" name="project" value="${esc(p?.name)}" placeholder="例：vLLM-Ascend"></label>
  <label>记录类型<select name="type"><option>适配线索</option><option>真机复现</option><option>性能优化</option><option>纠错或补充</option></select></label>
@@ -766,7 +819,6 @@ document.addEventListener('click',e=>{
  if(has(d,'sync'))syncFeed();
  if(has(d,'issues')){loadIssues();syncFeed();renderActivity()}
  if(has(d,'pageNo')){state.p=d.pageNo;save();render();$('#content').scrollIntoView()}
- if(has(d,'copy'))copy(b,$('#preview pre').textContent.split('\n\n').slice(1).join('\n\n'));
  if(has(d,'share'))copy(b,location.href);
  if(has(d,'close'))closePanel();
  if(has(d,'view')){view=d.view;try{localStorage.setItem('atlas-view',view)}catch{}render()}

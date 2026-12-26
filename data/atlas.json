@@ -1225,6 +1225,40 @@
         "https://github.com/cassieliang6709/minimax-h3-ascend-a3/blob/47b6c904b6cebbef0c7f815eef19451deb76a354/README.md",
         "https://github.com/cassieliang6709/minimax-h3-ascend-a3"
       ]
+    },
+    {
+      "id": "fsdpturbo",
+      "name": "FSDPTurbo",
+      "group": "训练微调",
+      "status": "社区方案",
+      "summary": "FSDP2 多维并行与 MoE 训练示例",
+      "chips": [
+        "950PR",
+        "950DT",
+        "A3",
+        "A2"
+      ],
+      "detail": "面向 Transformers，提供 Kimi、Qwen 和 DeepSeek 的配置、训练入口与测试。支持列表要求单 NPU 内存至少 64 GB，默认卡数随示例变化。",
+      "links": [
+        "https://github.com/yeyunu/FSDPTurbo",
+        "https://github.com/yeyunu/FSDPTurbo/blob/c43ebadabb74f85ca131189c8d439ab2fae617b6/docs/zh/models/supported_models.md",
+        "https://github.com/yeyunu/FSDPTurbo/blob/c43ebadabb74f85ca131189c8d439ab2fae617b6/docs/zh/training/quick_start_fsdpturbo.md"
+      ]
+    },
+    {
+      "id": "flashkda",
+      "name": "PyPTO-FlashKDA",
+      "group": "算子开发",
+      "status": "社区方案",
+      "summary": "Kimi Delta Attention 前反向算子与对照测试",
+      "chips": [
+        "910C"
+      ],
+      "detail": "提供 PyPTO 递归前向、反向及 20 组正确性与延迟测试。要求 CANN 9.0 或以上。长序列分块并行前向尚待实现。",
+      "links": [
+        "https://github.com/CosmosMind-ai/PyPTO-FlashKDA",
+        "https://github.com/CosmosMind-ai/PyPTO-FlashKDA/tree/09ceff44e09f1a968b24d0c890aff6e302cbcafd/benchmarks/evidence"
+      ]
     }
   ],
   "models": [
@@ -6566,6 +6600,102 @@
       "scene": "推理",
       "topic": "推理优化",
       "guide": "https://modelscope.cn/models/FlagRelease/Meta-Llama-3-8B-Instruct-ascend-FlagOS"
+    },
+    {
+      "id": "fsdp-kimi-k3",
+      "name": "Kimi-K3",
+      "project": "fsdpturbo",
+      "route": "MoE 训练 · Ulysses 与 Hybrid P2P",
+      "chips": [
+        "950PR",
+        "950DT",
+        "A3",
+        "A2"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/yeyunu/FSDPTurbo/blob/c43ebadabb74f85ca131189c8d439ab2fae617b6/docs/zh/models/supported_models.md",
+      "guide": "https://github.com/yeyunu/FSDPTurbo/tree/c43ebadabb74f85ca131189c8d439ab2fae617b6/examples/kimi_k3",
+      "note": "示例为单机 16 卡、序列长 2048。默认 Ulysses CP=2；Hybrid P2P 要求 TP=1，卡数能被 U×K 整除，不支持 packed 输入。 卡型取自框架支持表，未逐卡复测。",
+      "scene": "训练"
+    },
+    {
+      "id": "fsdp-deepseekv4",
+      "name": "DeepSeek-V4-Flash",
+      "project": "fsdpturbo",
+      "route": "FSDP2 · EP 与自定义模型实现",
+      "chips": [
+        "950PR",
+        "950DT",
+        "A3",
+        "A2"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/yeyunu/FSDPTurbo/blob/c43ebadabb74f85ca131189c8d439ab2fae617b6/docs/zh/models/supported_models.md",
+      "guide": "https://github.com/yeyunu/FSDPTurbo/tree/c43ebadabb74f85ca131189c8d439ab2fae617b6/examples/deepseekv4",
+      "note": "模型表指向 V4-Flash，示例为单机 8 卡、序列长 1024。 卡型取自框架支持表，未逐卡复测。",
+      "scene": "训练"
+    },
+    {
+      "id": "fsdp-qwen3-5-moe",
+      "name": "Qwen3.5-35B-A3B",
+      "project": "fsdpturbo",
+      "route": "FSDP2 · EP 与 EFSDP",
+      "chips": [
+        "950PR",
+        "950DT",
+        "A3",
+        "A2"
+      ],
+      "status": "有配方",
+      "url": "https://github.com/yeyunu/FSDPTurbo/blob/c43ebadabb74f85ca131189c8d439ab2fae617b6/docs/zh/models/supported_models.md",
+      "guide": "https://github.com/yeyunu/FSDPTurbo/tree/c43ebadabb74f85ca131189c8d439ab2fae617b6/examples/qwen3_5_moe",
+      "note": "默认单机 16 卡、序列长 2048。快速入门提供并行度与内存配置。 卡型取自框架支持表，未逐卡复测。",
+      "scene": "训练"
+    },
+    {
+      "id": "pypto-kda-910c",
+      "name": "Kimi-Linear-48B-A3B-Instruct",
+      "project": "flashkda",
+      "route": "KDA 前反向实现与逐算子实测",
+      "chips": [
+        "910C"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/CosmosMind-ai/PyPTO-FlashKDA/tree/09ceff44e09f1a968b24d0c890aff6e302cbcafd",
+      "guide": "https://github.com/CosmosMind-ai/PyPTO-FlashKDA/tree/09ceff44e09f1a968b24d0c890aff6e302cbcafd/benchmarks/evidence",
+      "note": "Kimi Linear 的 KDA 算子，未加载整模。作者用 GLM 的输入形状对照 pypto-lib：decode 97.2 → 23.35 μs，211 token 预填充 337.6 → 292.0 μs。仅限该算子与形状。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "leapquant-kimi48b",
+      "name": "Kimi-Linear-48B-A3B-Instruct",
+      "project": "vllm",
+      "route": "LeapQuant · Triton 量化前后精度对照",
+      "chips": [
+        "A3"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/yanghaocsg/LeapQuant-NPU/tree/0afe865840dbdc494a3881050b4c0b50604e050a/e2e",
+      "guide": "https://github.com/yanghaocsg/LeapQuant-NPU/blob/0afe865840dbdc494a3881050b4c0b50604e050a/e2e/run_eval.py",
+      "note": "作者公开的 f_kimi48b 基线与 Triton 结果（window=16，rank=4），每组各 200 题。答对题数：GSM8K 182 → 181，CMMLU 136 → 136。仅为抽样精度，不代表整套评测或吞吐收益。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "leapquant-35b",
+      "name": "Qwen3.5-35B-A3B",
+      "project": "vllm",
+      "route": "LeapQuant · Triton 量化前后精度对照",
+      "chips": [
+        "A3"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/yanghaocsg/LeapQuant-NPU/tree/0afe865840dbdc494a3881050b4c0b50604e050a/e2e",
+      "guide": "https://github.com/yanghaocsg/LeapQuant-NPU/blob/0afe865840dbdc494a3881050b4c0b50604e050a/e2e/run_eval.py",
+      "note": "作者公开的 f_35b 基线与 Triton 结果（window=16，rank=4），每组各 200 题。答对题数：GSM8K 195 → 190，CMMLU 166 → 164。仅为抽样精度，不代表整套评测或吞吐收益。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [

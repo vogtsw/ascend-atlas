@@ -2,7 +2,7 @@
 // Live data is kept in memory. Never treat a public Issue as a reviewed receipt.
 const community = (() => {
   const catalog = typeof window==='undefined' ? require('../data/atlas.json') : window.ATLAS;
-  const {projects,models,receipts}=catalog;
+  const {projects,models,receipts,pulls}=catalog;
   const find=id=>projects.find(p=>p.id===id);
   const atlas = 'vogtsw/ascend-atlas';
   const sources = {'vllm-project/vllm-ascend':'vllm', 'verl-project/verl-ascend-recipe':'verl'};
@@ -150,8 +150,16 @@ const community = (() => {
       url:'https://github.com/'+atlas+'/issues/'+item.number, issue:item.number, pending:true};
   }
   async function issues() {
-    const items = await get('repos/'+atlas+'/issues?state=open&sort=updated&direction=desc&per_page=100');
-    return items.filter(item=>!item.pull_request && valid(item));
+    try{
+      const items=await get('repos/'+atlas+'/issues?state=open&sort=updated&direction=desc&per_page=100');
+      return {items:items.filter(item=>!item.pull_request && valid(item))};
+    }catch{
+      const response=await fetch('data/community.json',{cache:'no-cache',signal:AbortSignal.timeout(8000)});
+      if(!response.ok)throw Error('snapshot unavailable');
+      const {items,updated}=await response.json();
+      if(!updated || !Array.isArray(items))throw Error('snapshot not ready');
+      return {items:items.filter(valid),updated};
+    }
   }
   function pull(item, slug, project) {
     if (!valid(item) || !item.title || !item.updated_at) return;

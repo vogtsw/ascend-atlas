@@ -10,7 +10,7 @@
 | --- | --- |
 | [框架适配](https://vogtsw.github.io/ascend-atlas/#projects) | 选已适配、部分适配、[待适配](https://vogtsw.github.io/ascend-atlas/#projects?tab=待适配)或待验证，再按领域、卡型筛选。点框架看范围和出处。待适配是建议任务，待验证表示公开证据不足。 |
 | [模型适配](https://vogtsw.github.io/ascend-atlas/#models) | 选 [DeepSeek](https://vogtsw.github.io/ascend-atlas/#models?family=DeepSeek)、[Kimi](https://vogtsw.github.io/ascend-atlas/#models?family=Kimi)、[Qwen](https://vogtsw.github.io/ascend-atlas/#models?family=Qwen)、[MiniMax](https://vogtsw.github.io/ascend-atlas/#models?family=MiniMax)、[腾讯混元](https://vogtsw.github.io/ascend-atlas/#models?family=Hunyuan) 或 [智谱 GLM](https://vogtsw.github.io/ascend-atlas/#models?family=GLM)，也可直接搜索型号。点开一行，分训练、推理查看框架、卡型、教程和实测。可再按框架、状态和卡型筛选。 |
-| [问题与任务](https://vogtsw.github.io/ascend-atlas/#tasks) | 向社区提问或发布任务，可附 GitHub / GitCode 链接。到 GitHub 确认发布，返回刷新。点帖子进入原帖讨论、认领和更新进度。 |
+| [问题与任务](https://vogtsw.github.io/ascend-atlas/#tasks) | 提问或发布任务，可附 GitHub / GitCode 链接。预览后按提示登录并确认公开。点帖子进入 GitHub 讨论、认领和更新进度。 |
 | [Issue 追踪](https://vogtsw.github.io/ascend-atlas/#people) | 查看各开源仓库的昇腾 Issue。展开关联 PR 查看标题、合入状态和代码改动；也能单独按 PR 状态、作者或编号检索。 |
 | [学术进展](https://vogtsw.github.io/ascend-atlas/#papers) | 按首次公开日期倒序浏览昇腾论文，按年份或方向筛选。点标题看原文，点标签找同方向研究。支持补充论文和更正已有记录。 |
 
@@ -24,7 +24,9 @@
 
 昇腾专用仓库全量收录，通用仓库按标题、正文和标签里的 Ascend、昇腾、torch_npu、CANN、NPU 等词筛选，可能有误收或遗漏。只保存标题、状态、创建和更新时间、项目和原帖链接，讨论请看原帖。失败的仓库保留原进度并在下次重试。
 
-网页读取本站最近更新的 100 条开放 Issue / PR。保留生成的标题前缀和正文字段；较早或已关闭的记录见 [Issues](https://github.com/vogtsw/ascend-atlas/issues?q=is%3Aissue)。Issue 追踪页先读本站归档，再用 GitHub API 刷新 vLLM-Ascend 和 verl-ascend-recipe 各最近更新的 20 条 PR，以及目录中待审核的 PR。实时请求失败时保留归档。
+网页读取本站最近更新的 100 条开放 Issue / PR，排除 PR。接口限流时显示[社区快照](data/community.json)，标明上次快照时间。快照只保存格式匹配的本站公开帖子展示字段，随 Issue 和回复变动更新；公开提交历史可能保留旧内容。请勿提交密钥或私有日志。保留生成的标题前缀和正文字段；较早或已关闭的记录见 [Issues](https://github.com/vogtsw/ascend-atlas/issues?q=is%3Aissue)。行业 Issue 与本站帖子分开，追踪页读取公开归档，并尝试实时刷新 vLLM-Ascend 和 verl-ascend-recipe 的 PR。
+
+**站内发帖**：预览后点「用 GitHub 登录」，回到原页点「确认公开发布」。没有此按钮时点「前往 GitHub」确认，返回刷新。长文请先复制正文。若发布结果不确定，先查原帖，避免重复发布。维护者配置见 [Worker 部署说明](worker/README.md)。
 
 ## 快速使用
 
