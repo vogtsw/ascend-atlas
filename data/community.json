@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-26T10:51:48.660Z",
+  "updated": "2026-12-26T11:02:43.679Z",
   "items": [
+    {
+      "number": 14,
+      "title": "[社区提问:triton] RMSNorm 使用 autotune，如何降低首次运行开销？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 1,
+      "body": "- 框架：Triton-Ascend\n- 卡型：910B3\n- 链接：https://gitcode.com/Ascend/triton-ascend/issues/470\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】原帖用 Triton 3.2.1、CANN 9.0.0 测试，首次 3638.408 ms，后续约 0.38–0.47 ms。作者关注多 shape 的首次调用代价。属于旧版本记录。\n\n先在当前版本复测。固定 shape 与变化 shape 分开，比较固定配置和自动调优，标明编译缓存状态和候选数。\n\n以上为原帖记录，本站未独立复测。"
+    },
     {
       "number": 47,
       "title": "[社区提问:vllm] vLLM-Ascend 有验证过双向 KV 传输的配置吗？",
@@ -270,15 +279,6 @@
       },
       "comments": 0,
       "body": "- 框架：vLLM-Ascend\n- 卡型：A3-560T\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/25928\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】非超节点环境中直连 P、D 正常，关闭 dp_shared_memory 后代理仍失败。评论指出端点信息交换异常早于 TransferSync 失败。\n\n按同一请求 ID 对齐代理、P、D 三端时间，检查是否收到对端建链请求。请给出网络拓扑、软件版本和最早失败阶段。\n\n以上为原帖记录，本站未独立复测。"
-    },
-    {
-      "number": 14,
-      "title": "[社区提问:triton] RMSNorm 使用 autotune，如何降低首次运行开销？",
-      "user": {
-        "login": "vogtsw"
-      },
-      "comments": 0,
-      "body": "- 框架：Triton-Ascend\n- 卡型：910B3\n- 链接：https://gitcode.com/Ascend/triton-ascend/issues/470\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】原帖用 Triton 3.2.1、CANN 9.0.0 测试，首次 3638.408 ms，后续约 0.38–0.47 ms。作者关注多 shape 的首次调用代价。属于旧版本记录。\n\n先在当前版本复测。固定 shape 与变化 shape 分开，比较固定配置和自动调优，标明编译缓存状态和候选数。\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 13,
