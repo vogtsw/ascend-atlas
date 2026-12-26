@@ -22,7 +22,7 @@ def configure():
     if not sys.stdin.isatty():
         sys.exit('请在本机交互式终端运行，不要通过参数或聊天发送密钥。')
     if '--login' in sys.argv:
-        run('login', '--scopes', 'account:read', 'user:read', 'workers:write', '--use-keyring')
+        run('login', '--scopes', 'account:read', 'user:read', 'workers:write', 'workers_scripts:write', '--use-keyring')
     deployment = run('deploy', *CONFIG, stdout=subprocess.PIPE)
     print(deployment.stdout)
     match = re.search(r'https://ascend-atlas-posts\.[a-z0-9-]+\.workers\.dev', deployment.stdout)
