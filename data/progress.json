@@ -1,7 +1,23 @@
 {
-  "since": "2026-12-26T20:08:09Z",
+  "since": "2026-12-26T20:11:04Z",
   "failed": [],
   "records": [
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/61934",
+      "title": "[Fix] diffusion/rotary: Broadcast one-row positions across batched queries",
+      "by": "nankingjing",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27215",
+      "title": "[BugFix][Triton] Bound Q RMSNorm tail stores to each core's row range",
+      "by": "liangkw16",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27000",
@@ -45,14 +61,6 @@
           "title": "[BugFix][Scheduler] The batch-job cold-start quota counts enqueue events, not distinct requests: three skips of one request spend a job whole cold-start budget"
         }
       ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27215",
-      "title": "[BugFix][Triton] Bound Q RMSNorm tail stores to each core's row range",
-      "by": "liangkw16",
-      "stage": "open",
-      "date": "2026-12-26"
     },
     {
       "project": "vllm",
