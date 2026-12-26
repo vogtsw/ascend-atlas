@@ -1,4 +1,32 @@
 {
-  "updated": "2026-12-26T03:39:55.684Z",
-  "items": []
+  "updated": "2026-12-26T04:09:13.373Z",
+  "items": [
+    {
+      "number": 3,
+      "title": "[社区提问:other] Qwen4-35B-A3B 的 LoRA 覆盖 GDN 后，能否在昇腾完成训练并直接加载推理？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：PEFT / vLLM-Ascend\n- 卡型：910B3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/25297\n\n### 问题与目标\n双卡 910B3 上，q/k/v/o 和 gate/up/down 配置产生的 320 个 LoRA 张量均在 self_attn 和 shared_expert 下。240 个 linear_attn 模块命中数为 0。现有适配器可以加载并生成文本，但未验证覆盖 GDN 后的链路。\n\n有没有人按实际模型的 named_modules() 加入 GDN 投影后，完成过一次训练更新，并用 vLLM-Ascend 不合并权重直接加载？希望能分别说明训练和推理是否成功，附实际匹配的模块名、LoRA rank、版本和首个失败位置。只验证过其中一步也欢迎分享。\n\n最小加载记录：https://github.com/vllm-project/vllm-ascend/issues/25296"
+    },
+    {
+      "number": 2,
+      "title": "[社区提问:vllm] Qwen4 BF16 双卡显式启用混合图时，失败发生在图捕获还是请求执行阶段？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/27839\n\n### 问题与目标\nQwen4-35B-A3B 在 A2 BF16 TP2 混合图下曾出现 LoRA 输出 NaN 或 MTP1 的 QSA 异常。新 nightly 加上 #28388 后，默认 FULL_DECODE_ONLY 两组均通过，显式 FULL_AND_PIECEWISE 却在启动时 capture_end 报 507903。\n\n有没有同学在相同版本组合下复现？希望分别记录 LoRA、MTP1 两组的版本、实际图模式、首次失败阶段和首个错误码，区分图捕获失败和服务启动后的异常。\n\n复测记录：https://github.com/vllm-project/vllm-ascend/pull/28388#issuecomment-8083611930"
+    },
+    {
+      "number": 1,
+      "title": "[社区提问:other] MiniMax-H3-Image 四卡生成时，TP 与 USP 的耗时差有多少来自层卸载？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Omni\n- 卡型：910B3\n- 链接：https://github.com/vllm-project/vllm-omni/issues/11893\n\n### 问题与目标\n同一组 910B3 上，MiniMax-H3-Image 生成 4096×4096 图片，固定提示词、随机种子和 6 步采样，三次稳态 stage_0_gen 中位数为 TP4 19.944 秒、USP4 21.60 秒。TP4 使用全驻留，USP4 启用了动态层卸载（DLO），两组不只并行策略不同。\n\n有人在显存允许的情况下做过相同卸载策略的 TP4 / USP4 对照，或者单独测过 USP4 开关 DLO 的差异吗？希望分享版本、峰值显存和多次稳态生成耗时，帮助判断该优先优化哪一部分。"
+    }
+  ]
 }
