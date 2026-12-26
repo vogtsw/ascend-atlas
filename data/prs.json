@@ -1,25 +1,34 @@
 {
-  "since": "2026-12-26T17:53:03Z",
+  "since": "2026-12-26T17:55:48Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T17:53:03Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T17:53:03Z",
-    "verl-project/verl": "2026-12-26T17:53:03Z",
-    "sgl-project/sglang": "2026-12-26T17:53:03Z",
-    "kvcache-ai/Mooncake": "2026-12-26T17:53:03Z",
-    "Ascend/TransferQueue": "2026-12-26T17:53:03Z",
-    "Ascend/pytorch": "2026-12-26T17:53:03Z",
-    "modelscope/ms-swift": "2026-12-26T17:53:03Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T17:53:03Z",
-    "LMCache/LMCache": "2026-12-26T17:53:03Z",
-    "hw-native-sys/pto-isa": "2026-12-26T17:53:03Z",
-    "ggml-org/llama.cpp": "2026-12-26T17:53:03Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T17:53:03Z",
-    "Ascend/MindSpeed": "2026-12-26T17:53:03Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T17:53:03Z",
-    "Ascend/MindIE-LLM": "2026-12-26T17:53:03Z"
+    "vllm-project/vllm-ascend": "2026-12-26T17:55:48Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T17:55:48Z",
+    "verl-project/verl": "2026-12-26T17:55:48Z",
+    "sgl-project/sglang": "2026-12-26T17:55:48Z",
+    "kvcache-ai/Mooncake": "2026-12-26T17:55:48Z",
+    "Ascend/TransferQueue": "2026-12-26T17:55:48Z",
+    "Ascend/pytorch": "2026-12-26T17:55:48Z",
+    "modelscope/ms-swift": "2026-12-26T17:55:48Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T17:55:48Z",
+    "LMCache/LMCache": "2026-12-26T17:55:48Z",
+    "hw-native-sys/pto-isa": "2026-12-26T17:55:48Z",
+    "ggml-org/llama.cpp": "2026-12-26T17:55:48Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T17:55:48Z",
+    "Ascend/MindSpeed": "2026-12-26T17:55:48Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T17:55:48Z",
+    "Ascend/MindIE-LLM": "2026-12-26T17:55:48Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/22688",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "CZT0",
+      "title": "[BugFix][Quantization] Use ceil scaling for Qwen3.5 MXFP8 quantization",
+      "updated_at": "2026-12-26T17:54:00Z",
+      "references": []
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
       "framework": "vLLM-Ascend",
@@ -9188,15 +9197,6 @@
       "author": "Cold-E",
       "title": "[Performance][Ops] Enable fused engram_gate on A2/A3 for unrotated checkpoints",
       "updated_at": "2026-12-26T07:55:58Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/22688",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "CZT0",
-      "title": "[BugFix][Quantization] Use ceil scaling for Qwen3.5 MXFP8 quantization",
-      "updated_at": "2026-12-26T07:55:57Z",
       "references": []
     },
     {

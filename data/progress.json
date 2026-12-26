@@ -1,7 +1,15 @@
 {
-  "since": "2026-12-26T17:53:03Z",
+  "since": "2026-12-26T17:55:48Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/22688",
+      "title": "[BugFix][Quantization] Use ceil scaling for Qwen3.5 MXFP8 quantization",
+      "by": "CZT0",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
@@ -8813,14 +8821,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/22655",
       "title": "[Performance][Ops] Enable fused engram_gate on A2/A3 for unrotated checkpoints",
       "by": "Cold-E",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/22688",
-      "title": "[BugFix][Quantization] Use ceil scaling for Qwen3.5 MXFP8 quantization",
-      "by": "CZT0",
       "stage": "open",
       "date": "2026-12-26"
     },
