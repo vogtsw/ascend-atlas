@@ -1,6 +1,33 @@
 {
-  "updated": "2026-12-26T06:09:06.645Z",
+  "updated": "2026-12-26T06:09:18.402Z",
   "items": [
+    {
+      "number": 18,
+      "title": "[社区提问:other] DeepSeek-V4-Flash 外部缓存命中时，升级后为何更慢？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：UCM × vLLM-Ascend\n- 卡型：A5 · 850E\n- 链接：https://github.com/ModelEngine-Group/unified-cache-management/issues/2075\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】原帖在单机 PD 分离环境同时升级 vLLM-Ascend 0.34.0rc → 0.35.0rc 和 UCM 0.11.0 候选版 → 正式版。三组外部命中率约 90% 的用例首字变慢，HBM 命中组未见相同退化。\n\n先对齐 32768 输入、512 输出、320 请求、并发 64。记录各版本的命中率、首字延迟和单卡吞吐。版本兼容时再单换一个组件。\n\n以上为原帖记录，本站未独立复测。"
+    },
+    {
+      "number": 17,
+      "title": "[社区提问:vllm] DeepSeek-V4.1-Flash 长稳运行后为何出现 MegaMoE 355？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：950DT\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/28565\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】原帖为 3P1D、每节点 8 卡，vLLM-Ascend 0.35.0rc1、MindIE Motor 3.3.0b3、CANN 9.3.0。三个 Prefill 实例重启，其中一个节点日志含 mega_moe_impl 和 aivec 355。\n\n已有同版本案例或已知问题记录吗？请对齐首错、负载和后续超时顺序，提供脱敏日志与组件版本，无需专门触发故障。\n\n以上为原帖记录，本站未独立复测。"
+    },
+    {
+      "number": 16,
+      "title": "[社区提问:mindie-motor] A2 上显式配置的独立 MemCache 进程能正常拉起吗？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：MindIE-Motor\n- 卡型：800I A2\n- 链接：https://gitcode.com/Ascend/MindIE-Motor/issues/1243\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】原帖在 master 729f5960 的 NodeManager 单测中看到 standalone 被写回 inprocess。若 worker 容量设为 0GB，独立 DRAM 池可能未建立。原作者明确未做 NPU 实机验证。\n\n在 A2 对比默认与显式 standalone 两组，记录启动前后模式、LocalService 进程和池容量。带上提交号及通信协议。\n\n以上为原帖记录，本站未独立复测。"
+    },
     {
       "number": 15,
       "title": "[社区提问:vllm] DeepSeek-V4.1-Flash 直连正常，走 PD 代理为何返回 500？",
