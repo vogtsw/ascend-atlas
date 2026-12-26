@@ -2,14 +2,25 @@
 import json
 import os
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from urllib.error import HTTPError, URLError
+from progress import SOURCES, build, references, save
+from sync_issues import MARKERS
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 DATA = Path(__file__).resolve().parents[1] / "data"
-SOURCES = {"vllm-project/vllm-ascend": "vLLM-Ascend",
-           "verl-project/verl-ascend-recipe": "verl-ascend-recipe"}
+
+
+def relevant(slug, item):
+    if "ascend" in slug.lower() or slug == "hw-native-sys/pto-isa":
+        return True
+    body = re.sub(r"<!--.*?-->", "", item.get("body") or "", flags=re.S)
+    # Generic labels can also be attached to unrelated backends.
+    return bool(MARKERS.search(item["title"]) or any(
+        MARKERS.search(line) and not re.search(r"\b(?:skip(?:ped)?|not tested|untested)\b", line, re.I)
+        for line in body.splitlines()))
 
 
 def get(path, **params):
@@ -22,10 +33,6 @@ def get(path, **params):
 
 
 def changes(slug, since):
-    if not since:
-        yield from get("search/issues", q=f"is:pr repo:{slug}", sort="updated",
-                       order="desc", per_page=20)["items"]
-        return
     page = 1
     while True:
         items = get(f"repos/{slug}/issues", state="all", since=since, sort="updated",
@@ -70,7 +77,7 @@ def update(rows, item, framework):
     rows[url.lower()] = dict(url=url, framework=framework, problem=problem, solution=solution,
                      summary_source="curated" if curated else "pr_excerpt", stage=stage,
                      author=(item.get("user") or {}).get("login"), title=item["title"].strip(),
-                     updated_at=item["updated_at"])
+                     updated_at=item["updated_at"], references=references(url, item.get("body")))
 
 
 def main():
@@ -80,18 +87,31 @@ def main():
     names = {p["id"]: p["name"] for p in catalog["projects"]}
     rows = {r["url"].lower(): r for r in archive["records"]}
     before = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    for slug, framework in SOURCES.items():
-        for item in changes(slug, archive.get("since")):
-            update(rows, item, framework)
+    cursors = archive.get("synced", {})
+    failed = []
+    initial = (datetime.now(timezone.utc) - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for slug, project in SOURCES.items():
+        since = cursors.setdefault(slug, initial)
+        try:
+            for item in changes(slug, since):
+                if item["html_url"].lower() in rows or relevant(slug, item):
+                    update(rows, item, names[project])
+            cursors[slug] = before
+        except (URLError, TimeoutError) as exc:
+            if isinstance(exc, HTTPError) and exc.code in (401, 403):
+                raise
+            failed.append(slug)
+            print(f"::warning::{slug}: {exc}")
     for p in catalog["pulls"]:
         url = p["url"]
         row = rows.get(url.lower(), {})
         if row.get("stage") == "merged" and len(row["updated_at"]) > 10:
             continue
         slug, number = url.removeprefix("https://github.com/").split("/pull/")
-        update(rows, get(f"repos/{slug}/pulls/{number}"), SOURCES.get(slug, names[p["project"]]))
-    output = dict(since=before, records=sorted(rows.values(), key=lambda r: r["updated_at"], reverse=True))
-    target.write_bytes((json.dumps(output, indent=2, ensure_ascii=False) + "\n").encode())
+        update(rows, get(f"repos/{slug}/pulls/{number}"), names[p["project"]])
+    output = dict(since=before, synced=cursors, failed=failed, records=sorted(rows.values(), key=lambda r: r["updated_at"], reverse=True))
+    save("prs.json", output)
+    build(output, catalog)
     print(f"Archived {len(rows)} PRs")
 
 

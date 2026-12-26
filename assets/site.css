@@ -184,6 +184,23 @@ a svg{width:15px;height:15px}
 [data-filter="repository"]{max-width:235px;text-overflow:ellipsis}
 .pr{padding:20px;gap:24px}
 .pr+.pr{border-top:1px solid var(--line)}
+.chain{display:grid;grid-template-columns:1.15fr 1fr .82fr 1.17fr;gap:20px;padding:18px 20px;font-size:14px;line-height:1.65;overflow-wrap:anywhere;border-top:1px solid var(--line)}
+.chainHead{background:var(--bg);font-weight:600;color:var(--gray);padding-block:10px;font-size:13px}
+.chain:not(.chainHead):hover{background:#fffbf9}
+.chain small{display:block;color:var(--gray);font-size:12px;margin-bottom:4px}
+.chain>div:first-child>a{display:block;font-weight:600}
+.chain .tags{flex-wrap:wrap;margin:0 0 6px}
+.chain>div:last-child{font-size:13px}
+.chain+.pr,.chain+.pager{border-top:1px solid var(--line)}
+@media(max-width:900px){
+ .chain{grid-template-columns:1fr 1fr;gap:12px}
+ .chainHead{display:none}
+ .chain>div:last-child:before{display:block;content:"性能收益 · 作者实测";font-size:12px;color:var(--gray)}
+}
+@media(max-width:600px){
+ .chain{grid-template-columns:1fr;padding:16px}
+ .chain>div:nth-child(3){display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+}
 .author{gap:10px;min-width:230px;font-weight:600}
 .author span{height:34px;width:34px;background:#fff1e9;color:var(--accent);text-transform:uppercase;font:600 14px var(--sans)}
 .prtext{font-size:13px;color:#747983;flex:1;overflow-wrap:anywhere}

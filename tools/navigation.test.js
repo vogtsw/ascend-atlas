@@ -17,7 +17,8 @@ test('navigation replaces task cards with PRs and papers even when no live feed 
   const document={body:{dataset:{}},querySelector:select,querySelectorAll:()=>[],addEventListener(){}};
   const pending=()=>new Promise(()=>{});
   const archive=require('../data/issues.json');
-  const fetch=async()=>({ok:true,json:async()=>archive});
+  const progress=require('../data/progress.json');
+  const fetch=async url=>({ok:true,json:async()=>url.endsWith('progress.json')?progress:archive});
   runInNewContext(readFileSync(require.resolve('../assets/site.js'),'utf8'),{
     window,document,location,URLSearchParams,URL,fetch,community:{issues:pending,progress:pending}
   });
@@ -26,7 +27,12 @@ test('navigation replaces task cards with PRs and papers even when no live feed 
   assert.match(content(),/data-claims=/);
   navigate('#people');
   await new Promise(resolve=>setImmediate(resolve));
-  assert.match(content(),/class="pr"/);
+  assert.match(content(),/class="chain"/);
+  const reviewed=progress.records.find(r=>r.result&&r.stage==='merged');
+  navigate('#people?tab=有实测&q=%23'+reviewed.issues[0].url.split('/').pop());
+  assert.ok(content().includes(reviewed.url));
+  assert.ok(content().includes(reviewed.issues[0].url));
+  assert.match(content(),/已合入/);
   assert.doesNotMatch(content(),/class="card task"/);
   assert.doesNotMatch(select('#activity').innerHTML,/data-task=/);
   navigate('#papers');
@@ -42,6 +48,7 @@ test('navigation replaces task cards with PRs and papers even when no live feed 
   assert.doesNotMatch(content(),/DeepSeek-V4-Flash/);
   navigate('#models?tab=优化经验&status=算子优化&q=ruifenggong');
   assert.match(content(),/class="practice"/);
+  assert.doesNotMatch(content(),/<details class="modelGroup"[^>]*\sopen\b/);
   assert.match(content(),/qwen4-ascend-decode\/blob\/[a-f0-9]{40}\/README\.md/);
   assert.match(content(),/href="https:\/\/github\.com\/ruifenggong\/qwen4-ascend-decode"/);
   assert.doesNotMatch(content(),/class="config"/);
