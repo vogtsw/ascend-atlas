@@ -11743,6 +11743,105 @@ window.ATLAS = {
       "url": "https://gitcode.com/Ascend/ModelZoo-PyTorch/merge_requests/7955",
       "note": "910B4-1，CANN 8.5.0、Transformers 4.57.3。核对本地四个权重分片和模型维度，用 eager 注意力、BF16，关闭采样和思考。三次颜色问答均正确，分别耗时 8.420、0.750、0.763 秒。仅小样本功能检查，不能作为稳态性能基准。",
       "scene": "推理"
+    },
+    {
+      "id": "cann-q38-256k-130",
+      "project": "torchtitan",
+      "name": "Qwen3.8-27B",
+      "route": "256K 算子生成全参 SFT：离线装箱并把 CP 组留在机内",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/cann/cann-recipes-docs/blob/c22b459aca7fbe590c1a069b2927616599a30507/train/llm_sft/qwen38_ascendc/zh/qwen38_ascendc_agentic_sft_report.md",
+      "note": "TorchTitan-NPU，双机 32 die，CP8×FSDP4，CANN 9.2.0、FLA 0.6.0。预分词后用确定性 FFD 装箱，填充率 99.92%，约 45.08% 的 token 参与监督。全局批量 4，4221 步纯训练平均 76.1 秒/步，约 13.8k token/s，单卡峰值 54.82 GiB。每次 DCP 保存另需 897–2625 秒，不计入该吞吐。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/cann/cann-recipes-train/merge_requests/435",
+      "topic": "训练优化"
+    },
+    {
+      "id": "cann-a3-505-pad",
+      "project": "cann-recipes-train",
+      "name": "openPangu-505B",
+      "route": "512K SFT：按微批实际长度对齐，减少填充造成的专家过载（报告在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/lingdong0725/cann-recipes-docs/blob/93d97dc8f51e1e0bb821637613855d19ebfaae78/train/llm_pretrain/openPangu/zh/openpangu_a3_supernode_long_sequence_multimodal_training.md",
+      "note": "仅屏蔽损失仍会让填充 token 参与专家路由。将统一补齐 512K 改为逐微批按 CP 对齐，前 220 步平均每微批填充约 3.94 万→128 个，最忙 EP 进程相对组内均值的负载倍率 P95 从 8.06 降至 7.09。未把其他并行策略带来的吞吐变化计入此项。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/cann/cann-recipes-docs/merge_requests/159",
+      "topic": "训练优化"
+    },
+    {
+      "id": "cann-a3-505vl-cp",
+      "project": "cann-recipes-train",
+      "name": "openPangu-505B-VL",
+      "route": "长图文训练：按消费设备分发视觉特征，再调整 CP（报告在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/lingdong0725/cann-recipes-docs/blob/93d97dc8f51e1e0bb821637613855d19ebfaae78/train/llm_pretrain/openPangu/zh/openpangu_a3_supernode_long_sequence_multimodal_training.md",
+      "note": "在 ≥32K 的生产作业中，通过 AllToAllV 只把需要的图像特征发往各消费设备，反向按相应映射归还梯度。报告记录显存占用减少约 17 GB；在此基础上再将 CP8 改为 CP4，相对原配置吞吐提升约 33%。后者是特征路由和并行调整的组合结果。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/cann/cann-recipes-docs/merge_requests/159",
+      "topic": "训练优化"
+    },
+    {
+      "id": "cann-a3-92-rl",
+      "project": "cann-recipes-train",
+      "name": "openPangu-92B",
+      "route": "异步 RL：校正策略滞后时只对有效训练 token 计分（报告在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/lingdong0725/cann-recipes-docs/blob/93d97dc8f51e1e0bb821637613855d19ebfaae78/train/llm_rl/openPangu/zh/openpangu_agentic_rl_post_training.md",
+      "note": "使用采样端返回的 Top-K 概率和尾部近似估算 Score Centering 校正量，避免额外前向；截断或重发片段不重复计入。作者在一个训练场景中记录，DPPO-KL 基线第 3 个 epoch 崩溃，校正方案跑到第 7 个 epoch，训练奖励峰值相对提高约 10.7%。并非跨任务评测。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/cann/cann-recipes-docs/merge_requests/159",
+      "topic": "训练优化"
+    },
+    {
+      "id": "cann-a3-505-rl",
+      "project": "cann-recipes-train",
+      "name": "openPangu-505B",
+      "route": "CodeQA + WebUI：按上一批超时率调整多轮轨迹时限（报告在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/lingdong0725/cann-recipes-docs/blob/93d97dc8f51e1e0bb821637613855d19ebfaae78/train/llm_rl/openPangu/zh/openpangu_agentic_rl_post_training.md",
+      "note": "轨迹变长时按比例延长时限，设最大值，超时过多则跳过该批更新。固定 7200 秒组平均奖励在约 0.49–0.58 波动；自适应组从约 9000 秒逐步增至 10900 秒，平均奖励约 0.52→0.63。两组时间预算不同，不能直接换算为训练加速。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/cann/cann-recipes-docs/merge_requests/159",
+      "topic": "训练优化"
+    },
+    {
+      "id": "hp-35-2175",
+      "project": "hyperparallel",
+      "name": "Kimi-K3",
+      "route": "虚拟流水线与 MPipe：固定裁剪顺序，复核图文续训（在审）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/mindspore/hyper-parallel/merge_requests/2427",
+      "note": "13 层解码器、3 层 ViT 缩模，BF16、FP32 主梯度。MPipe 要求 eager、TP=CP=1。PP2 与 PP2+VPP2+MPipe 对照 500 步，损失与梯度范数记录逐步相同。第 11–500 步扣除两次保存，约 5968→6421 token/s，峰值分配 20.59→25.30 GiB。单次运行有并发负载，非全模基准。",
+      "scene": "训练",
+      "guide": "https://github.com/mindspore-ai/hyper-parallel/pull/2175",
+      "topic": "训练优化"
+    },
+    {
+      "id": "hp-35-2160",
+      "project": "hyperparallel",
+      "name": "Qwen3.8-Flash-Next",
+      "route": "Qwen4 Exp 解码器：校正 CP 重复计数再比图文吞吐（在审）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://github.com/mindspore-ai/hyper-parallel/blob/1f3606d3c01c4884cef14ce7781a34706c42952b/hyper_parallel/models/qwen4_exp/README.md",
+      "note": "约 112M 参数、8 层缩模，llava_1k_en，BF16、全局批量 4、长度上限 2048、关闭 MTP 损失。500 步跳过前 10 步，CP2 的日志 token 数需除以 2。四卡 FSDP4→FSDP4+CP2+EP2，有效吞吐 433.2→201.8 tok/s，峰值分配 6.45→5.36 GB。文档历史数据，变基后未重跑。",
+      "scene": "训练",
+      "guide": "https://github.com/mindspore-ai/hyper-parallel/pull/2160",
+      "topic": "训练优化"
     }
   ],
   "pulls": [
