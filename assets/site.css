@@ -15,10 +15,26 @@ svg,i{display:inline-flex;flex:none;vertical-align:middle}
 .wrap{width:min(88%,1232px);margin-inline:auto}
 header{background:#fff;border-bottom:1px solid var(--line)}
 .head,.brand,nav,.actions,.github,.primary,.outline,.eyebrow,#stats,#stats a,.tools,.search,#filters,.select,#layout,.categories,#tabs,#tabs button,#guide,#summary,#summary>div,.ctop,.tags,.cfoot,.mark,.badge,.author,.pr,.dhead,.dactions,.goto,footer .wrap,footer .wrap>div{display:flex;align-items:center}
-.head{height:72px;gap:clamp(26px,5vw,80px)}
-.brand{gap:9px;font-size:23px;font-weight:800;letter-spacing:-.8px;white-space:nowrap}
+.head{height:72px;gap:clamp(22px,3vw,44px)}
+.identity,.quickStart,.quickTabs,.quickTabs button,.quickLinks{display:flex;align-items:center}
+.identity,.quickLinks{gap:16px}
+.quickStart{gap:5px;font-size:13px;font-weight:600;color:#b83812;background:#fff4ed;border-radius:8px;padding:7px 10px;white-space:nowrap}
+.quickStart:hover{background:#ffe7d8}
+.quickStart svg{width:16px}
+.quickTabs{padding:4px;background:#f3f4f6;border-radius:11px}
+.quickTabs button{flex:1;gap:7px;justify-content:center;border-radius:8px;font-weight:600;padding:8px}
+.quickTabs [aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 1px 4px #2222}
+.quickSteps{list-style:none;padding:0;margin:22px 0 16px;counter-reset:step}
+.quickSteps li{padding-left:35px;counter-increment:step;position:relative;margin-top:14px}
+.quickSteps li:before{content:counter(step);position:absolute;left:0;top:1px;background:#fff0e6;color:#bb3810;width:23px;text-align:center;border-radius:50%;font-weight:600;font-size:13px}
+.quickSteps p{margin:2px 0}
+.quickLinks{flex-wrap:wrap}
+.quickAgent{margin-top:24px;border-top:1px solid var(--line)}
+.quickAgent h3{margin-top:18px}
+.quickAgent pre{max-height:155px;overflow:auto;font:13px/1.7 var(--sans);color:#454951}
+.quickAgent .primary{width:100%;margin-top:12px}
+.brand{gap:8px;font-size:20px;font-weight:700;letter-spacing:-.8px;white-space:nowrap}
 .brand:hover{color:inherit}
-.brand span{font-size:17px;font-weight:650;letter-spacing:-.7px}
 nav{height:100%;gap:clamp(20px,2.5vw,40px);font-size:15px;font-weight:550;color:#535760}
 nav a{height:100%;display:grid;place-items:center;position:relative;white-space:nowrap}
 nav [aria-current]{color:var(--accent);font-weight:650}
@@ -265,6 +281,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
 #entry .paperTags label{display:flex;align-items:center;gap:6px;font-weight:400;cursor:pointer}
 #entry .paperTags input{width:16px;height:16px;accent-color:var(--orange);margin:0}
 @media(max-width:1160px){
+ .identity{gap:10px}
  .head{gap:24px}
  nav{gap:18px}
  .wrap{width:92%}
@@ -314,6 +331,11 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  .pr{gap:12px}
  .author{min-width:195px}
 }
+@media(max-width:880px){
+ .head{height:auto;flex-wrap:wrap;gap:0}
+ .brand{height:58px}
+ nav{order:3;width:100%;height:44px;justify-content:space-between}
+}
 @media(max-width:780px){
  .issueRow{grid-template-columns:auto 1fr;gap:8px;padding:14px}
  .issueRow>div{grid-column:1/3;grid-row:2}
@@ -362,11 +384,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  #filters{min-width:0;display:flex;flex:1}
  #filters label{flex:1 1 0;min-width:0}
  #filters .select select{max-width:none}
- .head{height:auto;flex-wrap:wrap;gap:0}
- .brand{height:58px}
- .brand span{font-size:15px}
  .brand img{width:29px}
- nav{order:3;width:100%;height:44px;justify-content:space-between}
  .primary,.outline{font-size:13px;min-height:36px;padding:0 12px}
  .intro{width:100%}
  .intro p{max-width:62%;font-size:14px}
@@ -400,8 +418,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  #stats a{flex-direction:column;align-items:flex-start;position:relative;gap:3px}
  #stats a+a:before{position:absolute;left:-6vw;top:7px;margin:0;height:28px}
  .wrap{width:91%}
- .brand{gap:6px;font-size:20px}
- .brand span{font-size:14px}
+ .brand{gap:6px;font-size:17px}
+ .identity{gap:8px}
+ .quickStart{padding:6px 8px}
  .search input{font-size:14px}
  .select select{padding-left:10px;padding-right:26px}
  .select svg{right:8px}
@@ -418,13 +437,18 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  .chip{width:54%;top:12%;right:-13%}
  #stats a+a:before{left:-5vw}
  #layout button{width:27px}
- .brand span{font-size:13px}
- .actions{gap:10px}
+ .actions{gap:8px}
+ .actions .primary{padding:0 9px}
+ .quickStart svg{display:none}
+ .brand{font-size:16px}
  nav{gap:8px}
 }
 @media(max-width:355px){
+ .quickStart{padding:6px 5px;font-size:12px}
+ .actions .primary svg{display:none}
+ .brand{gap:3px;font-size:15px}
+ .brand img{width:24px}
  nav{gap:3px;font-size:11px}
- .brand span{display:none}
  #layout{display:none}
  .ctop{flex-wrap:wrap}
  .search kbd{display:none}

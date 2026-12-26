@@ -7,6 +7,7 @@ const repo = "https://github.com/vogtsw/ascend-atlas";
 const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
 const icons = {
+  book:'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14',
   github:'<path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1 1.8 2.7 1.3 3.4.9.1-.8.4-1.3.8-1.5-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.4-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11 11 0 0 1 6 0c2.3-1.5 3.2-1.2 3.2-1.2.7 1.6.3 2.9.2 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/>',
   plus:'M12 5v14M5 12h14', search:'M17 10.5A7 7 0 1 1 3 10.5a7 7 0 1 1 14 0ZM15 16l6 6',
   out:'M5 19 19 5M6 5h13v13', arrow:'M4 12h16m-6-6 6 6-6 6',
@@ -106,7 +107,7 @@ function readRoute() {
  $('#shortcuts').hidden=page!=='models';
  if(page!=='models'||!has(familyNames,state.family))state.family='';
  $('h1').textContent=pages[page][0]; $('#subtitle').textContent=pages[page][1];
- document.title=pages[page][0]+' · 昇图 Ascend Atlas';
+ document.title=pages[page][0]+' · Ascend Atlas';
  all('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+page));
  $('#q').value=state.q;
  $('#q').placeholder=({projects:'搜索框架、模型、技术关键词或贡献者…',models:'搜索模型、算子、仓库或作者…',tasks:'搜索框架、问题或 Issue 编号…',papers:'搜索论文标题、方向或编号…',people:'搜索 Issue、方案、PR 编号、仓库或作者…'})[page];
@@ -532,12 +533,48 @@ function guide(){
  ['配套工具','用于开发、环境或评测，不代表在 NPU 上训练或推理。'],
  ['待适配','建议开展移植工作，当前尚未确认完整适配。'],
  ['待验证','暂缺足够证据。请先核实已有工作，再决定是否需要移植。']];
- openPanel('收录标准',`<p>昇图记录的是具体软件和模型在昇腾上的公开证据。快照日期：${date}。上游链接可能随版本变化。</p>${status.map(([s,t])=>`<div class="definition">${badge(s)}<p>${t}</p></div>`).join('')}
+ openPanel('收录标准',`<p>本站记录的是具体软件和模型在昇腾上的公开证据。快照日期：${date}。上游链接可能随版本变化。</p>${status.map(([s,t])=>`<div class="definition">${badge(s)}<p>${t}</p></div>`).join('')}
  <h3>模型适配</h3><p>按训练或推理选择框架，点击教程或脚本查看配置。卡型按来源标注，社区实测单独记录实际用卡。</p>
  <h3>优化经验</h3><p>只收录有明确模型与昇腾环境的公开实践。点击标题看原文，点击仓库名查代码。性能数据来自原作者，单算子结果不代表端到端收益。</p>
  <h3>真机复现标准</h3><p>需公开代码版本、芯片型号及数量、驱动与 CANN 版本、复现命令、输入规格和可核验结果。性能优化需同条件基线与正确性对照。模拟、预测与真机数据分开。</p>
  <h3>如何共建</h3><p>在模型适配页选择“分享实测”，填写公开仓库和结果，到 GitHub 确认发布。可在问题与任务中查看进度和发起认领。自报需独立复核后才计入真机复现。</p>
  <p>有问题或建议？请联系 <a class="accent" href="mailto:947254956@qq.com">947254956@qq.com</a></p>${ext(repo+'/blob/main/CONTRIBUTING.md','查看完整贡献指南','goto')}`);
+}
+const atlasHome='https://vogtsw.github.io/ascend-atlas/';
+const agentPrompts={
+ find:`请用 Ascend Atlas 帮我查昇腾实战经验。先从对话提取模型版本、训练或推理、卡型和卡数；缺少关键条件时先问我，不要猜。
+打开 ${atlasHome}#models 或读取 ${atlasHome}data/atlas.json 。用 models 的 project 关联 projects 的 id，按模型、场景、卡型和框架匹配。优先看有 topic 的优化经验，再查配置和 receipts 实测。需要近期进展时查 ${atlasHome}data/progress.json 及原 PR。
+打开原文核对，按匹配度列出最多 3 个方案，给出框架版本、硬件、复现步骤、实测指标、限制和原文链接。区分作者实测、仅有配置、未合入方案。没有精确匹配就说明差异，不编造数据。`,
+ share:`请帮我把自己的昇腾实测分享到 Ascend Atlas ${atlasHome}#models 。先整理我提供的模型版本、框架与场景、公开代码链接、卡型和卡数、软件版本、复现命令、实测结果或失败位置。缺什么就问我，不虚构，不包含密钥、内网地址或私有日志。
+读取 ${repo}#agent-投稿 和 ${atlasHome}data/atlas.json 。按模型、框架和路线匹配 models[].id，已有方案用“分享实测”，没有则用“补充模型”。查重，已有同一实测应更新原 Issue。
+用网页生成投稿预览，或在仓库按 README 准备 type=run 的 entry.json，运行 node tools/contribute.js entry.json。把标题、正文和 GitHub 填写链接给我。仅在我确认公开后提交一次并返回真实 Issue 链接；没有发布权限就交给我确认。若只是推荐他人的文章，改用“提交适配 → 适配线索”。`
+};
+function quickStart(mode){
+ const sharing=mode==='share';
+ const steps=sharing?[
+   ['找到对应方案','在「模型适配」展开模型，点对应方案的「分享实测」。没有合适的方案就点「补充模型」。'],
+   ['写清复现条件','填公开代码链接、卡型和卡数、软件版本、命令和结果。没跑通也能写明失败位置。'],
+   ['确认后再公开','生成预览，点「前往 GitHub」确认发布 Issue。回到模型页刷新即可查看自报记录。']
+ ]:[
+   ['搜索模型','在「模型适配」输入模型名或版本，例如 Qwen4。选择训练、推理或「优化经验」。'],
+   ['按设备筛选','选择框架和卡型，例如 A3。点模型行展开方案，点经验标题看原文。'],
+   ['核对测试条件','对照卡数、精度、并发和输入长度。「贡献进展」里还可以按 Issue 或 PR 编号追踪改动。']
+ ];
+ openPanel('快速使用',`<div class="quickTabs" role="group" aria-label="选择使用方式">
+   <button data-quick="find" aria-pressed="${!sharing}">${icon('search')}查找经验</button>
+   <button data-quick="share" aria-pressed="${sharing}">${icon('plus')}分享经验</button>
+ </div>
+ <ol class="quickSteps">${steps.map(([title,body])=>`<li><strong>${title}</strong><p>${body}</p></li>`).join('')}</ol>
+ <div class="quickLinks">${sharing?
+   '<a class="outline" data-jump href="#models">找已有方案</a><button class="accent" data-run="new">＋ 补充模型</button>':
+   '<a class="outline" data-jump href="#models?tab=优化经验">浏览优化经验</a><a class="accent" data-jump href="#models?tab=优化经验&q=Qwen4&chip=A3">试试 Qwen4 · A3 →</a>'}
+ </div>
+ <section class="quickAgent">
+   <h3>让 Agent 帮你${sharing?'分享':'查找'}</h3>
+   <p>复制下面的指令，发给能访问网页的 Agent。${sharing?'附上实测记录，它会先生成投稿预览。':'再告诉它你想跑的模型和手上的卡。'}</p>
+   <pre id="agentText">${esc(agentPrompts[mode])}</pre>
+   <button class="primary" data-agent-copy aria-live="polite">${icon('copy')}复制给 Agent</button>
+ </section>`);
 }
 function preview(title,body){
  const link=issue(title,body);
@@ -660,9 +697,16 @@ async function copy(b,text){
  catch{window.prompt('手动复制',text)}
 }
 document.addEventListener('click',e=>{
+ if(e.target.closest('[data-jump]'))closePanel();
  const b=e.target.closest('button');
  if(!b)return;
  const d=b.dataset;
+ if(has(d,'quick')){
+   const switching=dialog.open;
+   quickStart(d.quick);
+   if(switching)$('.quickTabs [aria-pressed="true"]').focus({preventScroll:true});
+ }
+ if(has(d,'agentCopy'))copy(b,$('#agentText').textContent);
  if(has(d,'project'))details(find(d.project));
  if(has(d,'submit'))submitForm(find(d.submit));
  if(has(d,'paper')||has(d,'correct'))paperForm(has(d,'correct'));

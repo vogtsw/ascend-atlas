@@ -1,4 +1,4 @@
-# 昇图 · Ascend Atlas
+# Ascend Atlas
 
 [打开网站](https://vogtsw.github.io/ascend-atlas/) · [贡献指南](CONTRIBUTING.md) · [PR 档案](data/prs.json) · [联系维护者](mailto:947254956@qq.com)
 
@@ -25,6 +25,13 @@
 昇腾专用仓库全量收录，通用仓库按标题、正文和标签里的 Ascend、昇腾、torch_npu、CANN、NPU 等词筛选，可能有误收或遗漏。只保存标题、状态、创建和更新时间、项目和原帖链接，讨论请看原帖。失败的仓库保留原进度并在下次重试。
 
 网页读取本站最近更新的 100 条开放 Issue / PR。保留生成的标题前缀和正文字段；较早或已关闭的记录见 [Issues](https://github.com/vogtsw/ascend-atlas/issues?q=is%3Aissue)。贡献进展页先读本站归档，再用 GitHub API 刷新 vLLM-Ascend 和 verl-ascend-recipe 各最近更新的 20 条 PR，以及目录中待审核的 PR。实时请求失败时保留归档。
+
+## 快速使用
+
+在[首页](https://vogtsw.github.io/ascend-atlas/)左上角点击「快速使用」，选择「查找经验」或「分享经验」，点击「复制给 Agent」即可把完整指令粘贴给能联网的助手。
+
+- **查找**：告诉 Agent 模型版本、训练或推理、卡型和卡数，例如「A3 上用 SGLang 跑 Qwen4，有哪些部署经验？」。Agent 可直接读取 [atlas.json](data/atlas.json)，通过 `models[].project` 匹配 `projects[].id`，优先看带 `topic` 的记录。用 `receipts[].config` 查对应的复核实测，并到 [progress.json](data/progress.json) 查近期 PR。点击原文核对条件。
+- **分享**：附上公开代码和实测记录。Agent 先生成预览，确认公开后再发布。只推荐他人的文章请用「提交适配 → 适配线索」，不要当成自己的实测。
 
 ## Agent 投稿
 

@@ -6481,6 +6481,91 @@
       "note": "单卡 TP1、torch_sdpa、1024 × 1024。12 步预设下 910B4 为 15.67 秒，910B3 为 13.80 秒。两套环境分别用 CANN 9.0.0 和 9.1.0，不能单独归因于硬件。",
       "topic": "推理优化",
       "scene": "推理"
+    },
+    {
+      "id": "sglang-practice-45612",
+      "name": "MiMo-V2-Flash",
+      "project": "sglang",
+      "route": "双机分离预填充和解码：W8A8 与 EAGLE",
+      "chips": [
+        "A3"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/sgl-project/sglang/pull/45612",
+      "note": "SGLang 0.5.22，A3 两机，预填充 TP8/DP2、解码 TP16。随机输入 16K、输出 1K，128 条请求、并发上限 32。作者测得输出 572.6 tok/s，单 token 时间中位数 39.70 ms。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "sglang-practice-12287",
+      "name": "Llama-3.1-8B",
+      "project": "sglang",
+      "route": "预填充分段编图：对照吞吐与准确率",
+      "chips": [
+        "910B"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/sgl-project/sglang/pull/12287",
+      "note": "910B、TP1、并发 128。GSM8K 共 1319 题，启用分段图后，输出吞吐从 1769.18 增至 2079.69 tok/s，准确率从 76.0% 变为 75.9%。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "kimi-k3-situ-ascendc",
+      "name": "Kimi-K3",
+      "project": "pytorch",
+      "route": "Ascend C 实现 SiTU-GLU 并与 PyTorch 对拍",
+      "chips": [
+        "A3"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/liudun20150508/ascend-kimi-ops/blob/1b3665933e3292c70071c37f9c7587058788b3ec/ops/README.md",
+      "note": "A3 上使用随机输入验证，不加载整模权重。作者报告，SiTU 激活算子相对等价 PyTorch 组合在大形状下加速 4.45 倍，小块下 7.68 倍。包含 aclnn 直调和 torch_npu 接入步骤。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "mindspeed-mm-internvl35-30b",
+      "name": "InternVL3.5-30B-A3B-Instruct",
+      "project": "mindspeed-mm",
+      "route": "pure FSDP2 · BF16 多模态微调",
+      "chips": [],
+      "status": "有配方",
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/19a68ebcc6b8865ca8c340e0806c0a757eaf8af3/examples/internvl3.5/README.md",
+      "note": "默认单机 8 个 NPU，未标注具体卡型。先将 HF 权重转为 DCP。配方开启重计算、ChunkLoss 和激活卸载，梯度用 FP32 规约，未提供性能对照。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/MindSpeed-MM/blob/19a68ebcc6b8865ca8c340e0806c0a757eaf8af3/examples/internvl3.5/finetune_internvl3_5.sh"
+    },
+    {
+      "id": "hf-cac16f1189cb",
+      "name": "Kimi-Linear-48B-A3B-Instruct",
+      "project": "vllm",
+      "route": "FlagOS 双设备部署：TP2 与预填充设置",
+      "chips": [
+        "910C",
+        "A3"
+      ],
+      "status": "社区实践",
+      "url": "https://huggingface.co/FlagRelease/Kimi-Linear-48B-A3B-Instruct-ascend-FlagOS/blob/cac16f1189cb76108522a3a14b77e7bcea40dd49/README.md",
+      "note": "镜像标注 910C、vLLM 0.13.0。示例指定两个可见设备，关闭分块预填充，使用 eager 模式，上下文上限 30000。附启动命令与 AIME 等评测对照。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hf-0c8e2ba456dc",
+      "name": "Llama-3-8B-Instruct",
+      "project": "vllm",
+      "route": "FlagOS 部署：限制批处理 token 数并验证接口",
+      "chips": [
+        "910C",
+        "A3"
+      ],
+      "status": "社区实践",
+      "url": "https://huggingface.co/FlagRelease/Meta-Llama-3-8B-Instruct-ascend-FlagOS/blob/0c8e2ba456dc12e550b92f5fa3c37bd174184138/README.md",
+      "note": "镜像标注 910C、vLLM 0.13.0。示例使用 eager 模式和 2048 个批处理 token 的上限。作者报告 MMLU-Pro 为 0.1658，低于原始对照 0.204。",
+      "scene": "推理",
+      "topic": "推理优化",
+      "guide": "https://modelscope.cn/models/FlagRelease/Meta-Llama-3-8B-Instruct-ascend-FlagOS"
     }
   ],
   "pulls": [
