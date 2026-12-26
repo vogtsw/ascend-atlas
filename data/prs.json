@@ -1,32 +1,81 @@
 {
-  "since": "2026-12-26T15:02:18Z",
+  "since": "2026-12-26T15:07:20Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T15:02:18Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T15:02:18Z",
-    "verl-project/verl": "2026-12-26T15:02:18Z",
-    "sgl-project/sglang": "2026-12-26T15:02:18Z",
-    "kvcache-ai/Mooncake": "2026-12-26T15:02:18Z",
-    "Ascend/TransferQueue": "2026-12-26T15:02:18Z",
-    "Ascend/pytorch": "2026-12-26T15:02:18Z",
-    "modelscope/ms-swift": "2026-12-26T15:02:18Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T15:02:18Z",
-    "LMCache/LMCache": "2026-12-26T15:02:18Z",
-    "hw-native-sys/pto-isa": "2026-12-26T15:02:18Z",
-    "ggml-org/llama.cpp": "2026-12-26T15:02:18Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T15:02:18Z",
-    "Ascend/MindSpeed": "2026-12-26T15:02:18Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T15:02:18Z",
-    "Ascend/MindIE-LLM": "2026-12-26T15:02:18Z"
+    "vllm-project/vllm-ascend": "2026-12-26T15:07:20Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T15:07:20Z",
+    "verl-project/verl": "2026-12-26T15:07:20Z",
+    "sgl-project/sglang": "2026-12-26T15:07:20Z",
+    "kvcache-ai/Mooncake": "2026-12-26T15:07:20Z",
+    "Ascend/TransferQueue": "2026-12-26T15:07:20Z",
+    "Ascend/pytorch": "2026-12-26T15:07:20Z",
+    "modelscope/ms-swift": "2026-12-26T15:07:20Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T15:07:20Z",
+    "LMCache/LMCache": "2026-12-26T15:07:20Z",
+    "hw-native-sys/pto-isa": "2026-12-26T15:07:20Z",
+    "ggml-org/llama.cpp": "2026-12-26T15:07:20Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T15:07:20Z",
+    "Ascend/MindSpeed": "2026-12-26T15:07:20Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T15:07:20Z",
+    "Ascend/MindIE-LLM": "2026-12-26T15:07:20Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "q664171689",
+      "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
+      "updated_at": "2026-12-26T15:07:03Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/sgl-project/sglang/pull/60711",
+      "framework": "SGLang",
+      "stage": "open",
+      "author": "AkiYangDev",
+      "title": "[Perf] multimodal: Cache DeepSeek-V4.1 image patches without a BF16 round trip",
+      "updated_at": "2026-12-26T15:05:28Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "ghphotoframe",
+      "title": "[Feature][Model] Support Ling-3.x-flash on Ascend A2 and A3",
+      "updated_at": "2026-12-26T15:04:32Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28758",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "haidiniao",
+      "title": "[BugFix][Recipe] Cap the Qwen4-35B-A3B BF16 variant max-model-len at 262144",
+      "updated_at": "2026-12-26T15:02:46Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/28641"
+      ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28757",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "haidiniao",
+      "title": "[BugFix][Recipe] Bind the A3 single-node preset to 0.0.0.0",
+      "updated_at": "2026-12-26T15:02:43Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/28657"
+      ]
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/23263",
       "framework": "vLLM-Ascend",
       "stage": "open",
       "author": "LZZhang-HW",
       "title": "[Feature][HiSparse] Unify Ascend sparse-cache layouts with GLM-5.3-Flash",
-      "updated_at": "2026-12-26T15:01:51Z",
+      "updated_at": "2026-12-26T15:02:40Z",
       "references": []
     },
     {
@@ -75,28 +124,6 @@
       "title": "[Feature][Attention] Add MXFP4 indexer KV cache and use packaged CANN indexer ops for DeepSeek-V4 on Ascend 950",
       "updated_at": "2026-12-26T14:55:51Z",
       "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28758",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "haidiniao",
-      "title": "[BugFix][Recipe] Cap the Qwen4-35B-A3B BF16 variant max-model-len at 262144",
-      "updated_at": "2026-12-26T14:53:30Z",
-      "references": [
-        "https://github.com/vllm-project/vllm-ascend/issues/28641"
-      ]
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28757",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "haidiniao",
-      "title": "[BugFix][Recipe] Bind the A3 single-node preset to 0.0.0.0",
-      "updated_at": "2026-12-26T14:53:08Z",
-      "references": [
-        "https://github.com/vllm-project/vllm-ascend/issues/28657"
-      ]
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27566",
@@ -183,24 +210,6 @@
       "author": "Arno-Barry",
       "title": "[BugFix][EPLB] Fence expert migration with stream events",
       "updated_at": "2026-12-26T14:45:28Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/sgl-project/sglang/pull/60711",
-      "framework": "SGLang",
-      "stage": "open",
-      "author": "AkiYangDev",
-      "title": "[Perf] multimodal: Cache DeepSeek-V4.1 image patches without a BF16 round trip",
-      "updated_at": "2026-12-26T14:43:17Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "ghphotoframe",
-      "title": "[Feature][Model] Support Ling-3.x-flash on Ascend A2 and A3",
-      "updated_at": "2026-12-26T14:42:05Z",
       "references": []
     },
     {
@@ -2223,15 +2232,6 @@
       "author": "jiangyinzuo",
       "title": "[BugFix][KV Pool] Isolate stacked PCP+DCP shards in MemCache layerwise pooling",
       "updated_at": "2026-12-26T10:02:42Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "q664171689",
-      "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
-      "updated_at": "2026-12-26T10:02:35Z",
       "references": []
     },
     {

@@ -1,7 +1,59 @@
 {
-  "since": "2026-12-26T15:02:18Z",
+  "since": "2026-12-26T15:07:20Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
+      "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
+      "by": "q664171689",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/60711",
+      "title": "[Perf] multimodal: Cache DeepSeek-V4.1 image patches without a BF16 round trip",
+      "by": "AkiYangDev",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
+      "title": "[Feature][Model] Support Ling-3.x-flash on Ascend A2 and A3",
+      "by": "ghphotoframe",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28758",
+      "title": "[BugFix][Recipe] Cap the Qwen4-35B-A3B BF16 variant max-model-len at 262144",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28641",
+          "title": "[Bug][Recipe][Doc]: Qwen4-35B-A3B Ascend 910B BF16 recipe sets --max-model-len 1048576 but available KV cache only supports ~262144 tokens"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28757",
+      "title": "[BugFix][Recipe] Bind the A3 single-node preset to 0.0.0.0",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28657",
+          "title": "[Bug][Recipe][Doc]: Qwen4-35B-A3B Ascend 910C W4A8C8 recipe binds --host 127.0.0.1, blocking external access"
+        }
+      ]
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/23263",
@@ -55,34 +107,6 @@
       "by": "yesyue-w",
       "stage": "open",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28758",
-      "title": "[BugFix][Recipe] Cap the Qwen4-35B-A3B BF16 variant max-model-len at 262144",
-      "by": "haidiniao",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28641",
-          "title": "[Bug][Recipe][Doc]: Qwen4-35B-A3B Ascend 910B BF16 recipe sets --max-model-len 1048576 but available KV cache only supports ~262144 tokens"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28757",
-      "title": "[BugFix][Recipe] Bind the A3 single-node preset to 0.0.0.0",
-      "by": "haidiniao",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28657",
-          "title": "[Bug][Recipe][Doc]: Qwen4-35B-A3B Ascend 910C W4A8C8 recipe binds --host 127.0.0.1, blocking external access"
-        }
-      ]
     },
     {
       "project": "vllm",
@@ -171,22 +195,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28433",
       "title": "[BugFix][EPLB] Fence expert migration with stream events",
       "by": "Arno-Barry",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/60711",
-      "title": "[Perf] multimodal: Cache DeepSeek-V4.1 image patches without a BF16 round trip",
-      "by": "AkiYangDev",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
-      "title": "[Feature][Model] Support Ling-3.x-flash on Ascend A2 and A3",
-      "by": "ghphotoframe",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -2135,14 +2143,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27202",
       "title": "[BugFix][KV Pool] Isolate stacked PCP+DCP shards in MemCache layerwise pooling",
       "by": "jiangyinzuo",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
-      "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
-      "by": "q664171689",
       "stage": "open",
       "date": "2026-12-26"
     },
