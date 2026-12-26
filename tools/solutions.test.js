@@ -71,3 +71,16 @@ test('curated sources remain linked to their actual model records',()=>{
   for(const url of [s.source,...s.issues,...s.prs.map(p=>p.url)])assert.equal(new URL(url).protocol,'https:');
  }
 });
+
+test('documentation fixes are scoped to matching symptoms and never recommended as recipes',async()=>{
+ const {search}=await api;
+ const args={query:'indexer_kv_dtype',chip:'A3',scene:'推理'};
+ const hit=await search('diagnose_error',args,get);
+ assert.equal(hit.items[0].evidence,'文档修订');
+ assert.equal((await search('diagnose_error',{...args,scene:'训练'},get)).total,0);
+ assert.equal((await search('diagnose_error',{...args,chip:'950DT'},get)).total,0);
+ assert.equal((await search('recommend_solution',{model:'DeepSeek-V4-Flash',chip:'A3',scene:'推理'},get)).items.some(r=>r.id==='dsv4-indexer'),false);
+ const training=await search('search_solutions',{scene:'训练',publicOnly:true},get);
+ assert(training.items.some(r=>r.id==='qwen35-grpo'));
+ assert(training.items.every(r=>r.scene==='训练'));
+});

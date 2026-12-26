@@ -4,7 +4,7 @@
  const el=selector=>root.querySelector(selector);
  const all=selector=>[...root.querySelectorAll(selector)];
  const skill='https://vogtsw.github.io/ascend-atlas/skills/ascend-atlas/SKILL.md';
- const pkg='https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.3.0.tgz';
+ const pkg='https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.4.0.tgz';
  const args=['-y','--package='+pkg,'ascend-atlas-mcp'];
  const config={command:'npx',args};
  const cases=[

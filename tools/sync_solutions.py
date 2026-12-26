@@ -92,6 +92,12 @@ def apply_event(records, event):
         new = card(item)
         if new.get('referenceFor') and not any(r['id']==new['referenceFor'] and r!=current for r in records):
             raise ValueError('Unknown public baseline target')
+        related = new.get('parent') or new.get('referenceFor')
+        base = next((r for r in records if r['id'] == related), None)
+        if new['category'] in ('推理优化', '训练优化'):
+            new['scene'] = new['category'][:2]
+        elif base and base.get('scene') and all(base.get(k) == new.get(k) for k in ('category', 'model', 'framework')):
+            new['scene'] = base['scene']
         if new.get('parent'):
             ancestors = {r['id']: r.get('parent') for r in records}
             seen = {new['id']}

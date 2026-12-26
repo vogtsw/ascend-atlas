@@ -1,7 +1,7 @@
 // Public, reviewed cases. A PR status is never a verification level.
 import {referenceDraft} from './reference.mjs';
 const field={type:'string',maxLength:180};
-const filters={id:field,model:field,framework:field,chip:field,category:field,verification:field,publicOnly:{type:'boolean',description:'Require a public benchmark with traceable source, not a local reproduction.'}};
+const filters={id:field,scene:{type:'string',enum:['训练','推理'],description:'Only records with this explicit usage scene.'},model:field,framework:field,chip:field,category:field,verification:field,publicOnly:{type:'boolean',description:'Require a public benchmark with traceable source, not a local reproduction.'}};
 const resources={...filters,task:field,cards:{type:'integer',minimum:1,maximum:99999},precision:field,cann:field,torch_npu:field,version:field};
 export const solutionTools={
   prepare_reference:['Draft an unpublished citation without local hardware. Cite one measured value and unit, source and conditions. Never count this as an independent run.',{
@@ -16,7 +16,7 @@ export const solutionTools={
   get_recipe:['Read a solution by id including its baseline, setup, verification, next experiment and trial reports. Missing commands are unknown. Never auto-run third party code.',{id:field}],
   check_compatibility:['Check a recipe id against chip, available cards, task and versions. Missing conditions are unknown; not a runtime guarantee.',resources],
   recommend_solution:['Shortlist non-expired evidence for the given model, framework, chip, card count and task. Does not claim a fastest solution.',resources],
-  diagnose_error:['Use query for a short sanitized symptom. Matches specific documented signatures, not a confirmed diagnosis.',filters],
+  diagnose_error:['Use query for a short sanitized symptom. Matches specific documented signatures, not a confirmed diagnosis. 文档修订 means a documentation change, not a verified fix.',filters],
   compare_benchmarks:['Compare paired results for one solution id. No cross-environment ranking.',filters],
   search_solutions:['Find fixes, recipes and reported benchmarks. Cite source, environment and limits. Check caution and follow-up PRs.',filters],
   compare_optimizations:['List measured before/after pairs with their test conditions. Only compare within the same test; excludes superseded and expired results.',filters],
@@ -66,6 +66,7 @@ export async function solutions(name,args,get){
   const words=(args.query||'').trim().replace(/\b(deepseek|ds)\s+v?4(?!\d)/gi,'DeepSeek-V4')
     .split(/\s+/).map(t=>t.startsWith('https://')?t.toLowerCase():norm(t));
   const matchesFilters=r=>{
+    if(args.scene&&r.scene!==args.scene)return false;
     if(args.category&&args.category!==r.category||args.verification&&args.verification!==r.verification)return false;
     if(args.framework&&![r.framework,r.project].some(f=>norm(f)===norm(args.framework)))return false;
     if(args.model&&!norm(r.model).includes(norm(args.model)))return false;
@@ -77,11 +78,11 @@ export async function solutions(name,args,get){
     if(args.publicOnly&&(r.baselineOrigin!=='public'||unsafe(r)))return false;
     if(args.id&&args.id!==r.id)return false;
     if(comparing&&(!r.metrics.length||unsafe(r)||r.sameConditions===false||r.verification==='已有方案'))return false;
-    if(name==='recommend_solution'&&(unsafe(r)||r.referenceFor||r.verification==='公开资料'||compatibility(r,args).conflicts.length||args.task&&!r.recipe?.task))return false;
+    if(name==='recommend_solution'&&(unsafe(r)||r.evidence==='文档修订'||r.referenceFor||r.verification==='公开资料'||compatibility(r,args).conflicts.length||args.task&&!r.recipe?.task))return false;
     if(name==='diagnose_error')return r.recipe?.signatures.some(s=>norm(args.query).includes(norm(s)));
     const urls=[r.source,r.post,...r.issues,...r.prs.map(p=>p.url)].filter(Boolean);
     const nums=urls.map(u=>'#'+u.split('/').pop());
-    const line=norm([r.id,r.model,r.project,r.framework,r.chips,r.category,r.problem,r.solution,r.environment,
+    const line=norm([r.id,r.model,r.project,r.framework,r.chips,r.scene,r.category,r.evidence,r.problem,r.solution,r.environment,
       r.result,r.limits,r.verification,r.caution,r.contributor,r.baselineOrigin==='public'?'公开基线':'',
       ...(r.referenceValues||[]).map(m=>m.metric),...r.metrics.map(m=>m.metric),...urls,...r.prs.map(p=>p.by)].join(' '));
     return words.every(w=>/^#\d+$/.test(w)?nums.includes(w):w.startsWith('https://')?

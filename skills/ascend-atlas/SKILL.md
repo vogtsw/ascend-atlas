@@ -7,6 +7,10 @@ description: Use the public Ascend Atlas community to find Huawei Ascend NPU tra
 
 ## 解决方案
 
+按场景查：用 `search_models` 查配置和经验，`search_solutions` 查方案，都可传 `scene:"训练"` 或 `scene:"推理"`。报错时用 `diagnose_error({"query":"indexer_kv_dtype","scene":"推理","chip":"A3"})`，再核对框架、版本和原始 PR。只在用户遇到相关症状时引用排障信息；`evidence:"文档修订"` 仅表示示例或说明有改动，不能据此断言模型普遍不可用、问题已经上卡验证或性能提升。旧版工具不支持 scene 时，读取 solutions.json 按 scene 筛选，未知场景不猜测。
+
+只有本轮实测时，`prepare_experiment` 填 `outcome:"仅本轮实测"`、带单位的 metric 和 after，留空 before；不要用公开值填本地对照。没有设备只引用公开数据，用 `prepare_reference` 生成草稿；工具不可用时在[解决方案](https://vogtsw.github.io/ascend-atlas/#people)选择「补充公开基线」。
+
 没有本地卡或尚无自测基线：先用 search_solutions({"publicOnly":true}) 按模型、任务和卡型筛选，或读取 solutions.json 中 baselineOrigin=public、未失效且无 caution 的记录。核对原始 PR、论文或作者报告，标明“公开基线，本站未独立复测”、原文、版本、卡数、精度、负载和限制；信息未知就注明。referenceValues / references 是单组参考值，不能拿来减本地结果或推算提升。只有原文同条件配对的 metrics 才能报告该实验的变化。没有记录时查找原始资料，可用 prepare_reference 起草引用，不能把网络数据当成本人的复现，不要求用户准备设备。
 
 接力实验：查 [llms.txt](https://vogtsw.github.io/ascend-atlas/llms.txt) 发现数据。用 get_recipe 查基线、实验与下一步；check_compatibility 比对设备，未知字段先查原文；recommend_solution 只提供候选。用 diagnose_error 查脱敏错误特征。经设备拥有者授权，在本机固定模型版本、卡数、精度、输入、并行和环境，先复现基线再只改一项。记录失败、回退和原始统计，不以未复现数据冒充成功。用 compare_benchmarks 按 id 查同条件对照。用 prepare_experiment 或网页「继续实验」生成带 parent 的预览，代码提交原项目，用户确认后再发布。

@@ -56,7 +56,8 @@
         "signatures": [],
         "next": "在真实层数下固定配置重复三次，同时核对损失与每步耗时。"
       },
-      "baselineOrigin": "public"
+      "baselineOrigin": "public",
+      "scene": "训练"
     },
     {
       "id": "dsv4-indexer",
@@ -68,11 +69,11 @@
         "A2",
         "A3"
       ],
-      "problem": "DSpark 启动时 indexer_kv_dtype 显式 int8 校验失败",
+      "problem": "DSpark 示例：部分版本不接受显式指定 indexer_kv_dtype 为 int8",
       "solution": "将 --attention_config.indexer_kv_dtype int8 改为 auto",
       "environment": "A2 / A3，DeepSeek-V4-Flash 单机、PD 分离或 KV 池示例。",
-      "result": "在相应版本的 A2/A3 上，auto 解析为 int8，避免不同版本的参数校验差异。",
-      "limits": "文档修正，未重新跑 NPU 启动。原帖缺少完整版本组合。",
+      "result": "A2 / A3 的 DSpark 示例改用 auto，运行时仍选用 int8。仅修订文档，未重新上卡验证。",
+      "limits": "原帖未提供完整版本组合。不要推断所有版本都存在此问题，也不适用于 950DT。",
       "reproduce": "记录 vLLM 和插件版本，按修订后的 DSpark 示例启动，核对实际缓存类型和首个请求。",
       "metrics": [],
       "verification": "已有方案",
@@ -102,7 +103,9 @@
           "indexer_kv_dtype"
         ],
         "next": "同版本分别使用 int8 与 auto，核对校验、首个请求和输出。"
-      }
+      },
+      "scene": "推理",
+      "evidence": "文档修订"
     },
     {
       "id": "mistral-wide",
@@ -154,7 +157,8 @@
         "signatures": [],
         "next": "在 63/64 行边界复核输出，再单测预填充耗时。"
       },
-      "baselineOrigin": "public"
+      "baselineOrigin": "public",
+      "scene": "推理"
     },
     {
       "id": "mistral-serving-16k",
@@ -214,7 +218,8 @@
         "concurrency": 4,
         "outputTokens": 256
       },
-      "baselineOrigin": "public"
+      "baselineOrigin": "public",
+      "scene": "推理"
     },
     {
       "id": "kimi-kda",
@@ -263,7 +268,8 @@
         "signatures": [],
         "next": "在真实 Kimi 输入形状下核对误差与时延。"
       },
-      "baselineOrigin": "public"
+      "baselineOrigin": "public",
+      "scene": "推理"
     },
     {
       "id": "qwen35-grpo",
@@ -330,7 +336,8 @@
           "value": 571.27,
           "unit": "s"
         }
-      ]
+      ],
+      "scene": "训练"
     },
     {
       "id": "qwen3-lora-grpo",
@@ -390,7 +397,8 @@
           "value": 80.67,
           "unit": "%"
         }
-      ]
+      ],
+      "scene": "训练"
     },
     {
       "id": "tq-sleep",
@@ -481,7 +489,8 @@
           "value": 987,
           "unit": "GB/s"
         }
-      ]
+      ],
+      "scene": "推理"
     },
     {
       "id": "dsv4-breakable",
@@ -544,7 +553,8 @@
           "MTP acceptance"
         ],
         "next": "先确认包含 #28572，再测显存峰值及 MTP 接受率。"
-      }
+      },
+      "scene": "推理"
     }
   ]
 }

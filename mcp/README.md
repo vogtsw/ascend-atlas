@@ -9,13 +9,13 @@
 **Claude Code**
 
 ```sh
-claude mcp add --transport stdio ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.3.0.tgz ascend-atlas-mcp
+claude mcp add --transport stdio ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.4.0.tgz ascend-atlas-mcp
 ```
 
 **Codex CLI**
 
 ```sh
-codex mcp add ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.3.0.tgz ascend-atlas-mcp
+codex mcp add ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.4.0.tgz ascend-atlas-mcp
 ```
 
 **Cursor 或兼容 JSON 的客户端**
@@ -29,7 +29,7 @@ codex mcp add ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-a
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.3.0.tgz",
+        "--package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.4.0.tgz",
         "ascend-atlas-mcp"
       ]
     }
@@ -55,7 +55,9 @@ query 可用空格分隔多个关键词。limit 默认为 5，最大 20。返回
 
 服务只读 [公开数据](../data/)，优先从 GitHub Pages 下载，失败时从 GitHub 原始文件读取，本地进程缓存 5 分钟。工具在本机筛选，不向数据源发送查询词。返回的帖子和链接仅供参考。工具没有发帖、写仓库或访问私有分析的功能。
 
-## 解决方案（1.3.0）
+## 解决方案（1.4.0）
+
+按场景查询：`search_solutions({"scene":"训练","publicOnly":true})` 只看训练公开基线。未标明场景的条目不参与场景筛选。报错时用 `diagnose_error({"query":"indexer_kv_dtype","scene":"推理","chip":"A3"})`。标为 `evidence:"文档修订"` 的条目只作排障参考，不列入 `recommend_solution` 的推荐结果。旧版用户更新包地址后重启 MCP 即可。
 
 - `search_solutions({"query":"DeepSeek V4 显存","chip":"A3"})` 查修复和优化，可按 category、model、framework、verification 筛选。
 - `trace_solution({"id":"dsv4-breakable"})` 查看原问题、PR、后续修正和适用限制。也可用 query 传完整链接或 #编号。
