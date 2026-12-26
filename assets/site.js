@@ -395,7 +395,7 @@ function modelRows(items){
  const rank=rows=>rows.some(m=>records(m).length)?0:dsVersion(rows[0].name)?1:new Set(rows.map(scene)).size===2?2:rows.length>1?3:4;
  const sorted=[...grouped].sort(([,a],[,b])=>rank(a)-rank(b));
  return `<div class="matrix${practiceTab()?' practices':''}"><div class="modelHead"><span>模型</span><span>场景与记录数</span><span>涉及卡型</span></div>
-   ${sorted.map(([key,rows])=>modelGroup(rows,previous.get(key)??practiceTab())).join('')}</div>`;
+   ${sorted.map(([key,rows])=>modelGroup(rows,previous.get(key))).join('')}</div>`;
 }
 function prRow(r){
  const id=r.url.split('/').pop();
