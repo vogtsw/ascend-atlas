@@ -12906,6 +12906,39 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-gc74-hunyuan15-ssta",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc74-hunyuan15-ssta",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "HunyuanVideo1.5",
+      "framework": "MindSpeed-MM",
+      "project": "mindspeed-mm",
+      "chips": [],
+      "problem": "SSTA 稀疏注意力：训练/推理统一配置与块大小约束",
+      "solution": "SSTA 稀疏注意力：训练/推理统一配置与块大小约束",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "HunyuanVideo1.5 的 SSTA 将局部 STA 与全局 MOBA 路由结合，训练和推理通过 predictor 配置；示例默认 ssta_topk=64、lambda=0.7、importance sampling。推理需使用官方 SSTA 蒸馏稀疏权重，依赖 torch_npu.npu_block_sparse_attention；修改 tile/win/topk 后要重新训练，BlockSize 必须为 128 的倍数。文档未提供 NPU 端到端性能对照。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/hunyuanvideo_1.5/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
     }
   ]
 }

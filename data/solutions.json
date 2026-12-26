@@ -20737,6 +20737,138 @@
         "显存与缓存",
         "训练与采样"
       ]
+    },
+    {
+      "id": "model-gc74-hunyuan15-ssta",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc74-hunyuan15-ssta",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "HunyuanVideo1.5",
+      "framework": "MindSpeed-MM",
+      "project": "mindspeed-mm",
+      "chips": [],
+      "problem": "SSTA 稀疏注意力：训练/推理统一配置与块大小约束",
+      "solution": "SSTA 稀疏注意力：训练/推理统一配置与块大小约束",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "HunyuanVideo1.5 的 SSTA 将局部 STA 与全局 MOBA 路由结合，训练和推理通过 predictor 配置；示例默认 ssta_topk=64、lambda=0.7、importance sampling。推理需使用官方 SSTA 蒸馏稀疏权重，依赖 torch_npu.npu_block_sparse_attention；修改 tile/win/topk 后要重新训练，BlockSize 必须为 128 的倍数。文档未提供 NPU 端到端性能对照。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/hunyuanvideo_1.5/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-gc74-qwen3omni-long",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc74-qwen3omni-long",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3-Omni",
+      "framework": "MindSpeed-MM",
+      "project": "mindspeed-mm",
+      "chips": [],
+      "problem": "长序列多模态微调：Ulysses CP、激活卸载与 Chunk Loss",
+      "solution": "长序列多模态微调：Ulysses CP、激活卸载与 Chunk Loss",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "Qwen3-Omni 多卡微调前需要把原始 MoE 权重转换为 MindSpeed-MM 兼容格式；长序列建议开启 TASK_QUEUE_ENABLE、Ulysses CP，并可用 activation_offload 将 checkpoint 激活异步搬到 Host，配合 chunkloss 降低峰值。音频序列长度不超过 CP size 时 AuT 不支持 Ulysses；流式数据仅支持 num_workers=0 且不能断点续训。文档未给端到端性能对照。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/qwen3omni/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-gc74-minimaxh3-train",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc74-minimaxh3-train",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "MiniMax-H3",
+      "framework": "MindSpeed-MM",
+      "project": "mindspeed-mm",
+      "chips": [],
+      "problem": "DiT 微调：预计算缓存、AdaLN FP32 索引与 LoRA 后训练",
+      "solution": "DiT 微调：预计算缓存、AdaLN FP32 索引与 LoRA 后训练",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": "LoRA",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "MiniMax-H3 训练只读取预先由 DiffSynth-Studio 编码的 .pth 缓存，不在线训练文本编码器、Video VAE 或 Audio VAE；示例减层配置仅用于链路验证，完整 transformer 有 50 个 DiT block。为保持 GPU/NPU BF16 反向一致，AdaLN 的 shift/scale/gate 应在 index_select 前转 FP32、输出再恢复输入 dtype。支持 FSDP2 LoRA 和 DMD2/PDMD 后训练，但指南未报告整模性能。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/minimax_h3/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-gc74-internvl35-fsdp",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc74-internvl35-fsdp",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "InternVL3.5-30B-A3B-Instruct",
+      "framework": "MindSpeed-MM",
+      "project": "mindspeed-mm",
+      "chips": [],
+      "problem": "纯 FSDP2 多模态训练：视觉 token CP、MoE EP 与激活重计算",
+      "solution": "纯 FSDP2 多模态训练：视觉 token CP、MoE EP 与激活重计算",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "纯 FSDP2 示例支持视觉 token 级 CP：Ulysses 同时切分语言序列和 ViT token；MoE 使用 EP+alltoall，配置可开启激活重计算，权重以 DCP 保存。模型代码需从官方 HF 目录导入并先做 HF→DCP 转换；保存优化器/随机状态时不能开启 no_save_optim/no_save_rng。文档未提供吞吐或收敛实测。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/internvl3.5/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
     }
   ]
 }

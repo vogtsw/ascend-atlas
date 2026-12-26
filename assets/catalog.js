@@ -15242,6 +15242,54 @@ window.ATLAS = {
       "note": "MindSpeed-MM 当前只验证减层、减专家的受限训练：建议至少 4 层、288 专家，MBS=1 时序列低于 16K，专家数需被 EP 整除且大模型避免关闭 EP。可选择 AscendC/Triton/eager 的 KDA、dense/SFA/masked-Fa 的 DSA、Indexer 后端，并组合重计算、异步激活卸载和 Chunk Loss；依赖 Triton-Ascend 3.2.2 与 fla-npu。未提供完整模型吞吐或收敛结果。",
       "scene": "训练",
       "topic": "训练优化"
+    },
+    {
+      "id": "gc74-hunyuan15-ssta",
+      "project": "mindspeed-mm",
+      "name": "HunyuanVideo1.5",
+      "route": "SSTA 稀疏注意力：训练/推理统一配置与块大小约束",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/hunyuanvideo_1.5/README.md",
+      "note": "HunyuanVideo1.5 的 SSTA 将局部 STA 与全局 MOBA 路由结合，训练和推理通过 predictor 配置；示例默认 ssta_topk=64、lambda=0.7、importance sampling。推理需使用官方 SSTA 蒸馏稀疏权重，依赖 torch_npu.npu_block_sparse_attention；修改 tile/win/topk 后要重新训练，BlockSize 必须为 128 的倍数。文档未提供 NPU 端到端性能对照。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc74-qwen3omni-long",
+      "project": "mindspeed-mm",
+      "name": "Qwen3-Omni",
+      "route": "长序列多模态微调：Ulysses CP、激活卸载与 Chunk Loss",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/qwen3omni/README.md",
+      "note": "Qwen3-Omni 多卡微调前需要把原始 MoE 权重转换为 MindSpeed-MM 兼容格式；长序列建议开启 TASK_QUEUE_ENABLE、Ulysses CP，并可用 activation_offload 将 checkpoint 激活异步搬到 Host，配合 chunkloss 降低峰值。音频序列长度不超过 CP size 时 AuT 不支持 Ulysses；流式数据仅支持 num_workers=0 且不能断点续训。文档未给端到端性能对照。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc74-minimaxh3-train",
+      "project": "mindspeed-mm",
+      "name": "MiniMax-H3",
+      "route": "DiT 微调：预计算缓存、AdaLN FP32 索引与 LoRA 后训练",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/minimax_h3/README.md",
+      "note": "MiniMax-H3 训练只读取预先由 DiffSynth-Studio 编码的 .pth 缓存，不在线训练文本编码器、Video VAE 或 Audio VAE；示例减层配置仅用于链路验证，完整 transformer 有 50 个 DiT block。为保持 GPU/NPU BF16 反向一致，AdaLN 的 shift/scale/gate 应在 index_select 前转 FP32、输出再恢复输入 dtype。支持 FSDP2 LoRA 和 DMD2/PDMD 后训练，但指南未报告整模性能。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc74-internvl35-fsdp",
+      "project": "mindspeed-mm",
+      "name": "InternVL3.5-30B-A3B-Instruct",
+      "route": "纯 FSDP2 多模态训练：视觉 token CP、MoE EP 与激活重计算",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/internvl3.5/README.md",
+      "note": "纯 FSDP2 示例支持视觉 token 级 CP：Ulysses 同时切分语言序列和 ViT token；MoE 使用 EP+alltoall，配置可开启激活重计算，权重以 DCP 保存。模型代码需从官方 HF 目录导入并先做 HF→DCP 转换；保存优化器/随机状态时不能开启 no_save_optim/no_save_rng。文档未提供吞吐或收敛实测。",
+      "scene": "训练",
+      "topic": "训练优化"
     }
   ],
   "pulls": [
