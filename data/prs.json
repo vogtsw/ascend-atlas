@@ -1,25 +1,43 @@
 {
-  "since": "2026-12-26T18:01:36Z",
+  "since": "2026-12-26T18:07:15Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T18:01:36Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T18:01:36Z",
-    "verl-project/verl": "2026-12-26T18:01:36Z",
-    "sgl-project/sglang": "2026-12-26T18:01:36Z",
-    "kvcache-ai/Mooncake": "2026-12-26T18:01:36Z",
-    "Ascend/TransferQueue": "2026-12-26T18:01:36Z",
-    "Ascend/pytorch": "2026-12-26T18:01:36Z",
-    "modelscope/ms-swift": "2026-12-26T18:01:36Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T18:01:36Z",
-    "LMCache/LMCache": "2026-12-26T18:01:36Z",
-    "hw-native-sys/pto-isa": "2026-12-26T18:01:36Z",
-    "ggml-org/llama.cpp": "2026-12-26T18:01:36Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T18:01:36Z",
-    "Ascend/MindSpeed": "2026-12-26T18:01:36Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T18:01:36Z",
-    "Ascend/MindIE-LLM": "2026-12-26T18:01:36Z"
+    "vllm-project/vllm-ascend": "2026-12-26T18:07:15Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T18:07:15Z",
+    "verl-project/verl": "2026-12-26T18:07:15Z",
+    "sgl-project/sglang": "2026-12-26T18:07:15Z",
+    "kvcache-ai/Mooncake": "2026-12-26T18:07:15Z",
+    "Ascend/TransferQueue": "2026-12-26T18:07:15Z",
+    "Ascend/pytorch": "2026-12-26T18:07:15Z",
+    "modelscope/ms-swift": "2026-12-26T18:07:15Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T18:07:15Z",
+    "LMCache/LMCache": "2026-12-26T18:07:15Z",
+    "hw-native-sys/pto-isa": "2026-12-26T18:07:15Z",
+    "ggml-org/llama.cpp": "2026-12-26T18:07:15Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T18:07:15Z",
+    "Ascend/MindSpeed": "2026-12-26T18:07:15Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T18:07:15Z",
+    "Ascend/MindIE-LLM": "2026-12-26T18:07:15Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28777",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "zhao-stack",
+      "title": "[Misc] Main2main 1227",
+      "updated_at": "2026-12-26T18:06:32Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28775",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "JosephYouNew",
+      "title": "[Doc][Recipe] Align Step-5-Preview Ascend labels, descriptions and runbooks with the naming spec",
+      "updated_at": "2026-12-26T18:03:58Z",
+      "references": []
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
       "framework": "vLLM-Ascend",
@@ -32,30 +50,12 @@
       ]
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28775",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "JosephYouNew",
-      "title": "[Doc][Recipe] Align Step-5-Preview Ascend labels, descriptions and runbooks with the naming spec",
-      "updated_at": "2026-12-26T17:58:15Z",
-      "references": []
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/22688",
       "framework": "vLLM-Ascend",
       "stage": "open",
       "author": "CZT0",
       "title": "[BugFix][Quantization] Use ceil scaling for Qwen3.5 MXFP8 quantization",
       "updated_at": "2026-12-26T17:54:00Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28777",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "zhao-stack",
-      "title": "[Misc] Main2main 1227",
-      "updated_at": "2026-12-26T17:46:24Z",
       "references": []
     },
     {
