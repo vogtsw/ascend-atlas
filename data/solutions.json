@@ -11417,6 +11417,41 @@
       "strategies": [
         "显存与缓存"
       ]
+    },
+    {
+      "id": "model-torchturbo-kimi-kda",
+      "generatedBy": "atlas-models-v1",
+      "config": "torchturbo-kimi-kda",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Kimi-K3",
+      "framework": "TorchTurbo",
+      "project": "torchturbo",
+      "chips": [
+        "910B"
+      ],
+      "problem": "KDA 融合路径卡住：核对 FLA 与 Triton-Ascend 组合（在审）",
+      "solution": "KDA 融合路径卡住：核对 FLA 与 Triton-Ascend 组合（在审）",
+      "environment": "910B",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "16 卡仅取 2 层，保留 896 专家。flash-linear-attention 0.6.0 配 triton-ascend 3.2.2，naive 与融合 KDA 等 5 组配置均完成 10 步 SFT，末步 loss 显示为 8.67。作者报告旧组合 0.5.2 / 3.2.1 可死锁，建议改用 kda_implementation: naive。未验证整模质量。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/inclusionAI/TorchTurbo/pull/6",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
     }
   ]
 }

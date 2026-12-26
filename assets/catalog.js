@@ -1643,6 +1643,21 @@ window.ATLAS = {
       "links": [
         "https://modelscope.cn/posts/441066"
       ]
+    },
+    {
+      "id": "torchturbo",
+      "name": "TorchTurbo",
+      "group": "训练微调",
+      "status": "社区方案",
+      "summary": "昇腾超节点上的语言与多模态模型后训练",
+      "detail": "对接 LLaMA-Factory 和 ms-swift，提供分片、序列并行、专家并行及卸载配置。训练配方以固定版本脚本为准，Kimi 适配来自独立在审分支。",
+      "chips": [
+        "910B"
+      ],
+      "links": [
+        "https://github.com/inclusionAI/TorchTurbo",
+        "https://github.com/inclusionAI/TorchTurbo/blob/9e7a12c36eae39c8d79d92f8bd70730743722b13/docs/runs/README_NPU.md"
+      ]
     }
   ],
   "models": [
@@ -10831,6 +10846,116 @@ window.ATLAS = {
       "note": "仅限 Loop 5B 实验模型。FullAttention 与 LoopDual 分池，预填充 eager，解码 npugraph_ex，结合批量 FP8 GEMM 和旋转融合。单卡 batch 1、输入 4096 输出 128，P90 TPOT 15.64–15.97 ms，峰值已分配 34.35 GiB。176 题中仅 31 题通过，四卡分片评测不是 TP4。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "tt-npu-qwen4-moe-swift-text-sft",
+      "project": "torchturbo",
+      "name": "Qwen4-35B-A3B",
+      "route": "ms-swift · 32K 文本 SFT · SP4 / EP4",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://github.com/inclusionAI/TorchTurbo/blob/9e7a12c36eae39c8d79d92f8bd70730743722b13/scripts/runs/qwen4_moe/swift_text_sft.sh",
+      "note": "默认 4 机、每机 16 个 NPU 进程，100 步，全参，非重入激活重算，不开 CPU 卸载。输入要求 qwen3_5 模板的 Swift 文本缓存；Qwen4 原生推理过程与工具调用字段需要另配模板。",
+      "scene": "训练",
+      "guide": "https://github.com/inclusionAI/TorchTurbo/blob/9e7a12c36eae39c8d79d92f8bd70730743722b13/scripts/runs/qwen4_moe/swift_text_sft.yaml"
+    },
+    {
+      "id": "tt-npu-qwen4-exp-swift-text-sft",
+      "project": "torchturbo",
+      "name": "Qwen3.8-Flash-Next",
+      "route": "ms-swift · 4K 文本 SFT · 全量 CPU 卸载",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://github.com/inclusionAI/TorchTurbo/blob/9e7a12c36eae39c8d79d92f8bd70730743722b13/scripts/runs/qwen4_exp/swift_text_sft.sh",
+      "note": "脚本位于 qwen4_exp，明确要求 Qwen3.8-Flash-Next 权重。默认单机 16 个 NPU 进程，SP8 / EP16，重入式激活重算，100 步，结束时导出 HF。",
+      "scene": "训练",
+      "guide": "https://github.com/inclusionAI/TorchTurbo/blob/9e7a12c36eae39c8d79d92f8bd70730743722b13/scripts/runs/qwen4_exp/swift_text_sft.yaml"
+    },
+    {
+      "id": "tt-npu-bailing-v3-lf-sft",
+      "project": "torchturbo",
+      "name": "Ling-3.0-flash",
+      "route": "百灵 V3 · LLaMA-Factory 4K SFT · MTP",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://github.com/inclusionAI/TorchTurbo/blob/9e7a12c36eae39c8d79d92f8bd70730743722b13/scripts/runs/bailing_v3/lf_sft.sh",
+      "note": "单机默认 16 个进程，Science 数据、bailing_v3 模板，SP2 / EP8。开启分块损失、重入重算和 MTP，辅助损失权重 0.1。ms-swift 同用该 YAML，但脚本默认长度为 32K。",
+      "scene": "训练",
+      "guide": "https://github.com/inclusionAI/TorchTurbo/blob/9e7a12c36eae39c8d79d92f8bd70730743722b13/scripts/runs/bailing_v3/sft.yaml"
+    },
+    {
+      "id": "tt-npu-bailing-v3-swift-dpo",
+      "project": "torchturbo",
+      "name": "Ling-3.0-flash",
+      "route": "百灵 V3 · ms-swift 64K DPO",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://github.com/inclusionAI/TorchTurbo/blob/9e7a12c36eae39c8d79d92f8bd70730743722b13/scripts/runs/bailing_v3/swift_dpo.sh",
+      "note": "Orca 偏好对数据，ling_v3 模板，默认全参，SP2 / EP8，启用重入重算。默认长度 65536，需按实际可用显存调整。",
+      "scene": "训练",
+      "guide": "https://github.com/inclusionAI/TorchTurbo/blob/9e7a12c36eae39c8d79d92f8bd70730743722b13/scripts/runs/bailing_v3/dpo.yaml"
+    },
+    {
+      "id": "tt-npu-glm5-3-swift-sft-lora",
+      "project": "torchturbo",
+      "name": "GLM-5.3",
+      "route": "BF16 · ms-swift 64K LoRA · 优化器卸载",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://github.com/inclusionAI/TorchTurbo/blob/9e7a12c36eae39c8d79d92f8bd70730743722b13/scripts/runs/glm5_3/swift_sft_lora.sh",
+      "note": "GLM-5.3-BF16，单机 16 进程，rank 8，SP8 / EP16。启用非重入激活重算、优化器 CPU 卸载和分块损失。LLaMA-Factory 的同长度 LoRA 示例采用 SP2 / EP8。",
+      "scene": "训练",
+      "guide": "https://github.com/inclusionAI/TorchTurbo/blob/9e7a12c36eae39c8d79d92f8bd70730743722b13/scripts/runs/glm5_3/swift_sft_lora.yaml"
+    },
+    {
+      "id": "tt-npu-qwen3-5-moe-lf-text-sft",
+      "project": "torchturbo",
+      "name": "Qwen3.5-35B-A3B",
+      "route": "LLaMA-Factory · 4K 纯文本 SFT",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://github.com/inclusionAI/TorchTurbo/blob/9e7a12c36eae39c8d79d92f8bd70730743722b13/scripts/runs/qwen3_5_moe/lf_text_sft.sh",
+      "note": "GSM8K 数据，qwen3_5_nothink 模板。默认单机 16 个进程，SP2 / EP8，微批量 1，CPU 卸载关闭。",
+      "scene": "训练",
+      "guide": "https://github.com/inclusionAI/TorchTurbo/blob/9e7a12c36eae39c8d79d92f8bd70730743722b13/scripts/runs/qwen3_5_moe/lf_text_sft.yaml"
+    },
+    {
+      "id": "tt-npu-qwen3-5-moe-swift-mllm-sft",
+      "project": "torchturbo",
+      "name": "Qwen3.5-397B-A17B",
+      "route": "ms-swift · 32K 图文 SFT · 冻结视觉侧",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://github.com/inclusionAI/TorchTurbo/blob/9e7a12c36eae39c8d79d92f8bd70730743722b13/scripts/runs/qwen3_5_moe/swift_mllm_sft.sh",
+      "note": "LLaVA 中文数据，qwen3_5 模板。单机默认 16 个进程，SP4 / EP16，冻结视觉塔和多模态投影，启用 CPU 卸载与重入重算，MoE 辅助损失系数 1e-6。",
+      "scene": "训练",
+      "guide": "https://github.com/inclusionAI/TorchTurbo/blob/9e7a12c36eae39c8d79d92f8bd70730743722b13/scripts/runs/qwen3_5_moe/swift_mllm_sft.yaml"
+    },
+    {
+      "id": "tt-npu-qwen3-5-moe-swift-text-dpo",
+      "project": "torchturbo",
+      "name": "Qwen3.5-397B-A17B",
+      "route": "ms-swift · 4K 纯文本 DPO · SP2 / EP8",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://github.com/inclusionAI/TorchTurbo/blob/9e7a12c36eae39c8d79d92f8bd70730743722b13/scripts/runs/qwen3_5_moe/swift_text_dpo.sh",
+      "note": "默认 Orca 偏好对数据，需转换为 Swift 偏好格式。全参、微批量 1，启用重入式激活重算，MoE 辅助损失系数 1e-6，启动参数设为 200 步。",
+      "scene": "训练",
+      "guide": "https://github.com/inclusionAI/TorchTurbo/blob/9e7a12c36eae39c8d79d92f8bd70730743722b13/scripts/runs/qwen3_5_moe/swift_text_dpo.yaml"
+    },
+    {
+      "id": "torchturbo-kimi-kda",
+      "project": "torchturbo",
+      "name": "Kimi-K3",
+      "route": "KDA 融合路径卡住：核对 FLA 与 Triton-Ascend 组合（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B"
+      ],
+      "url": "https://github.com/inclusionAI/TorchTurbo/pull/6",
+      "note": "16 卡仅取 2 层，保留 896 专家。flash-linear-attention 0.6.0 配 triton-ascend 3.2.2，naive 与融合 KDA 等 5 组配置均完成 10 步 SFT，末步 loss 显示为 8.67。作者报告旧组合 0.5.2 / 3.2.1 可死锁，建议改用 kda_implementation: naive。未验证整模质量。",
+      "scene": "训练",
+      "topic": "训练优化"
     }
   ],
   "pulls": [
