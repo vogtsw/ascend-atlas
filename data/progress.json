@@ -1,7 +1,21 @@
 {
-  "since": "2026-12-26T20:41:55Z",
+  "since": "2026-12-26T20:49:24Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28790",
+      "title": "[BugFix][KV Pool] Select memory replica after SSD entry in shared read sessions",
+      "by": "twrsm666",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27152",
+          "title": "[Bug]: Shared KV Pool reads reject a valid memory replica after an SSD entry"
+        }
+      ]
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",

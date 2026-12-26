@@ -1,25 +1,36 @@
 {
-  "since": "2026-12-26T20:41:55Z",
+  "since": "2026-12-26T20:49:24Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T20:41:55Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T20:41:55Z",
-    "verl-project/verl": "2026-12-26T20:41:55Z",
-    "sgl-project/sglang": "2026-12-26T20:41:55Z",
-    "kvcache-ai/Mooncake": "2026-12-26T20:41:55Z",
-    "Ascend/TransferQueue": "2026-12-26T20:41:55Z",
-    "Ascend/pytorch": "2026-12-26T20:41:55Z",
-    "modelscope/ms-swift": "2026-12-26T20:41:55Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T20:41:55Z",
-    "LMCache/LMCache": "2026-12-26T20:41:55Z",
-    "hw-native-sys/pto-isa": "2026-12-26T20:41:55Z",
-    "ggml-org/llama.cpp": "2026-12-26T20:41:55Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T20:41:55Z",
-    "Ascend/MindSpeed": "2026-12-26T20:41:55Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T20:41:55Z",
-    "Ascend/MindIE-LLM": "2026-12-26T20:41:55Z"
+    "vllm-project/vllm-ascend": "2026-12-26T20:49:24Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T20:49:24Z",
+    "verl-project/verl": "2026-12-26T20:49:24Z",
+    "sgl-project/sglang": "2026-12-26T20:49:24Z",
+    "kvcache-ai/Mooncake": "2026-12-26T20:49:24Z",
+    "Ascend/TransferQueue": "2026-12-26T20:49:24Z",
+    "Ascend/pytorch": "2026-12-26T20:49:24Z",
+    "modelscope/ms-swift": "2026-12-26T20:49:24Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T20:49:24Z",
+    "LMCache/LMCache": "2026-12-26T20:49:24Z",
+    "hw-native-sys/pto-isa": "2026-12-26T20:49:24Z",
+    "ggml-org/llama.cpp": "2026-12-26T20:49:24Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T20:49:24Z",
+    "Ascend/MindSpeed": "2026-12-26T20:49:24Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T20:49:24Z",
+    "Ascend/MindIE-LLM": "2026-12-26T20:49:24Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28790",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "twrsm666",
+      "title": "[BugFix][KV Pool] Select memory replica after SSD entry in shared read sessions",
+      "updated_at": "2026-12-26T20:48:31Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/27152"
+      ]
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
       "framework": "vLLM-Ascend",
