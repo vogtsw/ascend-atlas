@@ -13172,6 +13172,122 @@ window.ATLAS = {
       "note": "单卡 BF16、TP1、CANN 9.0.0，腾讯 DSpine-b16 配原模型输出头。设备类型按 NPU 判断，候选修正留在设备。B2、T16、K16，贪心草稿 30/30 个位置与 CPU FP32 参考一致。预热 3 次后回放 20 次，桥接、打分与路径选择合计 0.915 ms/步，未含目标模型验证。",
       "scene": "推理",
       "topic": "算子优化"
+    },
+    {
+      "id": "gc50-step-pack",
+      "project": "fsdp",
+      "name": "Step-5-Preview",
+      "route": "图文打包：按图片展开后的实际长度组包，屏蔽跨文档标签",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/200",
+      "note": "按文档重置位置编号，统一右填充。单机 8 卡、CP1、随机初始化 92 层 22 专家，800 条 LLaVA 数据、自然路由和 DSA 辅助损失。固定有效 token 与监督标签，BSND、TND 各 50 步，逐步 loss 绝对相对误差平均 0.1883%、最大 0.8032%。纯 Ulysses CP2 另跑 3 步。未测吞吐增益。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/FSDPTraining/blob/47288f43333447aee3c56e55c2d5d2055051d180/examples/step5/README.md",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc50-step-lora",
+      "project": "fsdp",
+      "name": "Step-5-Preview",
+      "route": "原生 LoRA 单轮监督：分片后检查可训练参数，加载后同步各进程",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/197",
+      "note": "仅监督助手答案正文和本轮结束标记，分片后确认只有目标投影的 LoRA A/B 参与训练。双机 16 卡、冻结 BF16 基座、FP32 LoRA 主权重，600 步计划只测前 100 步。首尾各 10 步平均 loss 3.7906→0.8379。此次验证在 HF 权重加载后额外等待各进程，规避加载耗时不均导致的 HCCL 超时。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc50-kimi-lora",
+      "project": "mindspeed-mm",
+      "name": "Kimi-K3.1-Pro",
+      "route": "全尺寸 LoRA：FSDP128、EP64 与激活卸载，单独验证 DSA 长序列",
+      "status": "社区实践",
+      "chips": [
+        "950PR",
+        "950DT"
+      ],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/kimi_k31_pro/kimik31_pro_lora_128p.yaml",
+      "note": "指南报告 16 机共 128 卡 LoRA 验证。秩 8、alpha 16、BF16 参数、FP32 归约，配合重算和激活卸载。DSA 暂不支持 Ulysses，保持并行度 1。示例 cutoff_len=2048 正好等于默认 index_topk，需另用超过 2048 的有效序列检查稀疏选区。未报告吞吐。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/kimi_k31_pro/README.md",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc50-mimo-smoke",
+      "project": "mindspeed-mm",
+      "name": "MiMo-V2.5",
+      "route": "单机减层调试：同步修改模型层数、机器数和数据样本上限",
+      "status": "仅功能支持",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/mimov2_5/README.md",
+      "note": "仅验证单机减层功能。先修改 config.json 层数和启动脚本机器数，调试可只加载配置。示例每机 16 个 NPU 进程，微批 1，截断 1024，TP/EP/CP 均为 1，BF16、FP32 归约及重算。扩大数据集前检查 max_samples。未验证全层或多机性能。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/mimov2_5/mimov2_5_config.yaml"
+    },
+    {
+      "id": "gc50-h3-cache",
+      "project": "fsdp",
+      "name": "MiniMax-H3",
+      "route": "固定预处理版本，逐张量核对音视频训练缓存",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/128",
+      "note": "上游观察到 diffsynth 2.2.4 引入 latent 漂移，固定 2.2.3。单卡 FL2VA 对照上游 35e72140，10 个张量和 6 个标量全部逐位一致。T2VA 借用 FL2VA 权重，9 个张量和 6 个标量与缓存基准一致；Ref2VA 未做端到端验证。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/FSDPTraining/blob/47288f43333447aee3c56e55c2d5d2055051d180/examples/minimax_h3/README.md",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc50-h3-adaln",
+      "project": "fsdp",
+      "name": "MiniMax-H3",
+      "route": "AdaLN 重复索引的反向梯度：在 index_select 前升至 FP32",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTraining/blob/47288f43333447aee3c56e55c2d5d2055051d180/examples/minimax_h3/README.md",
+      "note": "GPU 与 NPU 的 BF16 重复索引归约可能出现差异。先将 shift、scale、gate 转为 FP32，再取对应行；默认在输出处恢复输入类型。若开启 model.adaln_cast_before_modulation 在取行后提前回转以减少 FP32 中间量，用固定 loss_replay_seed 复核舍入差异。此项针对训练反向。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc50-h3-dmd2",
+      "project": "mindspeed-mm",
+      "name": "MiniMax-H3",
+      "route": "DMD2 音视频蒸馏：分开归一化，分别更新 Student 和 Critic",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/docs/zh/features/training_mode/minimax_h3_dmd2.md",
+      "note": "实验性 FSDP2 LoRA 配方。冻结 Teacher，Student 和 Critic 分设优化器与更新频率。按整样本分开归一化视频和音频，双声道联合处理，以 FP32 构造伪目标。distillation.student.import_lora 仅导入权重；续训用 distillation.resume_from 指向含 COMPLETED 的 DCP，恢复随机状态和数据位置。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/docs/zh/features/training_mode/minimax_h3_pdmd.md"
+    },
+    {
+      "id": "gc50-h3-pdmd",
+      "project": "mindspeed-mm",
+      "name": "MiniMax-H3",
+      "route": "PDMD 蒸馏：分模态投影并监控保留下来的梯度比例",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/docs/zh/features/training_mode/minimax_h3_pdmd.md",
+      "note": "实验配方复用 DMD2 启动脚本。8 步 SDE 随机选终点，分别对音频与视频投影，去掉沿 Student–Critic 残差方向的分量。按首维切片归一化，使用 FP32 停梯度目标减少 BF16 舍入，结合日志检查投影保留比例。无加速实测。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/docs/zh/features/training_mode/minimax_h3_dmd2.md"
+    },
+    {
+      "id": "gc50-flux-cache",
+      "project": "fsdp",
+      "name": "FLUX.3 Image Klein",
+      "route": "离线缓存 VAE 和 Qwen3-VL 条件，训练阶段只加载 DiT",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/100",
+      "note": "预计算 latents、img_ids、prompt_embeds 和 txt_ids，微批 1，使用梯度累积扩大有效批量。上游给出的验证配置为单机 8 卡、256×256、300 步；未验证 CP、多机和 1024×1024，未给出可对照的加速数值。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/FSDPTraining/blob/47288f43333447aee3c56e55c2d5d2055051d180/examples/flux3_image_klein/README.md"
     }
   ],
   "pulls": [

@@ -6084,6 +6084,174 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-gc50-step-pack",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc50-step-pack",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Step-5-Preview",
+      "framework": "FSDPTraining",
+      "project": "fsdp",
+      "chips": [],
+      "problem": "图文打包：按图片展开后的实际长度组包，屏蔽跨文档标签",
+      "solution": "图文打包：按图片展开后的实际长度组包，屏蔽跨文档标签",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "按文档重置位置编号，统一右填充。单机 8 卡、CP1、随机初始化 92 层 22 专家，800 条 LLaVA 数据、自然路由和 DSA 辅助损失。固定有效 token 与监督标签，BSND、TND 各 50 步，逐步 loss 绝对相对误差平均 0.1883%、最大 0.8032%。纯 Ulysses CP2 另跑 3 步。未测吞吐增益。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/200",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-gc50-step-lora",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc50-step-lora",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Step-5-Preview",
+      "framework": "FSDPTraining",
+      "project": "fsdp",
+      "chips": [
+        "A5"
+      ],
+      "problem": "原生 LoRA 单轮监督：分片后检查可训练参数，加载后同步各进程",
+      "solution": "原生 LoRA 单轮监督：分片后检查可训练参数，加载后同步各进程",
+      "environment": "A5",
+      "recipe": {
+        "task": "LoRA",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "仅监督助手答案正文和本轮结束标记，分片后确认只有目标投影的 LoRA A/B 参与训练。双机 16 卡、冻结 BF16 基座、FP32 LoRA 主权重，600 步计划只测前 100 步。首尾各 10 步平均 loss 3.7906→0.8379。此次验证在 HF 权重加载后额外等待各进程，规避加载耗时不均导致的 HCCL 超时。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/197",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-gc50-kimi-lora",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc50-kimi-lora",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Kimi-K3.1-Pro",
+      "framework": "MindSpeed-MM",
+      "project": "mindspeed-mm",
+      "chips": [
+        "950PR",
+        "950DT"
+      ],
+      "problem": "全尺寸 LoRA：FSDP128、EP64 与激活卸载，单独验证 DSA 长序列",
+      "solution": "全尺寸 LoRA：FSDP128、EP64 与激活卸载，单独验证 DSA 长序列",
+      "environment": "950PR / 950DT",
+      "recipe": {
+        "task": "LoRA",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "指南报告 16 机共 128 卡 LoRA 验证。秩 8、alpha 16、BF16 参数、FP32 归约，配合重算和激活卸载。DSA 暂不支持 Ulysses，保持并行度 1。示例 cutoff_len=2048 正好等于默认 index_topk，需另用超过 2048 的有效序列检查稀疏选区。未报告吞吐。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/kimi_k31_pro/kimik31_pro_lora_128p.yaml",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "并行与通信",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-gc50-h3-cache",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc50-h3-cache",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "MiniMax-H3",
+      "framework": "FSDPTraining",
+      "project": "fsdp",
+      "chips": [],
+      "problem": "固定预处理版本，逐张量核对音视频训练缓存",
+      "solution": "固定预处理版本，逐张量核对音视频训练缓存",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "上游观察到 diffsynth 2.2.4 引入 latent 漂移，固定 2.2.3。单卡 FL2VA 对照上游 35e72140，10 个张量和 6 个标量全部逐位一致。T2VA 借用 FL2VA 权重，9 个张量和 6 个标量与缓存基准一致；Ref2VA 未做端到端验证。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/128",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-gc50-h3-adaln",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc50-h3-adaln",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "MiniMax-H3",
+      "framework": "FSDPTraining",
+      "project": "fsdp",
+      "chips": [],
+      "problem": "AdaLN 重复索引的反向梯度：在 index_select 前升至 FP32",
+      "solution": "AdaLN 重复索引的反向梯度：在 index_select 前升至 FP32",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "GPU 与 NPU 的 BF16 重复索引归约可能出现差异。先将 shift、scale、gate 转为 FP32，再取对应行；默认在输出处恢复输入类型。若开启 model.adaln_cast_before_modulation 在取行后提前回转以减少 FP32 中间量，用固定 loss_replay_seed 复核舍入差异。此项针对训练反向。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTraining/blob/47288f43333447aee3c56e55c2d5d2055051d180/examples/minimax_h3/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
     }
   ]
 }
