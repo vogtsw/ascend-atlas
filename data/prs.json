@@ -1,25 +1,92 @@
 {
-  "since": "2026-12-26T14:53:16Z",
+  "since": "2026-12-26T15:02:18Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T14:53:16Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T14:53:16Z",
-    "verl-project/verl": "2026-12-26T14:53:16Z",
-    "sgl-project/sglang": "2026-12-26T14:53:16Z",
-    "kvcache-ai/Mooncake": "2026-12-26T14:53:16Z",
-    "Ascend/TransferQueue": "2026-12-26T14:53:16Z",
-    "Ascend/pytorch": "2026-12-26T14:53:16Z",
-    "modelscope/ms-swift": "2026-12-26T14:53:16Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T14:53:16Z",
-    "LMCache/LMCache": "2026-12-26T14:53:16Z",
-    "hw-native-sys/pto-isa": "2026-12-26T14:53:16Z",
-    "ggml-org/llama.cpp": "2026-12-26T14:53:16Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T14:53:16Z",
-    "Ascend/MindSpeed": "2026-12-26T14:53:16Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T14:53:16Z",
-    "Ascend/MindIE-LLM": "2026-12-26T14:53:16Z"
+    "vllm-project/vllm-ascend": "2026-12-26T15:02:18Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T15:02:18Z",
+    "verl-project/verl": "2026-12-26T15:02:18Z",
+    "sgl-project/sglang": "2026-12-26T15:02:18Z",
+    "kvcache-ai/Mooncake": "2026-12-26T15:02:18Z",
+    "Ascend/TransferQueue": "2026-12-26T15:02:18Z",
+    "Ascend/pytorch": "2026-12-26T15:02:18Z",
+    "modelscope/ms-swift": "2026-12-26T15:02:18Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T15:02:18Z",
+    "LMCache/LMCache": "2026-12-26T15:02:18Z",
+    "hw-native-sys/pto-isa": "2026-12-26T15:02:18Z",
+    "ggml-org/llama.cpp": "2026-12-26T15:02:18Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T15:02:18Z",
+    "Ascend/MindSpeed": "2026-12-26T15:02:18Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T15:02:18Z",
+    "Ascend/MindIE-LLM": "2026-12-26T15:02:18Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/23263",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "LZZhang-HW",
+      "title": "[Feature][HiSparse] Unify Ascend sparse-cache layouts with GLM-5.3-Flash",
+      "updated_at": "2026-12-26T15:01:51Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/sgl-project/sglang/pull/58390",
+      "framework": "SGLang",
+      "stage": "open",
+      "author": "linkewy",
+      "title": "[Feat] sail: compressed DSA index KPool and FlashMLA topk_length chain for GLM-5.3-Flash",
+      "updated_at": "2026-12-26T15:01:34Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27823",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "JinGuoju001",
+      "title": "[Feature] Add hybrid paged-verify backend for head_dim=512 MTP layers",
+      "updated_at": "2026-12-26T15:01:07Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "tgrhn",
+      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
+      "updated_at": "2026-12-26T14:57:14Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "zhenwenqi2024",
+      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
+      "updated_at": "2026-12-26T14:56:42Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/21053"
+      ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24279",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "yesyue-w",
+      "title": "[Feature][Attention] Add MXFP4 indexer KV cache and use packaged CANN indexer ops for DeepSeek-V4 on Ascend 950",
+      "updated_at": "2026-12-26T14:55:51Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28758",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "haidiniao",
+      "title": "[BugFix][Recipe] Cap the Qwen4-35B-A3B BF16 variant max-model-len at 262144",
+      "updated_at": "2026-12-26T14:53:30Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/28641"
+      ]
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28757",
       "framework": "vLLM-Ascend",
@@ -90,17 +157,6 @@
       "references": []
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "zhenwenqi2024",
-      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "updated_at": "2026-12-26T14:47:13Z",
-      "references": [
-        "https://github.com/vllm-project/vllm-ascend/issues/21053"
-      ]
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28443",
       "framework": "vLLM-Ascend",
       "stage": "open",
@@ -109,17 +165,6 @@
       "updated_at": "2026-12-26T14:46:53Z",
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/28085"
-      ]
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28758",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "haidiniao",
-      "title": "[BugFix][Recipe] Cap the Qwen4-35B-A3B BF16 variant max-model-len at 262144",
-      "updated_at": "2026-12-26T14:46:48Z",
-      "references": [
-        "https://github.com/vllm-project/vllm-ascend/issues/28641"
       ]
     },
     {
@@ -185,15 +230,6 @@
       "author": "underfituu",
       "title": "[BugFix][v0.35.0rc][Cherry-pick] Preserve grouped wo_a storage for weight_nz_mode=2",
       "updated_at": "2026-12-26T14:34:48Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/24279",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "yesyue-w",
-      "title": "[Feature][Attention] Add MXFP4 indexer KV cache and use packaged CANN indexer ops for DeepSeek-V4 on Ascend 950",
-      "updated_at": "2026-12-26T14:34:20Z",
       "references": []
     },
     {
@@ -382,15 +418,6 @@
       "author": "vstone-w",
       "title": "[Perf] [NPU] attention: Integrate fused FlashMLA decode for DeepSeek-V4.1 on Ascend 950",
       "updated_at": "2026-12-26T14:10:04Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27823",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "JinGuoju001",
-      "title": "[Feature] Add hybrid paged-verify backend for head_dim=512 MTP layers",
-      "updated_at": "2026-12-26T14:09:31Z",
       "references": []
     },
     {
@@ -703,15 +730,6 @@
       "references": []
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "tgrhn",
-      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
-      "updated_at": "2026-12-26T13:10:29Z",
-      "references": []
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27265",
       "framework": "vLLM-Ascend",
       "stage": "open",
@@ -895,15 +913,6 @@
       "author": "TallMessiWu",
       "title": "[Refactor] quantization: :recycle: Unify online quantization capabilities and config contract",
       "updated_at": "2026-12-26T12:25:05Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/23263",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "LZZhang-HW",
-      "title": "[Feature][HiSparse] Unify Ascend sparse-cache layouts with GLM-5.3-Flash",
-      "updated_at": "2026-12-26T12:23:11Z",
       "references": []
     },
     {
