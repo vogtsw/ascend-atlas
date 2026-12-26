@@ -11118,6 +11118,84 @@
       "url": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/171",
       "note": "32 卡 PoC，EP16、专家 FSDP2，微批和累积步数均为 1。配合 config_40L_48E.json 和多模态 JSONL。仅核验配置和架构文件，未跑 32 卡端到端训练。",
       "scene": "训练"
+    },
+    {
+      "id": "hf-card-f28-36",
+      "project": "vllm-plugin-fl",
+      "name": "Qwen3.5-35B-A3B",
+      "route": "图文 TP4：处理零步长补齐与 KV 清零的网格上限",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://huggingface.co/FlagRelease/Qwen3.5-35B-A3B-ascend-FlagOS/blob/e56fb412874c3c1d136bfe0f8371178295446bd9/README.md",
+      "note": "FlagOS、vLLM 0.28.0、4 设备 BF16 eager。多模态编码器以 torch.cat 拼零替代零步长场景的 F.pad；分块启动 KV 清零核，避免 coreDim 超过 65535。限制单图、无视频，模型卡报告 MMBench EN 91.5、MMStar 78.60。重建容器要重新应用两份外部补丁，未测吞吐。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hf-card-f28-38",
+      "project": "vllm-plugin-fl",
+      "name": "Qwen3.6-35B-A3B",
+      "route": "无 MTP 图文对照：固定单图和预填充配置复核准确率",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://huggingface.co/FlagRelease/Qwen3.6-35B-A3B-nomtp-ascend-FlagOS/blob/ce2117676f2bc5c7461de54eeb32e7af3f1b34a9/README.md",
+      "note": "FlagOS nomtp 权重、vLLM 0.28.0、TP4 BF16 eager。需配套图像补零和 KV 清零补丁，关闭分块预填充、异步调度与前缀缓存，最大长度 40960、并发上限 64。单图 MMBench EN 91.10、MMStar 79.67，NVIDIA 参考为 91.60、78.93。并非 MTP 开关消融。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hf-card-f28-60",
+      "project": "vllm-plugin-fl",
+      "name": "MiniCPM-o-4.5",
+      "route": "BF16 单设备：按解码批量分档，关闭图像处理缓存验证单图",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://huggingface.co/FlagRelease/MiniCPM-o-4.5-ascend-FlagOS/blob/c52106ad03c4edb970a23eb857c97b6fe0b6d51d/README.md",
+      "note": "FlagOS、vLLM 0.28.0，TP1，长度 8192。FULL_DECODE_ONLY 配置 1 / 2 / 4 / 8 / 16 / 32 档，mm-processor-cache-gb=0，每请求最多 1 张图、无视频。模型卡 MMBench EN 89.7、MMStar 69.33，参考分别为 90.8、72.73。未覆盖语音或视频精度。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hf-card-f28-154",
+      "project": "pytorch",
+      "name": "MiniCPM-OCR-Jev",
+      "route": "文档质量打分：检查服务返回的模型、注意力后端和平均分",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://huggingface.co/FlagRelease/MiniCPM-OCR-Jev-BF16-ascend-FlagOS/blob/cde06ccbdf8da9d039342f632971c6a033ea72e5/README.md",
+      "note": "FlagOS 的 2B 评分模型。启动 serve_value_selected，最大长度 12000，/health 核验 jev-value、TP1、BF16 和 SDPA。12 条 ocr_rm_mini 的 avg_prob_1 为 0.4822；60 条渲染比较为 0.2385。两项为小样本平均分，不能当作文字识别准确率或吞吐。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hf-card-f28-81",
+      "project": "pytorch",
+      "name": "Innata-0",
+      "route": "FlagOS 具身理解与预测 · BLINK 单图、MMSI 九帧和 ACWM",
+      "status": "有配方",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://huggingface.co/FlagRelease/Innata-0-BF16-ascend-FlagOS/blob/061e29dfc9b09fbc945493e32e6cad1547c652e8/README.md",
+      "note": "环境列出 4 卡、CANN 8.5.0，镜像含 torch_npu 2.8.0.post2。分别运行 under.sh 单图与九帧理解，acwm.sh 生成 73 帧预测；RoboCasa 与 RoboDojo 另有独立入口。脚本示例按设备号启动，未给四卡并行加速数据。",
+      "scene": "推理"
+    },
+    {
+      "id": "hf-card-f28-126",
+      "project": "sglang",
+      "name": "Qwen3.8-27B",
+      "route": "FlagOS BF16 四节点示例 · 分开配置预填充上限与分块大小",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://huggingface.co/FlagRelease/Qwen3.8-27B-BF16-ascend-FlagOS/blob/8962bf776413dd39dd396eae37e9652d2df2a629/README.md",
+      "note": "模型卡给出节点 0 示例：TP16、PP4、4 节点，关闭 Radix 缓存，max-prefill-tokens=32768、chunked-prefill-size=16384，静态内存比例 0.87。需按本机拓扑核对设备数和各节点 rank，未给具体卡型、吞吐或最小资源要求。",
+      "scene": "推理"
     }
   ],
   "pulls": [
