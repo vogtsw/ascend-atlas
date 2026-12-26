@@ -7294,6 +7294,43 @@
         "显存与缓存",
         "训练与采样"
       ]
+    },
+    {
+      "id": "model-gc69-minimax-vl",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc69-minimax-vl",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "MiniMax-M3-VL",
+      "framework": "MindSpeed-MM",
+      "project": "mindspeed-mm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "8K 图文训练：EP、Chunk Loss、激活卸载与算子回放组合",
+      "solution": "8K 图文训练：EP、Chunk Loss、激活卸载与算子回放组合",
+      "environment": "A3",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "使用 MiniMax-M3-VL 的融合 gate/up 专家权重格式，EP dispatcher 可选 alltoall、allgather 或 MC2。长序列打开 Chunk Loss 降低 LM Head 峰值，激活卸载把 checkpoint 激活异步转到 Host；8K 配置只对 npu_fusion_attention.default 做 256MB Op Replay，避免对整个 self_attn scope 盲目缓存。单卡调试时 EP 和进程数都设为 1，未提供吞吐结果。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindSpeed-MM/blob/master/examples/minimax_m3_vl/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "算子与编图",
+        "训练与采样"
+      ]
     }
   ]
 }

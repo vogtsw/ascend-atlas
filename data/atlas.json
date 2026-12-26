@@ -15059,6 +15059,20 @@
       "note": "默认 128 NPU、16 节点×8 卡、512K 序列；FSDP2=128、KV-AllGather CP=64、EP=64、专家 FSDP=2，配合重计算和激活交换。256 路由专家必须能被 EP 整除，batch 固定 1。默认随机初始化适合链路验证，加载真实权重需额外分片。未提供吞吐或收敛结果。",
       "scene": "训练",
       "topic": "训练优化"
+    },
+    {
+      "id": "gc69-minimax-vl",
+      "project": "mindspeed-mm",
+      "name": "MiniMax-M3-VL",
+      "route": "8K 图文训练：EP、Chunk Loss、激活卸载与算子回放组合",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/master/examples/minimax_m3_vl/README.md",
+      "note": "使用 MiniMax-M3-VL 的融合 gate/up 专家权重格式，EP dispatcher 可选 alltoall、allgather 或 MC2。长序列打开 Chunk Loss 降低 LM Head 峰值，激活卸载把 checkpoint 激活异步转到 Host；8K 配置只对 npu_fusion_attention.default 做 256MB Op Replay，避免对整个 self_attn scope 盲目缓存。单卡调试时 EP 和进程数都设为 1，未提供吞吐结果。",
+      "scene": "训练",
+      "topic": "训练优化"
     }
   ],
   "pulls": [
