@@ -1,0 +1,56 @@
+name: Atlas Points
+on:
+  issues:
+    types: [opened, edited, closed, reopened, deleted, transferred]
+  schedule:
+    - cron: '43 2 * * *'
+  push:
+    branches: [main]
+    paths: ['data/bounties.json', 'data/atlas.json', 'tools/rewards.py', '.github/workflows/rewards.yml']
+  workflow_dispatch:
+    inputs:
+      action:
+        description: '记分操作（仅仓库所有者）'
+        required: true
+        type: choice
+        options: [同步, 验收悬赏, 有效提问, 可复现提问, 采纳回答, 修复PR, 合入PR, 实测经验, 独立复现, 报告失效, 撤销]
+      number:
+        description: '本站 Issue 数字编号，撤销时填奖励流水 ID'
+        type: string
+      proof:
+        description: '公开报告或 PR 链接；采纳回答填评论永久链接'
+        type: string
+permissions:
+  issues: read
+  contents: write
+  pull-requests: read
+jobs:
+  rewards:
+    if: github.repository == 'vogtsw/ascend-atlas' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || github.actor == 'vogtsw')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Sync GitHub identities and reviewed AP
+        env:
+          AP_ACTION: ${{ inputs.action }}
+          AP_NUMBER: ${{ inputs.number }}
+          AP_PROOF: ${{ inputs.proof }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          AWARD_DATE=$(date -u +%FT%TZ)
+          export AWARD_DATE
+          for attempt in 1 2 3 4; do
+            git fetch origin main
+            git checkout --detach origin/main
+            python3 tools/rewards.py
+            git add data/rewards.json
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Sync Atlas claims and reviewed points"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1

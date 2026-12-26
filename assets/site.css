@@ -518,3 +518,28 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  .ctop{flex-wrap:wrap}
  .search kbd{display:none}
 }
+
+.price{color:#8d5007;background:#fff2d7;border:1px solid #f6dfb3;border-radius:7px;font-size:12px;font-weight:650;padding:4px 9px;white-space:nowrap}
+.price:hover{background:#ffe8b6}
+.bounty .price{margin-left:auto}
+.bounty .ctop strong{overflow-wrap:anywhere;min-width:0}
+.scoreHint{color:var(--gray);font-size:12px;margin:9px 0 0}
+.bounty .cfoot{justify-content:space-between}
+.pointsBoard{background:white;border:1px solid var(--line);border-radius:12px}
+.scoreRow{padding:16px 22px;font-size:14px;overflow-wrap:anywhere}
+.scoreRow+ .scoreRow{border-top:1px solid var(--line)}
+.scoreRow summary{cursor:pointer}
+.scoreRow strong{float:right;color:#98550a}
+.scoreRow p{margin:10px 0;color:var(--gray)}
+.scoreRow a{color:#245db6}
+[data-page="tasks"] #tabs{flex-wrap:wrap;gap:0 16px}
+[data-page="tasks"] .categories{align-items:baseline}
+@media(max-width:720px){
+ [data-page="tasks"] #tabs{gap:0 10px;justify-content:flex-start}
+ [data-page="tasks"] #summary{padding-right:0;font-size:11px}
+ [data-page="tasks"] .categories{flex-wrap:wrap}
+ [data-page="tasks"] #guide{margin-left:auto}
+ [data-page="tasks"] #tabs button{height:38px;flex-direction:row;align-items:center;gap:4px;font-size:13px}
+ [data-page="tasks"] #filters:has(label:only-child){display:block}
+ .bounty .cfoot{gap:10px}
+}

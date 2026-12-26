@@ -133,6 +133,7 @@ function readRoute() {
  $('#q').value=state.q;
  $('#q').placeholder=({projects:'搜索框架、模型、技术关键词或贡献者…',models:'搜索模型、算子、仓库或作者…',tasks:'搜索框架、问题、需求或发布者…',papers:'搜索论文标题、方向或编号…',people:'搜索 Issue、PR 编号、仓库或作者…'})[page];
  if(['people','tasks','models'].includes(page))loadSolutions();
+ if(['tasks','projects'].includes(page)&&window.atlasWelcome)loadPoints().catch(()=>{});
  if(page==='people'&&!issueArchive&&!loadingIssues)loadIssues();
  renderFilters(); render();
  if(['models','people','tasks','papers'].includes(page)&&!feed().loaded)loadFeed();
@@ -395,6 +396,13 @@ const scene=m=>m.scene||(find(m.project).group==='推理服务'?'推理':'训练
 const coverage=p=>p.status==='待验证'&&p.task?.kind==='适配需求'?'待适配':p.status;
 const eligible=projects.filter(p=>['训练微调','Agent RL','推理服务'].includes(p.group)).sort((a,b)=>a.name.localeCompare(b.name,'en'));
 function renderFilters(){
+ if($('#guide').lastChild)$('#guide').lastChild.textContent=isPool()||isBoard()?'积分规则':'收录标准';
+ if(page==='tasks')$('#q').placeholder=isBoard()?'搜索 GitHub 账号…':'搜索任务、项目或关键词…';
+ if(isBoard()){
+   $('#layout').hidden=true;
+   $('#filters').innerHTML=select('period','总榜',['月榜','年榜']);
+   return;
+ }
  if(page==='people')$('#q').placeholder=solutionView()?'搜索模型、框架、报错或解决方法…':'搜索 Issue、PR 编号、仓库或作者…';
  const hardware=uniq([...chips,...receipts.map(r=>r.chip),...pending.map(r=>r.chip),...tasks.flatMap(p=>p.chips)].filter(Boolean));
  const filters=[];
@@ -423,11 +431,11 @@ function renderFilters(){
  }else if(page==='projects')filters.push(select('group','全部领域',groups));
  else if(page==='tasks'){
    filters.push(select('status','全部领域',community.areas));
-   filters.push(select('stage','全部状态',state.tab==='社区提问'?['待解答','已解决']:['待解答','已解决','待认领','进行中','已完成']));
+   filters.push(select('stage','全部状态',isPool()?['待认领','进行中','已完成']:state.tab==='社区提问'?['待解答','已解决']:['待解答','已解决','待认领','进行中','已完成']));
  }
  if(!issueView()&&!['people','papers'].includes(page)){
    if(state.chip&&state.chip.length<=40&&!hardware.includes(state.chip))hardware.push(state.chip);
-   filters.push(select('chip','全部卡型',hardware));
+   filters.push(select('chip','全部卡型',isPool()?uniq([...(apData?.tasks||[]).flatMap(r=>r.chips),...(state.chip?[state.chip]:[])]):hardware));
  }else state.chip='';
  $('#filters').innerHTML=filters.join('');
  $('#layout').hidden=issueView()||!['projects','tasks'].includes(page);
@@ -454,7 +462,7 @@ function results(){
    const terms=modelQuery(state.q);
    return models.filter(m=>(!state.family||modelFamily(m)===state.family)&&(!state.framework||find(m.project).name===state.framework)&&matchChip(m)&&(state.status==='有社区实测'?records(m).length:checkStatus(practiceTab()?m.topic:m.status))&&matches(terms,...modelWords(m)));
  }
- if(page==='tasks')return tasks.filter(p=>checkStatus(p.area)&&(!state.stage||(p.stage||'待解答')===state.stage)&&matchChip(p)&&
+ if(page==='tasks')return tasks.filter(p=>checkStatus(p.area)&&(!state.stage||(apFor(p)?.status||p.stage||'待解答')===state.stage)&&matchChip(p)&&
    matches(w,...projectWords(p),p.task.context,p.area,p.source,p.stage,p.by,p.link,p.issue?'#'+p.issue:''));
  return projects.filter(p=>(!state.group||p.group===state.group)&&matchChip(p)&&(
    matches(w,...projectWords(p))||
@@ -482,6 +490,9 @@ function projectCard(p){
  </button>`;
 }
 function claimLinks(p){
+ const t=apFor(p);
+ if(t?.status==='已完成')return ext(t.evidence,'已验收 · @'+t.winner,'accent');
+ if(t?.claims.length)return t.claims.map(c=>ext(repo+'/issues/'+c.issue,'@'+c.login+' #'+c.issue)).join(' ');
  const claims=p.claims||[];
  const done=p.stage==='已完成';
  const links=claims.length?claims.map(i=>ext(repo+'/issues/'+i.number,'@'+i.user.login+' #'+i.number)).join(' '):ext(taskQuery(p),'查看认领');
@@ -490,8 +501,9 @@ function claimLinks(p){
 function taskCard(p) {
  const question=p.task.kind==='社区提问';
  const project=p.id==='other'?`<strong>${esc(p.name)}</strong>`:`<button data-project="${p.id}">${esc(p.name)}</button>`;
- const status=p.stage?`<span class="stage" data-stage="${esc(p.stage)}">${esc(p.stage)}</span>`:'';
- const meta=`<div class="taskMeta">${status}<span>${esc(p.area)}</span><span>${esc(p.source)}</span>${p.by?'<span>@'+esc(p.by)+'</span>':''}${p.issue&&p.chips.length?chipList(p.chips,1):''}</div>`;
+ const phase=apFor(p)?.status||p.stage;
+ const status=phase?`<span class="stage" data-stage="${esc(phase)}">${esc(phase)}</span>`:'';
+ const meta=`<div class="taskMeta">${price(apFor(p))}${status}<span>${esc(p.area)}</span><span>${esc(p.source)}</span>${p.by?'<span>@'+esc(p.by)+'</span>':''}${p.issue&&p.chips.length?chipList(p.chips,1):''}</div>`;
  const header=`<div class="ctop">${mark(p)}<div class="taskProject">${project}${p.issue?'':'<small>'+esc(p.summary)+'</small>'}</div>${badge(p.task.kind)}</div>`;
  let body,actions;
  if(p.issue){
@@ -508,6 +520,85 @@ function taskCard(p) {
  actions+=linked?solutionLink(linked):trackButton(p.link||origin,p.task.title,p.name,p.link&&p.issue?origin:'');
  return `<article class="card task">${header}<div class="taskBody"><h3>${esc(p.task.title)}</h3>${meta}${body}</div><div class="cfoot">${actions}</div></article>`;
 }
+let apData,apModule,apState='idle';
+const isBoard=()=>page==='tasks'&&state.tab==='贡献榜';
+const isPool=()=>page==='tasks'&&state.tab==='悬赏任务';
+const apFor=p=>!p.issue&&apData?.tasks.find(t=>t.id===p.id);
+async function loadPoints(){
+ if(apState!=='idle')return;
+ apState='loading';
+ try{
+   apModule=await import('../mcp/rewards.mjs?v=30');
+   for(const url of ['https://raw.githubusercontent.com/vogtsw/ascend-atlas/main/data/rewards.json','data/rewards.json']){
+     try{
+       const res=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(5500)});
+       if(!res.ok)continue;
+       const doc=await res.json();
+       if(Array.isArray(doc.tasks)&&Array.isArray(doc.ledger)){apData=doc;break}
+     }catch{}
+   }
+ }finally{
+   apState=apData?'ready':'error';
+   if(page==='tasks'){renderFilters();render()}
+ }
+}
+function pointRules(t){
+ if(!apData)return openPanel('积分规则',ext(repo+'/blob/main/REWARDS.md','查看规则'));
+ const {rubric,policy,rules}=apData;
+ const parts=[['difficulty','技术难度'],['impact','影响范围'],['validation','额外验证']];
+ openPanel(t?t.framework+' · '+t.points+' AP':'积分规则',`
+   ${t?'<h3>'+esc(t.title)+'</h3><p>'+esc(t.acceptance)+'</p>':''}
+   <p>${esc(policy)}</p>
+   ${parts.map(([k,label])=>'<h3>'+label+'</h3><p>'+rubric[k].map((s,i)=>i+' · '+esc(s)).join('　')+'</p>').join('')}
+   <h3>其他贡献</h3><p>${Object.entries(rules).map(([k,v])=>esc(k)+' '+v+' AP').join('　')}</p>
+   <p>在 GitHub 登录后认领，在原认领帖补充版本、复现步骤和公开 PR 或报告。维护者验收后，账号、积分和证据链接会公开显示。</p>
+   ${ext(repo+'/blob/main/REWARDS.md','完整规则','accent')}`);
+}
+function price(t){
+ if(!t)return '';
+ return `<button class="price" data-price="${esc(t.id)}" title="查看定分和验收规则">${t.level} · ${t.points} AP</button>`;
+}
+function awardBoard(){
+ const rows=apModule.leaders(apData,state.period).filter(u=>u.login.toLowerCase().includes(state.q.trim().replace(/^@/,'').toLowerCase()));
+ $('#summary').innerHTML='<div>'+rows.length+' 位贡献者 · 按验收时间统计</div>';
+ $('#content').className='pointsBoard';
+ $('#content').innerHTML=rows.map((u,i)=>`<details class="scoreRow"><summary><b>${i+1}. @${esc(u.login)}</b>　${u.awards.length} 项贡献 <strong>${u.points} AP</strong></summary>
+   ${u.awards.map(e=>'<p>'+esc(e.date.slice(0,10))+' · '+esc(e.action)+' +'+e.points+' AP　'+ext(repo+'/issues/'+e.issue,'#'+e.issue)+'　'+ext(e.evidence,'证据')+'</p>').join('')}</details>`).join('')||
+   `<div class="empty"><h3>${state.q?'没有匹配的贡献者':'暂无已验收的贡献'}</h3><p>验收后按 GitHub 账号记分。仅认领不会获得积分。</p><a href="#tasks?tab=悬赏任务" class="accent">查看悬赏任务 →</a></div>`;
+}
+function bountyCard(t){
+ const score=['difficulty','impact','validation'].map((key,i)=>['难度','影响','验证'][i]+' '+t[key]).join(' + ');
+ const labels=t.status==='已完成'?'已验收 · @'+esc(t.winner):esc(t.status);
+ return `<article class="card task bounty" data-bounty="${esc(t.id)}">
+  <div class="ctop"><strong>${esc(t.framework)}</strong>${price(t)}</div>
+  <div class="taskBody"><h3>${esc(t.title)}</h3>
+   <div class="taskMeta"><span class="stage" data-stage="${t.status}">${labels}</span>${esc(t.area)} · ${t.requiresNpu?'需真机':'无需真机'} ${t.chips.map(esc).join(' / ')}</div>
+   <p><b>验收</b>${esc(t.acceptance)}</p>
+   <button class="scoreHint" data-price="${esc(t.id)}">${score} · 定分说明</button>
+  </div>
+  <div class="cfoot">${ext(t.projectUrl,'项目资料')}
+    ${t.status==='已完成'?ext(t.evidence,'查看成果','accent'):
+       '<button data-ap-copy="'+esc(t.id)+'" class="accent">复制给 Agent</button>'+
+       (t.claims.length?t.claims.map(c=>ext(repo+'/issues/'+c.issue,'@'+c.login+' #'+c.issue)).join(' '):
+       '<button class="accent" data-ap-claim="'+esc(t.id)+'">认领任务 →</button>')}
+  </div></article>`;
+}
+function showPoints(){
+ const rewards=apData?.tasks||[];
+ $('#activity').hidden=false;
+ $('#activity').innerHTML='<div><a href="#tasks?tab='+(isBoard()?'悬赏任务">查看悬赏':'贡献榜">贡献榜')+' →</a></div><span class="muted">AP 为社区积分 · 非现金</span>';
+ $('#summary').innerHTML='';
+ if(!apData){
+   $('#content').innerHTML='<div class="empty">'+(apState==='error'?'积分暂不可用。'+ext(repo+'/blob/main/data/rewards.json','查看原始记录'):'正在读取积分…')+'</div>';return;
+ }
+ if(isBoard())return awardBoard();
+ const rows=rewards.filter(t=>(!state.status||t.area===state.status)&&(!state.stage||t.status===state.stage)&&
+   (!state.chip||t.chips.some(chipMatches))&&matches(state.q.trim().split(/\s+/).map(normalize),t.framework,t.id,t.title,t.context,t.kind,t.area,t.acceptance,t.points+' AP',t.chips));
+ $('#summary').innerHTML='<div>'+rows.length+' 项任务 · 按积分从高到低 · 验收后记分'+(rows.length&&(state.q||state.status||state.chip||state.stage)?'<button data-reset class="accent">清除筛选</button>':'')+'</div>';
+ $('#content').className=rows.length?view:'';
+ $('#content').innerHTML=rows.map(bountyCard).join('')||'<div class="empty">暂无匹配任务，未指定卡型的任务不参与卡型筛选。 <button data-reset class="accent">清除筛选</button></div>';
+}
+
 const feeds={issues:{},prs:{}};
 const feed=()=>page==='people'?feeds.prs:feeds.issues;
 
@@ -561,6 +652,7 @@ async function loadFeed(){
  }
 }
 function renderActivity(){
+ if(isBoard()||isPool())return;
  const el=$('#activity');
  el.hidden=page==='projects'||issueView();
  if(el.hidden){el.innerHTML='';return}
@@ -721,12 +813,14 @@ function render(){
  const issues=page==='people'?issueMatches():[];
  const tabKey=p=>page==='projects'?coverage(p):page==='models'?scene(p):page==='tasks'?p.task.kind:statusNames[p.stage];
  const inTab=(p,t)=>!t||solutionKinds.includes(t)&&p.category===t||(page==='people'&&(t==='全部 PR'||(t==='关联 PR'&&p.issues?.length)))||(page==='models'&&t==='优化经验'?!!p.topic:(page==='papers'?p.tags.includes(t):tabKey(p)===t));
- const categories={papers:paperTags,projects:['已适配','部分适配','待适配','待验证','有配方','社区方案','配套工具'],models:['训练','推理','优化经验'],tasks:['社区提问',...community.kinds],people:solutionView()?[...solutionKinds,'Issue 追踪','全部 PR']:['Issue 追踪','关联 PR','全部 PR',...Object.values(statusNames)]}[page];
+ const categories={papers:paperTags,projects:['已适配','部分适配','待适配','待验证','有配方','社区方案','配套工具'],models:['训练','推理','优化经验'],tasks:['社区提问','悬赏任务','贡献榜',...community.kinds],people:solutionView()?[...solutionKinds,'Issue 追踪','全部 PR']:['Issue 追踪','关联 PR','全部 PR',...Object.values(statusNames)]}[page];
  if(!categories.includes(state.tab))state.tab='';
  const items=issueView()?issues:matchesAll.filter(p=>inTab(p,state.tab));
  const filtering=state.stage||state.repository||state.q||state.status||state.chip||state.tab||state.framework||state.group||state.family;
  const count=rows=>page==='models'?modelCount(rows):rows.length;
  const tabCount=t=>{
+   if(page==='tasks'&&t==='悬赏任务')return apData?.tasks.length??'…';
+   if(page==='tasks'&&t==='贡献榜')return apData?apModule.leaders(apData).length:'…';
    if(page==='people'&&t==='Issue 追踪')return issueArchive||state.period==='历史精选'?issues.length:'…';
    if(page==='people'&&!t&&!solutionView())return solutionResults().length;
    if(solutionView()&&t==='全部 PR')return state.q?latest.filter(r=>matches(state.q.trim().split(/\s+/).map(normalize),...prWords(r))).length:latest.length;
@@ -736,6 +830,7 @@ function render(){
  if(page==='models')familyFilters();
  $('#tabs').innerHTML=['',...categories].map(t=>`<button aria-pressed="${t===state.tab}" data-tab="${esc(t)}">${esc(t||pages[page][2])} <span>${tabCount(t)}</span></button>`).join('');
  all('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));
+ if(isBoard()||isPool()){showPoints();return}
  if(solutionView()){showSolutions(items);return}
  if(issueView()){
    const previous=new Set(all('.issueUpdates[open]').map(el=>el.dataset.issueUrl));
@@ -792,6 +887,7 @@ function details(p){
 }
 function decodeURL(u){try{return decodeURI(u.replace('https://',''))}catch{return u}}
 function guide(){
+ if(isPool()||isBoard())return pointRules();
  if(solutionView())return openPanel('解决方案怎么用',`<p>到「Issue 追踪」筛选开放中的问题，在原项目提交 PR 或 MR，并引用原 Issue。回到本站点「关联 PR / 方案」，附上链接和复现条件，提交跟踪帖。</p>
  <p>维护者收录后显示在这里。已合入只代表代码状态，作者实测、社区复现和本站复核分别标记。出现后续修正时，以修正版的验证为准。</p>
  ${ext(repo+'/blob/main/CONTRIBUTING.md','查看收录方法','goto')}`);
@@ -1040,6 +1136,16 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(!b)return;
  const d=b.dataset;
+ if(has(d,'price'))pointRules(apData?.tasks.find(r=>r.id===d.price));
+ if(has(d,'apClaim')){
+   const t=apData.tasks.find(t=>t.id===d.apClaim);
+   const draft=apModule.claimDraft(t);
+   openPanel('认领任务',`<h3>${esc(t.framework)} · ${t.points} AP</h3><p>${esc(t.title)}</p><p>用自己的 GitHub 账号提交认领。完成后在同一帖补充公开 PR 或报告链接及验收结果。账号、奖励和证据会公开；认领本身不计分。</p><div class="dactions">${ext(taskQuery(t),'查看认领')}${ext(draft.url,'去 GitHub 认领','primary')}</div>`);
+ }
+ if(has(d,'apCopy')){
+   const t=apData.tasks.find(t=>t.id===d.apCopy);
+   copy(b,`读取 ${atlasHome}skills/ascend-atlas/SKILL.md，调用 list_bounties({"id":"${t.id}"}) 核对 ${t.framework}「${t.title}」的状态、${t.points} AP 和验收条件。先查重，按设备条件提出优化与验证计划。用 prepare_claim 生成认领预览，使用我的 GitHub 账号。完成后回原认领帖补充公开证据。未经确认不要发布或运行实验。`);
+ }
  if(has(d,'reference'))referenceForm(d.reference);
  if(has(d,'track')||has(d,'continue'))trackForm(d);
  if(has(d,'plan')){
@@ -1073,11 +1179,16 @@ document.addEventListener('click',e=>{
    if(page==='people'&&(issueView()||d.tab==='Issue 追踪'||solutionView()!==(!d.tab||solutionKinds.includes(d.tab)))){
      Object.assign(state,{status:'',period:'',issueState:'',chip:'',framework:'',stage:'',repository:''});
    }
-   if(page==='tasks'&&state.tab!==d.tab)state.stage='';
+   if(page==='tasks'&&state.tab!==d.tab){
+     state.stage='';
+     if(isBoard()||isPool()||['贡献榜','悬赏任务'].includes(d.tab)){
+       Object.assign(state,{status:'',period:'',chip:'',q:''});$('#q').value='';
+     }
+   }
    state.p='';state.tab=d.tab;renderFilters();save();render()
  }
  if(has(d,'family')){state.family=d.family;save();render();$(`[data-family="${d.family}"]`).focus({preventScroll:true})}
- if(has(d,'reset')){state={q:'',tab:solutionView()?'':page==='people'?state.tab:practiceTab()?'优化经验':'',chip:'',status:'',framework:'',group:'',family:''};$('#q').value='';save();renderFilters();render()}
+ if(has(d,'reset')){state={q:'',tab:isPool()||isBoard()?state.tab:solutionView()?'':page==='people'?state.tab:practiceTab()?'优化经验':'',chip:'',status:'',framework:'',group:'',family:''};$('#q').value='';save();renderFilters();render()}
 });
 $('#filters').onchange=e=>{state[e.target.dataset.filter]=e.target.value;state.p='';if(e.target.dataset.filter==='period')renderFilters();save();render()};
 $('#q').oninput=e=>{state.q=e.target.value;state.p='';save();render()};

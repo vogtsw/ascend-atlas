@@ -122,6 +122,10 @@ python tools/atlas.py check
 
 本站原创代码采用 [MIT](LICENSE)。项目名称、商标、第三方资料与上游代码的权利归各自权利人。
 
+## 悬赏与积分
+
+[查询悬赏](https://vogtsw.github.io/ascend-atlas/#tasks?tab=悬赏任务) · [贡献榜](https://vogtsw.github.io/ascend-atlas/#tasks?tab=贡献榜) · [定分和后台验收规则](REWARDS.md)。用本人的 GitHub 账号认领，完成后回到原帖补充 PR 或报告。AP 按交付标准定分，认领不发分。MCP 1.6.0 可用 `list_bounties`、`get_contributor` 查悬赏和积分。
+
 ## 在自己的设备上做实验
 
 [免安装体验](https://vogtsw.github.io/ascend-atlas/)只在浏览器中匹配关键词、查排障线索和计算显存下限。网站没有托管 Agent 或算力。可复制任务交给本地 Agent，或按 [MCP 接入指南](mcp/README.md) 安装只读工具。

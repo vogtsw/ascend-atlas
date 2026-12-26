@@ -1,10 +1,13 @@
 // Only fixed, public Atlas endpoints are fetched. Query terms stay in the client.
+import {rewardTools,rewards} from './rewards.mjs';
 import {solutionTools,solutions} from './solutions.mjs';
 const cache = new Map();
 async function read(name) {
   const current = cache.get(name);
-  if (current && Date.now() - current.at < 300000) return current.data;
-  for (const base of ['https://vogtsw.github.io/ascend-atlas/', 'https://raw.githubusercontent.com/vogtsw/ascend-atlas/main/']) {
+  if (current && name!=='rewards' && Date.now() - current.at < 300000) return current.data;
+  const bases=['https://vogtsw.github.io/ascend-atlas/', 'https://raw.githubusercontent.com/vogtsw/ascend-atlas/main/'];
+  if(name==='rewards')bases.reverse();
+  for (const base of bases) {
     try {
       const response = await fetch(base + 'data/' + name + '.json', {signal: AbortSignal.timeout(10000)});
       if (!response.ok) continue;
@@ -18,6 +21,7 @@ async function read(name) {
 const text = {type:'string', maxLength:180};
 const definitions = {
   ...solutionTools,
+  ...rewardTools,
   search_models: ['Find training/inference recipes and experience reports. Verify conditions at source URLs before comparing performance.', {
     chip:text, framework:text, scene:{type:'string',enum:['训练','推理']}, experienceOnly:{type:'boolean'}
   }],
@@ -45,6 +49,7 @@ export async function search(name, args={}, get=read) {
        (rule.type==='integer'? !Number.isInteger(value)||value<rule.minimum||value>rule.maximum : rule.type==='number'? !Number.isFinite(value)||value<=0||value>rule.maximum : typeof value!==rule.type) ||
        (rule.enum&&!rule.enum.includes(value)) || value.length>rule.maxLength)throw Error('Invalid field: '+key);
   }
+  if(Object.hasOwn(rewardTools,name))return rewards(name,args,get);
   if(Object.hasOwn(solutionTools,name))return solutions(name,args,get);
   const words=(args.query||'').trim().split(/\s+/).map(normalize);
   const matches=(...fields)=>{

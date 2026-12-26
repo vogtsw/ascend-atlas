@@ -1,0 +1,208 @@
+{
+  "vllm": {
+    "title": "降低 Qwen4 LoRA 图模式的首字时延",
+    "difficulty": 1,
+    "impact": 1,
+    "validation": 1,
+    "requiresNpu": true,
+    "chips": [
+      "A2"
+    ]
+  },
+  "verl": {
+    "title": "降低批量 QSA 的显存占用",
+    "difficulty": 1,
+    "impact": 1,
+    "validation": 1,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "sglang": {
+    "title": "提高长上下文的前缀缓存收益",
+    "difficulty": 1,
+    "impact": 1,
+    "validation": 1,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "pytorch": {
+    "title": "验证 torch_npu 与 CANN 的版本搭配",
+    "difficulty": 0,
+    "impact": 1,
+    "validation": 0,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "mindspeed": {
+    "title": "改善 MoE 专家并行的负载均衡",
+    "difficulty": 1,
+    "impact": 1,
+    "validation": 1,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "areal": {
+    "title": "在昇腾复现 Terminal-Bench 训练",
+    "difficulty": 1,
+    "impact": 1,
+    "validation": 0,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "skyrl": {
+    "title": "在昇腾上训练 Harbor 终端 Agent",
+    "difficulty": 2,
+    "impact": 1,
+    "validation": 0,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "triton": {
+    "title": "对照解释器和真机的边界输入结果",
+    "difficulty": 1,
+    "impact": 1,
+    "validation": 0,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "ollama": {
+    "title": "确认推理是否实际使用了 NPU",
+    "difficulty": 0,
+    "impact": 1,
+    "validation": 0,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "trinity-rft": {
+    "title": "复核 910B3 上的一轮分布式训练",
+    "difficulty": 1,
+    "impact": 0,
+    "validation": 1,
+    "requiresNpu": true,
+    "chips": [
+      "910B3"
+    ]
+  },
+  "agent-lightning": {
+    "title": "复现 SQL Agent 的昇腾训练流程",
+    "difficulty": 1,
+    "impact": 0,
+    "validation": 1,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "rllm": {
+    "title": "验证多轮工具调用的异步回放",
+    "difficulty": 1,
+    "impact": 1,
+    "validation": 0,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "openrlhf": {
+    "title": "验证 Ray 和 vLLM 能否正确分配 NPU",
+    "difficulty": 1,
+    "impact": 1,
+    "validation": 0,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "prime-rl": {
+    "title": "验证异步采样能否使用更新后的权重",
+    "difficulty": 1,
+    "impact": 1,
+    "validation": 0,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "agentrl": {
+    "title": "让 Ray 为多任务训练分配昇腾卡",
+    "difficulty": 1,
+    "impact": 1,
+    "validation": 0,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "art": {
+    "title": "验证本地 NPU 能否完成 GRPO 更新",
+    "difficulty": 1,
+    "impact": 0,
+    "validation": 0,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "oat": {
+    "title": "在采样和训练进程间同步权重",
+    "difficulty": 1,
+    "impact": 1,
+    "validation": 0,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "ragen": {
+    "title": "将多轮交互环境接入昇腾版 verl",
+    "difficulty": 1,
+    "impact": 1,
+    "validation": 0,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "verl-tool": {
+    "title": "检查工具返回内容是否参与损失计算",
+    "difficulty": 1,
+    "impact": 1,
+    "validation": 0,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "agentgym-rl": {
+    "title": "验证长任务超时后的恢复与奖励回传",
+    "difficulty": 1,
+    "impact": 1,
+    "validation": 0,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "verl-agent": {
+    "title": "核对 GiGPO 的分步优势值",
+    "difficulty": 1,
+    "impact": 1,
+    "validation": 0,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "easyr1": {
+    "title": "复现一次多模态强化学习训练",
+    "difficulty": 1,
+    "impact": 0,
+    "validation": 0,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "tgi": {
+    "title": "核实当前版本的 NPU 推理支持",
+    "difficulty": 0,
+    "impact": 1,
+    "validation": 0,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "harbor": {
+    "title": "为 Harbor 接入昇腾真机算子评测",
+    "difficulty": 2,
+    "impact": 1,
+    "validation": 0,
+    "requiresNpu": true,
+    "chips": []
+  },
+  "npusim": {
+    "title": "对比昇腾 950 仿真与真机结果",
+    "difficulty": 1,
+    "impact": 0,
+    "validation": 1,
+    "requiresNpu": true,
+    "chips": [
+      "950"
+    ]
+  }
+}

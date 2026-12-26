@@ -4,18 +4,18 @@
 
 ## 接入
 
-按客户端任选一种。配置完成后重新打开会话，确认工具列表出现 `search_models` 等 18 个工具。
+按客户端任选一种。配置完成后重新打开会话，确认工具列表出现 `search_models` 等 23 个工具。
 
 **Claude Code**
 
 ```sh
-claude mcp add --transport stdio ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.5.0.tgz ascend-atlas-mcp
+claude mcp add --transport stdio ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.6.0.tgz ascend-atlas-mcp
 ```
 
 **Codex CLI**
 
 ```sh
-codex mcp add ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.5.0.tgz ascend-atlas-mcp
+codex mcp add ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.6.0.tgz ascend-atlas-mcp
 ```
 
 **Cursor 或兼容 JSON 的客户端**
@@ -29,7 +29,7 @@ codex mcp add ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-a
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.5.0.tgz",
+        "--package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.6.0.tgz",
         "ascend-atlas-mcp"
       ]
     }
@@ -55,7 +55,7 @@ query 可用空格分隔多个关键词。limit 默认为 5，最大 20。返回
 
 服务只读 [公开数据](../data/)，优先从 GitHub Pages 下载，失败时从 GitHub 原始文件读取，本地进程缓存 5 分钟。工具在本机筛选，不向数据源发送查询词。返回的帖子和链接仅供参考。工具没有发帖、写仓库或访问私有分析的功能。
 
-## 解决方案（1.5.0）
+## 解决方案（1.6.0）
 
 按场景查询：`search_solutions({"scene":"训练","publicOnly":true})` 只看训练公开基线。未标明场景的条目不参与场景筛选。报错时用 `diagnose_error({"query":"indexer_kv_dtype","scene":"推理","chip":"A3"})`。标为 `evidence:"文档修订"` 的条目只作排障参考，不列入 `recommend_solution` 的推荐结果。旧版用户更新包地址后重启 MCP 即可。
 
@@ -85,16 +85,24 @@ query 可用空格分隔多个关键词。limit 默认为 5，最大 20。返回
 
 仅测了本轮时，prepare_experiment 可传 outcome「仅本轮实测」、metric 和 after，省略 before。不会与网络数据自动配对，也不计算变化率。
 
+## 悬赏任务（1.6.0）
+
+- `list_bounties({"minPoints":100,"status":"待认领","limit":10})`：按 AP 从高到低查询，返回验收要求、是否需真机与链接，用 nextOffset 作为下次 offset。指定 id 可查已认领任务。
+- `recommend_task({"framework":"verl"})`：按框架、领域或任务明确要求的卡型筛选。
+- `get_reward_rules({})`：读取分值定义；AP 是社区积分，不是现金。
+- `prepare_claim({"id":"verl"})`：仅生成 GitHub 认领草稿，不发布、不预留。
+- `get_contributor({"login":"你的GitHub账号","period":"总榜"})`：查验收奖励、原始证据和进行中的认领。省略 login 查排行榜。详见 [规则](../REWARDS.md)。
+
 ## 本地实验（1.5.0）
 
-网站托管静态文件，不运行 Agent。旧客户端把包地址更新为 1.5.0 后重启。OpenCode 将下方配置合并至 opencode.json；Gemini CLI 使用下面的终端命令。首页 MCP 选项能直接复制。
+网站托管静态文件，不运行 Agent。旧客户端把包地址更新为 1.6.0 后重启。OpenCode 将下方配置合并至 opencode.json；Gemini CLI 使用下面的终端命令。首页 MCP 选项能直接复制。
 
 ```json
-{"mcp":{"ascend-atlas":{"type":"local","command":["npx","-y","--package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.5.0.tgz","ascend-atlas-mcp"],"enabled":true}}}
+{"mcp":{"ascend-atlas":{"type":"local","command":["npx","-y","--package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.6.0.tgz","ascend-atlas-mcp"],"enabled":true}}}
 ```
 
 ```sh
-gemini mcp add ascend-atlas npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.5.0.tgz ascend-atlas-mcp
+gemini mcp add ascend-atlas npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.6.0.tgz ascend-atlas-mcp
 ```
 
 - `estimate_resources({"parametersB":8,"precision":"BF16","mode":"adamw","cards":2,"memoryGiB":64,"sharding":"full"})`：按总参数量（十亿）估算静态 GiB 下限。副本模式 replicated、全分片 full；推理 inference 或全参训练 adamw。不含 KV、激活、临时缓冲和通信。不能当作可运行保证。
