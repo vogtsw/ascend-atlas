@@ -6288,6 +6288,181 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-hf57-q4-vq4",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf57-q4-vq4",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "PyTorch · torch_npu",
+      "project": "pytorch",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "VQ4 全参 SFT：固定码本和尺度，CPU 更新主权重后逐步重选码字",
+      "solution": "VQ4 全参 SFT：固定码本和尺度，CPU 更新主权重后逐步重选码字",
+      "environment": "950DT",
+      "recipe": {
+        "task": "SFT",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "8 卡 FSDP2、512 条纯文本样本、64 步。专家平均 2.356 bit/权重，训练时解码为 BF16 做矩阵乘。评测的 W2A8 仅指路由专家 W2 分支。相对同格式未微调底座，SemEval 三段论 150→183/191；MMLU-Pro 首 token 评分 6351→6325/12032，变化置信区间包含零。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/ai-v5/Qwen4-35B-A3B-Ascend-2bit-VQ4-W2A8-SFT/blob/24be1bf666432a1b6f70ef45502b22a6e2abd673/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-hf57-q4-mxfp4",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf57-q4-mxfp4",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "PyTorch · torch_npu",
+      "project": "pytorch",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "MXFP4 全参 SFT：专家前向用 MXFP8 激活，反向保留 BF16",
+      "solution": "MXFP4 全参 SFT：专家前向用 MXFP8 激活，反向保留 BF16",
+      "environment": "950DT",
+      "recipe": {
+        "task": "SFT",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "单机 8 卡，PLE 词表按行放在 8 个 CPU 进程上，FP32 更新与梯度归约。792 条样本、批量 8、99 步。相对未调 MXFP4，SemEval 三段论 150→188/191；MMLU-Pro 6819→6873/12032，提升 0.45 个百分点，配对 95% 区间为 −0.06 至 +0.96 个百分点。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/ai-v5/Qwen4-35B-A3B-Ascend-MXFP4-W4A8-SFT/blob/1f8381d4d0b087ae30e7b1babfc4d8ca4a9ae1f8/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-gh57-q4-mxfp8",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh57-q4-mxfp8",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "PyTorch · torch_npu",
+      "project": "pytorch",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "原生 MXFP8 专家前反向：分开验证输入梯度与权重梯度（草稿）",
+      "solution": "原生 MXFP8 专家前反向：分开验证输入梯度与权重梯度（草稿）",
+      "environment": "950DT",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "8 卡 FSDP2，路由专家两次投影都采用 E4M3 矩阵乘和 E8M0 缩放，输出与输入梯度为 BF16，权重梯度 FP32。参考实现用 792 条样本训练 99 步，SemEval 三段论 159→183/191，MMLU-Pro 6726→7153/12032。对照是同精度未训练底座。重构后的脚本尚未重跑 35B，不能将差异单独归因于反向精度。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ai-v5/LLMDeploy/pull/69",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-gh57-q4-align",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh57-q4-align",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "50 步 GRPO：分开核对采样、旧策略与训练前向的 FP32 分数",
+      "solution": "50 步 GRPO：分开核对采样、旧策略与训练前向的 FP32 分数",
+      "environment": "950DT",
+      "recipe": {
+        "task": "GRPO",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "8 卡、双 TP4 采样、FSDP8/EP8。历史 align6645 在 DAPO-Math-17K 每处比较 6357616 个有效位置，均无位差。原生 R3 的旧策略与训练前向也一致，但采样与旧策略有 63.32% 不同。两组独立采样、前缀缓存设置也不同。另测 4 卡 TP4 固定 1K→2K、并发 32，耗时增加 3.50%。公开拆分后的代码未联合复跑。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/momo609/zero-mismatch-rl/blob/77d12a1f87dd71d1f95457ae0898fefb8f774f36/cases/qwen4-35b-a3b/ascend/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-gh57-q4-dapo",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh57-q4-dapo",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [],
+      "problem": "DAPO 逐 token 审计：固定输出长度，分并发检查对齐成本（历史版本）",
+      "solution": "DAPO 逐 token 审计：固定输出长度，分并发检查对齐成本（历史版本）",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": "DAPO",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "单机 8 卡、全层 BF16、PLE 分片，启用 AscendC 门控递推、因果卷积和 AdamWSwap。#252 前 80 步共 6400 条回答，采样到旧策略、旧策略到训练前向各比较 9816153 个位置，均无位差。1K→2K 每副本 40 请求耗时降 1.25%，32/64 请求反增 0.55%/1.03%。第 81 步后停止，未做最终独立评分。#254 复用旧结果，未重新长跑。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/verl-project/verl-ascend-recipe/pull/252",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样",
+        "推理调度"
+      ]
     }
   ]
 }

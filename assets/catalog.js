@@ -14060,6 +14060,93 @@ window.ATLAS = {
       "note": "HLA 测试涵盖单卡 Direct、LayerWise 与 PP2。启用 use_decode_offload，让解码凑满的 KV 块也持久化。第二轮命中率 41.8%→83.7%，第三轮 59.6%→89.3%，冷重启后重载，贪心解码逐轮完全匹配。属缓存命中对照，不是吞吐增幅。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "hf57-q4-vq4",
+      "project": "pytorch",
+      "name": "Qwen4-35B-A3B",
+      "route": "VQ4 全参 SFT：固定码本和尺度，CPU 更新主权重后逐步重选码字",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://huggingface.co/ai-v5/Qwen4-35B-A3B-Ascend-2bit-VQ4-W2A8-SFT/blob/24be1bf666432a1b6f70ef45502b22a6e2abd673/README.md",
+      "note": "8 卡 FSDP2、512 条纯文本样本、64 步。专家平均 2.356 bit/权重，训练时解码为 BF16 做矩阵乘。评测的 W2A8 仅指路由专家 W2 分支。相对同格式未微调底座，SemEval 三段论 150→183/191；MMLU-Pro 首 token 评分 6351→6325/12032，变化置信区间包含零。",
+      "scene": "训练",
+      "guide": "https://github.com/ai-v5/LLMDeploy/blob/5c985119b12c4d9ae7c3ba5b0ddc615e0ca68251/training/qwen4-35b-a3b-quantized-sft/README.md",
+      "topic": "训练优化"
+    },
+    {
+      "id": "hf57-q4-mxfp4",
+      "project": "pytorch",
+      "name": "Qwen4-35B-A3B",
+      "route": "MXFP4 全参 SFT：专家前向用 MXFP8 激活，反向保留 BF16",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://huggingface.co/ai-v5/Qwen4-35B-A3B-Ascend-MXFP4-W4A8-SFT/blob/1f8381d4d0b087ae30e7b1babfc4d8ca4a9ae1f8/README.md",
+      "note": "单机 8 卡，PLE 词表按行放在 8 个 CPU 进程上，FP32 更新与梯度归约。792 条样本、批量 8、99 步。相对未调 MXFP4，SemEval 三段论 150→188/191；MMLU-Pro 6819→6873/12032，提升 0.45 个百分点，配对 95% 区间为 −0.06 至 +0.96 个百分点。",
+      "scene": "训练",
+      "guide": "https://github.com/ai-v5/LLMDeploy/blob/5c985119b12c4d9ae7c3ba5b0ddc615e0ca68251/training/qwen4-35b-a3b-quantized-sft/README.md",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gh57-q4-mxfp8",
+      "project": "pytorch",
+      "name": "Qwen4-35B-A3B",
+      "route": "原生 MXFP8 专家前反向：分开验证输入梯度与权重梯度（草稿）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/ai-v5/LLMDeploy/pull/69",
+      "note": "8 卡 FSDP2，路由专家两次投影都采用 E4M3 矩阵乘和 E8M0 缩放，输出与输入梯度为 BF16，权重梯度 FP32。参考实现用 792 条样本训练 99 步，SemEval 三段论 159→183/191，MMLU-Pro 6726→7153/12032。对照是同精度未训练底座。重构后的脚本尚未重跑 35B，不能将差异单独归因于反向精度。",
+      "scene": "训练",
+      "guide": "https://github.com/ai-v5/LLMDeploy/blob/5c985119b12c4d9ae7c3ba5b0ddc615e0ca68251/training/qwen4-35b-a3b-quantized-sft/README.md",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gh57-q4-align",
+      "project": "verl",
+      "name": "Qwen4-35B-A3B",
+      "route": "50 步 GRPO：分开核对采样、旧策略与训练前向的 FP32 分数",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/momo609/zero-mismatch-rl/blob/77d12a1f87dd71d1f95457ae0898fefb8f774f36/cases/qwen4-35b-a3b/ascend/README.md",
+      "note": "8 卡、双 TP4 采样、FSDP8/EP8。历史 align6645 在 DAPO-Math-17K 每处比较 6357616 个有效位置，均无位差。原生 R3 的旧策略与训练前向也一致，但采样与旧策略有 63.32% 不同。两组独立采样、前缀缓存设置也不同。另测 4 卡 TP4 固定 1K→2K、并发 32，耗时增加 3.50%。公开拆分后的代码未联合复跑。",
+      "scene": "训练",
+      "guide": "https://github.com/momo609/zero-mismatch-rl/blob/77d12a1f87dd71d1f95457ae0898fefb8f774f36/cases/qwen4-35b-a3b/ascend/recipe.md",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gh57-q4-dapo",
+      "project": "verl",
+      "name": "Qwen4-35B-A3B",
+      "route": "DAPO 逐 token 审计：固定输出长度，分并发检查对齐成本（历史版本）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://github.com/verl-project/verl-ascend-recipe/pull/252",
+      "note": "单机 8 卡、全层 BF16、PLE 分片，启用 AscendC 门控递推、因果卷积和 AdamWSwap。#252 前 80 步共 6400 条回答，采样到旧策略、旧策略到训练前向各比较 9816153 个位置，均无位差。1K→2K 每副本 40 请求耗时降 1.25%，32/64 请求反增 0.55%/1.03%。第 81 步后停止，未做最终独立评分。#254 复用旧结果，未重新长跑。",
+      "scene": "训练",
+      "guide": "https://github.com/verl-project/verl-ascend-recipe/pull/254",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gh57-q4-sapo",
+      "project": "verl",
+      "name": "Qwen4-35B-A3B",
+      "route": "SAPO 脚本检查：替换默认零奖励后再验证数学题回报（在审）",
+      "status": "有配方",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://github.com/zhouruiapple/verl/blob/827aa6bc3c925055b54c8c1cc04ad59ba0c78a3c/examples/sapo_trainer/run_qwen4_35b_a3b_fsdp.sh",
+      "note": "上游脚本 827aa6b 计划用单机 16 个 NPU、FSDP2 卸载、TP8 采样、批量 64、每题 5 条，默认关闭推理思考。REWARD_FILE 指向 placeholder_reward.py，compute_score 无条件返回 0.0。先换成真实评分函数，分别用已知正确与错误答案检查奖励。未见有效奖励的训练对照。",
+      "scene": "训练",
+      "guide": "https://github.com/zhouruiapple/verl/blob/827aa6bc3c925055b54c8c1cc04ad59ba0c78a3c/examples/sapo_trainer/placeholder_reward.py"
     }
   ],
   "pulls": [
