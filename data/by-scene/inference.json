@@ -6097,6 +6097,276 @@
       "strategies": [
         "推理调度"
       ]
+    },
+    {
+      "id": "model-omni-exp-11991",
+      "generatedBy": "atlas-models-v1",
+      "config": "omni-exp-11991",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-H3",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "A3"
+      ],
+      "problem": "离线 INT4 / INT8：分开核对加载显存与实际算子命中",
+      "solution": "离线 INT4 / INT8：分开核对加载显存与实际算子命中",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "vLLM 0.35.0、CANN 9.3.0.P253。ModelSlim 离线权重走 native_int，单 die 仅加载对照中 FL2VA / Ref2VA 显存分别下降 49.90% / 51.69%。另在 8 die 上跑 1344×768、50 步，确认 W4A4 与 W8A8 实际执行。已合并的实验能力；同种子 BF16 音画质量对照尚缺，加载降幅不等于运行峰值降幅。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-omni/pull/11991",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "量化与精度",
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-omni-exp-12948",
+      "generatedBy": "atlas-models-v1",
+      "config": "omni-exp-12948",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-H3",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "首尾帧生视频：在 Ulysses 交换 K、V 时准备注意力输入（在审）",
+      "solution": "首尾帧生视频：在 Ulysses 交换 K、V 时准备注意力输入（在审）",
+      "environment": "910B2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "4 卡 BF16、TP1 × USP4、50 步。交换 K 时准备 Q，交换 V 时准备 K。热请求各 3 次，HTTP 中位数 211.608→206.786 秒；首请求却从 408.935 增至 474.725 秒。8 份视频逐字节相同。共享主机先后各启一次服务，不外推冷启动结论。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-omni/pull/12948",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-omni-exp-12914",
+      "generatedBy": "atlas-models-v1",
+      "config": "omni-exp-12914",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-H3",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "音频解码：复用普通卷积形状，单独检查首次请求（在审）",
+      "solution": "音频解码：复用普通卷积形状，单独检查首次请求（在审）",
+      "environment": "910B2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "4 卡 BF16 FL2VA，按时间余数分批执行空洞卷积。旧提交 0d9f7e055 同版交错开关两对，首请求中位数 441.373→388.494 秒；与原始基线比，两次分别快 9.683% 和慢 0.365%。计时包含设备等待与跨卡同步，不能单独归因于卷积，当前提交未复测这组数据。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-omni/pull/12914",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-omni-exp-9252",
+      "generatedBy": "atlas-models-v1",
+      "config": "omni-exp-9252",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-H3",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "A3"
+      ],
+      "problem": "FastH3-Omni：比较相同步数的稀疏与稠密视频生成（在审）",
+      "solution": "FastH3-Omni：比较相同步数的稀疏与稠密视频生成（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "8 个 worker，1344×768、120 帧。NPU 分块稀疏注意力处理补齐，用 index_select 取 token。对照同为 8 步的 Turbo，短输入 80.19→70.19 秒，长输入 140.16→100.17 秒，均计至视频取回。两版视频流偏移不同，音画质量待核验；不要用 50 步原版估计算子收益。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-omni/pull/9252",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-omni-exp-9467",
+      "generatedBy": "atlas-models-v1",
+      "config": "omni-exp-9467",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "MiniMax-H3",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "参考图编码：裁掉零填充对应的 Conv3D 计算，分开测权重搬运（在审）",
+      "solution": "参考图编码：裁掉零填充对应的 Conv3D 计算，分开测权重搬运（在审）",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "FP32 单帧输入只需最后一个时间切片，在一次编码内复用打包权重。单卡、每批 6 张 448×256 合成图，权重常驻时交替测 10 批，136.7→74.4 ms；同版本包含搬入和卸载的开关对照仅 241.6→239.9 ms。局部下降 45.5% 不代表整条链路。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-omni/pull/9467",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-omni-exp-9468",
+      "generatedBy": "atlas-models-v1",
+      "config": "omni-exp-9468",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "MiniMax-H3",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "参考视频编码：合并帧后连续化张量，融合 GroupNorm 和 SiLU（在审）",
+      "solution": "参考视频编码：合并帧后连续化张量，融合 GroupNorm 和 SiLU（在审）",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "FP32 编码，单卡 ABBA。两台主机分别对照，常驻权重下 124 帧 1344×768 合成视频编码耗时下降 0.84% 和 1.70%。同版本开关对照中，6 张参考图反而从 244.9 到 245.4 ms；Ref2VA 冷请求主 worker 预留显存峰值 17034→17634 MiB。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-omni/pull/9468",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-omni-exp-11826",
+      "generatedBy": "atlas-models-v1",
+      "config": "omni-exp-11826",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "MiniMax-H3-Image",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "A3"
+      ],
+      "problem": "4K 文生图：只原位写回 RoPE 通道，避免拼接完整 Q/K（在审）",
+      "solution": "4K 文生图：只原位写回 RoPE 通道，避免拼接完整 Q/K（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "双 die、vLLM-Omni 0.34.0、BF16、6 步、SP2，未走 Eagle 融合路径。预热后 5 路客户端发 15 个请求，按首至末响应的总时间，原版三轮均值 319.937 秒，实验版两轮均值 319.355 秒，仅减少 0.18%。实测为安装版打补丁，未测当前主线。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-omni/pull/11826",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-omni-exp-4303",
+      "generatedBy": "atlas-models-v1",
+      "config": "omni-exp-4303",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Nemotron VoiceChat",
+      "framework": "SGLang-Omni",
+      "project": "sglang-omni",
+      "chips": [
+        "A3"
+      ],
+      "problem": "全双工语音续接：不要把 129 个历史 token 向下取整到 128（在审）",
+      "solution": "全双工语音续接：不要把 129 个历史 token 向下取整到 128（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "单个 64 GiB 设备，SGLang v1.0.0 加配套补丁。KV 页长 128，直接截断会让循环状态领先 KV。Thinker 和 Talker 分别启用未满页续接，限制单会话，前者 eager 解码、后者图回放。两种缓存布局均验证 129+1 和 128+2 边界；旧版 727 条录音评测不适用于此版。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang-omni/pull/4303",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
     }
   ]
 }

@@ -10389,6 +10389,119 @@
       "scene": "训练",
       "guide": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/249",
       "topic": "算子优化"
+    },
+    {
+      "id": "omni-exp-11991",
+      "project": "vllm-omni",
+      "name": "MiniMax-H3",
+      "route": "离线 INT4 / INT8：分开核对加载显存与实际算子命中",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/11991",
+      "note": "vLLM 0.35.0、CANN 9.3.0.P253。ModelSlim 离线权重走 native_int，单 die 仅加载对照中 FL2VA / Ref2VA 显存分别下降 49.90% / 51.69%。另在 8 die 上跑 1344×768、50 步，确认 W4A4 与 W8A8 实际执行。已合并的实验能力；同种子 BF16 音画质量对照尚缺，加载降幅不等于运行峰值降幅。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "omni-exp-12948",
+      "project": "vllm-omni",
+      "name": "MiniMax-H3",
+      "route": "首尾帧生视频：在 Ulysses 交换 K、V 时准备注意力输入（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B2"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/12948",
+      "note": "4 卡 BF16、TP1 × USP4、50 步。交换 K 时准备 Q，交换 V 时准备 K。热请求各 3 次，HTTP 中位数 211.608→206.786 秒；首请求却从 408.935 增至 474.725 秒。8 份视频逐字节相同。共享主机先后各启一次服务，不外推冷启动结论。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "omni-exp-12914",
+      "project": "vllm-omni",
+      "name": "MiniMax-H3",
+      "route": "音频解码：复用普通卷积形状，单独检查首次请求（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B2"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/12914",
+      "note": "4 卡 BF16 FL2VA，按时间余数分批执行空洞卷积。旧提交 0d9f7e055 同版交错开关两对，首请求中位数 441.373→388.494 秒；与原始基线比，两次分别快 9.683% 和慢 0.365%。计时包含设备等待与跨卡同步，不能单独归因于卷积，当前提交未复测这组数据。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "omni-exp-9252",
+      "project": "vllm-omni",
+      "name": "MiniMax-H3",
+      "route": "FastH3-Omni：比较相同步数的稀疏与稠密视频生成（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/9252",
+      "note": "8 个 worker，1344×768、120 帧。NPU 分块稀疏注意力处理补齐，用 index_select 取 token。对照同为 8 步的 Turbo，短输入 80.19→70.19 秒，长输入 140.16→100.17 秒，均计至视频取回。两版视频流偏移不同，音画质量待核验；不要用 50 步原版估计算子收益。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "omni-exp-9467",
+      "project": "vllm-omni",
+      "name": "MiniMax-H3",
+      "route": "参考图编码：裁掉零填充对应的 Conv3D 计算，分开测权重搬运（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/9467",
+      "note": "FP32 单帧输入只需最后一个时间切片，在一次编码内复用打包权重。单卡、每批 6 张 448×256 合成图，权重常驻时交替测 10 批，136.7→74.4 ms；同版本包含搬入和卸载的开关对照仅 241.6→239.9 ms。局部下降 45.5% 不代表整条链路。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "omni-exp-9468",
+      "project": "vllm-omni",
+      "name": "MiniMax-H3",
+      "route": "参考视频编码：合并帧后连续化张量，融合 GroupNorm 和 SiLU（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/9468",
+      "note": "FP32 编码，单卡 ABBA。两台主机分别对照，常驻权重下 124 帧 1344×768 合成视频编码耗时下降 0.84% 和 1.70%。同版本开关对照中，6 张参考图反而从 244.9 到 245.4 ms；Ref2VA 冷请求主 worker 预留显存峰值 17034→17634 MiB。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "omni-exp-11826",
+      "project": "vllm-omni",
+      "name": "MiniMax-H3-Image",
+      "route": "4K 文生图：只原位写回 RoPE 通道，避免拼接完整 Q/K（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/11826",
+      "note": "双 die、vLLM-Omni 0.34.0、BF16、6 步、SP2，未走 Eagle 融合路径。预热后 5 路客户端发 15 个请求，按首至末响应的总时间，原版三轮均值 319.937 秒，实验版两轮均值 319.355 秒，仅减少 0.18%。实测为安装版打补丁，未测当前主线。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "omni-exp-4303",
+      "project": "sglang-omni",
+      "name": "Nemotron VoiceChat",
+      "route": "全双工语音续接：不要把 129 个历史 token 向下取整到 128（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang-omni/pull/4303",
+      "note": "单个 64 GiB 设备，SGLang v1.0.0 加配套补丁。KV 页长 128，直接截断会让循环状态领先 KV。Thinker 和 Talker 分别启用未满页续接，限制单会话，前者 eager 解码、后者图回放。两种缓存布局均验证 129+1 和 128+2 边界；旧版 727 条录音评测不适用于此版。",
+      "scene": "推理",
+      "guide": "https://github.com/sgl-project/sglang-omni/blob/f45d5dac76aa662f67d8d9b4d773f6e791ae5492/examples/configs/nemotron_voicechat_ascend910_session.yaml",
+      "topic": "推理优化"
     }
   ],
   "pulls": [
