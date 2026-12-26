@@ -1,25 +1,45 @@
 {
-  "since": "2026-12-26T19:33:05Z",
+  "since": "2026-12-26T19:39:57Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T19:33:05Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T19:33:05Z",
-    "verl-project/verl": "2026-12-26T19:33:05Z",
-    "sgl-project/sglang": "2026-12-26T19:33:05Z",
-    "kvcache-ai/Mooncake": "2026-12-26T19:33:05Z",
-    "Ascend/TransferQueue": "2026-12-26T19:33:05Z",
-    "Ascend/pytorch": "2026-12-26T19:33:05Z",
-    "modelscope/ms-swift": "2026-12-26T19:33:05Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T19:33:05Z",
-    "LMCache/LMCache": "2026-12-26T19:33:05Z",
-    "hw-native-sys/pto-isa": "2026-12-26T19:33:05Z",
-    "ggml-org/llama.cpp": "2026-12-26T19:33:05Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T19:33:05Z",
-    "Ascend/MindSpeed": "2026-12-26T19:33:05Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T19:33:05Z",
-    "Ascend/MindIE-LLM": "2026-12-26T19:33:05Z"
+    "vllm-project/vllm-ascend": "2026-12-26T19:39:57Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T19:39:57Z",
+    "verl-project/verl": "2026-12-26T19:39:57Z",
+    "sgl-project/sglang": "2026-12-26T19:39:57Z",
+    "kvcache-ai/Mooncake": "2026-12-26T19:39:57Z",
+    "Ascend/TransferQueue": "2026-12-26T19:39:57Z",
+    "Ascend/pytorch": "2026-12-26T19:39:57Z",
+    "modelscope/ms-swift": "2026-12-26T19:39:57Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T19:39:57Z",
+    "LMCache/LMCache": "2026-12-26T19:39:57Z",
+    "hw-native-sys/pto-isa": "2026-12-26T19:39:57Z",
+    "ggml-org/llama.cpp": "2026-12-26T19:39:57Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T19:39:57Z",
+    "Ascend/MindSpeed": "2026-12-26T19:39:57Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T19:39:57Z",
+    "Ascend/MindIE-LLM": "2026-12-26T19:39:57Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28155",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "KeBbboy",
+      "title": "[BugFix][Scheduler] Track distinct requests in batch-job cold-start quota",
+      "updated_at": "2026-12-26T19:37:32Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/28099"
+      ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28782",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "submitter-dev",
+      "title": "[Misc]feat: adapt to vLLM main (a2bf3a18)",
+      "updated_at": "2026-12-26T19:37:18Z",
+      "references": []
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27000",
       "framework": "vLLM-Ascend",
@@ -39,15 +59,6 @@
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/21053"
       ]
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28782",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "submitter-dev",
-      "title": "[Misc]feat: adapt to vLLM main (a2bf3a18)",
-      "updated_at": "2026-12-26T19:27:09Z",
-      "references": []
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27819",
@@ -14079,17 +14090,6 @@
       "title": "[BugFix][A5] Guard cross-UB-domain flat MC2 on Ascend 950PR",
       "updated_at": "2026-12-26T07:54:30Z",
       "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28155",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "KeBbboy",
-      "title": "[BugFix][Scheduler] Track distinct requests in batch-job cold-start quota",
-      "updated_at": "2026-12-26T07:54:29Z",
-      "references": [
-        "https://github.com/vllm-project/vllm-ascend/issues/28099"
-      ]
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28162",

@@ -1,7 +1,29 @@
 {
-  "since": "2026-12-26T19:33:05Z",
+  "since": "2026-12-26T19:39:57Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28155",
+      "title": "[BugFix][Scheduler] Track distinct requests in batch-job cold-start quota",
+      "by": "KeBbboy",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28099",
+          "title": "[BugFix][Scheduler] The batch-job cold-start quota counts enqueue events, not distinct requests: three skips of one request spend a job whole cold-start budget"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28782",
+      "title": "[Misc]feat: adapt to vLLM main (a2bf3a18)",
+      "by": "submitter-dev",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27000",
@@ -23,14 +45,6 @@
           "title": "[RFC]: standardize KV cache allocation process"
         }
       ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28782",
-      "title": "[Misc]feat: adapt to vLLM main (a2bf3a18)",
-      "by": "submitter-dev",
-      "stage": "open",
-      "date": "2026-12-26"
     },
     {
       "project": "vllm",
@@ -13741,20 +13755,6 @@
       "by": "colorful-lollipop",
       "stage": "open",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28155",
-      "title": "[BugFix][Scheduler] Track distinct requests in batch-job cold-start quota",
-      "by": "KeBbboy",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28099",
-          "title": "[BugFix][Scheduler] The batch-job cold-start quota counts enqueue events, not distinct requests: three skips of one request spend a job whole cold-start budget"
-        }
-      ]
     },
     {
       "project": "vllm",
