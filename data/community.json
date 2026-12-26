@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T06:09:42.463Z",
+  "updated": "2026-12-26T06:48:10.093Z",
   "items": [
     {
       "number": 22,
@@ -8,7 +8,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：vLLM-Ascend\n- 卡型：310P3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/28436\n\n### 问题与目标\n【外部求助整理 · 征集对照 · 2026-12-26】原帖用 v0.35.0rc1、FP16 和 FULL_DECODE_ONLY。约 600 token 的同一输入，裸模型耗时约 1.09 秒，带 LoRA 约 108.30 秒；作者称生成阶段正常，rank 32 和 64 都慢。\n\n固定输入、输出和并发，预热后对比未加载、已加载但未指定、指定 LoRA 三组。请分别记录首次加载、首字延迟和逐 token 耗时。\n\n以上为原帖记录，本站未独立复测。"
+      "body": "- 框架：vLLM-Ascend\n- 卡型：310P3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/28436\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 征集对照 · 2026-12-26】原帖用 v0.35.0rc1、FP16 和 FULL_DECODE_ONLY。约 600 token 的同一输入，裸模型耗时约 1.09 秒，带 LoRA 约 108.30 秒；作者称生成阶段正常，rank 32 和 64 都慢。\n\n固定输入、输出和并发，预热后对比未加载、已加载但未指定、指定 LoRA 三组。请分别记录首次加载、首字延迟和逐 token 耗时。\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 21,
@@ -17,7 +17,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：MindIE-LLM\n- 卡型：300I A2\n- 链接：https://gitcode.com/Ascend/MindIE-LLM/issues/728\n\n### 问题与目标\n【外部求助整理 · 征集对照 · 2026-12-26】原帖用 PI Agent 提问，A 机跨 CPU 两卡约 5–6 秒返回首字，B 机同一 CPU 下两卡却要 5–6 分钟。两机 CPU 和拓扑不同；评论讨论了 ACS 重定向，尚缺实际带宽证据。\n\n用相同请求直连服务，固定模型、版本和上下文，比较两机首字延迟、P2P 带宽与 HCCL 实际传输路径。哪一步开始出现差异？\n\n以上为原帖记录，本站未独立复测。"
+      "body": "- 框架：MindIE-LLM\n- 卡型：300I A2\n- 链接：https://gitcode.com/Ascend/MindIE-LLM/issues/728\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 征集对照 · 2026-12-26】原帖用 PI Agent 提问，A 机跨 CPU 两卡约 5–6 秒返回首字，B 机同一 CPU 下两卡却要 5–6 分钟。两机 CPU 和拓扑不同；评论讨论了 ACS 重定向，尚缺实际带宽证据。\n\n用相同请求直连服务，固定模型、版本和上下文，比较两机首字延迟、P2P 带宽与 HCCL 实际传输路径。哪一步开始出现差异？\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 20,
@@ -26,7 +26,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：FlagOS\n- 卡型：910C\n- 链接：https://huggingface.co/FlagRelease/GLM-5.3-Flash-BF16-ascend-FlagOS/discussions/1\n\n### 问题与目标\n【外部求助整理 · 征集对照 · 2026-12-26】原帖按 BF16 模型卡部署，并发 1、输入 128、输出 1024 token。TPOT 为 639 ms，解码约 1.56 tokens/s，报告接受率 0.2%。12 月 19 日有人追问部署参数。\n\n同一台机器预热后只切换投机解码，补充镜像、卡数、TP、采样参数和接受率指标名。开关两组的 TPOT、首字延迟和吞吐分别是多少？\n\n以上为原帖记录，本站未独立复测。"
+      "body": "- 框架：FlagOS\n- 卡型：910C\n- 链接：https://huggingface.co/FlagRelease/GLM-5.3-Flash-BF16-ascend-FlagOS/discussions/1\n- 领域：其他\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 征集对照 · 2026-12-26】原帖按 BF16 模型卡部署，并发 1、输入 128、输出 1024 token。TPOT 为 639 ms，解码约 1.56 tokens/s，报告接受率 0.2%。12 月 19 日有人追问部署参数。\n\n同一台机器预热后只切换投机解码，补充镜像、卡数、TP、采样参数和接受率指标名。开关两组的 TPOT、首字延迟和吞吐分别是多少？\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 19,
@@ -35,7 +35,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：vLLM-Ascend\n- 卡型：A3 双卡\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/27921\n\n### 问题与目标\n【外部求助整理 · 征集对照 · 2026-12-26】原帖用 W4A8C8 权重和 v0.35.0rc1-a3 镜像，输入 750 × 340 PNG，模型未正确描述图表。模型自述的图片尺寸并不等于真实预处理尺寸。\n\n用四角带标记、文字已知的测试图复测。请记录请求格式、实际预处理尺寸或视觉 token 数，以及四角和文字识别结果。\n\n以上为原帖记录，本站未独立复测。"
+      "body": "- 框架：vLLM-Ascend\n- 卡型：A3 双卡\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/27921\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 征集对照 · 2026-12-26】原帖用 W4A8C8 权重和 v0.35.0rc1-a3 镜像，输入 750 × 340 PNG，模型未正确描述图表。模型自述的图片尺寸并不等于真实预处理尺寸。\n\n用四角带标记、文字已知的测试图复测。请记录请求格式、实际预处理尺寸或视觉 token 数，以及四角和文字识别结果。\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 18,
@@ -44,7 +44,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：UCM × vLLM-Ascend\n- 卡型：A5 · 850E\n- 链接：https://github.com/ModelEngine-Group/unified-cache-management/issues/2075\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】原帖在单机 PD 分离环境同时升级 vLLM-Ascend 0.34.0rc → 0.35.0rc 和 UCM 0.11.0 候选版 → 正式版。三组外部命中率约 90% 的用例首字变慢，HBM 命中组未见相同退化。\n\n先对齐 32768 输入、512 输出、320 请求、并发 64。记录各版本的命中率、首字延迟和单卡吞吐。版本兼容时再单换一个组件。\n\n以上为原帖记录，本站未独立复测。"
+      "body": "- 框架：UCM × vLLM-Ascend\n- 卡型：A5 · 850E\n- 链接：https://github.com/ModelEngine-Group/unified-cache-management/issues/2075\n- 领域：其他\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】原帖在单机 PD 分离环境同时升级 vLLM-Ascend 0.34.0rc → 0.35.0rc 和 UCM 0.11.0 候选版 → 正式版。三组外部命中率约 90% 的用例首字变慢，HBM 命中组未见相同退化。\n\n先对齐 32768 输入、512 输出、320 请求、并发 64。记录各版本的命中率、首字延迟和单卡吞吐。版本兼容时再单换一个组件。\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 17,
@@ -53,7 +53,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：vLLM-Ascend\n- 卡型：950DT\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/28565\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】原帖为 3P1D、每节点 8 卡，vLLM-Ascend 0.35.0rc1、MindIE Motor 3.3.0b3、CANN 9.3.0。三个 Prefill 实例重启，其中一个节点日志含 mega_moe_impl 和 aivec 355。\n\n已有同版本案例或已知问题记录吗？请对齐首错、负载和后续超时顺序，提供脱敏日志与组件版本，无需专门触发故障。\n\n以上为原帖记录，本站未独立复测。"
+      "body": "- 框架：vLLM-Ascend\n- 卡型：950DT\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/28565\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】原帖为 3P1D、每节点 8 卡，vLLM-Ascend 0.35.0rc1、MindIE Motor 3.3.0b3、CANN 9.3.0。三个 Prefill 实例重启，其中一个节点日志含 mega_moe_impl 和 aivec 355。\n\n已有同版本案例或已知问题记录吗？请对齐首错、负载和后续超时顺序，提供脱敏日志与组件版本，无需专门触发故障。\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 16,
@@ -62,7 +62,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：MindIE-Motor\n- 卡型：800I A2\n- 链接：https://gitcode.com/Ascend/MindIE-Motor/issues/1243\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】原帖在 master 729f5960 的 NodeManager 单测中看到 standalone 被写回 inprocess。若 worker 容量设为 0GB，独立 DRAM 池可能未建立。原作者明确未做 NPU 实机验证。\n\n在 A2 对比默认与显式 standalone 两组，记录启动前后模式、LocalService 进程和池容量。带上提交号及通信协议。\n\n以上为原帖记录，本站未独立复测。"
+      "body": "- 框架：MindIE-Motor\n- 卡型：800I A2\n- 链接：https://gitcode.com/Ascend/MindIE-Motor/issues/1243\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】原帖在 master 729f5960 的 NodeManager 单测中看到 standalone 被写回 inprocess。若 worker 容量设为 0GB，独立 DRAM 池可能未建立。原作者明确未做 NPU 实机验证。\n\n在 A2 对比默认与显式 standalone 两组，记录启动前后模式、LocalService 进程和池容量。带上提交号及通信协议。\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 15,
@@ -71,7 +71,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：vLLM-Ascend\n- 卡型：A3-560T\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/25928\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】非超节点环境中直连 P、D 正常，关闭 dp_shared_memory 后代理仍失败。评论指出端点信息交换异常早于 TransferSync 失败。\n\n按同一请求 ID 对齐代理、P、D 三端时间，检查是否收到对端建链请求。请给出网络拓扑、软件版本和最早失败阶段。\n\n以上为原帖记录，本站未独立复测。"
+      "body": "- 框架：vLLM-Ascend\n- 卡型：A3-560T\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/25928\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】非超节点环境中直连 P、D 正常，关闭 dp_shared_memory 后代理仍失败。评论指出端点信息交换异常早于 TransferSync 失败。\n\n按同一请求 ID 对齐代理、P、D 三端时间，检查是否收到对端建链请求。请给出网络拓扑、软件版本和最早失败阶段。\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 14,
@@ -80,7 +80,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：Triton-Ascend\n- 卡型：910B3\n- 链接：https://gitcode.com/Ascend/triton-ascend/issues/470\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】原帖用 Triton 3.2.1、CANN 9.0.0 测试，首次 3638.408 ms，后续约 0.38–0.47 ms。作者关注多 shape 的首次调用代价。属于旧版本记录。\n\n先在当前版本复测。固定 shape 与变化 shape 分开，比较固定配置和自动调优，标明编译缓存状态和候选数。\n\n以上为原帖记录，本站未独立复测。"
+      "body": "- 框架：Triton-Ascend\n- 卡型：910B3\n- 链接：https://gitcode.com/Ascend/triton-ascend/issues/470\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】原帖用 Triton 3.2.1、CANN 9.0.0 测试，首次 3638.408 ms，后续约 0.38–0.47 ms。作者关注多 shape 的首次调用代价。属于旧版本记录。\n\n先在当前版本复测。固定 shape 与变化 shape 分开，比较固定配置和自动调优，标明编译缓存状态和候选数。\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 13,
@@ -89,7 +89,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：CANN ops-nn\n- 卡型：960DT\n- 链接：https://gitcode.com/cann/ops-nn/issues/13872\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】原帖在 Ascend 960DT、CANN 9.3.0 上记录 FP16 NCHW 用例。一个现象是 0x11c8 未匹配到 kernel，另有超时记录；作者已分析分块与同步逻辑。\n\n有同版本的复测记录吗？请按两类用例分别记录 shape、实际 key、构建版本、精度和耗时。\n\n以上为原帖记录，本站未独立复测。"
+      "body": "- 框架：CANN ops-nn\n- 卡型：960DT\n- 链接：https://gitcode.com/cann/ops-nn/issues/13872\n- 领域：其他\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】原帖在 Ascend 960DT、CANN 9.3.0 上记录 FP16 NCHW 用例。一个现象是 0x11c8 未匹配到 kernel，另有超时记录；作者已分析分块与同步逻辑。\n\n有同版本的复测记录吗？请按两类用例分别记录 shape、实际 key、构建版本、精度和耗时。\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 12,
@@ -98,7 +98,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：PyTorch · torch_npu\n- 卡型：\n- 链接：https://gitcode.com/Ascend/pytorch/issues/7164\n\n### 问题与目标\n【外部求助整理 · 待补信息 · 2026-12-26】日志显示 torchnpugen 模板中的占位符触发 SyntaxError，最终 pyc compile failed。自动分配负责人不表示问题已经解决。\n\n补齐源码分支、Python 和 PyTorch 版本、操作系统、构建入口及最小命令。确认用的是项目构建脚本还是全目录编译。\n\n以上为原帖记录，本站未独立复测。"
+      "body": "- 框架：PyTorch · torch_npu\n- 卡型：\n- 链接：https://gitcode.com/Ascend/pytorch/issues/7164\n- 领域：训练环境\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 待补信息 · 2026-12-26】日志显示 torchnpugen 模板中的占位符触发 SyntaxError，最终 pyc compile failed。自动分配负责人不表示问题已经解决。\n\n补齐源码分支、Python 和 PyTorch 版本、操作系统、构建入口及最小命令。确认用的是项目构建脚本还是全目录编译。\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 11,
@@ -107,7 +107,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：ms-swift\n- 卡型：910B2\n- 链接：https://github.com/modelscope/ms-swift/issues/10585\n\n### 问题与目标\n【外部求助整理 · 待补信息 · 2026-12-26】加入 linear_fc1 和 linear_fc2 后提示不支持 TERowParallelLinear。原帖模型字段有占位提示；回复建议试 Megatron 0.18 与 mcore-bridge 1.7.0。\n\n确认真实模型和当前版本，再分别用基础投影、增加 fc1/fc2 的配置跑一个训练步，记录准确模块名。\n\n以上为原帖记录，本站未独立复测。"
+      "body": "- 框架：ms-swift\n- 卡型：910B2\n- 链接：https://github.com/modelscope/ms-swift/issues/10585\n- 领域：训练环境\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 待补信息 · 2026-12-26】加入 linear_fc1 和 linear_fc2 后提示不支持 TERowParallelLinear。原帖模型字段有占位提示；回复建议试 Megatron 0.18 与 mcore-bridge 1.7.0。\n\n确认真实模型和当前版本，再分别用基础投影、增加 fc1/fc2 的配置跑一个训练步，记录准确模块名。\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 10,
@@ -116,7 +116,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：adeepv\n- 卡型：310P\n- 链接：https://huggingface.co/adeepv/Qwen3.6-27B-W8A16-Ascend310P/discussions/5\n\n### 问题与目标\n【外部求助整理 · 待补信息 · 2026-12-26】仓库指向 Qwen3.6，求助命令混用了 3.8 与 3.5。评论建议另一套 W8A8SC 权重，没有给出所问 W8A16 量化步骤。\n\n先确认原始模型、版本、量化工具与目标格式，再索取可执行命令和最小加载验证结果。\n\n以上为原帖记录，本站未独立复测。"
+      "body": "- 框架：adeepv\n- 卡型：310P\n- 链接：https://huggingface.co/adeepv/Qwen3.6-27B-W8A16-Ascend310P/discussions/5\n- 领域：其他\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 待补信息 · 2026-12-26】仓库指向 Qwen3.6，求助命令混用了 3.8 与 3.5。评论建议另一套 W8A8SC 权重，没有给出所问 W8A16 量化步骤。\n\n先确认原始模型、版本、量化工具与目标格式，再索取可执行命令和最小加载验证结果。\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 9,
@@ -125,7 +125,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：MindIE-LLM\n- 卡型：300I DUO\n- 链接：https://gitcode.com/Ascend/MindIE-LLM/issues/727\n\n### 问题与目标\n【外部求助整理 · 待补信息 · 2026-12-26】原帖询问是否支持部署，仅列出 Kylin V10、CANN 9.0.2 和 master，没有实际启动参数或错误日志。\n\n请注明模型仓库、权重版本、量化方式、显存和卡数。欢迎提供支持矩阵链接或首个请求成功的部署记录。\n\n以上为原帖记录，本站未独立复测。"
+      "body": "- 框架：MindIE-LLM\n- 卡型：300I DUO\n- 链接：https://gitcode.com/Ascend/MindIE-LLM/issues/727\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 待补信息 · 2026-12-26】原帖询问是否支持部署，仅列出 Kylin V10、CANN 9.0.2 和 master，没有实际启动参数或错误日志。\n\n请注明模型仓库、权重版本、量化方式、显存和卡数。欢迎提供支持矩阵链接或首个请求成功的部署记录。\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 8,
@@ -134,7 +134,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：MYTH-Lab\n- 卡型：\n- 链接：https://huggingface.co/MYTH-Lab/Qwen3-235B-A22B-Instruct-2507-W8A8-Ascend/discussions/1\n\n### 问题与目标\n【外部求助整理 · 待补信息 · 2026-12-26】原帖称在昇腾上部分请求报错或输入未被识别，另询问权重是否微调。没有证据可将现象直接归因于量化。\n\n先补两组脱敏输入、聊天模板、卡型、框架、权重版本和错误信息。权重来源由发布者说明。\n\n以上为原帖记录，本站未独立复测。"
+      "body": "- 框架：MYTH-Lab\n- 卡型：\n- 链接：https://huggingface.co/MYTH-Lab/Qwen3-235B-A22B-Instruct-2507-W8A8-Ascend/discussions/1\n- 领域：其他\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 待补信息 · 2026-12-26】原帖称在昇腾上部分请求报错或输入未被识别，另询问权重是否微调。没有证据可将现象直接归因于量化。\n\n先补两组脱敏输入、聊天模板、卡型、框架、权重版本和错误信息。权重来源由发布者说明。\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 7,
@@ -143,7 +143,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：PyTorch · torch_npu\n- 卡型：950DT\n- 链接：https://gitcode.com/Ascend/pytorch/issues/7165\n\n### 问题与目标\n【外部求助整理 · 修复回访 · 2026-12-26】Kimi-K3 7B 在 A5 八卡上因 group_size 类型不一致编译失败。作者称应用 PR 后 8 个 rank 均完成 13 个图编译阶段。核对时 PR 开放。\n\n哪个分支或安装包已包含此修改？欢迎补充空缓存编译和首个训练步的复测结果。\n\n关联修改：https://gitcode.com/Ascend/pytorch/merge_requests/52449\n\n以上为原帖记录，本站未独立复测。"
+      "body": "- 框架：PyTorch · torch_npu\n- 卡型：950DT\n- 链接：https://gitcode.com/Ascend/pytorch/issues/7165\n- 领域：训练环境\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 修复回访 · 2026-12-26】Kimi-K3 7B 在 A5 八卡上因 group_size 类型不一致编译失败。作者称应用 PR 后 8 个 rank 均完成 13 个图编译阶段。核对时 PR 开放。\n\n哪个分支或安装包已包含此修改？欢迎补充空缓存编译和首个训练步的复测结果。\n\n关联修改：https://gitcode.com/Ascend/pytorch/merge_requests/52449\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 6,
@@ -152,7 +152,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：MindSpeed\n- 卡型：\n- 链接：https://gitcode.com/Ascend/MindSpeed/issues/441\n\n### 问题与目标\n【外部求助整理 · 修复回访 · 2026-12-26】原帖称 GroupedLinear 接口不匹配导致训练失败，并报告修复后 5 个端到端用例通过。PR 4285 和 PR 4301 核对时均开放。\n\n请提供 core_r0.18.0 和 26.3 两条分支与 TENPU 的可用版本组合，以及首步或重算回归结果。\n\n关联修改：https://gitcode.com/Ascend/MindSpeed/merge_requests/4285 https://gitcode.com/Ascend/MindSpeed/merge_requests/4301\n\n以上为原帖记录，本站未独立复测。"
+      "body": "- 框架：MindSpeed\n- 卡型：\n- 链接：https://gitcode.com/Ascend/MindSpeed/issues/441\n- 领域：训练环境\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 修复回访 · 2026-12-26】原帖称 GroupedLinear 接口不匹配导致训练失败，并报告修复后 5 个端到端用例通过。PR 4285 和 PR 4301 核对时均开放。\n\n请提供 core_r0.18.0 和 26.3 两条分支与 TENPU 的可用版本组合，以及首步或重算回归结果。\n\n关联修改：https://gitcode.com/Ascend/MindSpeed/merge_requests/4285 https://gitcode.com/Ascend/MindSpeed/merge_requests/4301\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 5,
@@ -161,7 +161,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：MindSpeed-LLM\n- 卡型：910B4-1\n- 链接：https://gitcode.com/Ascend/MindSpeed-LLM/issues/2041\n\n### 问题与目标\n【外部求助整理 · 修复回访 · 2026-12-26】原帖在 v26.1.0 镜像中使用 GSM8K 做预训练和 LoRA 微调时找不到 megatron.core.datasets.helpers_cpp。最新回复表示已修改并提示查看关联 PR。\n\n请补充含关联修改的镜像标签，以及预训练和 LoRA 微调能否通过首步。\n\n以上为原帖记录，本站未独立复测。"
+      "body": "- 框架：MindSpeed-LLM\n- 卡型：910B4-1\n- 链接：https://gitcode.com/Ascend/MindSpeed-LLM/issues/2041\n- 领域：其他\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 修复回访 · 2026-12-26】原帖在 v26.1.0 镜像中使用 GSM8K 做预训练和 LoRA 微调时找不到 megatron.core.datasets.helpers_cpp。最新回复表示已修改并提示查看关联 PR。\n\n请补充含关联修改的镜像标签，以及预训练和 LoRA 微调能否通过首步。\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 4,
@@ -170,7 +170,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：Transformers / PEFT · GSPO 训练\n- 卡型：910B3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/25298\n\n### 问题与目标\nGSPO 训练首个有效步，LoRA student 前向就 OOM。3 张 910B3 中，0 号卡已分配 60.41 / 60.96 GiB，再申请 16 MiB 失败。同机合并 LoRA 后双卡推理正常。\n\n原环境装了 flash-linear-attention 0.5.2，没装 causal-conv1d，堆栈进入 torch_chunk_gated_delta_rule。已设 microbatch=1、启用可扩展显存段并在 PEFT 层开启梯度检查点，但还没确认实际调用的 decoder 是否启用了重计算。\n\n有同学在昇腾上跑通过这条训练路径吗？想请教如何确认 GDN 实际使用的后端，以及检查点应该挂在哪一层。欢迎分享卡数、序列长度、依赖版本和训练前向的各卡峰值显存。"
+      "body": "- 框架：Transformers / PEFT · GSPO 训练\n- 卡型：910B3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/25298\n- 领域：其他\n- 来源：社区发布\n\n### 问题与目标\nGSPO 训练首个有效步，LoRA student 前向就 OOM。3 张 910B3 中，0 号卡已分配 60.41 / 60.96 GiB，再申请 16 MiB 失败。同机合并 LoRA 后双卡推理正常。\n\n原环境装了 flash-linear-attention 0.5.2，没装 causal-conv1d，堆栈进入 torch_chunk_gated_delta_rule。已设 microbatch=1、启用可扩展显存段并在 PEFT 层开启梯度检查点，但还没确认实际调用的 decoder 是否启用了重计算。\n\n有同学在昇腾上跑通过这条训练路径吗？想请教如何确认 GDN 实际使用的后端，以及检查点应该挂在哪一层。欢迎分享卡数、序列长度、依赖版本和训练前向的各卡峰值显存。"
     },
     {
       "number": 3,
@@ -179,7 +179,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：PEFT / vLLM-Ascend\n- 卡型：910B3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/25297\n\n### 问题与目标\n双卡 910B3 上，q/k/v/o 和 gate/up/down 配置产生的 320 个 LoRA 张量均在 self_attn 和 shared_expert 下。240 个 linear_attn 模块命中数为 0。现有适配器可以加载并生成文本，但未验证覆盖 GDN 后的链路。\n\n有没有人按实际模型的 named_modules() 加入 GDN 投影后，完成过一次训练更新，并用 vLLM-Ascend 不合并权重直接加载？希望能分别说明训练和推理是否成功，附实际匹配的模块名、LoRA rank、版本和首个失败位置。只验证过其中一步也欢迎分享。\n\n最小加载记录：https://github.com/vllm-project/vllm-ascend/issues/25296"
+      "body": "- 框架：PEFT / vLLM-Ascend\n- 卡型：910B3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/25297\n- 领域：其他\n- 来源：社区发布\n\n### 问题与目标\n双卡 910B3 上，q/k/v/o 和 gate/up/down 配置产生的 320 个 LoRA 张量均在 self_attn 和 shared_expert 下。240 个 linear_attn 模块命中数为 0。现有适配器可以加载并生成文本，但未验证覆盖 GDN 后的链路。\n\n有没有人按实际模型的 named_modules() 加入 GDN 投影后，完成过一次训练更新，并用 vLLM-Ascend 不合并权重直接加载？希望能分别说明训练和推理是否成功，附实际匹配的模块名、LoRA rank、版本和首个失败位置。只验证过其中一步也欢迎分享。\n\n最小加载记录：https://github.com/vllm-project/vllm-ascend/issues/25296"
     },
     {
       "number": 2,
@@ -188,7 +188,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：vLLM-Ascend\n- 卡型：910B3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/27839\n\n### 问题与目标\nQwen4-35B-A3B 在 A2 BF16 TP2 混合图下曾出现 LoRA 输出 NaN 或 MTP1 的 QSA 异常。新 nightly 加上 #28388 后，默认 FULL_DECODE_ONLY 两组均通过，显式 FULL_AND_PIECEWISE 却在启动时 capture_end 报 507903。\n\n有没有同学在相同版本组合下复现？希望分别记录 LoRA、MTP1 两组的版本、实际图模式、首次失败阶段和首个错误码，区分图捕获失败和服务启动后的异常。\n\n复测记录：https://github.com/vllm-project/vllm-ascend/pull/28388#issuecomment-8083611930"
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/27839\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\nQwen4-35B-A3B 在 A2 BF16 TP2 混合图下曾出现 LoRA 输出 NaN 或 MTP1 的 QSA 异常。新 nightly 加上 #28388 后，默认 FULL_DECODE_ONLY 两组均通过，显式 FULL_AND_PIECEWISE 却在启动时 capture_end 报 507903。\n\n有没有同学在相同版本组合下复现？希望分别记录 LoRA、MTP1 两组的版本、实际图模式、首次失败阶段和首个错误码，区分图捕获失败和服务启动后的异常。\n\n复测记录：https://github.com/vllm-project/vllm-ascend/pull/28388#issuecomment-8083611930"
     },
     {
       "number": 1,
@@ -197,7 +197,7 @@
         "login": "vogtsw"
       },
       "comments": 0,
-      "body": "- 框架：vLLM-Omni\n- 卡型：910B3\n- 链接：https://github.com/vllm-project/vllm-omni/issues/11893\n\n### 问题与目标\n同一组 910B3 上，MiniMax-H3-Image 生成 4096×4096 图片，固定提示词、随机种子和 6 步采样，三次稳态 stage_0_gen 中位数为 TP4 19.944 秒、USP4 21.60 秒。TP4 使用全驻留，USP4 启用了动态层卸载（DLO），两组不只并行策略不同。\n\n有人在显存允许的情况下做过相同卸载策略的 TP4 / USP4 对照，或者单独测过 USP4 开关 DLO 的差异吗？希望分享版本、峰值显存和多次稳态生成耗时，帮助判断该优先优化哪一部分。"
+      "body": "- 框架：vLLM-Omni\n- 卡型：910B3\n- 链接：https://github.com/vllm-project/vllm-omni/issues/11893\n- 领域：其他\n- 来源：社区发布\n\n### 问题与目标\n同一组 910B3 上，MiniMax-H3-Image 生成 4096×4096 图片，固定提示词、随机种子和 6 步采样，三次稳态 stage_0_gen 中位数为 TP4 19.944 秒、USP4 21.60 秒。TP4 使用全驻留，USP4 启用了动态层卸载（DLO），两组不只并行策略不同。\n\n有人在显存允许的情况下做过相同卸载策略的 TP4 / USP4 对照，或者单独测过 USP4 开关 DLO 的差异吗？希望分享版本、峰值显存和多次稳态生成耗时，帮助判断该优先优化哪一部分。"
     }
   ]
 }
