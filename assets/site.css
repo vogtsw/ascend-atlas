@@ -205,6 +205,28 @@ a svg{width:15px;height:15px}
 .issueUpdates a{flex:1 1 240px;font-weight:550}
 .issueUpdates p{margin-top:6px;color:#515661}
 .issueUpdates strong{margin-right:5px;color:var(--ink)}
+.solution+.solution{border-top:1px solid var(--line)}
+.solution summary{display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:18px 20px}
+.solution summary:hover{background:#fffbf9}
+.solution summary::-webkit-details-marker{display:none}
+.solution[open] summary>svg{transform:rotate(180deg)}
+.solution .tags{flex-wrap:wrap;gap:8px;font-size:13px}
+.solution h3{font-size:16px;margin:8px 0 4px}
+.solution p{color:#525962;line-height:1.7}
+.solution,.solutionBody{overflow-wrap:anywhere}
+.solutionBody{margin:0 20px 18px;background:var(--bg);border-left:3px solid #ffd7bf;padding:12px 16px;border-radius:0 8px 8px 0}
+.solutionBody strong{margin-right:10px;color:var(--ink)}
+.solutionBody p+p{margin-top:6px}
+.solutionBody .practiceLinks{font-size:13px}
+[data-page="people"] #tabs{flex-wrap:wrap;gap:0 18px}
+[data-page="people"] #tabs button{height:44px}
+.task .stage[data-stage="已解决"]{color:#137849;background:#e8f7ec}
+@media(max-width:620px){
+ .solution summary{padding:14px}
+ .solutionBody{margin:0 12px 14px;padding:10px}
+ [data-page="people"] #tabs{gap:0 12px}
+ [data-page="people"] #tabs button{height:37px;font-size:12px}
+}
 .pager{display:flex;align-items:center;justify-content:center;gap:16px;padding:12px}
 .pager button:disabled{opacity:.45;cursor:default}
 [data-filter="repository"]{max-width:235px;text-overflow:ellipsis}

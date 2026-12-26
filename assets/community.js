@@ -17,7 +17,11 @@ const community = (() => {
   }
   function visible(item){
     if(item.pull_request||!valid(item))return false;
+    if(item.title.startsWith('[社区提问:')&&resolved(item))return true;
     return item.state!=='closed'||(stage(item)==='已完成'&&/^\[(?:适配需求|复现需求|优化需求|社区任务|Atlas-)/.test(item.title));
+  }
+  function resolved(item){
+    return (item.labels||[]).some(l=>['已解决','已完成'].includes(l.name||l));
   }
   const feedPath='repos/'+atlas+'/issues?state=all&sort=updated&direction=desc&per_page=100';
   // A public, random receipt distinguishes two posts with the same title.
@@ -81,7 +85,7 @@ const community = (() => {
     const question=kind==='社区提问';
     const source=!question&&link&&field(header,'来源')==='开源项目需求'?'开源项目需求':'社区发布';
     return {id,name:name.slice(0,70),group:project?.group||'其他',chips:chip?[chip.slice(0,40)]:[],
-      area:areas.includes(area)?area:areaFor(id),source,stage:question?'':stage(item),
+      area:areas.includes(area)?area:areaFor(id),source,stage:question?(resolved(item)?'已解决':''):stage(item),
       issue:item.number, by:item.user.login, link, comments:Number.isSafeInteger(item.comments)?item.comments:0, task:{kind,title:title.slice(0,120),accept:description.slice(0,350)}};
   }
   // Canonical IDs make an arXiv PDF and its versioned abstract one submission.

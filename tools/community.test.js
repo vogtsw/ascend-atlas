@@ -18,7 +18,8 @@ test('request source, area and progress survive the public snapshot; closure alo
   assert.equal(task({...post,title:'[社区任务:skyrl] legacy'}).task.kind,'待分类需求');
   const question=issue({...input,type:'question'});
   assert.equal(task(compact(question)).stage,'');
-  assert.equal(compact({...question,state:'closed',labels:['已完成']}),undefined);
+  assert.equal(compact({...question,state:'closed'}),undefined);
+  assert.equal(task(compact({...question,state:'closed',labels:['已解决']})).stage,'已解决');
 });
 
 test('paper submissions normalize editions, validate dates and keep corrections separate',()=>{

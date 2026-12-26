@@ -1,0 +1,396 @@
+{
+  "records": [
+    {
+      "id": "glm53-mhc",
+      "category": "训练优化",
+      "project": "swift",
+      "framework": "ms-swift",
+      "model": "GLM-5.3-Flash",
+      "chips": [
+        "910B2C"
+      ],
+      "problem": "预训练时多路残差合并开销较高",
+      "solution": "用 CANN 融合 mHC 算子替换原生计算",
+      "environment": "8 × 910B2C，BF16，随机初始化 4 层、32 专家，序列 8192，全局批量 8。",
+      "result": "Swift 总用时减少 4.2%，Megatron 减少 3.6%。",
+      "limits": "每种配置只跑一次，含启动、分析及保存。不能外推到完整模型。",
+      "reproduce": "固定初始权重、数据和种子，分别用 Swift ZeRO-3、Megatron TP4。每条路径仅切换 mHC 融合，跑 33 步。",
+      "metrics": [
+        {
+          "metric": "Swift 总用时",
+          "before": 154.13,
+          "after": 147.66,
+          "unit": "s"
+        },
+        {
+          "metric": "Megatron 总用时",
+          "before": 207.58,
+          "after": 200.09,
+          "unit": "s"
+        }
+      ],
+      "verification": "作者实测",
+      "source": "https://github.com/modelscope/ms-swift/pull/10637",
+      "issues": [
+        "https://github.com/modelscope/ms-swift/issues/10636"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/modelscope/ms-swift/pull/10637",
+          "by": "Rain-HTP",
+          "stage": "merged",
+          "date": "2026-12-08"
+        }
+      ],
+      "reviewed": "2026-12-26",
+      "config": "swift-practice-10637",
+      "recipe": {
+        "task": "pretrain",
+        "cards": 8,
+        "precision": "BF16",
+        "batch": 8,
+        "sequence": 8192,
+        "parallel": "Swift ZeRO-3 / Megatron TP4",
+        "versions": {},
+        "commands": [],
+        "signatures": [],
+        "next": "在真实层数下固定配置重复三次，同时核对损失与每步耗时。"
+      }
+    },
+    {
+      "id": "dsv4-indexer",
+      "category": "问题修复",
+      "project": "vllm",
+      "framework": "vLLM-Ascend",
+      "model": "DeepSeek-V4-Flash",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "problem": "DSpark 启动时 indexer_kv_dtype 显式 int8 校验失败",
+      "solution": "将 --attention_config.indexer_kv_dtype int8 改为 auto",
+      "environment": "A2 / A3，DeepSeek-V4-Flash 单机、PD 分离或 KV 池示例。",
+      "result": "在相应版本的 A2/A3 上，auto 解析为 int8，避免不同版本的参数校验差异。",
+      "limits": "文档修正，未重新跑 NPU 启动。原帖缺少完整版本组合。",
+      "reproduce": "记录 vLLM 和插件版本，按修订后的 DSpark 示例启动，核对实际缓存类型和首个请求。",
+      "metrics": [],
+      "verification": "已有方案",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/27714",
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/18388"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27714",
+          "by": "yeyida",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ],
+      "reviewed": "2026-12-26",
+      "recipe": {
+        "task": "inference",
+        "cards": null,
+        "precision": null,
+        "batch": null,
+        "sequence": null,
+        "parallel": null,
+        "versions": {},
+        "commands": [],
+        "signatures": [
+          "indexer_kv_dtype"
+        ],
+        "next": "同版本分别使用 int8 与 auto，核对校验、首个请求和输出。"
+      }
+    },
+    {
+      "id": "mistral-wide",
+      "category": "推理优化",
+      "project": "vllm",
+      "framework": "vLLM-Ascend",
+      "model": "Mistral 5 Flash",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "长预填充时宽残差读取耗时",
+      "solution": "将广播矩阵运算改为显式批量矩阵向量乘",
+      "environment": "950DT，BF16 连续输入，宽 5632；测量 1920 行。",
+      "result": "残差读取中位耗时 758.51 → 80.57 μs，抽样输出一致。",
+      "limits": "算子数据，不是整模加速比。少于 64 行、Nano 和非连续布局走原路径。",
+      "reproduce": "对比 4c8b17926a25 与 364012a，固定检查点系数和合成输入，交错测 5 轮，每轮回放 60 次。",
+      "metrics": [
+        {
+          "metric": "残差读取耗时",
+          "before": 758.51,
+          "after": 80.57,
+          "unit": "μs"
+        }
+      ],
+      "verification": "作者实测",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28451",
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/26873"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28451",
+          "by": "do420",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ],
+      "reviewed": "2026-12-26",
+      "config": "vllm-practice-28451",
+      "recipe": {
+        "task": "inference",
+        "cards": null,
+        "precision": "BF16",
+        "batch": null,
+        "sequence": null,
+        "parallel": null,
+        "versions": {},
+        "commands": [],
+        "signatures": [],
+        "next": "在 63/64 行边界复核输出，再单测预填充耗时。"
+      }
+    },
+    {
+      "id": "kimi-kda",
+      "category": "算子优化",
+      "project": "flashkda",
+      "framework": "PyPTO-FlashKDA",
+      "model": "Kimi-Linear-48B-A3B-Instruct",
+      "chips": [
+        "910C"
+      ],
+      "problem": "KDA 解码和预填充耗时",
+      "solution": "使用 PyPTO-FlashKDA 对照 pypto-lib",
+      "environment": "910C，使用 GLM 输入形状，未加载 Kimi 整模。",
+      "result": "Decode 97.2 → 23.35 μs，211 token 预填充 337.6 → 292 μs。",
+      "limits": "仅限报告中的算子与输入形状，不能代表 Kimi 整模吞吐。",
+      "reproduce": "固定原仓库提交和输入形状，分别测 decode、211 token prefill，并核对输出误差。",
+      "metrics": [
+        {
+          "metric": "Decode 耗时",
+          "before": 97.2,
+          "after": 23.35,
+          "unit": "μs"
+        },
+        {
+          "metric": "Prefill 耗时",
+          "before": 337.6,
+          "after": 292,
+          "unit": "μs"
+        }
+      ],
+      "verification": "作者实测",
+      "source": "https://github.com/CosmosMind-ai/PyPTO-FlashKDA/tree/09ceff44e09f1a968b24d0c890aff6e302cbcafd",
+      "issues": [],
+      "prs": [],
+      "reviewed": "2026-12-26",
+      "config": "pypto-kda-910c",
+      "recipe": {
+        "task": "operator",
+        "cards": null,
+        "precision": null,
+        "batch": null,
+        "sequence": null,
+        "parallel": null,
+        "versions": {},
+        "commands": [],
+        "signatures": [],
+        "next": "在真实 Kimi 输入形状下核对误差与时延。"
+      }
+    },
+    {
+      "id": "qwen35-grpo",
+      "category": "训练优化",
+      "project": "verl",
+      "framework": "verl",
+      "model": "Qwen3.5-2B",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "在四卡环境复现 Open-R1 GRPO",
+      "solution": "使用 verl 的 FSDP2 配方与数学答案奖励",
+      "environment": "4 × 910B3，BF16，FSDP2=4，TP1 采样，批量 64，每题 5 个回答。",
+      "result": "完成 100 步，单卡平均 131.72 tokens/s，首末各 10 步平均奖励 0.260625 → 0.349063。",
+      "limits": "训练过程记录，不是两种实现的对照加速。",
+      "reproduce": "按原 PR 准备 Open-R1 数据，使用 grpo/qwen3.5-2b 下的训练脚本，核对 100 步奖励与退出状态。",
+      "metrics": [],
+      "verification": "作者实测",
+      "source": "https://github.com/verl-project/verl-ascend-recipe/pull/146",
+      "issues": [
+        "https://github.com/verl-project/verl-ascend-recipe/issues/76"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/verl-project/verl-ascend-recipe/pull/146",
+          "by": "SkyTD256",
+          "stage": "merged",
+          "date": "2026-12-15"
+        }
+      ],
+      "reviewed": "2026-12-26",
+      "config": "verl-practice-146",
+      "recipe": {
+        "task": "GRPO",
+        "cards": 4,
+        "precision": "BF16",
+        "batch": 64,
+        "sequence": null,
+        "parallel": "FSDP2=4, rollout TP1",
+        "versions": {},
+        "commands": [
+          "bash \"$RECIPE_ROOT/grpo/qwen3.5-2b/run_qwen3_5_2b_openr1_fsdp2_npu.sh\" ray_kwargs.ray_init.num_cpus=48 +ray_kwargs.ray_init.object_store_memory=20000000000 +ray_kwargs.ray_init.include_dashboard=False"
+        ],
+        "signatures": [
+          "Open-R1"
+        ],
+        "next": "固定数据与种子，仅调整 rollout 并发，对比有效吞吐和奖励。",
+        "requires": "先按原 PR 配置设备、数据、模型、日志、Ray 路径及 100 步训练参数；RECIPE_ROOT 指向已核对的仓库。此处仅为入口，不能直接运行。"
+      }
+    },
+    {
+      "id": "tq-sleep",
+      "category": "问题修复",
+      "project": "transferqueue",
+      "framework": "TransferQueue",
+      "model": "",
+      "chips": [],
+      "problem": "流式数据集空批次等待时间配置不生效",
+      "solution": "将写死的 1 秒替换为 TQ_STREAMING_DATASET_EMPTY_BATCH_SLEEP_INTERVAL",
+      "environment": "TransferQueue 流式数据加载器。",
+      "result": "修改已合入，空批次等待按配置读取。",
+      "limits": "原作者未做 NPU 端到端验证。",
+      "reproduce": "给等待间隔设置两个不同值，在空批次下记录两次轮询间隔。",
+      "metrics": [],
+      "verification": "已有方案",
+      "source": "https://github.com/Ascend/TransferQueue/pull/256",
+      "issues": [
+        "https://github.com/Ascend/TransferQueue/issues/255"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/Ascend/TransferQueue/pull/256",
+          "by": "NingLee",
+          "stage": "merged",
+          "date": "2026-12-08"
+        }
+      ],
+      "reviewed": "2026-12-26",
+      "recipe": {
+        "task": "dataloader",
+        "cards": null,
+        "precision": null,
+        "batch": null,
+        "sequence": null,
+        "parallel": null,
+        "versions": {},
+        "commands": [],
+        "signatures": [
+          "TQ_STREAMING_DATASET_EMPTY_BATCH_SLEEP_INTERVAL"
+        ],
+        "next": "用空批次和正常批次分别测轮询间隔及恢复时间。"
+      }
+    },
+    {
+      "id": "kimi-situ",
+      "category": "算子优化",
+      "project": "pytorch",
+      "framework": "PyTorch · torch_npu",
+      "model": "Kimi-K3",
+      "chips": [
+        "A3"
+      ],
+      "problem": "SiTU 激活组合算子耗时",
+      "solution": "用 Ascend C 实现 SiTU-GLU，与等价 PyTorch 运算对拍",
+      "environment": "A3，随机输入，不加载整模权重。",
+      "result": "作者报告大形状下 SiTU 激活加速 4.45 倍，小块下 7.68 倍。",
+      "limits": "不是端到端收益；不同形状不可合并为一个加速比。",
+      "reproduce": "按原仓库 ops 说明编译算子，分别验证 aclnn 与 torch_npu 路径，在同形状下对照输出和时间。",
+      "metrics": [],
+      "verification": "作者实测",
+      "source": "https://github.com/liudun20150508/ascend-kimi-ops/blob/1b3665933e3292c70071c37f9c7587058788b3ec/ops/README.md",
+      "issues": [],
+      "prs": [],
+      "reviewed": "2026-12-26",
+      "config": "kimi-k3-situ-ascendc",
+      "recipe": {
+        "task": "operator",
+        "cards": null,
+        "precision": null,
+        "batch": null,
+        "sequence": null,
+        "parallel": null,
+        "versions": {},
+        "commands": [],
+        "signatures": [],
+        "next": "固定 dtype 和形状，检查精度，测量大小块分界点。"
+      }
+    },
+    {
+      "id": "dsv4-breakable",
+      "category": "推理优化",
+      "project": "vllm",
+      "framework": "vLLM-Ascend",
+      "model": "DeepSeek-V4-Flash",
+      "chips": [
+        "A3"
+      ],
+      "problem": "Breakable ACLGraph 预分析时激活显存峰值升高，KV 池请求超时",
+      "solution": "缩短中间张量生命周期；后续修正恢复两处残差复制",
+      "environment": "4 × A3，DSpark W4A8，DP2 × TP2 + EP，4096 profile tokens，FULL_DECODE_ONLY。",
+      "result": "早期版本 DP0/TP0 激活峰值 1184.13 → 752.02 MiB，非当前版本保证。",
+      "limits": "原测试在 hc_head 最终简化前。#28572 为恢复 MTP 接受率而恢复两处复制，可能增加峰值。仍需核对调度与缓存问题。",
+      "reproduce": "使用包含 #28572 的版本，对照相同输入下的 profile_run 峰值、KV 空间与 MTP 接受率，分别测本地和 Memcache。",
+      "metrics": [
+        {
+          "metric": "历史激活峰值",
+          "before": 1184.13,
+          "after": 752.02,
+          "unit": "MiB"
+        }
+      ],
+      "verification": "作者实测",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/27646",
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/27638",
+        "https://github.com/vllm-project/vllm-ascend/issues/28550"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27646",
+          "by": "faceItCalmly",
+          "stage": "merged",
+          "date": "2026-12-25"
+        },
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28572",
+          "by": "drslark",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ],
+      "reviewed": "2026-12-26",
+      "config": "vllm-practice-27646",
+      "caution": "已有后续修正，原收益需复测",
+      "recipe": {
+        "task": "inference",
+        "cards": 4,
+        "precision": "W4A8",
+        "batch": null,
+        "sequence": null,
+        "parallel": "DP2 × TP2 + EP",
+        "versions": {},
+        "commands": [],
+        "signatures": [
+          "Breakable ACLGraph",
+          "KV pool",
+          "MTP acceptance"
+        ],
+        "next": "先确认包含 #28572，再测显存峰值及 MTP 接受率。"
+      }
+    }
+  ]
+}

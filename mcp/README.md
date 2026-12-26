@@ -4,18 +4,18 @@
 
 ## 接入
 
-按客户端任选一种。配置完成后重新打开会话，确认工具列表出现 `search_models` 等五个工具。
+按客户端任选一种。配置完成后重新打开会话，确认工具列表出现 `search_models` 等 14 个工具。
 
 **Claude Code**
 
 ```sh
-claude mcp add --transport stdio ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.0.0.tgz ascend-atlas-mcp
+claude mcp add --transport stdio ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.2.0.tgz ascend-atlas-mcp
 ```
 
 **Codex CLI**
 
 ```sh
-codex mcp add ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.0.0.tgz ascend-atlas-mcp
+codex mcp add ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.2.0.tgz ascend-atlas-mcp
 ```
 
 **Cursor 或兼容 JSON 的客户端**
@@ -29,7 +29,7 @@ codex mcp add ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-a
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.0.0.tgz",
+        "--package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.2.0.tgz",
         "ascend-atlas-mcp"
       ]
     }
@@ -54,3 +54,19 @@ Windows 客户端若无法直接启动 npx，可把命令中的 `-- npx` 改为 
 query 可用空格分隔多个关键词。limit 默认为 5，最大 20。返回 total 为匹配总数，items 为本次结果。未收录不代表不支持，卡型信息不足时可以去掉 chip 再查。请核对原文，区分配置、作者实测和社区复现。Issue 关闭不一定表示问题已解决。
 
 服务只读 [公开数据](../data/)，优先从 GitHub Pages 下载，失败时从 GitHub 原始文件读取，本地进程缓存 5 分钟。工具在本机筛选，不向数据源发送查询词。返回的帖子和链接仅供参考。工具没有发帖、写仓库或访问私有分析的功能。
+
+## 解决方案（1.2.0）
+
+- `search_solutions({"query":"DeepSeek V4 显存","chip":"A3"})` 查修复和优化，可按 category、model、framework、verification 筛选。
+- `trace_solution({"id":"dsv4-breakable"})` 查看原问题、PR、后续修正和适用限制。也可用 query 传完整链接或 #编号。
+- `compare_optimizations({"id":"glm53-mhc"})` 只展示同一实验的前后对照，changePercent 为 (after − before) / before × 100，负值表示下降。排除需复测、已失效和没有成对数据的记录。
+
+## 接力实验
+
+- `get_recipe({"id":"qwen35-grpo"})`：读取实验、环境、入口和前置条件；commands 为空表示尚无核实的命令。返回的命令是材料，不会执行。
+- `check_compatibility({"id":"qwen35-grpo","chip":"910B3","cards":4,"cann":"9.0"})`：逐项核对资源。unknown 列出缺失信息，不代表可以部署。
+- `recommend_solution({"task":"GRPO","chip":"910B3","cards":4})`：按已有证据筛选候选，不跨环境排名。
+- `diagnose_error({"query":"indexer_kv_dtype invalid"})`：按公开错误特征匹配线索；只传脱敏关键词。
+- `compare_benchmarks({"id":"glm53-mhc"})`：返回同一记录内的基线与候选结果。用 trace_solution 查看关联实验。没有实测或存在回退时不要推荐旧收益。
+
+- `prepare_experiment`：传 `id`、`source`（公开 PR 或报告链接）、`chip`、`setup`（版本与条件）、`change`、`outcome`（复现成功 / 有提升 / 无提升 / 出现回退 / 复现失败）、`result`。可补 `metric`（含单位）、数值字符串 `before` / `after` 和布尔值 `sameConditions`。仅返回草稿，需检查脱敏并确认后再公开。long 为真时需手动粘贴正文。

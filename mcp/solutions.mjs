@@ -1,0 +1,103 @@
+// Public, reviewed cases. A PR status is never a verification level.
+const field={type:'string',maxLength:180};
+const filters={id:field,model:field,framework:field,chip:field,category:field,verification:field};
+const resources={...filters,task:field,cards:{type:'integer',minimum:1,maximum:99999},precision:field,cann:field,torch_npu:field,version:field};
+export const solutionTools={
+  prepare_experiment:['Create a local, unpublished Atlas experiment preview from a baseline id, public report/PR URL, change, setup, outcome and result. Redact first. Show user before public submission.',{
+    id:field,source:{type:'string',maxLength:350},chip:field,change:field,setup:field,result:field,
+    outcome:{type:'string',enum:['复现成功','有提升','无提升','出现回退','复现失败']},
+    sameConditions:{type:'boolean'},metric:field,before:field,after:field
+  }],
+  get_recipe:['Read a solution by id including its baseline, setup, verification, next experiment and trial reports. Missing commands are unknown. Never auto-run third party code.',{id:field}],
+  check_compatibility:['Check a recipe id against chip, available cards, task and versions. Missing conditions are unknown; not a runtime guarantee.',resources],
+  recommend_solution:['Shortlist non-expired evidence for the given model, framework, chip, card count and task. Does not claim a fastest solution.',resources],
+  diagnose_error:['Use query for a short sanitized symptom. Matches specific documented signatures, not a confirmed diagnosis.',filters],
+  compare_benchmarks:['Compare paired results for one solution id. No cross-environment ranking.',filters],
+  search_solutions:['Find fixes, recipes and reported benchmarks. Cite source, environment and limits. Check caution and follow-up PRs.',filters],
+  compare_optimizations:['List measured before/after pairs with their test conditions. Only compare within the same test; excludes superseded and expired results.',filters],
+  trace_solution:['Trace a solution by id or query (URL, issue, PR or model). Returns follow-up changes and original issue states. A merge alone does not prove resolution.',filters]
+};
+function compatibility(r,args){
+  const recipe=r.recipe||{};
+  const unknown=[],conflicts=[];
+  for(const [key,value] of Object.entries({chip:r.chips,cards:recipe.cards,task:recipe.task,precision:recipe.precision,
+    cann:recipe.versions?.cann,torch_npu:recipe.versions?.torch_npu,version:recipe.versions?.framework})){
+    const request=args[key];
+    if(request===undefined)continue;
+    if(value==null||Array.isArray(value)&&!value.length)unknown.push(key);
+    else if(key==='cards'?request<value:key==='chip'?!value.some(v=>norm(v)===norm(request)||request==='950'&&v.startsWith('950')):norm(value)!==norm(request))conflicts.push(key);
+  }
+  return {status:conflicts.length?'条件不符':unknown.length||!args.chip||!args.cards?'信息不足':'所填条件匹配',unknown,conflicts,
+    note:'仅检查记录中的条件。未核对显存、驱动和未提供的软件版本，不能保证运行。'};
+}
+const norm=v=>String(v??'').normalize('NFKC').toLowerCase()
+  .replace(/(?:deepseek|ds)[\s_-]*v?4(?:\.([01]))?(?=$|[\s_-]|flash|pro)/g,(_,minor)=>'deepseekv4.'+(minor||'0'))
+  .replace(/[\s_-]+/g,'');
+export async function solutions(name,args,get){
+  if(['get_recipe','check_compatibility','compare_benchmarks'].includes(name)&&!args.id)throw Error('Missing field: id');
+  if(name==='diagnose_error'&&!args.query?.trim())throw Error('Use a sanitized error keyword');
+  const {records}=await get('solutions');
+  if(name==='prepare_experiment'){
+    const base=records.find(r=>r.id===args.id);
+    if(!base)throw Error('Unknown baseline id');
+    const missing=['source','change','setup','result','outcome'].filter(k=>!args[k]?.trim());
+    if(missing.length)return {published:false,missing};
+    if(args.source===(base.issues[0]||base.source)||!/^https:\/\/(github\.com|gitcode\.com)\/[\w.-]+\/[\w./-]+$/.test(args.source))throw Error('Use a public GitHub or GitCode link');
+    if(Object.values(args).some(v=>/[\r\n]|(?:token|password|secret|api[_-]?key)\s*[:=]|gh[pousr]_|github_pat_|-----BEGIN|\b(?:10|127|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d+\.\d+\b/i.test(String(v))))throw Error('Remove credentials, internal IPs and line breaks');
+    if([args.metric,args.before,args.after].some(Boolean)&&(!args.metric?.trim()||![args.before,args.after].every(v=>v?.trim()&&Number.isFinite(Number(v)))))throw Error('Include metric with units and two numeric values');
+    const fields={原问题:base.issues[0]||base.source,方案链接:args.source,方向:base.category,框架:base.framework,模型:base.model,卡型:args.chip,
+      解决方法:args.change,复现:args.setup,结果:args.result,基线:base.id,实验结果:args.outcome,对照条件:args.sameConditions?'同条件对照':'条件不同或不完整',指标:args.metric,基线值:args.before,本轮值:args.after};
+    const title='[方案跟踪] '+base.problem;
+    const body=Object.entries(fields).map(([k,v])=>'- '+k+'：'+(v||'')).join('\n');
+    const url='https://github.com/vogtsw/ascend-atlas/issues/new?';
+    const link=url+new URLSearchParams({title,body});
+    return {published:false,title,body,long:link.length>7500,url:link.length>7500?url+new URLSearchParams({title}):link};
+  }
+  const comparing=['compare_optimizations','compare_benchmarks'].includes(name);
+  const unsafe=r=>r.caution||r.verification==='已失效'||r.prs.some(p=>p.stale)||['复现失败','出现回退'].includes(r.outcome);
+  const words=(args.query||'').trim().replace(/\b(deepseek|ds)\s+v?4(?!\d)/gi,'DeepSeek-V4')
+    .split(/\s+/).map(t=>t.startsWith('https://')?t.toLowerCase():norm(t));
+  const rows=records.filter(r=>{
+    if(args.id&&args.id!==r.id)return false;
+    if(args.category&&args.category!==r.category||args.verification&&args.verification!==r.verification)return false;
+    if(args.framework&&![r.framework,r.project].some(f=>norm(f)===norm(args.framework)))return false;
+    if(args.model&&!norm(r.model).includes(norm(args.model)))return false;
+    if(name!=='check_compatibility'&&args.chip&&!r.chips.some(c=>norm(c)===norm(args.chip)||args.chip==='950'&&c.startsWith('950')))return false;
+    if(comparing&&(!r.metrics.length||unsafe(r)||r.sameConditions===false||r.verification==='已有方案'))return false;
+    if(name==='recommend_solution'&&(unsafe(r)||compatibility(r,args).conflicts.length||args.task&&!r.recipe?.task))return false;
+    if(name==='diagnose_error')return r.recipe?.signatures.some(s=>norm(args.query).includes(norm(s)));
+    const urls=[r.source,r.post,...r.issues,...r.prs.map(p=>p.url)].filter(Boolean);
+    const nums=urls.map(u=>'#'+u.split('/').pop());
+    const line=norm([r.id,r.model,r.project,r.framework,r.chips,r.category,r.problem,r.solution,r.environment,
+      r.result,r.limits,r.verification,r.caution,r.contributor,...urls,...r.prs.map(p=>p.by)].join(' '));
+    return words.every(w=>/^#\d+$/.test(w)?nums.includes(w):w.startsWith('https://')?
+      urls.some(url=>url.toLowerCase()===w):line.includes(w));
+  });
+  const result={total:rows.length,items:rows.slice(0,args.limit||5)};
+  if(['check_compatibility','recommend_solution'].includes(name)){
+    result.items=result.items.map(r=>({...r,compatibility:compatibility(r,args)}));
+  }
+  if(['trace_solution','get_recipe'].includes(name)){
+    result.items=result.items.map(r=>({...r,trials:records.filter(t=>t.parent===r.id).map(t=>({
+      id:t.id,outcome:t.outcome,verification:t.verification,post:t.post,source:t.source
+    }))}));
+  }
+  if(name==='trace_solution'&&result.items.length){
+    const [progress,issues]=await Promise.all(['progress','issues'].map(async k=>{try{return await get(k)}catch{return null}}));
+    const prs=new Map(progress?.records?.map(p=>[p.url.toLowerCase(),p]));
+    const problems=new Map(issues?.records?.map(i=>[i.url.toLowerCase(),i]));
+    result.incomplete=!!(!progress||!issues||progress.failed?.length||issues.failed?.length);
+    result.items=result.items.map(row=>({...row,
+      issueStates:row.issues.map(url=>problems.get(url.toLowerCase())||{url,state:'unknown'}),
+      prs:row.prs.map(p=>{
+        const a=prs.get(p.url.toLowerCase());
+        return a&&a.date>=p.date&&p.stage!=='merged'?{...p,...a}:p;
+      })}));
+  }
+  if(comparing){
+    result.comparison='Independent paired measurements only; do not rank unrelated configurations or extrapolate kernel gains.';
+    result.items=result.items.map(r=>({...r,metrics:r.metrics.map(m=>({...m,
+      changePercent:m.before?Number(((m.after-m.before)*100/m.before).toFixed(2)):null}))}));
+  }
+  return result;
+}

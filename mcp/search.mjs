@@ -1,4 +1,5 @@
 // Only fixed, public Atlas endpoints are fetched. Query terms stay in the client.
+import {solutionTools,solutions} from './solutions.mjs';
 const cache = new Map();
 async function read(name) {
   const current = cache.get(name);
@@ -16,6 +17,7 @@ async function read(name) {
 }
 const text = {type:'string', maxLength:180};
 const definitions = {
+  ...solutionTools,
   search_models: ['Find training/inference recipes and experience reports. Verify conditions at source URLs before comparing performance.', {
     chip:text, framework:text, scene:{type:'string',enum:['训练','推理']}, experienceOnly:{type:'boolean'}
   }],
@@ -43,6 +45,7 @@ export async function search(name, args={}, get=read) {
        (rule.type==='integer'? !Number.isInteger(value)||value<1||value>20 : typeof value!==rule.type) ||
        (rule.enum&&!rule.enum.includes(value)) || value.length>rule.maxLength)throw Error('Invalid field: '+key);
   }
+  if(Object.hasOwn(solutionTools,name))return solutions(name,args,get);
   const words=(args.query||'').trim().split(/\s+/).map(normalize);
   const matches=(...fields)=>{
     const line=normalize(fields.join(' '));

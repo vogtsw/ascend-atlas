@@ -19,7 +19,7 @@ test('navigation replaces task cards with PRs and papers even when no live feed 
   const pending=()=>new Promise(()=>{});
   const archive=require('../data/issues.json');
   const progress=require('../data/progress.json');
-  const fetch=async url=>({ok:true,json:async()=>url.endsWith('progress.json')?progress:archive});
+  const fetch=async url=>({ok:true,json:async()=>url.endsWith('solutions.json')?require('../data/solutions.json'):url.endsWith('progress.json')?progress:archive});
   runInNewContext(readFileSync(require.resolve('../assets/site.js'),'utf8'),{
     window,document,location,history,URLSearchParams,URL,fetch,community:{...require('../assets/community.js'),issues:pending,progress:pending}
   });
@@ -30,6 +30,12 @@ test('navigation replaces task cards with PRs and papers even when no live feed 
   assert.doesNotMatch(select('#tabs').innerHTML,/Issue/);
   navigate('#people');
   await new Promise(resolve=>setImmediate(resolve));
+  assert.match(content(),/data-case="glm53-mhc"/);
+  navigate('#people?tab=问题修复&q=indexer');
+  assert.match(content(),/dsv4-indexer/);
+  assert.doesNotMatch(content(),/glm53-mhc/);
+  assert.doesNotMatch(content(),/class="issueRow"/);
+  navigate('#people?tab=Issue%20追踪');
   assert.match(content(),/class="issueRow"/);
   assert.doesNotMatch(select('#activity').innerHTML,/data-task=|data-question/);
   const reviewed=progress.records.find(r=>r.issues?.length&&r.stage==='merged');
@@ -57,6 +63,7 @@ test('navigation replaces task cards with PRs and papers even when no live feed 
   assert.doesNotMatch(content(),/class="pr"/);
   navigate('#models');
   assert.match(content(),/class="modelGroup"/);
+  assert.match(content(),/people\?q=glm53-mhc/);
   navigate('#models?q=DS%204.0');
   assert.match(content(),/DeepSeek-V4-Flash/);
   assert.doesNotMatch(content(),/DeepSeek-V4\.1-Flash/);

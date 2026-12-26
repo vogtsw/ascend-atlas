@@ -9,6 +9,7 @@ function compact(item) {
   if(!community.visible(item))return;
   const task=community.task(item), report=community.report(item), paper=community.paper(item);
   let body='';
+  if(title.startsWith('[方案跟踪] ')&&receipt)return {number,receipt,user:{login:user.login},body:'',title:''};
   if(task){
     body=['- 框架：'+task.name,'- 卡型：'+(task.chips[0]||''),'- 链接：'+(task.link||''),'- 领域：'+task.area,'- 来源：'+task.source,'','### 问题与目标',task.task.accept].join('\n');
   }else if(report){
@@ -23,7 +24,7 @@ function compact(item) {
       return {number,receipt,user:{login:user.login},body:'',title:''};
     return;
   }
-  const labels=(task?.stage||!body)?[community.stage(item)]:[];
+  const labels=task?.stage?[task.stage]:!body?[community.stage(item)]:[];
   return {number,title,user:{login:user.login},comments,body,...(labels.length?{labels}:{}),...(receipt?{receipt}:{})};
 }
 async function main(){
