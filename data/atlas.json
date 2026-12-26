@@ -13771,6 +13771,150 @@
       "note": "使用 Transformers 5.6.0，模型名区分大小写，指定 Hy3 匹配 hy3_w8a8。激活按 token、权重按通道量化，排除 lm_head、*.router.gate 和 *.mlp.expert_bias，降低路由选择偏移的风险。检查 MTP 模块也已加载，勿只核对主干。",
       "scene": "推理",
       "guide": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/example/Hy3/README.md"
+    },
+    {
+      "id": "gc53-infer-54",
+      "project": "cann-recipes-infer",
+      "name": "GLM-5.3",
+      "route": "64K 稀疏 KV 卸载：固定批量对比 AVSG 与共享 Indexer",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/glm_5_2/glm_5_2_avsg_offload_guide.md",
+      "note": "报告存放在 glm_5_2 目录，实测明确使用 GLM-5.3-W8A8。双机 16 卡、InfiniteBench、MTP3、NPUGraph Ex、全局批量 128、缓存池 8K。共享 Indexer 换为 AVSG 后，主模型加 MTP3 单步 99.18→89.60 ms，按实际接受长度计算的吞吐 3964.08→4489.65 token/s。批量 64 的 AVSG 仍低于无卸载。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc53-infer-55",
+      "project": "cann-recipes-infer",
+      "name": "GLM-5.2",
+      "route": "四层共享 Top-K：比较 8K 与 16K 设备缓存池的延迟和吞吐",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/glm_5_2/glm_5_2_offload_guide.md",
+      "note": "双机 16 卡、W8A8、64K 输入、MTP3、NPUGraph Ex。完整 KV 放在主机，设备侧采用组相联 FIFO。全局批量固定 128，缓存池从 8K 增至 16K，主模型加 MTP3 单步 105.04→95.67 ms，按实测接受长度计算的吞吐 3452→3791 token/s。无卸载仅能跑批量 64，不能作为等批量对照。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc53-infer-32",
+      "project": "cann-recipes-infer",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "异步 PD + AFD：核对 Window FFN 的完整权重容量下限",
+      "status": "有配方",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/integration/vllm/deepseek-afd/deepseek_v41_afd_deployment_guide.md",
+      "note": "vLLM 0.30.0，异步 Window FFN 完整权重至少需要 17 卡。按预填充与解码注意力各 4 卡计算，共需至少 25 卡。单节点 2P2A4F 仅验证通信链路：保留 40 层，每层路由专家裁至 72 个。同步双节点 4P4A4F 则为另一种完整权重方案。",
+      "scene": "推理"
+    },
+    {
+      "id": "gc53-infer-16",
+      "project": "cann-recipes-infer",
+      "name": "Hy3",
+      "route": "A3 图模式：先消除 MoE 断图，再评估编译缓存与 SuperKernel",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/hy3/agentic/optimization_report.md",
+      "note": "16 个 A3 计算芯片、BF16、注意力 TP4、EP16。解码从 eager 293 ms/token 到融合算子 246，再经 MC2 路由、GMM 和 GE 图降至 33.3。叠加编译缓存、SuperKernel 和重编译后，32 个 token 平均 28.44 ms/token。共享专家较小，未采用多流重叠。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/hy3/README.md",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc53-infer-47",
+      "project": "cann-recipes-infer",
+      "name": "Hy3",
+      "route": "950PR 长预填充：共享专家与路由专家分流，分别测 32K 和 64K",
+      "status": "社区实践",
+      "chips": [
+        "950PR"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/hy3/hy3_optimization.md",
+      "note": "主流在门控后执行 AllGather、路由、分组矩阵乘和 ReduceScatter，副流处理只依赖 MoE 输入的共享专家，再合并结果。4 卡、全局批量 1，离线首字延迟 32K 为 2330.23 ms、64K 为 7023.11 ms。未计服务调度或框架负载均衡，非多流单项增益。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/hy3/README.md",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc53-infer-17",
+      "project": "cann-recipes-infer",
+      "name": "LongCat-Flash-Lite",
+      "route": "EP8 吞吐优化：先对照 W8A8，再为 MoE 副流分配计算核",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/longcat_flash_lite/agentic/optimization_report_ep.md",
+      "note": "批量 8、约 4K 输入与 1K 输出。BF16→W8A8 串行解码 9.80→8.21 ms/步。再开启 enable_moe_stream_overlap 与 enable_limit_core_num，主流分 16 个 AI 核和 32 个向量核，副流 8 和 16，端到端降至 7.12 ms/步。该规模下 SuperKernel 和 L2 预取未见稳定收益。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/longcat_flash_lite/README.md",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc53-infer-18",
+      "project": "cann-recipes-infer",
+      "name": "LongCat-Flash-Lite",
+      "route": "TP8 单请求：把 N-gram 嵌入纳入解码图，减少主机下发",
+      "status": "社区实践",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/longcat_flash_lite/agentic/optimization_report_tp.md",
+      "note": "BF16、批量 1、输入 1024 输出 128。A2 已有 GE 解码图，进一步将 N-gram 嵌入从图外移入图内，单步 18.5→7.14 ms。A3 同代码默认开启 MLA Prolog，单步 5.76 ms；该值不能单独归因于算子。A3 输入 4K 输出 1K 时为 6.00 ms。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/longcat_flash_lite/README.md",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc53-infer-14",
+      "project": "cann-recipes-infer",
+      "name": "LongCat-Next",
+      "route": "多模态生成：分开配置主干并行和图像、语音生成头",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/longcat_next/README.md",
+      "note": "4 卡 TP4+EP4 样例将 data_config.dataset 设为 longcat_multimodal，并用 custom_params.multimodal.request_file 指向请求清单。生成头可单独设 head_tp_size 和 head_exe_mode，从单进程 eager 对照 ge_graph 或 npugraph_ex。文本配置不走该路径，不能沿用 LongCat-Flash 的性能数值。",
+      "scene": "推理"
+    },
+    {
+      "id": "gc53-infer-15",
+      "project": "cann-recipes-infer",
+      "name": "LongCat-2.0",
+      "route": "分离部署：预填充使用流水与上下文并行，解码分两段控核",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/longcat-2.0/longcat_2.0_optimization.md",
+      "note": "192 卡样例中预填充 64 卡、解码 128 卡。解码第一段用全部计算核，第二段提前调度注意力和 FFN 专家，两条流分别配置 c12v24，观察哪条流拖慢同步。稀疏注意力下草稿与主 token 选中的 KV 可能不重叠，开启 MTP 前先复测离散访存。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/longcat-2.0/README.md"
+    },
+    {
+      "id": "gc53-infer-53",
+      "project": "cann-recipes-infer",
+      "name": "LongCat-Flash-560B",
+      "route": "AFD 对照：固定卡数和批量，检查 FFN 回传等待",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/longcat_flash/README.md",
+      "note": "A3 64 卡、W8A8、全局批量 256、序列长度 4608、MTP2 和 perfect EPLB。开启 enable_afd 后 TPOT 9.95→9.50 ms，每卡吞吐 402.01→421.05 token/s。参考实现仅支持节点数相同的收发。若注意力侧 Recv 长时间等待，检查 FFN 关键路径，尝试在通信间隙预取 GMM 权重。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/longcat_flash/longcat_flash_optimization.md",
+      "topic": "推理优化"
     }
   ],
   "pulls": [
