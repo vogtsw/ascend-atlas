@@ -1,6 +1,42 @@
 {
-  "updated": "2026-12-26T10:51:22.447Z",
+  "updated": "2026-12-26T10:51:35.808Z",
   "items": [
+    {
+      "number": 42,
+      "title": "[社区提问:mindspeed-mm] MindSpeed-MM 开启 neat_packing 后，如何避免 attention_mask 分片类型冲突？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：MindSpeed-MM\n- 卡型：910B3\n- 链接：https://gitcode.com/Ascend/MindSpeed-MM/issues/843\n- 领域：后训练\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】26.2.0 训练环境，cutoff_len=65536，多进程预处理时不同分片推断出 int8 和 int64。作者已有最小复现和原因分析，维护方表示核查。\n\n哪个版本已统一分片类型？显式指定 features 后，超过 127 的样本编号能否完整保留？"
+    },
+    {
+      "number": 41,
+      "title": "[社区提问:vllm] Qwen3.6-27B 普通调用正常，Codex 请求 /v1/responses 为什么报错？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：Atlas 800T A2\n- 链接：\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】论坛原帖为 Atlas 800T A2、vLLM-Ascend v0.19。已有通用建议，未见楼主确认；缺 HTTP 状态和响应正文。\n\n最小纯文本请求是否成功？加入流式输出、工具调用后，第一次失败出在哪一步？请贴脱敏请求和错误响应。\n\n论坛原帖：https://discuss.vllm.ai/t/2666"
+    },
+    {
+      "number": 40,
+      "title": "[社区提问:vllm] Qwen3.8-27B + DFlash2 的 FA3 报错 0x2a，如何区分驱动版本与 TP 切分影响？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B2 / 910B3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/26759\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】910B2 原帖 TP1 通过、TP2 失败。另有 910B3 同类报告，回帖称另一套 A2 在 HDK 25.5.x 升至 26.1.x 后通过；尚缺同版扩展的对照。\n\n能否在相同 FA3 扩展版本下给出不同 HDK 的 TP2 结果，并标明首次 HCCL 通信前后是否均能调用 ComputeFAMetadataV3？\n\n关联讨论：https://github.com/vllm-project/vllm-ascend/issues/26514"
+    },
+    {
+      "number": 39,
+      "title": "[社区提问:vllm] Qwen4-35B-A3B BF16 在两张 64 GB 910B 上，实际可用上下文有多长？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B × 2\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/28641\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】原帖 TP2 配置请求 1048576 tokens，KV 需 23.73 GiB，可用 13.36 GiB。改到 262144 已能启动，571392 是引擎估算值。\n\n固定 MTP、并发和显存利用率后，可启动长度与能完成长输入生成的长度分别是多少？"
+    },
     {
       "number": 38,
       "title": "[社区提问:vllm] 910B 上启动 Qwen3-TTS，为什么命令行不识别 --stage-configs-path？",
