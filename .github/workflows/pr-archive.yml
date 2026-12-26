@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/sync_prs.py', 'tools/progress.py', 'data/reviews.json', '.github/workflows/pr-archive.yml', 'data/atlas.json']
+    paths: ['tools/sync_prs.py', 'tools/progress.py', 'data/links.json', '.github/workflows/pr-archive.yml', 'data/atlas.json']
 permissions:
   contents: write
 concurrency: pr-archive

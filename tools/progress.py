@@ -47,7 +47,7 @@ def save(name, data):
 
 def build(archive, catalog):
     issues = {r["url"].lower(): r for r in read("issues.json")["records"]}
-    reviews = read("reviews.json")
+    manual = read("links.json")
     ids = {p["url"].lower(): p["project"] for p in catalog["pulls"]}
     public = []
     for row in archive["records"]:
@@ -56,20 +56,13 @@ def build(archive, catalog):
         project = SOURCES.get(slug) or ids.get(url.lower())
         if not project or row.get("context_only"):
             continue
-        review = reviews.get(url, {})
-        links = [review["issue"]] if review else row.get("references", [])
+        links = [manual[url]] if url in manual else row.get("references", [])
         linked = [issues[u.lower()] for u in links if u.lower() in issues]
         item = dict(project=project, url=url, title=row["title"], by=row["author"] or "ghost",
                     stage=row["stage"], date=row["updated_at"][:10])
         if linked:
             item["issues"] = [{"url": r["url"], "title": r["title"]} for r in linked]
-        if review:
-            if not linked:
-                raise ValueError("Missing Issue: " + review["issue"])
-            item.update(plan=review["plan"], result=review.get("result", ""))
         public.append(item)
-    if missing := reviews.keys() - {p["url"] for p in public}:
-        raise ValueError(f"Missing reviewed PRs: {missing}")
     save("progress.json", dict(since=archive["since"], failed=archive.get("failed", []), records=public))
 
 

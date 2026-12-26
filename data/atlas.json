@@ -6292,7 +6292,7 @@
       ],
       "status": "社区实践",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27646",
-      "note": "A3 四卡，Flash DSpark W4A8，4096 token。图捕获前峰值激活 1184.13 → 752.02 MiB，KV 可用空间 7.23 → 7.65 GiB（最终简化前）。",
+      "note": "公开 PR，点击标题查看原作者的实现、验证条件及讨论。",
       "topic": "推理优化",
       "scene": "推理"
     },
@@ -6306,7 +6306,7 @@
       ],
       "status": "社区实践",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28451",
-      "note": "4 × 950DT，含相同 MXFP4 补丁，4K 输入、并发 1。冷预填充首字延迟 995.81 → 813.64 ms，端到端 TPOT 持平。",
+      "note": "公开 PR，点击标题查看原作者的实现、验证条件及讨论。",
       "topic": "算子优化",
       "scene": "推理"
     },
@@ -6320,7 +6320,7 @@
       ],
       "status": "社区实践",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28511",
-      "note": "PR 实验方案。GLM-5.3-Flash W4A4，8 × 950DT、PP8，32K 输入。重构前对照中首字延迟中位数 8054 → 7641 ms。",
+      "note": "公开 PR，点击标题查看原作者的实现、验证条件及讨论。",
       "topic": "推理优化",
       "scene": "推理"
     },
@@ -6334,7 +6334,7 @@
       ],
       "status": "社区实践",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27473",
-      "note": "PR 实验方案。950DT 多补丁联测，128K/1K 热前缀。单 D 设备稳态解码 3958 → 4084 tok/s，端到端 2440 → 2436 tok/s，不能归因于单个算子。",
+      "note": "公开 PR，点击标题查看原作者的实现、验证条件及讨论。",
       "topic": "算子优化",
       "scene": "推理"
     },
@@ -6348,7 +6348,7 @@
       ],
       "status": "社区实践",
       "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1687",
-      "note": "PR 实验方案。Qwen3.5-27B，8 × 950DT。默认 MXFP8 为 10775 输入 tok/s，比 BF16 高 21.06%，训练损失 MAPE 0.122%。",
+      "note": "公开 PR，点击标题查看原作者的实现、验证条件及讨论。",
       "topic": "训练优化",
       "scene": "训练"
     },
@@ -6362,7 +6362,7 @@
       ],
       "status": "社区实践",
       "url": "https://github.com/modelscope/ms-swift/pull/10637",
-      "note": "8 × 910B2C，随机初始化的 4 层小规模测试。swift pt 总耗时 154.13 → 147.66 s，megatron pt 207.58 → 200.09 s。",
+      "note": "公开 PR，点击标题查看原作者的实现、验证条件及讨论。",
       "topic": "算子优化",
       "scene": "训练"
     },
@@ -6376,7 +6376,7 @@
       ],
       "status": "社区实践",
       "url": "https://github.com/modelscope/ms-swift/pull/10536",
-      "note": "早期非 packing 验证：8 × A3 与 8 × A100 对比，100 步平均损失的最大相对差约 0.08%，不代表吞吐提升。",
+      "note": "公开 PR，点击标题查看原作者的实现、验证条件及讨论。",
       "topic": "训练优化",
       "scene": "训练"
     },
@@ -6390,7 +6390,7 @@
       ],
       "status": "社区实践",
       "url": "https://github.com/verl-project/verl-ascend-recipe/pull/116",
-      "note": "4 × 910B3，100 步，训练步均摊每卡 655.51 tok/s。GSM8K 准确率 24.72% → 80.67%，第 80 步曾达 89.08%。",
+      "note": "公开 PR，点击标题查看原作者的实现、验证条件及讨论。",
       "topic": "训练优化",
       "scene": "训练"
     },
@@ -6404,7 +6404,7 @@
       ],
       "status": "社区实践",
       "url": "https://github.com/verl-project/verl-ascend-recipe/pull/146",
-      "note": "4 × 910B3，100 步，四卡合计 526.88 tok/s；首末各 10 步平均奖励 0.261 → 0.349。",
+      "note": "公开 PR，点击标题查看原作者的实现、验证条件及讨论。",
       "topic": "训练优化",
       "scene": "训练"
     },

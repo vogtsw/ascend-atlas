@@ -32,13 +32,13 @@ test('navigation replaces task cards with PRs and papers even when no live feed 
   await new Promise(resolve=>setImmediate(resolve));
   assert.match(content(),/class="issueRow"/);
   assert.doesNotMatch(select('#activity').innerHTML,/data-task=|data-question/);
-  const reviewed=progress.records.find(r=>r.result&&r.stage==='merged');
+  const reviewed=progress.records.find(r=>r.issues?.length&&r.stage==='merged');
   navigate('#people?q=%23'+reviewed.issues[0].url.split('/').pop());
   assert.match(content(),/class="issueUpdates"/);
   assert.ok(content().includes(reviewed.url));
   assert.ok(content().includes(reviewed.issues[0].url));
-  assert.ok(content().includes(reviewed.result));
-  navigate('#people?tab=有实测&q=%23'+reviewed.issues[0].url.split('/').pop());
+  assert.ok(progress.records.every(r=>!('plan' in r||'result' in r)));
+  navigate('#people?tab=关联 PR&q=%23'+reviewed.issues[0].url.split('/').pop());
   assert.match(content(),/class="chain"/);
   assert.ok(content().includes(reviewed.url));
   assert.ok(content().includes(reviewed.issues[0].url));

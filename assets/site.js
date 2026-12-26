@@ -58,7 +58,7 @@ const pages={
  models:['模型适配','查训练配方、推理教程和社区优化经验。','全部场景'],
  tasks:['问题与任务','向社区提问，发布任务，找人一起解决。','全部'],
  papers:['学术进展','按首次公开时间浏览昇腾相关论文。','全部方向'],
- people:['Issue 追踪','跟踪开源框架的昇腾问题、解决方案和合入进展。','全部 Issue']
+ people:['Issue 追踪','跟踪开源框架的昇腾问题、关联 PR 和合入进展。','全部 Issue']
 };
 const familyNames={DeepSeek:'DeepSeek',Kimi:'Kimi',Qwen:'Qwen',GLM:'智谱 GLM',MiniMax:'MiniMax',Hunyuan:'腾讯混元',MiMo:'小米 MiMo',Llama:'Llama',Gemma:'Gemma',InternVL:'InternVL'};
 const modelKey=name=>name.normalize('NFKC').toLowerCase().replace(/[\s_-]/g,'');
@@ -104,7 +104,7 @@ function readRoute() {
  }
  if(page==='people'&&state.tab==='Issue')state.tab='';
  if(page==='tasks'&&state.tab==='社区发布')state.tab='';
- if(page==='people'&&state.tab==='关联 Issue')state.tab='关联 PR';
+ if(page==='people'&&['关联 Issue','有实测'].includes(state.tab))state.tab='关联 PR';
  document.body.dataset.page=page;
  if(page==='models'&&projects.some(p=>p.name===state.tab)){state.framework=state.tab;state.tab=''}
  if(page==='projects'&&groups.includes(state.tab)){state.group=state.tab;state.tab=''}
@@ -115,7 +115,7 @@ function readRoute() {
  document.title=pages[page][0]+' · Ascend Atlas';
  all('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+page));
  $('#q').value=state.q;
- $('#q').placeholder=({projects:'搜索框架、模型、技术关键词或贡献者…',models:'搜索模型、算子、仓库或作者…',tasks:'搜索框架、问题、任务或发布者…',papers:'搜索论文标题、方向或编号…',people:'搜索 Issue、方案、PR 编号、仓库或作者…'})[page];
+ $('#q').placeholder=({projects:'搜索框架、模型、技术关键词或贡献者…',models:'搜索模型、算子、仓库或作者…',tasks:'搜索框架、问题、任务或发布者…',papers:'搜索论文标题、方向或编号…',people:'搜索 Issue、PR 编号、仓库或作者…'})[page];
  if(page==='people'&&!issueArchive&&!loadingIssues)loadIssues();
  renderFilters(); render();
  if(['models','people','tasks','papers'].includes(page)&&!feed().message)syncFeed();
@@ -159,14 +159,11 @@ function issueLinks(){
 function issueUpdates(r){
  if(!r.prs.length)return '';
  const merged=r.prs.filter(pr=>pr.stage==='merged').length;
- const measured=r.prs.filter(pr=>pr.result).length;
- const summary=[r.prs.length+' 个关联 PR',merged?merged+' 已合入':'',measured?measured+' 有实测':''].filter(Boolean).join(' · ');
+ const summary=[r.prs.length+' 个关联 PR',merged?merged+' 已合入':''].filter(Boolean).join(' · ');
  return `<details class="issueUpdates" data-issue-url="${esc(r.link)}">
   <summary>${summary}</summary>
   ${r.prs.map(pr=>`<section>
     <div class="tags">${badge(statusNames[pr.stage])}${ext(pr.url,'PR #'+pr.url.split('/').pop()+' · '+pr.title)}</div>
-    ${pr.plan?`<p><strong>方案</strong> ${esc(pr.plan)}</p>`:''}
-    ${pr.result?`<p><strong>作者实测</strong> ${esc(pr.result)}</p>`:''}
   </section>`).join('')}
  </details>`;
 }
@@ -251,7 +248,7 @@ const records=m=>[...receipts,...pending].filter(r=>r.config===m.id&&(!state.chi
 const dsVersion=name=>/^DeepSeek-V4-/.test(name)?'V4.0':/^DeepSeek-V4\.1-/.test(name)?'V4.1':'';
 const modelWords=m=>[m.name,m.name.replace(/^DeepSeek-V4-/,'DeepSeek-V4.0-'),modelFamily(m),m.route,m.note,m.topic,m.url?.includes('huggingface.co')?'Hugging Face HF':'GitHub',m.url?.split('/').slice(3,5).join('/'),m.status,scene(m),m.chips,find(m.project).name,m.id,...records(m).flatMap(r=>[r.by,r.repository,r.hardware,r.result,r.version])];
 const projectWords=p=>[p.name,p.alias,p.id,p.summary,p.detail,p.group,p.chips,p.status,p.task?.kind,p.task?.title,p.task?.accept];
-const prWords=r=>[slugOf(r),r.plan,r.result,...(r.issues||[]).flatMap(i=>[i.title,'#'+i.url.split('/').pop()]),r.by,r.title,'#'+r.url.split('/').pop(),statusNames[r.stage],find(r.project).name];
+const prWords=r=>[slugOf(r),...(r.issues||[]).flatMap(i=>[i.title,'#'+i.url.split('/').pop()]),r.by,r.title,'#'+r.url.split('/').pop(),statusNames[r.stage],find(r.project).name];
 const chipMatches=c=>c===state.chip||(state.chip==='950'&&c.startsWith('950'));
 const matchChip=item=>!state.chip||item.chips.some(chipMatches)||(item.route&&records(item).length>0);
 const byDate=(a,b)=>b.date.localeCompare(a.date);
@@ -351,7 +348,7 @@ function renderActivity(){
  if(el.hidden)return;
  if(issueView()){
    const message=loadingIssues?'读取中…':issueError?'读取失败，保留已有记录':issueArchive?.failed?'部分仓库待重试':'按更新时间倒序';
-   el.innerHTML=`<div>${ext(repo+'/blob/main/data/issues.json','Issue 归档')}<span class="muted">展开关联 PR 看方案和实测。关闭不等于已解决。</span></div>
+   el.innerHTML=`<div>${ext(repo+'/blob/main/data/issues.json','Issue 归档')}<span class="muted">展开查看关联 PR 和合入状态。关闭不等于已解决。</span></div>
    <div class="refresh"><small role="status">${message}</small><button class="outline" data-issues ${loadingIssues?'disabled':''}>刷新</button></div>`;
    return;
  }
@@ -359,7 +356,7 @@ function renderActivity(){
  const actions={
    models:(practiceTab()?'<span class="muted">数据来自原作者，未独立复测</span> ':'')+ext(repo+'/issues?q=is%3Aissue+%22模型实测%22+in%3Atitle','全部实测')+' <button class="accent" data-run="new">＋ 补充模型</button>',
    papers:'<button class="primary" data-paper>＋ 补充论文</button><button class="accent" data-correct>更正已有论文</button>',
-   people:ext(repo+'/blob/main/data/progress.json','进展归档')+' <a class="accent" href="#people">查看全部 Issue</a> <span class="muted">实测来自原作者，未独立复测</span>',
+   people:ext(repo+'/blob/main/data/progress.json','进展归档')+' <a class="accent" href="#people">查看全部 Issue</a> <span class="muted">点击标题查看原 PR</span>',
    tasks:'<button class="primary" data-question>＋ 提问</button><button class="outline" data-task="">＋ 发布任务</button> '+ext(repo+'/issues?q=is%3Aissue','全部社区讨论')
  };
  el.innerHTML=`<div>${actions[page]}</div><div class="refresh"><small role="status">${esc(f.message)}</small>
@@ -452,22 +449,22 @@ function modelRows(items){
    ${sorted.map(([key,rows])=>modelGroup(rows,previous.get(key))).join('')}</div>`;
 }
 const slugOf=r=>r.url.split('/').slice(3,5).join('/');
-const priority=r=>r.result?0:r.plan?1:r.issues?.length?2:3;
+const priority=r=>r.issues?.length?0:1;
 function progressRow(r){
  const num=url=>'#'+url.split('/').pop();
  const issues=(r.issues||[]).map(i=>ext(i.url,num(i.url)+' '+i.title)).join('');
  return `<article class="chain">
    <div class="chainIssue"><button data-project="${esc(r.project)}">${esc(slugOf(r))}</button>
      ${issues||'<span class="chainEmpty">未关联 Issue</span>'}</div>
-   <div class="chainPlan">${r.plan?`<small>方案摘要</small>${esc(r.plan)}`:ext(r.url,r.title)}</div>
+   <div class="chainPlan">${ext(r.url,r.title)}</div>
    <div class="chainPR"><div class="tags">${ext(r.url,'PR '+num(r.url),'accent')}${badge(statusNames[r.stage])}</div>
      <small>${ext('https://github.com/'+r.by,'@'+r.by)} · <time>${esc(r.date)}</time></small></div>
-   <div class="chainResult">${r.result?esc(r.result):'<span class="chainEmpty" title="暂无可核对数据" aria-label="暂无可核对数据">—</span>'}</div>
+   <div class="chainResult">${ext(r.url+'/files','查看改动','accent')}</div>
  </article>`;
 }
 function progressList(items){
  const {selected,pager}=paginate(items);
- const header='<div class="chain chainHead"><span>仓库 · Issue</span><span>解决方案 / PR 标题</span><span>PR · 合入状态</span><span>性能收益 · 作者实测</span></div>';
+ const header='<div class="chain chainHead"><span>仓库 · Issue</span><span>PR 标题</span><span>PR · 合入状态</span><span>代码改动</span></div>';
  return `<div class="prs">${pager}${header}${selected.map(progressRow).join('')}${pager}</div>`;
 }
 async function loadProgress(){
@@ -501,8 +498,8 @@ function render(){
  const matchesAll=results();
  const issues=page==='people'?issueMatches():[];
  const tabKey=p=>page==='projects'?coverage(p):page==='models'?scene(p):page==='tasks'?p.task.kind:statusNames[p.stage];
- const inTab=(p,t)=>!t||(page==='people'&&(t==='全部 PR'||(t==='关联 PR'&&p.issues?.length)||(t==='有实测'&&p.result)))||(page==='models'&&t==='优化经验'?!!p.topic:(page==='papers'?p.tags.includes(t):tabKey(p)===t));
- const categories={papers:paperTags,projects:['已适配','部分适配','待适配','待验证','有配方','社区方案','配套工具'],models:['训练','推理','优化经验'],tasks:['社区提问','社区任务','待适配','待优化','待验证'],people:['关联 PR','有实测','全部 PR',...Object.values(statusNames)]}[page];
+ const inTab=(p,t)=>!t||(page==='people'&&(t==='全部 PR'||(t==='关联 PR'&&p.issues?.length)))||(page==='models'&&t==='优化经验'?!!p.topic:(page==='papers'?p.tags.includes(t):tabKey(p)===t));
+ const categories={papers:paperTags,projects:['已适配','部分适配','待适配','待验证','有配方','社区方案','配套工具'],models:['训练','推理','优化经验'],tasks:['社区提问','社区任务','待适配','待优化','待验证'],people:['关联 PR','全部 PR',...Object.values(statusNames)]}[page];
  if(!categories.includes(state.tab))state.tab='';
  const items=issueView()?issues:matchesAll.filter(p=>inTab(p,state.tab));
  const filtering=state.repository||state.q||state.status||state.chip||state.tab||state.framework||state.group||state.family;
@@ -572,10 +569,10 @@ function guide(){
  <a class="goto" href="#people">查看开源仓库的 Issue 进展 →</a>`);
  if(issueView())return openPanel('Issue 收录范围',`<p>收录北京时间 2026 年 10 月 1 日起创建或更新的公开 GitHub Issue，包含已关闭记录。历史精选单独展示。</p>
  <p>昇腾专用仓库全量收录，其他仓库按标题、正文和标签中的昇腾相关关键词筛选，可能有遗漏或误收。已关闭不一定代表问题已解决，请查看原帖。</p>
- <p>有明确关联时，可展开 Issue 下方的 PR，查看方案、审核状态和作者实测。合入不代表已发布或复测通过。</p><p>每天北京时间 09:53 计划同步。点击刷新读取最近一次归档。</p>${ext(repo+'/blob/main/data/issues.json','查看 GitHub 数据','goto')}`);
+ <p>有明确关联时，可展开 Issue 下方的 PR，查看标题与合入状态。合入不代表已发布或复测通过。</p><p>每天北京时间 09:53 计划同步。点击刷新读取最近一次归档。</p>${ext(repo+'/blob/main/data/issues.json','查看 GitHub 数据','goto')}`);
  if(page==='people')return openPanel('Issue 追踪怎么读',`<p>每天北京时间 09:23 计划同步 16 个仓库，另有历史精选。综合仓库按昇腾相关关键词筛选。刷新时同时查询 vLLM-Ascend、verl-ascend-recipe 的近期 PR。</p>
  <p>按 PR 计数。关联来自 PR 中明确引用的 Issue 或人工核对。已合入不等于已发布或已解决。</p>
- <p>实测来自原作者，保留测试条件和局限。没有可核对的数据时不估算收益。</p>${ext(repo+'/blob/main/tools/progress.py','查看跟踪仓库','goto')}`);
+ <p>点「查看改动」可查看 PR 的文件变更。</p>${ext(repo+'/blob/main/tools/progress.py','查看跟踪仓库','goto')}`);
  if(page==='papers')return openPanel('论文收录标准',`<p>收录在昇腾硬件上开展训练、推理、算子开发或评测的研究。按首次公开日期倒序排列，预印本以首版为准。</p><p>同一篇论文可标注多个方向。社区投稿标为“待核对”，更正建议经核实后更新。</p>${ext(repo+'/blob/main/CONTRIBUTING.md','贡献指南','goto')}`);
  const status=[
  ['已适配','有明确的上游适配、插件或已合入的实现。只适用于详情标明的场景。'],

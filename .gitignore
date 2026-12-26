@@ -4,3 +4,8 @@ __pycache__/
 Thumbs.db
 .env
 node_modules/
+*.dpapi
+*.private.json
+data/reviews.json
+.dev.vars*
+.wrangler/

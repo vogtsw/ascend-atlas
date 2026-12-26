@@ -51,39 +51,14 @@ def changes(slug, since):
         page += 1
 
 
-def excerpt(text):
-    lines = [s.strip(" -*\t") for s in text.splitlines()
-             if s.strip() and not s.lstrip().startswith(("#", "|", ">", "- [", "<", "~~~"))]
-    value = re.sub(r"\[([^\]]+)\]\(https?://[^)]+\)", r"\1", " ".join(lines))
-    value = re.sub(r"\s+", " ", value).strip()
-    return value if len(value) <= 320 else value[:317].rsplit(" ", 1)[0] + "…"
-
-
-def summarize(item):
-    body = re.sub(r"<!--.*?-->|~~~.*?~~~|```.*?```", "", item.get("body") or "", flags=re.S)
-    parts = re.split(r"^#{1,6}[ \t]+(.+?)\s*$", body, flags=re.M)
-    problem, solution = "", ""
-    for heading, content in zip(parts[1::2], parts[2::2]):
-        if re.match(r"problem|motivation|background|问题|背景|动机", heading, re.I):
-            problem = problem or excerpt(content)
-        elif re.match(r"solution|fix|changes|what|summary|方案|改动|概述|主要改动", heading, re.I):
-            solution = solution or excerpt(content)
-    fallback = next((excerpt(part) for part in parts[::2] if excerpt(part) and excerpt(part) != problem), "")
-    return problem or item["title"].strip(), solution or fallback or "未单列方案，见原 PR"
-
-
 def update(rows, item, framework):
     if (item.get("user") or {}).get("type") == "Bot":
         return
     url = item["html_url"]
-    old = rows.get(url.lower(), {})
     merged = item.get("merged_at") or item.get("pull_request", {}).get("merged_at")
     stage = "merged" if merged else "closed" if item["state"] == "closed" else (
         "draft" if item.get("draft") else "open")
-    curated = old.get("summary_source") == "curated"
-    problem, solution = (old["problem"], old["solution"]) if curated else summarize(item)
-    rows[url.lower()] = dict(url=url, framework=framework, problem=problem, solution=solution,
-                     summary_source="curated" if curated else "pr_excerpt", stage=stage,
+    rows[url.lower()] = dict(url=url, framework=framework, stage=stage,
                      author=(item.get("user") or {}).get("login"), title=item["title"].strip(),
                      updated_at=item["updated_at"], references=references(url, item.get("body")))
 

@@ -1,0 +1,23 @@
+{
+  "https://github.com/vllm-project/vllm-ascend/pull/27646": "https://github.com/vllm-project/vllm-ascend/issues/27638",
+  "https://github.com/vllm-project/vllm-ascend/pull/28451": "https://github.com/vllm-project/vllm-ascend/issues/26873",
+  "https://github.com/vllm-project/vllm-ascend/pull/27902": "https://github.com/vllm-project/vllm-ascend/issues/26386",
+  "https://github.com/vllm-project/vllm-ascend/pull/28511": "https://github.com/vllm-project/vllm-ascend/issues/28507",
+  "https://github.com/vllm-project/vllm-ascend/pull/28561": "https://github.com/vllm-project/vllm-ascend/issues/28523",
+  "https://github.com/vllm-project/vllm-ascend/pull/28165": "https://github.com/vllm-project/vllm-ascend/issues/27288",
+  "https://github.com/vllm-project/vllm-ascend/pull/27473": "https://github.com/vllm-project/vllm-ascend/issues/27809",
+  "https://github.com/vllm-project/vllm-ascend/pull/27520": "https://github.com/vllm-project/vllm-ascend/issues/27514",
+  "https://github.com/verl-project/verl-ascend-recipe/pull/146": "https://github.com/verl-project/verl-ascend-recipe/issues/76",
+  "https://github.com/verl-project/verl-ascend-recipe/pull/116": "https://github.com/verl-project/verl-ascend-recipe/issues/78",
+  "https://github.com/verl-project/verl-ascend-recipe/pull/261": "https://github.com/verl-project/verl-ascend-recipe/issues/260",
+  "https://github.com/verl-project/verl/pull/9287": "https://github.com/verl-project/verl/issues/8586",
+  "https://github.com/kvcache-ai/Mooncake/pull/6039": "https://github.com/kvcache-ai/Mooncake/issues/5369",
+  "https://github.com/kvcache-ai/Mooncake/pull/6589": "https://github.com/kvcache-ai/Mooncake/issues/6567",
+  "https://github.com/Ascend/TransferQueue/pull/256": "https://github.com/Ascend/TransferQueue/issues/255",
+  "https://github.com/modelscope/ms-swift/pull/10770": "https://github.com/modelscope/ms-swift/issues/10769",
+  "https://github.com/modelscope/ms-swift/pull/10772": "https://github.com/modelscope/ms-swift/issues/10771",
+  "https://github.com/modelscope/ms-swift/pull/10637": "https://github.com/modelscope/ms-swift/issues/10636",
+  "https://github.com/modelscope/ms-swift/pull/10536": "https://github.com/modelscope/ms-swift/issues/10535",
+  "https://github.com/ByteDance-Seed/VeOmni/pull/1687": "https://github.com/ByteDance-Seed/VeOmni/issues/1405",
+  "https://github.com/ByteDance-Seed/VeOmni/pull/1419": "https://github.com/ByteDance-Seed/VeOmni/issues/1405"
+}

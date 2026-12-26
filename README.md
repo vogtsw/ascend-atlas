@@ -11,7 +11,7 @@
 | [框架适配](https://vogtsw.github.io/ascend-atlas/#projects) | 选已适配、部分适配、[待适配](https://vogtsw.github.io/ascend-atlas/#projects?tab=待适配)或待验证，再按领域、卡型筛选。点框架看范围和出处。待适配是建议任务，待验证表示公开证据不足。 |
 | [模型适配](https://vogtsw.github.io/ascend-atlas/#models) | 选 [DeepSeek](https://vogtsw.github.io/ascend-atlas/#models?family=DeepSeek)、[Kimi](https://vogtsw.github.io/ascend-atlas/#models?family=Kimi)、[Qwen](https://vogtsw.github.io/ascend-atlas/#models?family=Qwen)、[MiniMax](https://vogtsw.github.io/ascend-atlas/#models?family=MiniMax)、[腾讯混元](https://vogtsw.github.io/ascend-atlas/#models?family=Hunyuan) 或 [智谱 GLM](https://vogtsw.github.io/ascend-atlas/#models?family=GLM)，也可直接搜索型号。点开一行，分训练、推理查看框架、卡型、教程和实测。可再按框架、状态和卡型筛选。 |
 | [问题与任务](https://vogtsw.github.io/ascend-atlas/#tasks) | 向社区提问或发布任务，可附 GitHub / GitCode 链接。到 GitHub 确认发布，返回刷新。点帖子进入原帖讨论、认领和更新进度。 |
-| [Issue 追踪](https://vogtsw.github.io/ascend-atlas/#people) | 查看各开源仓库的昇腾 Issue。展开关联 PR 查看方案、合入状态和实测；也能单独按 PR 状态、作者或编号检索。 |
+| [Issue 追踪](https://vogtsw.github.io/ascend-atlas/#people) | 查看各开源仓库的昇腾 Issue。展开关联 PR 查看标题、合入状态和代码改动；也能单独按 PR 状态、作者或编号检索。 |
 | [学术进展](https://vogtsw.github.io/ascend-atlas/#papers) | 按首次公开日期倒序浏览昇腾论文，按年份或方向筛选。点标题看原文，点标签找同方向研究。支持补充论文和更正已有记录。 |
 
 同一模型只显示一行，场景旁的数字是该场景的配置和经验总数；同一模型可同时计入训练和推理。卡型按具体方案核对，筛选 950 包括 950PR 和 950DT。试试 [DeepSeek-V4-Flash](https://vogtsw.github.io/ascend-atlas/#models?q=DeepSeek-V4-Flash)，搜 [DS 4.0](https://vogtsw.github.io/ascend-atlas/#models?q=DS%204.0) 和 [DS 4.1](https://vogtsw.github.io/ascend-atlas/#models?q=DS%204.1) 可分别查两个版本。展开后按权重日期、量化方式和卡型选择方案。
@@ -79,7 +79,7 @@ node tools/contribute.js entry.json --publish
 
 - **自动发现**：GitHub Actions 每天北京时间 09:23 执行 [Python 脚本](tools/sync_prs.py)，可[手动运行](https://github.com/vogtsw/ascend-atlas/actions/workflows/pr-archive.yml)。[16 个仓库](tools/progress.py) 分别记录进度。专用仓库收录非机器人 PR；综合仓库按标题、正文中的昇腾、NPU、CANN、HCCL 等关键词筛选，有误报和遗漏。新仓库从近 48 小时的更新开始，另有历史精选，不代表全部历史。仓库筛选只列有记录的仓库。
 - **关联**：只采用同仓库 PR 正文中的明确引用（如 Fixes、Refs、Related to）且在 [Issue 索引](data/issues.json) 中查到的记录，或逐条核对的链接。Issue 索引晚于 PR 同步时，关联可能次日才出现。关联不等于解决；只有 `stage=merged` 表示已合入，还需核对发布版本和实际复测。
-- **人工或 Agent 复核**：从 [PR 档案](data/prs.json) 搜索 `framework`、`problem`、`solution`，打开原 PR 核实。编辑 [reviews.json](data/reviews.json)，以 PR 完整 URL 为键，填写 `issue`、`plan` 和可选的 `result`（写明卡型、对照、指标及限制）。运行 `python tools/progress.py` 生成 [网页索引](data/progress.json)。网页不展示未经整理的正文摘录；未整理时标明是 PR 标题。同步不会自动编写结论或补性能数字。
+- **公开范围**：只发布 Issue 和 PR 元数据及原帖关联。[links.json](data/links.json) 仅存 PR 到 Issue 的 URL 映射。运行 `python tools/progress.py` 生成 [网页索引](data/progress.json)。请勿将个人笔记、原帖正文、评论或分析报告提交到公开仓库。
 - **模型经验**：定时脚本不抓取 Hugging Face，也不自动发布经验。可按 Ascend、910B、950DT、W8A8 等搜索模型卡和 GitHub PR，确认卡型、框架、复现条件，再按[贡献指南](CONTRIBUTING.md#补充优化经验)提交。模型卡请链接到带提交哈希的 README，区分算子、整模和小规模实验。
 
 ## 运行与贡献
