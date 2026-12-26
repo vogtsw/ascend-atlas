@@ -3746,6 +3746,41 @@
       "strategies": [
         "训练与采样"
       ]
+    },
+    {
+      "id": "model-hablog-02234232593980356309",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02234232593980356309",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "PyTorch · torch_npu",
+      "project": "pytorch",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "四卡算子代码微调：共享冻结 PLE，另测长解码复读",
+      "solution": "四卡算子代码微调：共享冻结 PLE，另测长解码复读",
+      "environment": "910B2",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "将 38.15 GiB PLE 通过 torch.from_file(shared=True) 共享，排除在 FSDP2 分片之外。4×64 GB，GBS 4，单进程串行切层改为原生 FSDP2 等组合调整，步时 30–40→8–18 秒。短测 4 个新算子都自然结束，但同一版在长排障提示中重复一句 164 遍。离线损失和短测不能替代长解码验收。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02234232593980356309",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
     }
   ]
 }

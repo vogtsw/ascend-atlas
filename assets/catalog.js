@@ -9965,6 +9965,165 @@ window.ATLAS = {
       "note": "双设备 TP2、PEAR W8A16、DFlash2 K=7。并发 6、输出 256，12 条 VLA 请求重复两轮。向量化前缀写时复制、展平 GDN、合并空闲时的预填充并移植两项补丁，相对 c6-fasttopp-spec，首字 184.8→65.1 ms，原始吞吐 495.05→533.50 tokens/s。仅适用该变体与负载；冷缓存长提示另测。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02234232593980356309",
+      "project": "pytorch",
+      "name": "Qwen4-35B-A3B",
+      "route": "四卡算子代码微调：共享冻结 PLE，另测长解码复读",
+      "status": "社区实践",
+      "chips": [
+        "910B2"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02234232593980356309",
+      "note": "将 38.15 GiB PLE 通过 torch.from_file(shared=True) 共享，排除在 FSDP2 分片之外。4×64 GB，GBS 4，单进程串行切层改为原生 FSDP2 等组合调整，步时 30–40→8–18 秒。短测 4 个新算子都自然结束，但同一版在长排障提示中重复一句 164 遍。离线损失和短测不能替代长解码验收。",
+      "scene": "训练",
+      "guide": "https://blogs.xmccln.top/2026/12/14/qwen4-ascendc-operator-finetune/",
+      "topic": "训练优化"
+    },
+    {
+      "id": "hablog-02234232978909685445",
+      "project": "vllm",
+      "name": "Qwen4-35B-A3B",
+      "route": "两代运行环境对照：量化增加 KV 容量，解码仍需图和算子配合",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02234232978909685445",
+      "note": "旧版 0.30 双设备 TP2，BF16→W4A8 的 KV 容量 3165→12728 tokens，显存使用率分别为 0.97 和 0.90，64 token 提示下解码 5.03→4.55 tokens/s。相同 W4A8 升到 0.34 + 插件补丁、CANN 9.3、MTP3、解码图和 EP 后，63 token 提示单流 96.3–101.7 tokens/s。多项同时变化，不是单项收益。",
+      "scene": "推理",
+      "guide": "https://www.hiascend.com/developer/blog/details/02234232896052336416",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02235232788349210354",
+      "project": "vllm",
+      "name": "Qwen4-35B-A3B",
+      "route": "旧版 BF16：输入超过约 1632 token 后解码突然变慢",
+      "status": "社区实践",
+      "chips": [
+        "910"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02235232788349210354",
+      "note": "双卡 TP2，vLLM-Ascend 0.30、CANN 9.2.1，最大长度 2048，单请求。991→1783 token 提示时，解码 6.17→0.14 tokens/s。作者定位到旧插件的稠密回退分支：QSA 块长 544，分支切换后把 KV 从 2 头展开到 16 头并转 FP32。先查路径与实际分块，这个阈值不是模型固有限制。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02234232361091870259",
+      "project": "vllm",
+      "name": "Qwen4-35B-A3B",
+      "route": "并发 16 时吞吐上不去：先查 max-num-seqs 和实际捕获档位",
+      "status": "社区实践",
+      "chips": [
+        "A3",
+        "910C"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02234232361091870259",
+      "note": "W4A8 单 Die、TP1、32K、MTP k=1。固定并发 16、最多输出 256，max-num-seqs 8→16，聚合 394.8→751.2 tokens/s，继续加大基本持平。初测请求未用唯一标识隔离前缀，同档改为 128 输出且强制冷前缀时为 665.0。不可跨轮次或跨云实例直接归因。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02232232805683561169",
+      "project": "vllm",
+      "name": "Qwen4-35B-A3B",
+      "route": "共享 7.2K 前缀：分开看热态首字与输出吞吐",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02232232805683561169",
+      "note": "双 Die W4A8，vLLM 0.34 和开发版插件 cd01a021ee。8K 输入、共享前缀 7.2K、并发 4，冷→热首字 1182.25→510.87 ms，热态 TPOT 15.52 ms、总输出 240.92 tokens/s。固定种子重复请求同时受图预热和缓存命中影响，不能把全部差值算作缓存收益。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02233232882495031411",
+      "project": "torchair",
+      "name": "Qwen4-35B-A3B",
+      "route": "初代 910A：分段静态图与五卡百万上下文分开测",
+      "status": "社区实践",
+      "chips": [
+        "910A"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02233232882495031411",
+      "note": "自研文本引擎。三卡 FP16、32 入 64 出，PyTorch eager→TorchAir GE 分段图，解码 4.390→30.642 tokens/s。另用五卡分块预填充、跨卡流水与 INT8 专家权重，零前缀命中输入 1045995 tokens，首字 273.41 秒，解码 35.77 tokens/s。两组配置不可直接比较。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02233232961640219442",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "同一张图第二次就答错：对照新图和重复图，区分缓存复用与分块问题",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02233232961640219442",
+      "note": "W8A8，16 Die、DP2×TP8、K=5。用同一张左右红蓝图重复提问，比较首 token 概率；隔离其他流量再看缓存命中。作者关闭处理器缓存仍复现。上游已修复跨分块 span_end 越界，但 206 token 的单块复现不经过这条路径，主问题仍未解决。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm/issues/75260",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02232232598162058081",
+      "project": "vllm",
+      "name": "Kimi-K3",
+      "route": "950DT 分离部署：加载时 clone 报错和 GMM 161002 可能同源",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02232232598162058081",
+      "note": "vLLM 0.30 的 P 侧 PP4/TP8、D 侧 TP8/DCP8/DP4。先验证权重索引能解析，再检查量化元数据：误用的通用 W4A8 权重 group_size 为 3584，目标 S8S4 路径要求 256。改用适配 950 的 mxFP-QuaRot 包后两端均能启动并通过短请求，未测性能。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02232232892760861197",
+      "project": "sglang",
+      "name": "Nemotron-3-Embed-1B-BF16",
+      "route": "向量 Top-1 全对仍有漂移：检查预填充是否误用因果掩码",
+      "status": "社区实践",
+      "chips": [
+        "A3",
+        "950PR"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02232232892760861197",
+      "note": "开启 ASCEND_USE_FIA=1 时，双向编码器误用因果注意力。4/4 检索命中且范数为 1，但相对 CPU FP32 的余弦仅约 0.676。按 ENCODER_ONLY 切换无掩码双向路径后，A3 与 950PR 余弦分别为 0.999957、0.999983。验收时同时比较候选相似度矩阵。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02240233576181813176",
+      "project": "vllm-omni",
+      "name": "Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "route": "950PR 声码器启动报 361001：跳过卷积权重私有格式转换",
+      "status": "社区实践",
+      "chips": [
+        "950PR"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02240233576181813176",
+      "note": "Stage 0 正常、Stage 1 在 Code2Wav 权重加载失败时，按平台跳过 Conv1d 和 ConvTranspose1d 的 FRACTAL_Z 转换，保留线性层处理。双阶段同卡，预热后各发一次英文、中文和情绪请求，实时率 0.202–0.210，输出 24 kHz。未覆盖长时间并发。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02241233565832592142",
+      "project": "mindie",
+      "name": "Qwen3-235B-A22B",
+      "route": "升级 2.2.RC1 后报 Invalid DP number：检查 attn_dp 与启动环境",
+      "status": "社区实践",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02241233565832592142",
+      "note": "Atlas 800T A2 八卡，先以 TP8/DP1 复核服务。启用 DP 时在启动脚本显式设置 DP_MOVE_UP_ENABLE=1。作者改为 TP8/DP2 后吞吐 26→41 tokens/s，但 P99 从约 1.9 增至 3.4 秒，最终选纯 TP。回退后 3 轮各 512 请求，首字 P50 780 ms。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [
