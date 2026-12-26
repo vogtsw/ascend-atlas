@@ -1,32 +1,52 @@
 {
-  "since": "2026-12-26T20:20:48Z",
+  "since": "2026-12-26T20:22:49Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T20:20:48Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T20:20:48Z",
-    "verl-project/verl": "2026-12-26T20:20:48Z",
-    "sgl-project/sglang": "2026-12-26T20:20:48Z",
-    "kvcache-ai/Mooncake": "2026-12-26T20:20:48Z",
-    "Ascend/TransferQueue": "2026-12-26T20:20:48Z",
-    "Ascend/pytorch": "2026-12-26T20:20:48Z",
-    "modelscope/ms-swift": "2026-12-26T20:20:48Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T20:20:48Z",
-    "LMCache/LMCache": "2026-12-26T20:20:48Z",
-    "hw-native-sys/pto-isa": "2026-12-26T20:20:48Z",
-    "ggml-org/llama.cpp": "2026-12-26T20:20:48Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T20:20:48Z",
-    "Ascend/MindSpeed": "2026-12-26T20:20:48Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T20:20:48Z",
-    "Ascend/MindIE-LLM": "2026-12-26T20:20:48Z"
+    "vllm-project/vllm-ascend": "2026-12-26T20:22:49Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T20:22:49Z",
+    "verl-project/verl": "2026-12-26T20:22:49Z",
+    "sgl-project/sglang": "2026-12-26T20:22:49Z",
+    "kvcache-ai/Mooncake": "2026-12-26T20:22:49Z",
+    "Ascend/TransferQueue": "2026-12-26T20:22:49Z",
+    "Ascend/pytorch": "2026-12-26T20:22:49Z",
+    "modelscope/ms-swift": "2026-12-26T20:22:49Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T20:22:49Z",
+    "LMCache/LMCache": "2026-12-26T20:22:49Z",
+    "hw-native-sys/pto-isa": "2026-12-26T20:22:49Z",
+    "ggml-org/llama.cpp": "2026-12-26T20:22:49Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T20:22:49Z",
+    "Ascend/MindSpeed": "2026-12-26T20:22:49Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T20:22:49Z",
+    "Ascend/MindIE-LLM": "2026-12-26T20:22:49Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "zhenwenqi2024",
+      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
+      "updated_at": "2026-12-26T20:22:29Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/21053"
+      ]
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28789",
       "framework": "vLLM-Ascend",
       "stage": "open",
       "author": "johnyu2007428-cmyk",
       "title": "[Doc][Recipe] Standardize Qwen4-35B-A3B overlay labels, descriptions and runbooks",
-      "updated_at": "2026-12-26T20:20:40Z",
+      "updated_at": "2026-12-26T20:21:46Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28787",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "johnyu2007428-cmyk",
+      "title": "[Doc][Recipe] Standardize Qwen3.6 overlay labels, descriptions and runbooks",
+      "updated_at": "2026-12-26T20:21:07Z",
       "references": []
     },
     {
@@ -45,15 +65,6 @@
       "author": "johnyu2007428-cmyk",
       "title": "[Doc][Recipe] Standardize Qwen3.8 overlay labels, descriptions and runbooks",
       "updated_at": "2026-12-26T20:20:33Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28787",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "johnyu2007428-cmyk",
-      "title": "[Doc][Recipe] Standardize Qwen3.6 overlay labels, descriptions and runbooks",
-      "updated_at": "2026-12-26T20:20:20Z",
       "references": []
     },
     {
@@ -118,17 +129,6 @@
       "title": "[Misc]feat: adapt to vLLM main (a2bf3a18)",
       "updated_at": "2026-12-26T20:01:37Z",
       "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "zhenwenqi2024",
-      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "updated_at": "2026-12-26T20:00:35Z",
-      "references": [
-        "https://github.com/vllm-project/vllm-ascend/issues/21053"
-      ]
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28155",
