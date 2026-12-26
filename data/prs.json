@@ -1,33 +1,107 @@
 {
-  "since": "2026-12-26T16:14:26Z",
+  "since": "2026-12-26T16:21:33Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T16:14:26Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T16:14:26Z",
-    "verl-project/verl": "2026-12-26T16:14:26Z",
-    "sgl-project/sglang": "2026-12-26T16:14:26Z",
-    "kvcache-ai/Mooncake": "2026-12-26T16:14:26Z",
-    "Ascend/TransferQueue": "2026-12-26T16:14:26Z",
-    "Ascend/pytorch": "2026-12-26T16:14:26Z",
-    "modelscope/ms-swift": "2026-12-26T16:14:26Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T16:14:26Z",
-    "LMCache/LMCache": "2026-12-26T16:14:26Z",
-    "hw-native-sys/pto-isa": "2026-12-26T16:14:26Z",
-    "ggml-org/llama.cpp": "2026-12-26T16:14:26Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T16:14:26Z",
-    "Ascend/MindSpeed": "2026-12-26T16:14:26Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T16:14:26Z",
-    "Ascend/MindIE-LLM": "2026-12-26T16:14:26Z"
+    "vllm-project/vllm-ascend": "2026-12-26T16:21:33Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T16:21:33Z",
+    "verl-project/verl": "2026-12-26T16:21:33Z",
+    "sgl-project/sglang": "2026-12-26T16:21:33Z",
+    "kvcache-ai/Mooncake": "2026-12-26T16:21:33Z",
+    "Ascend/TransferQueue": "2026-12-26T16:21:33Z",
+    "Ascend/pytorch": "2026-12-26T16:21:33Z",
+    "modelscope/ms-swift": "2026-12-26T16:21:33Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T16:21:33Z",
+    "LMCache/LMCache": "2026-12-26T16:21:33Z",
+    "hw-native-sys/pto-isa": "2026-12-26T16:21:33Z",
+    "ggml-org/llama.cpp": "2026-12-26T16:21:33Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T16:21:33Z",
+    "Ascend/MindSpeed": "2026-12-26T16:21:33Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T16:21:33Z",
+    "Ascend/MindIE-LLM": "2026-12-26T16:21:33Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27561",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "HustCGX",
+      "title": "[Performance] embedding TP: decode-ceiling exchange span for PD decode engines",
+      "updated_at": "2026-12-26T16:20:37Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28325",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "JosephYouNew",
+      "title": "[Doc][Recipe] Rewrite GLM-5.2 overlay labels, descriptions and runbooks",
+      "updated_at": "2026-12-26T16:19:53Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27566",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "nicokickcpython",
+      "title": "[BugFix][QFA] Fix static-kernel graph capture failure with INT8 KV cache",
+      "updated_at": "2026-12-26T16:19:24Z",
+      "references": []
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
       "framework": "vLLM-Ascend",
       "stage": "open",
       "author": "JosephYouNew",
       "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
-      "updated_at": "2026-12-26T16:14:14Z",
+      "updated_at": "2026-12-26T16:17:10Z",
       "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28240",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "JosephYouNew",
+      "title": "[Doc][Recipe] Align GLM-5.4 Ascend PD preset labels, descriptions and runbooks",
+      "updated_at": "2026-12-26T16:16:44Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28324",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "JosephYouNew",
+      "title": "[Doc][Recipe] Align GLM-5.3 Ascend labels, descriptions and runbooks with the naming spec",
+      "updated_at": "2026-12-26T16:16:34Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28769",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "JosephYouNew",
+      "title": "[Doc][Recipe] Align GLM-4.7 Ascend labels, descriptions and runbooks with the naming spec",
+      "updated_at": "2026-12-26T16:16:20Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28290",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "JosephYouNew",
+      "title": "[Doc][Recipe] Align GLM-5.3-Flash Ascend labels, descriptions and runbooks with the naming spec",
+      "updated_at": "2026-12-26T16:16:09Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "zhenwenqi2024",
+      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
+      "updated_at": "2026-12-26T16:15:09Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/21053"
+      ]
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/24803",
@@ -50,15 +124,6 @@
       "references": []
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28769",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "JosephYouNew",
-      "title": "[Doc][Recipe] Align GLM-4.7 Ascend labels, descriptions and runbooks with the naming spec",
-      "updated_at": "2026-12-26T16:12:01Z",
-      "references": []
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28773",
       "framework": "vLLM-Ascend",
       "stage": "open",
@@ -66,17 +131,6 @@
       "title": "[Performance] Reuse INT8 C8 GBSA schedules for Qwen4 grouped prefill",
       "updated_at": "2026-12-26T16:11:34Z",
       "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "zhenwenqi2024",
-      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "updated_at": "2026-12-26T16:11:27Z",
-      "references": [
-        "https://github.com/vllm-project/vllm-ascend/issues/21053"
-      ]
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/23263",
@@ -106,30 +160,12 @@
       "references": []
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28325",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "JosephYouNew",
-      "title": "[Doc][Recipe] Rewrite GLM-5.2 overlay labels, descriptions and runbooks",
-      "updated_at": "2026-12-26T16:05:00Z",
-      "references": []
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27574",
       "framework": "vLLM-Ascend",
       "stage": "open",
       "author": "submitter-dev",
       "title": "[Misc]feat: adapt to vLLM main (628f5ce8)",
       "updated_at": "2026-12-26T16:04:33Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27561",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "HustCGX",
-      "title": "[Performance] embedding TP: decode-ceiling exchange span for PD decode engines",
-      "updated_at": "2026-12-26T16:03:11Z",
       "references": []
     },
     {
@@ -159,15 +195,6 @@
       "author": "xiapeih628-bit",
       "title": "[Test] Add a mooncake SSD tier-3 case to the GLM-5.3-Flash PD pool watch",
       "updated_at": "2026-12-26T16:00:38Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28240",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "JosephYouNew",
-      "title": "[Doc][Recipe] Align GLM-5.4 Ascend PD preset labels, descriptions and runbooks",
-      "updated_at": "2026-12-26T15:59:39Z",
       "references": []
     },
     {
@@ -254,30 +281,12 @@
       "references": []
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28290",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "JosephYouNew",
-      "title": "[Doc][Recipe] Align GLM-5.3-Flash Ascend labels, descriptions and runbooks with the naming spec",
-      "updated_at": "2026-12-26T15:44:03Z",
-      "references": []
-    },
-    {
       "url": "https://github.com/verl-project/verl/pull/9396",
       "framework": "verl",
       "stage": "open",
       "author": "wanhaozhang",
       "title": "[ckpt, hardware, megatron] fix: isolate sharded P2P retries and reduce first-sync overhead",
       "updated_at": "2026-12-26T15:43:42Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28324",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "JosephYouNew",
-      "title": "[Doc][Recipe] Align GLM-5.3 Ascend labels, descriptions and runbooks with the naming spec",
-      "updated_at": "2026-12-26T15:43:01Z",
       "references": []
     },
     {
@@ -562,15 +571,6 @@
       "author": "yesyue-w",
       "title": "[Feature][Attention] Add MXFP4 indexer KV cache and use packaged CANN indexer ops for DeepSeek-V4 on Ascend 950",
       "updated_at": "2026-12-26T14:55:51Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27566",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "nicokickcpython",
-      "title": "[BugFix][QFA] Fix static-kernel graph capture failure with INT8 KV cache",
-      "updated_at": "2026-12-26T14:52:26Z",
       "references": []
     },
     {
