@@ -2133,6 +2133,42 @@
         "量化与精度",
         "算子与编图"
       ]
+    },
+    {
+      "id": "model-cann-dsv41-tpot",
+      "generatedBy": "atlas-models-v1",
+      "config": "cann-dsv41-tpot",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "950"
+      ],
+      "problem": "W4A4 与 DSpark7：小并发下的等效解码延迟",
+      "solution": "W4A4 与 DSpark7：小并发下的等效解码延迟",
+      "environment": "950",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "8 卡、输入 8192、平均每轮 5.7 tokens。按层切分注意力头并重叠 KV 通信与计算，GBS=1 / 4 等效 TPOT 分别为 1.61 / 2.06 ms/token。需按实际接受率重算，不是首字延迟。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/deepseek_v4_1/deepseek_v4.1_low_latency_tp_guide.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "推理调度"
+      ]
     }
   ]
 }

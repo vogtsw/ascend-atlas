@@ -3407,6 +3407,486 @@
         "量化与精度",
         "算子与编图"
       ]
+    },
+    {
+      "id": "model-tt-qwen4-cpt",
+      "generatedBy": "atlas-models-v1",
+      "config": "tt-qwen4-cpt",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "TorchTitan",
+      "project": "torchtitan",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "2K CPT：FSDP 双层预取、分层重算与融合算子",
+      "solution": "2K CPT：FSDP 双层预取、分层重算与融合算子",
+      "environment": "950DT",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "8 卡、完整 40 层随机初始化，c4_test、GBS16。CP1/FSDP8、MBS2 重建基线后，叠加预取与算子优化，每卡三次均值 2026.2 → 2538.6 tok/s（+25.3%）。文档已合并，配套代码仍在审；不代表权重收敛质量。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/torchtitan-npu/blob/48403faecfe143599d39b84de6e7a0fb3e55f3bf/.agents/plugins/model-training-tuner/best_practice/qwen4/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-tt-dsv41-lora64k",
+      "generatedBy": "atlas-models-v1",
+      "config": "tt-dsv41-lora64k",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "TorchTitan",
+      "project": "torchtitan",
+      "chips": [
+        "A3"
+      ],
+      "problem": "64K LoRA：热点专家副本与激活卸载",
+      "solution": "64K LoRA：热点专家副本与激活卸载",
+      "environment": "A3",
+      "recipe": {
+        "task": "LoRA",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "16 个逻辑 NPU，冻结 40 层基座，DP2/CP8/EP16。历史续训第 1033–1041 步：仅 owner、每层五个副本槽位、再加 NovaSwap，分别为 263.759、173.594、156.263 秒/更新。不同开发阶段测得，当前脚本都启用卸载。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/torchtitan-npu/blob/c8990d9ad56fbbc2353fb6057f5530dceba2d90f/docs/feature_guides/deepseek_v4_1_lora.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-tt-dsv41-natural",
+      "generatedBy": "atlas-models-v1",
+      "config": "tt-dsv41-natural",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "TorchTitan",
+      "project": "torchtitan",
+      "chips": [
+        "A5"
+      ],
+      "problem": "4K CPT 自然路由：MoonEP 分担热点与跨微批权重复用",
+      "solution": "4K CPT 自然路由：MoonEP 分担热点与跨微批权重复用",
+      "environment": "A5",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "单机 8 设备调试配置，配合激活卸载。!1658 中步时 23.930 → 16.017 秒，每卡 1369 → 2046 tok/s。!1666 增大 Engram 表后第 10–20 步均值为 1969 tok/s/卡，不能套用负载均衡脚本的 2270。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/torchtitan-npu/blob/48403faecfe143599d39b84de6e7a0fb3e55f3bf/examples/deepseek_v4_1/BENCHMARK.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-tt-dsv41-pinned",
+      "generatedBy": "atlas-models-v1",
+      "config": "tt-dsv41-pinned",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "TorchTitan",
+      "project": "torchtitan",
+      "chips": [
+        "A5"
+      ],
+      "problem": "Host Engram：锁页分配报 207001 时如何降内存",
+      "solution": "Host Engram：锁页分配报 207001 时如何降内存",
+      "environment": "A5",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "8 设备 4K 调试配置，Engram 每头 100 万行。关闭专家 W1/W3 激活卸载、保留小张量并调整锁页池，每卡主机内存约 86 → 68.62 GiB，峰值 HBM 78.62 GiB。模拟 128 设备的分片规模，非 1M 上下文。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/torchtitan-npu/merge_requests/1666",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-tt-dsv41-accum",
+      "generatedBy": "atlas-models-v1",
+      "config": "tt-dsv41-accum",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "TorchTitan",
+      "project": "torchtitan",
+      "chips": [
+        "A5"
+      ],
+      "problem": "64K CP8：控制稀疏梯度累积与 SparseAdam 的主机内存",
+      "solution": "64K CP8：控制稀疏梯度累积与 SparseAdam 的主机内存",
+      "environment": "A5",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "8 设备、40 层 24 专家缩减实验，GBS8。分块处理稀疏梯度并及时释放临时缓冲，合计 RSS 峰值 347.83 → 312.84 GiB（每秒采样），设备 HBM 峰值仍为 69.83 GiB。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/torchtitan-npu/merge_requests/1547",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-ft-dsv41-eos",
+      "generatedBy": "atlas-models-v1",
+      "config": "ft-dsv41-eos",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [],
+      "problem": "LoRA 数据排查：PAD 与 EOS 同 ID 时保留有效结束符",
+      "solution": "LoRA 数据排查：PAD 与 EOS 同 ID 时保留有效结束符",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": "LoRA",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "FSDPTurbo !661 按有效位置区分结束符与填充。CPU 端对话处理复测，两个真实 EOS 标签由 −100 恢复为 1，填充仍为 −100。只验证标签，未重训确认生成异常是否消失。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/661",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-cann-dsv41-tpot",
+      "generatedBy": "atlas-models-v1",
+      "config": "cann-dsv41-tpot",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "950"
+      ],
+      "problem": "W4A4 与 DSpark7：小并发下的等效解码延迟",
+      "solution": "W4A4 与 DSpark7：小并发下的等效解码延迟",
+      "environment": "950",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "8 卡、输入 8192、平均每轮 5.7 tokens。按层切分注意力头并重叠 KV 通信与计算，GBS=1 / 4 等效 TPOT 分别为 1.61 / 2.06 ms/token。需按实际接受率重算，不是首字延迟。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/deepseek_v4_1/deepseek_v4.1_low_latency_tp_guide.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-mm-qwen4-32k",
+      "generatedBy": "atlas-models-v1",
+      "config": "mm-qwen4-32k",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "MindSpeed-MM",
+      "project": "mindspeed-mm",
+      "chips": [],
+      "problem": "32K 多模态训练：图文联合分桶与分块损失",
+      "solution": "32K 多模态训练：图文联合分桶与分块损失",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "MindSpeed-MM 在审草稿，4 机 32 卡，关闭 MTP，FP32 规约。分桶平衡视觉负载并调整热点参数驻留，第 5–20 步均值 18.9647 → 17.4996 秒（−7.73%）。组合收益，原文未明确卡型。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindSpeed-MM/blob/98e23a37854be8fa11eef9cf4cec3fdeef414905/docs/qwen4_35b_a3b_32k_optimization_log.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-ft-qwen4-qsa",
+      "generatedBy": "atlas-models-v1",
+      "config": "ft-qwen4-qsa",
+      "category": "算子优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [
+        "950"
+      ],
+      "problem": "因果 QSA 跳过未来块，GDN 沿用卷积布局",
+      "solution": "因果 QSA 跳过未来块，GDN 沿用卷积布局",
+      "environment": "950",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "8 卡、40 层 64 专家缩减实验，4K、MBS16。等长无缓存时限制因果窗口；卷积与 GDN 之间保留 BNSD。第 3–6 步均值 15413.8 → 14921.3 ms（组合 −3.20%）。两项均在审，非单算子收益。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/698",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-ft-qwen4-dcp",
+      "generatedBy": "atlas-models-v1",
+      "config": "ft-qwen4-dcp",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [
+        "950"
+      ],
+      "problem": "DCP 严格恢复缺键：排查 QSA 索引器的优化器状态",
+      "solution": "DCP 严格恢复缺键：排查 QSA 索引器的优化器状态",
+      "environment": "950",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "在审修复显式冻结无梯度的 30 个索引器参数，保留模型权重。8 卡、40 层 64 专家，从第 2 步恢复，第 3 步与连续训练逐位相同，第 4 步 loss 相差 0.91%。仅短跑验证。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/734",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-ft-dsv41-cp32",
+      "generatedBy": "atlas-models-v1",
+      "config": "ft-dsv41-cp32",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1（文本）",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "256K TND：减少 CP 末端分片的索引器补齐",
+      "solution": "256K TND：减少 CP 末端分片的索引器补齐",
+      "environment": "910B2",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "32 个设备，40 层 48 专家、固定路由、CP32。缩小 query 和 key 计算区间，复用元数据。第 3–12 步均值 94.403 → 20.276 秒，12 步 loss MAPE 0.01838%。在审减参实验，不外推到完整模型。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/703",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-tt-q35-mx",
+      "generatedBy": "atlas-models-v1",
+      "config": "tt-q35-mx",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3.5-27B",
+      "framework": "TorchTitan",
+      "project": "torchtitan",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "4K 训练：MXFP8 与分层重算的显存取舍",
+      "solution": "4K 训练：MXFP8 与分层重算的显存取舍",
+      "environment": "950DT",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "完整 27B，8 卡 FSDP8。BF16、切换 MXFP8、再关两层 GDN 重算，第 2–8 步均值 5.641 → 5.253 → 5.239 秒；峰值显存 76.98 → 79.16 → 82.28 GiB。仅三次短跑。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/torchtitan-npu/blob/48403faecfe143599d39b84de6e7a0fb3e55f3bf/.agents/plugins/model-training-tuner/best_practice/qwen3.5/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "量化与精度",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-cann-q38-dspark",
+      "generatedBy": "atlas-models-v1",
+      "config": "cann-q38-dspark",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3.8-27B",
+      "framework": "CANN Recipes · Train",
+      "project": "cann-recipes-train",
+      "chips": [
+        "A2"
+      ],
+      "problem": "DSpark 草稿训练：隐藏状态供给与取数并发",
+      "solution": "DSpark 草稿训练：隐藏状态供给与取数并发",
+      "environment": "A2",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "增配隐藏状态服务并调优读盘和传输后，作者报告 1.69 → 1.37 秒/步，每训练卡 4817 → 5960 tok/s。还要计入生成服务的设备成本。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-train/blob/6187c70aab4ae8e468fd7749ef2a123af35952a3/llm_spec/speculators/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-cann-glm52-dspark",
+      "generatedBy": "atlas-models-v1",
+      "config": "cann-glm52-dspark",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "GLM-5.2",
+      "framework": "CANN Recipes · Train",
+      "project": "cann-recipes-train",
+      "chips": [
+        "A2"
+      ],
+      "problem": "DSpark 草稿训练：减少等待隐藏状态的时间",
+      "solution": "DSpark 草稿训练：减少等待隐藏状态的时间",
+      "environment": "A2",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "同一份 CANN 配方中，GLM5.2 单独测试为 5.50 → 2.91 秒/步，每训练卡 1430 → 2700 tok/s。生成隐藏状态另需算力，不能直接用 Qwen 的吞吐估算。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-train/blob/6187c70aab4ae8e468fd7749ef2a123af35952a3/llm_spec/speculators/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
     }
   ]
 }

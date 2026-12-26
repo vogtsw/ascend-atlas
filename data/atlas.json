@@ -7226,6 +7226,247 @@
       "note": "作者公开的 f_35b 基线与 Triton 结果（window=16，rank=4），每组各 200 题。答对题数：GSM8K 195 → 190，CMMLU 166 → 164。仅为抽样精度，不代表整套评测或吞吐收益。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "tt-qwen4-cpt",
+      "project": "torchtitan",
+      "name": "Qwen4-35B-A3B",
+      "route": "2K CPT：FSDP 双层预取、分层重算与融合算子",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/cann/torchtitan-npu/blob/48403faecfe143599d39b84de6e7a0fb3e55f3bf/.agents/plugins/model-training-tuner/best_practice/qwen4/README.md",
+      "note": "8 卡、完整 40 层随机初始化，c4_test、GBS16。CP1/FSDP8、MBS2 重建基线后，叠加预取与算子优化，每卡三次均值 2026.2 → 2538.6 tok/s（+25.3%）。文档已合并，配套代码仍在审；不代表权重收敛质量。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/cann/torchtitan-npu/merge_requests/1655",
+      "topic": "训练优化"
+    },
+    {
+      "id": "tt-dsv41-lora64k",
+      "project": "torchtitan",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "64K LoRA：热点专家副本与激活卸载",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/cann/torchtitan-npu/blob/c8990d9ad56fbbc2353fb6057f5530dceba2d90f/docs/feature_guides/deepseek_v4_1_lora.md",
+      "note": "16 个逻辑 NPU，冻结 40 层基座，DP2/CP8/EP16。历史续训第 1033–1041 步：仅 owner、每层五个副本槽位、再加 NovaSwap，分别为 263.759、173.594、156.263 秒/更新。不同开发阶段测得，当前脚本都启用卸载。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/cann/torchtitan-npu/merge_requests/1489",
+      "topic": "训练优化"
+    },
+    {
+      "id": "tt-dsv41-natural",
+      "project": "torchtitan",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "4K CPT 自然路由：MoonEP 分担热点与跨微批权重复用",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://gitcode.com/cann/torchtitan-npu/blob/48403faecfe143599d39b84de6e7a0fb3e55f3bf/examples/deepseek_v4_1/BENCHMARK.md",
+      "note": "单机 8 设备调试配置，配合激活卸载。!1658 中步时 23.930 → 16.017 秒，每卡 1369 → 2046 tok/s。!1666 增大 Engram 表后第 10–20 步均值为 1969 tok/s/卡，不能套用负载均衡脚本的 2270。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/cann/torchtitan-npu/merge_requests/1658",
+      "topic": "训练优化"
+    },
+    {
+      "id": "tt-dsv41-pinned",
+      "project": "torchtitan",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "Host Engram：锁页分配报 207001 时如何降内存",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://gitcode.com/cann/torchtitan-npu/merge_requests/1666",
+      "note": "8 设备 4K 调试配置，Engram 每头 100 万行。关闭专家 W1/W3 激活卸载、保留小张量并调整锁页池，每卡主机内存约 86 → 68.62 GiB，峰值 HBM 78.62 GiB。模拟 128 设备的分片规模，非 1M 上下文。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/cann/torchtitan-npu/blob/48403faecfe143599d39b84de6e7a0fb3e55f3bf/examples/deepseek_v4_1/BENCHMARK.md",
+      "topic": "训练优化"
+    },
+    {
+      "id": "tt-dsv41-accum",
+      "project": "torchtitan",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "64K CP8：控制稀疏梯度累积与 SparseAdam 的主机内存",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://gitcode.com/cann/torchtitan-npu/merge_requests/1547",
+      "note": "8 设备、40 层 24 专家缩减实验，GBS8。分块处理稀疏梯度并及时释放临时缓冲，合计 RSS 峰值 347.83 → 312.84 GiB（每秒采样），设备 HBM 峰值仍为 69.83 GiB。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "ft-dsv41-eos",
+      "project": "fsdpturbo",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "LoRA 数据排查：PAD 与 EOS 同 ID 时保留有效结束符",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/661",
+      "note": "FSDPTurbo !661 按有效位置区分结束符与填充。CPU 端对话处理复测，两个真实 EOS 标签由 −100 恢复为 1，填充仍为 −100。只验证标签，未重训确认生成异常是否消失。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/FSDPTraining/issues/120",
+      "topic": "训练优化"
+    },
+    {
+      "id": "cann-dsv41-tpot",
+      "project": "cann-recipes-infer",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "W4A4 与 DSpark7：小并发下的等效解码延迟",
+      "status": "社区实践",
+      "chips": [
+        "950"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/deepseek_v4_1/deepseek_v4.1_low_latency_tp_guide.md",
+      "note": "8 卡、输入 8192、平均每轮 5.7 tokens。按层切分注意力头并重叠 KV 通信与计算，GBS=1 / 4 等效 TPOT 分别为 1.61 / 2.06 ms/token。需按实际接受率重算，不是首字延迟。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/cann/cann-recipes-infer/merge_requests/1571",
+      "topic": "推理优化"
+    },
+    {
+      "id": "mm-qwen4-32k",
+      "project": "mindspeed-mm",
+      "name": "Qwen4-35B-A3B",
+      "route": "32K 多模态训练：图文联合分桶与分块损失",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/98e23a37854be8fa11eef9cf4cec3fdeef414905/docs/qwen4_35b_a3b_32k_optimization_log.md",
+      "note": "MindSpeed-MM 在审草稿，4 机 32 卡，关闭 MTP，FP32 规约。分桶平衡视觉负载并调整热点参数驻留，第 5–20 步均值 18.9647 → 17.4996 秒（−7.73%）。组合收益，原文未明确卡型。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/MindSpeed-MM/merge_requests/3690",
+      "topic": "训练优化"
+    },
+    {
+      "id": "ft-qwen4-qsa",
+      "project": "fsdpturbo",
+      "name": "Qwen4-35B-A3B",
+      "route": "因果 QSA 跳过未来块，GDN 沿用卷积布局",
+      "status": "社区实践",
+      "chips": [
+        "950"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/698",
+      "note": "8 卡、40 层 64 专家缩减实验，4K、MBS16。等长无缓存时限制因果窗口；卷积与 GDN 之间保留 BNSD。第 3–6 步均值 15413.8 → 14921.3 ms（组合 −3.20%）。两项均在审，非单算子收益。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/699",
+      "topic": "算子优化"
+    },
+    {
+      "id": "ft-qwen4-dcp",
+      "project": "fsdpturbo",
+      "name": "Qwen4-35B-A3B",
+      "route": "DCP 严格恢复缺键：排查 QSA 索引器的优化器状态",
+      "status": "社区实践",
+      "chips": [
+        "950"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/734",
+      "note": "在审修复显式冻结无梯度的 30 个索引器参数，保留模型权重。8 卡、40 层 64 专家，从第 2 步恢复，第 3 步与连续训练逐位相同，第 4 步 loss 相差 0.91%。仅短跑验证。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "ft-dsv41-cp32",
+      "project": "fsdpturbo",
+      "name": "DeepSeek-V4.1（文本）",
+      "route": "256K TND：减少 CP 末端分片的索引器补齐",
+      "status": "社区实践",
+      "chips": [
+        "910B2"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/703",
+      "note": "32 个设备，40 层 48 专家、固定路由、CP32。缩小 query 和 key 计算区间，复用元数据。第 3–12 步均值 94.403 → 20.276 秒，12 步 loss MAPE 0.01838%。在审减参实验，不外推到完整模型。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "fsdp-qwen4-vl",
+      "project": "fsdp",
+      "name": "Qwen4-35B-A3B",
+      "route": "图文 SFT：Think 模板、Host VP 与 HF 权重转换",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTraining/blob/47288f43333447aee3c56e55c2d5d2055051d180/examples/qwen4_moe/README.md",
+      "note": "单机 8 NPU。示例默认不监督思考过程，切换模板可保留思考目标。PLE 和 SparseAdam 状态放主机，关闭 Host VP 时需一并关闭 VP 预取。仅配方。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/210"
+    },
+    {
+      "id": "fsdp-dsv41-tnd",
+      "project": "fsdp",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "图文 SFT：思考模板与离线 TND 打包",
+      "status": "有配方",
+      "chips": [
+        "A3",
+        "A5"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTraining/blob/47288f43333447aee3c56e55c2d5d2055051d180/examples/deepseek_v41/README.md",
+      "note": "检查文档边界和末轮监督。1M 图文示例为 A5 双机 16 设备、CP16 的缩减配置，不代表完整模型 1M 实测。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/225"
+    },
+    {
+      "id": "cann-dsv41-sft",
+      "project": "cann-recipes-train",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "低精度 CPT 与 LLaVA 图文 SFT：核对监督掩码",
+      "status": "有配方",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-train/blob/6187c70aab4ae8e468fd7749ef2a123af35952a3/llm_pretrain/deepseek_v4_1/README.md",
+      "note": "详细指南为 16 机 128 卡。训练后重新加载权重检查 assistant loss mask；128 步后的单条图文对话结果仅用于验证训练链路。",
+      "scene": "训练"
+    },
+    {
+      "id": "tt-q35-mx",
+      "project": "torchtitan",
+      "name": "Qwen3.5-27B",
+      "route": "4K 训练：MXFP8 与分层重算的显存取舍",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/cann/torchtitan-npu/blob/48403faecfe143599d39b84de6e7a0fb3e55f3bf/.agents/plugins/model-training-tuner/best_practice/qwen3.5/README.md",
+      "note": "完整 27B，8 卡 FSDP8。BF16、切换 MXFP8、再关两层 GDN 重算，第 2–8 步均值 5.641 → 5.253 → 5.239 秒；峰值显存 76.98 → 79.16 → 82.28 GiB。仅三次短跑。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/cann/torchtitan-npu/merge_requests/1469",
+      "topic": "训练优化"
+    },
+    {
+      "id": "cann-q38-dspark",
+      "project": "cann-recipes-train",
+      "name": "Qwen3.8-27B",
+      "route": "DSpark 草稿训练：隐藏状态供给与取数并发",
+      "status": "社区实践",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-train/blob/6187c70aab4ae8e468fd7749ef2a123af35952a3/llm_spec/speculators/README.md",
+      "note": "增配隐藏状态服务并调优读盘和传输后，作者报告 1.69 → 1.37 秒/步，每训练卡 4817 → 5960 tok/s。还要计入生成服务的设备成本。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "cann-glm52-dspark",
+      "project": "cann-recipes-train",
+      "name": "GLM-5.2",
+      "route": "DSpark 草稿训练：减少等待隐藏状态的时间",
+      "status": "社区实践",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-train/blob/6187c70aab4ae8e468fd7749ef2a123af35952a3/llm_spec/speculators/README.md",
+      "note": "同一份 CANN 配方中，GLM5.2 单独测试为 5.50 → 2.91 秒/步，每训练卡 1430 → 2700 tok/s。生成隐藏状态另需算力，不能直接用 Qwen 的吞吐估算。",
+      "scene": "训练",
+      "topic": "训练优化"
     }
   ],
   "pulls": [
