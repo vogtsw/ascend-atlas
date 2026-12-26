@@ -1,7 +1,89 @@
 {
-  "since": "2026-12-26T15:07:20Z",
+  "since": "2026-12-26T15:16:36Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28761",
+      "title": "[Bugfix] Terminate zmq.Context on init/close errors in LookupKeyClient/Server and handle ZMQError in reset()",
+      "by": "tahffo68hk-hash",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/54363",
+      "title": "[Fix] distributed: Migrate remaining SRT reduce-scatter calls",
+      "by": "AndyLi429",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28760",
+      "title": "[Bugfix] Isolate ActionQueue worker queues across restarts, guard _stopping in finally, and retain dedupe_key during inline fallback",
+      "by": "tahffo68hk-hash",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28007",
+      "title": "[BugFix][LoRA] Align MoE token slots with hidden states across DP ranks",
+      "by": "Davida1999",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24415",
+      "title": "[Test][EPLB] Measure online decode migration payback on matched serving traces",
+      "by": "wanhaozhang",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/20602",
+          "title": "[RFC]: EPLB Roadmap Q4 2026"
+        }
+      ]
+    },
+    {
+      "project": "verl",
+      "url": "https://github.com/verl-project/verl/pull/8887",
+      "title": "[vllm, perf] feat: preallocate SHM payload pages during weight sync",
+      "by": "wanhaozhang",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28115",
+      "title": "[Feature][Model] Add GLM-5.4 target model and Loop attention on Ascend",
+      "by": "bnbryan",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28085",
+          "title": "[RFC]: Support GLM-5.4 on vLLM Ascend"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28443",
+      "title": "[Feature][Model] Support multi-token prediction for GLM-5.4 on Ascend",
+      "by": "lijiahang226",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28085",
+          "title": "[RFC]: Support GLM-5.4 on vLLM Ascend"
+        }
+      ]
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
@@ -170,20 +252,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28443",
-      "title": "[Feature][Model] Support multi-token prediction for GLM-5.4 on Ascend",
-      "by": "lijiahang226",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28085",
-          "title": "[RFC]: Support GLM-5.4 on vLLM Ascend"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26556",
       "title": "[Misc] Main2Main v0.36.0",
       "by": "jixuanlu",
@@ -265,14 +333,6 @@
       "url": "https://github.com/sgl-project/sglang/pull/61681",
       "title": "[Feat] [NPU] moe: Add optional DeepGEMM MegaGate and shared-expert MegaMoE to AscendOps",
       "by": "AkiYangDev",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/54363",
-      "title": "[Fix] distributed: Migrate remaining SRT reduce-scatter calls",
-      "by": "AndyLi429",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -412,14 +472,6 @@
       "title": "[Fix] [NPU] qwen4: Use fused FP4 fake quantization for compressed KV",
       "by": "Catherinecttt",
       "stage": "merged",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28007",
-      "title": "[BugFix][LoRA] Align MoE token slots with hidden states across DP ranks",
-      "by": "Davida1999",
-      "stage": "open",
       "date": "2026-12-26"
     },
     {
@@ -653,20 +705,6 @@
       "by": "Kaitounb",
       "stage": "draft",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28115",
-      "title": "[Feature][Model] Add GLM-5.4 target model and Loop attention on Ascend",
-      "by": "bnbryan",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28085",
-          "title": "[RFC]: Support GLM-5.4 on vLLM Ascend"
-        }
-      ]
     },
     {
       "project": "vllm",
@@ -1225,14 +1263,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/24969",
       "title": "[BugFix][CaMem] Release physical handles when mapping fails",
       "by": "romavec",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "verl",
-      "url": "https://github.com/verl-project/verl/pull/8887",
-      "title": "[vllm, perf] feat: preallocate SHM payload pages during weight sync",
-      "by": "wanhaozhang",
       "stage": "open",
       "date": "2026-12-26"
     },
