@@ -1,7 +1,23 @@
 {
-  "since": "2026-12-26T17:28:51Z",
+  "since": "2026-12-26T17:33:50Z",
   "failed": [],
   "records": [
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/60297",
+      "title": "[Perf] activation: Add JIT unary kernels for NewGELU and QuickGELU",
+      "by": "VitalyAnkh",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
+      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
+      "by": "tgrhn",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28777",
@@ -15,14 +31,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28776",
       "title": "[Doc][Recipe] Align PaddleOCR-VL Ascend label and description with the naming spec",
       "by": "JosephYouNew",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
-      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
-      "by": "tgrhn",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -15145,14 +15153,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28540",
       "title": "[Performance][Spec Decode] Project DFlash features before the native gather and support mixed MXFP8 KV caches",
       "by": "kitaikuyo421esfj-hub",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/60297",
-      "title": "[Perf] activation: Add JIT unary kernels for NewGELU and QuickGELU",
-      "by": "VitalyAnkh",
       "stage": "open",
       "date": "2026-12-26"
     },

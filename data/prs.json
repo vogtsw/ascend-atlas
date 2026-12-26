@@ -1,25 +1,43 @@
 {
-  "since": "2026-12-26T17:28:51Z",
+  "since": "2026-12-26T17:33:50Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T17:28:51Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T17:28:51Z",
-    "verl-project/verl": "2026-12-26T17:28:51Z",
-    "sgl-project/sglang": "2026-12-26T17:28:51Z",
-    "kvcache-ai/Mooncake": "2026-12-26T17:28:51Z",
-    "Ascend/TransferQueue": "2026-12-26T17:28:51Z",
-    "Ascend/pytorch": "2026-12-26T17:28:51Z",
-    "modelscope/ms-swift": "2026-12-26T17:28:51Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T17:28:51Z",
-    "LMCache/LMCache": "2026-12-26T17:28:51Z",
-    "hw-native-sys/pto-isa": "2026-12-26T17:28:51Z",
-    "ggml-org/llama.cpp": "2026-12-26T17:28:51Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T17:28:51Z",
-    "Ascend/MindSpeed": "2026-12-26T17:28:51Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T17:28:51Z",
-    "Ascend/MindIE-LLM": "2026-12-26T17:28:51Z"
+    "vllm-project/vllm-ascend": "2026-12-26T17:33:50Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T17:33:50Z",
+    "verl-project/verl": "2026-12-26T17:33:50Z",
+    "sgl-project/sglang": "2026-12-26T17:33:50Z",
+    "kvcache-ai/Mooncake": "2026-12-26T17:33:50Z",
+    "Ascend/TransferQueue": "2026-12-26T17:33:50Z",
+    "Ascend/pytorch": "2026-12-26T17:33:50Z",
+    "modelscope/ms-swift": "2026-12-26T17:33:50Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T17:33:50Z",
+    "LMCache/LMCache": "2026-12-26T17:33:50Z",
+    "hw-native-sys/pto-isa": "2026-12-26T17:33:50Z",
+    "ggml-org/llama.cpp": "2026-12-26T17:33:50Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T17:33:50Z",
+    "Ascend/MindSpeed": "2026-12-26T17:33:50Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T17:33:50Z",
+    "Ascend/MindIE-LLM": "2026-12-26T17:33:50Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/sgl-project/sglang/pull/60297",
+      "framework": "SGLang",
+      "stage": "open",
+      "author": "VitalyAnkh",
+      "title": "[Perf] activation: Add JIT unary kernels for NewGELU and QuickGELU",
+      "updated_at": "2026-12-26T17:31:43Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "tgrhn",
+      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
+      "updated_at": "2026-12-26T17:31:14Z",
+      "references": []
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28777",
       "framework": "vLLM-Ascend",
@@ -36,15 +54,6 @@
       "author": "JosephYouNew",
       "title": "[Doc][Recipe] Align PaddleOCR-VL Ascend label and description with the naming spec",
       "updated_at": "2026-12-26T17:24:59Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "tgrhn",
-      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
-      "updated_at": "2026-12-26T17:19:12Z",
       "references": []
     },
     {
@@ -15437,15 +15446,6 @@
       "author": "kitaikuyo421esfj-hub",
       "title": "[Performance][Spec Decode] Project DFlash features before the native gather and support mixed MXFP8 KV caches",
       "updated_at": "2026-12-26T07:00:29Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/sgl-project/sglang/pull/60297",
-      "framework": "SGLang",
-      "stage": "open",
-      "author": "VitalyAnkh",
-      "title": "[Perf] activation: Add JIT unary kernels for NewGELU and QuickGELU",
-      "updated_at": "2026-12-26T06:57:40Z",
       "references": []
     },
     {
