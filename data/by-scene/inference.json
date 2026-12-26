@@ -4993,6 +4993,109 @@
         }
       ],
       "strategies": []
+    },
+    {
+      "id": "model-ms16-q4-w4a8",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms16-q4-w4a8",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "msModelSlim",
+      "project": "msmodelslim",
+      "chips": [],
+      "problem": "W4A8 标准版与实验 MTP 版：先匹配量化工具提交和模型类型",
+      "solution": "W4A8 标准版与实验 MTP 版：先匹配量化工具提交和模型类型",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "Eco-Tech 标准版在 msModelSlim 26.1.0 的 7889bce0 指定 Qwen4-35B-A3B 和 qwen4_w4a8_experts_qsa_w8a8_o_fp_ple_int8.yaml；实验 MTP 版 79ff8c1f 沿用 Qwen3.8-Flash-Next 入口，仅给出 W4A8 INT 配置占位。两张卡分别报告 GPQA 86.4% 和 87.4%，参考 86.9%。版本和配置不同，不能归因于 MTP。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/models/Eco-Tech/Qwen4-35B-A3B-w4a8",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-ms16-ds41-1214-vqa",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms16-ds41-1214-vqa",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "1214 W4A8：视觉问答无正文时先检查思考预算",
+      "solution": "1214 W4A8：视觉问答无正文时先检查思考预算",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "单机 8 卡，DP8 标定、TP8 + DSpark 推理。23 个视觉样例在关闭思考时用 32 个输出 token 全通过；开启思考后同预算均在思考阶段用尽，增至 1024 后全部通过。另清空本地前缀缓存，从 Mooncake 恢复 130944 个 token，4 个目标均命中，未覆盖完整 1M。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/models/x0ken0/DeepSeek-V4.1-Flash-1214-w4a8-Ascend",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-ms16-ds41-1214-a3",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms16-ds41-1214-a3",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "msModelSlim",
+      "project": "msmodelslim",
+      "chips": [
+        "A3"
+      ],
+      "problem": "1214 W4A8：同时看 GPQA-D 和多轮 DeepSWE 测量",
+      "solution": "1214 W4A8：同时看 GPQA-D 和多轮 DeepSWE 测量",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "Eco-Tech 使用 msModelSlim 92011779，A3 上用 vLLM-Ascend 0.34.0rc1 评估。模型卡报告 GPQA-D 93.43%，DeepSWE 四轮为 76.1%、78.8%、81.4%、80.53%。官方 API 对照四轮范围 75.89%–83.93%，环境不同且波动较大。原卡量化命令的 YAML 路径末尾多一个双引号，运行前应修正。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/models/Eco-Tech/DeepSeek-V4.1-Flash-1214-w4a8",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
     }
   ]
 }

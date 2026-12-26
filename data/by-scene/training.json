@@ -3412,6 +3412,340 @@
       "strategies": [
         "训练与采样"
       ]
+    },
+    {
+      "id": "model-fs-training-185",
+      "generatedBy": "atlas-models-v1",
+      "config": "fs-training-185",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Step-5-Preview",
+      "framework": "FSDPTraining",
+      "project": "fsdp",
+      "chips": [
+        "A5"
+      ],
+      "problem": "双机 16 卡 LoRA：按投影检查 Adapter 是否更新",
+      "solution": "双机 16 卡 LoRA：按投影检查 Adapter 是否更新",
+      "environment": "A5",
+      "recipe": {
+        "task": "LoRA",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "BF16 基座、FP32 LoRA、秩 8、FSDP16/EP8，序长 4096，单轮答案监督。保留 600 步学习率计划，只跑前 100 步，使用 1600 条 FORGE 数据。首尾各 10 步平均 loss 3.6891→0.7150，1288 个张量均有限，644 个 B 矩阵都非零。不能当成完整 600 步结果。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/185",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-fs-training-181",
+      "generatedBy": "atlas-models-v1",
+      "config": "fs-training-181",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Step-5-Preview",
+      "framework": "FSDPTraining",
+      "project": "fsdp",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "双机共用数据缓存出现 Arrow 临时文件丢失：改为节点独立缓存",
+      "solution": "双机共用数据缓存出现 Arrow 临时文件丢失：改为节点独立缓存",
+      "environment": "950DT",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "2×8 卡，92 层、352 个路由专家。图文展开后检查单轮助手答案和结束标记，64 条样本每条有效监督仅 2–6 个 token。改用节点独立缓存后完成 4 步及 PEFT 导出；首步含编译 135.22 秒，后 3 步均时 4.45 秒。重载和合并仅做 CPU 验证。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/181",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-ft-training-638",
+      "generatedBy": "atlas-models-v1",
+      "config": "ft-training-638",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Step-5-Preview",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [],
+      "problem": "64 卡 Geo3K：全模型 RL 的路由回放和训推对齐（旧分支）",
+      "solution": "64 卡 Geo3K：全模型 RL 的路由回放和训推对齐（旧分支）",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "8 机 64 卡，600B、92 层。训练端 FSDP64/EP16、DeepEP MC2、R3、SwapAdamW，vLLM-Ascend 采样 TP4/DP8/EP32。83 步共 332 次更新，300 条验证提示的准确率从 72.67% 到第 20 步 83.00%，第 80 步 82.67%。训推 logprob 差均值 0.0136–0.0182。已关闭分支，不能套用新版双卡 DeepEP 的限制。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/638",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-ft-training-682",
+      "generatedBy": "atlas-models-v1",
+      "config": "ft-training-682",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Step-5-Preview",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [],
+      "problem": "共享专家双流：分开测固定路由性能和自然路由精度",
+      "solution": "共享专家双流：分开测固定路由性能和自然路由精度",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "打开 model.enable_shared_expert_overlap，合并输出前同步。8 卡 EP2/CP1，全层但仅 22 专家、随机初始化。固定路由的 5120 token 模拟图文，第 6–20 步均时 11882.7→11772.2 ms，降低 0.93%。另用 LLaVA 自然路由对照 50 步，loss 平均绝对相对误差 0.1891%。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/682",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-ft-training-683",
+      "generatedBy": "atlas-models-v1",
+      "config": "ft-training-683",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Step-5-Preview",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [],
+      "problem": "主注意力融合 Q/K 的 RMSNorm 与 RoPE：先核对旋转精度",
+      "solution": "主注意力融合 Q/K 的 RMSNorm 与 RoPE：先核对旋转精度",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "适用于连续 BF16、Q 64 头、KV 4 头、头维 192 和 FP32 全头旋转，BF16 旋转保留原路径。历史 8 卡 4K、88 专家、GA1，在 45901e2 上第 11–50 步中位步时 1862.40→1836.50 ms。新提交仅单卡验证，多卡 CP 和整步性能待复测。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/683",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-ft-training-684",
+      "generatedBy": "atlas-models-v1",
+      "config": "ft-training-684",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Step-5-Preview",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [
+        "A5"
+      ],
+      "problem": "DSA 分区 LogSumExp：扩大每个程序覆盖范围前核对教师路径",
+      "solution": "DSA 分区 LogSumExp：扩大每个程序覆盖范围前核对教师路径",
+      "environment": "A5",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "Triton 每个程序覆盖的区域数从 64 提至 128。历史 A5 单机 8 卡启用 Teacher 时，4096 token 步时缩短 0.33%。另一版 45901e2 关闭 DSA 辅助损失后，4K 中位步时 1862.40→1861.15 ms，均值基本不变。两轮路径不同，不能认为收益可叠加。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/684",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-ft-training-690",
+      "generatedBy": "atlas-models-v1",
+      "config": "ft-training-690",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Step-5-Preview",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [],
+      "problem": "DeepEP 融合专家通信与分组矩阵乘：识别回退条件",
+      "solution": "DeepEP 融合专家通信与分组矩阵乘：识别回退条件",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "在该提案中 custom_deepep_forward 要求 BF16 输入和权重、EP≤8、每卡至多 32 专家。发送行数不一致或接收方为空时退回 AllToAll。双卡对照输出、输入梯度、专家权重梯度一致，路由权重梯度最大绝对差 4.58e-5。未测多机性能或完整 RL。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/690",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-ft-training-637",
+      "generatedBy": "atlas-models-v1",
+      "config": "ft-training-637",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "LongCat-2.5",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [
+        "950PR",
+        "950DT"
+      ],
+      "problem": "混合图文训练首步梯度为 NaN：检查纯文本 rank 的空索引",
+      "solution": "混合图文训练首步梯度为 NaN：检查纯文本 rank 的空索引",
+      "environment": "950PR / 950DT",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "索引和视觉嵌入均为空时，跳过 index_copy，用 inputs + visual.sum().to(inputs.dtype) 保留投影层反向计算图，维持 FSDP 通信顺序。8 卡 8 层，关闭打包的 4K 与开启打包的 8K 均由首步异常变为连续 6 步正常。原修复单已关闭，不能据此认定发布版已包含。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/637",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-ft-training-571",
+      "generatedBy": "atlas-models-v1",
+      "config": "ft-training-571",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "LongCat-2.5",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [
+        "A5"
+      ],
+      "problem": "分块注意力梯度写回：逐项对照 ACLNN 与 Triton",
+      "solution": "分块注意力梯度写回：逐项对照 ACLNN 与 Triton",
+      "environment": "A5",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "8 卡 8 层、24 专家、EP4/VP8。注意力反向写回 Q 梯度，逆序累加 KV 前缀梯度。COCO 8K 确定性训练 100 步，四项分别替换时 loss 和梯度范数各自与基线一致。另在强制均衡的模拟 8K 下，单换注意力的 MFU 增 0.434 个百分点；未验证七项同时替换。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/571",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-fs-training-161",
+      "generatedBy": "atlas-models-v1",
+      "config": "fs-training-161",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "LongCat-2.5",
+      "framework": "FSDPTraining",
+      "project": "fsdp",
+      "chips": [],
+      "problem": "图文预训练：打包后保留每篇文档的路由投影长度",
+      "solution": "图文预训练：打包后保留每篇文档的路由投影长度",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "为防短样本因矩阵形状变化产生偏差，按原文档长度计算路由投影。8 卡 8 层、24 专家、EP4/VP8，以 COCO、InfoSeek、ViQuAE 对照 SGLang TP1 预填充。另跑 200 个优化器步，loss 和梯度范数未出现 NaN 或 Inf。仅验证缩层配置。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/161",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
     }
   ]
 }
