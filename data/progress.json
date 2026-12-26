@@ -1,13 +1,1975 @@
 {
-  "since": "2026-12-26T03:39:55Z",
+  "since": "2026-12-26T06:48:21Z",
   "failed": [],
   "records": [
     {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/61574",
+      "title": "[Perf] [SM90] diffusion/minimax-h3: Double-overlapped NVLink TP push and cross-block norm1 fusion",
+      "by": "BBuf",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/24880",
-      "title": "[Feature][HIXL sharded_rdt 2/3] Pull weight shards on inference workers",
-      "by": "wangx700",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28322",
+      "title": "fix(patches): apply.sh 在 0007 全量补丁已应用时短路返回",
+      "by": "lhq200",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28307",
+          "title": "[Performance]: S2 host 单 Python owner 与 vLLM EngineCore 集成路径的性能基线讨论"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28337",
+      "title": "fix: expose effective cudagraph_mode and reason after NPUPlatform.check_and_update_config",
+      "by": "lhq200",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28335",
+          "title": "[Bug]: NPUPlatform.check_and_update_config 可能静默将 cudagraph_mode=FULL 回退为 NONE，调用方无法获知实际执行模式"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26427",
+      "title": "[Feature][KV Pool] Support sharded GLM KPool transfers with Mooncake and MemCache",
+      "by": "Zyang123123",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28338",
+      "title": "fix: validate custom KV connector spec against hybrid KV cache manager",
+      "by": "lhq200",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28336",
+          "title": "[Bug]: hybrid KV cache manager 与自定义 KV connector 注入冲突，S2 启动失败且缺少明确校验"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28321",
+      "title": "fix: vLLM 0.30 compatibility for fast-add kv_hints fallback and owner loop initialization",
+      "by": "lhq200",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28305",
+          "title": "[Bug]: vLLM 0.30 配套栈下 qwen2.5 S2 fast-add 回退导致 verify same_text=false，owner_loop_on 抛 UnboundLocalError"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28558",
+      "title": "[CI] Use Squid for dependency installation in multi-node Nightly jobs",
+      "by": "365614318",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28320",
+      "title": "feat: support qwen3.5 hybrid GDN conv1d update NPU kernel and avoid S2 eager fallback",
+      "by": "lhq200",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28306",
+          "title": "[Bug]: qwen3.5 hybrid 缺少 conv1d NPU kernel 导致 S2 eager 例外，fla_npu 融合失败回退并出现 verify=nan"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27734",
+      "title": "[Refactor][KV Cache] Use unified KV cache allocation for Step-3.5 and Step-3.7",
+      "by": "Spicy-Stick",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/55840",
+      "title": "[Fix] diffusion: support Cache-DiT under hybrid TP x SP x CFG parallelism",
+      "by": "PuppyLu",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28207",
+      "title": "[Feature][EPLB] Support per-expert MXFP8 weights in GmmSwigluOaiMxQuant",
+      "by": "Liamup777",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28544",
+      "title": "[Doc][Recipe] Omit inherited DeepGEMM and SSM layout overrides for Qwen3.5-397B-A17B on A2, A3 and A5",
+      "by": "mamashengde",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28587",
+      "title": "[CI] Move two A3 DeepSeek V4 Flash PD prefix cases from Nightly to Weekly",
+      "by": "365614318",
+      "stage": "merged",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26556",
+      "title": "[Misc] Main2Main v0.36.0",
+      "by": "jixuanlu",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28633",
+      "title": "[Doc][v0.34.0] Use MultiConnector for A3 Prefill kv-transfer-config in DeepSeek-V4.1-Flash",
+      "by": "Lingwei1943",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26473",
+      "title": "[Doc] Document ATB ops-runner kernel cache sizing for multimodal workloads",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/25080",
+          "title": "[Ascend][Perf] ATB_OPSRUNNER_KERNEL_CACHE_GLOABL_COUNT=5 is too small for ViT / multimodal - each new image resolution pays ~6 s per GEMM shape again"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28312",
+      "title": "[Feature][Model] Support context parallelism, MTP draft replay and EPLB for GLM-5.4 on Ascend",
+      "by": "vrooml",
       "stage": "draft",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28085",
+          "title": "[RFC]: Support GLM-5.4 on vLLM Ascend"
+        }
+      ]
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/53270",
+      "title": "[Perf] hicache: Batch layer_first direct copies by page run",
+      "by": "nvjullin",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25930",
+      "title": "[Refactor] Align Ascend pipeline parallel communication with upstream PPTransport",
+      "by": "millerluo18",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27602",
+      "title": "[Doc] Clarify Qwen3.6-35B-A3B hardware requirements and NPU allocation",
+      "by": "744570676",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26534",
+      "title": "[Performance][Qwen4Exp] Gather aligned GDN prefill rows in request order",
+      "by": "CaimYin3",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28524",
+      "title": "[Feature][Model] Ling 3.3 Flash support on Ascend",
+      "by": "sustech-lz",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "veomni",
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1679",
+      "title": "[data, trainer] fix: count the final partial batch in compute_train_steps",
+      "by": "Li-Jicheng",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/55497",
+      "title": "[Perf] [NPU] qwen3.8-27b: Optimize attention and MTP prefill",
+      "by": "wutaosang",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28549",
+      "title": "[Misc] Main2main 1226",
+      "by": "zhao-stack",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27473",
+      "title": "[Performance] Add TileLang PoolKeyIndexer for GLM-5.3-Flash on Ascend 950",
+      "by": "lijiahang226",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27809",
+          "title": "[RFC]: Integrate TileLang operators for GLM-5.3-Flash on Ascend 950"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25580",
+      "title": "[Performance][GLM-5.3-Flash] Add TileLang C8 QSFA for prefill and decode",
+      "by": "lijiahang226",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27809",
+          "title": "[RFC]: Integrate TileLang operators for GLM-5.3-Flash on Ascend 950"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25556",
+      "title": "[Performance] Optimize GLM-5.3-Flash KDA prefill on Ascend A5 with TileLang",
+      "by": "lijiahang226",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27809",
+          "title": "[RFC]: Integrate TileLang operators for GLM-5.3-Flash on Ascend 950"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27869",
+      "title": "[BugFix][MoE] Skip combine re-weighting when apply_router_weight_on_input on AllGather dispatcher",
+      "by": "lsyx6399",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27828",
+          "title": "[Bug] AllGather MoE applies top-1 router weights twice with input weighting"
+        }
+      ]
+    },
+    {
+      "project": "lmcache",
+      "url": "https://github.com/LMCache/LMCache/pull/7474",
+      "title": "[MP][Ascend] Fall back to eager L1 when host registration is context-scoped",
+      "by": "larksudo",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26732",
+      "title": "[Performance][GLM-5.3-Flash] Fuse KDA decode with TileLang on Ascend 950",
+      "by": "lijiahang226",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27809",
+          "title": "[RFC]: Integrate TileLang operators for GLM-5.3-Flash on Ascend 950"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27566",
+      "title": "[BugFix][QFA] Fix static-kernel graph capture failure with INT8 KV cache",
+      "by": "nicokickcpython",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
+      "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
+      "by": "q664171689",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28358",
+      "title": "[Feature][Attention] Support local HiSparse for GLM-5.4 on Ascend (R05)",
+      "by": "LifeOfCoffee",
+      "stage": "draft",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28085",
+          "title": "[RFC]: Support GLM-5.4 on vLLM Ascend"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28254",
+      "title": "[Feature][KV Transfer] Support GLM-5.4 disaggregated prefill and cross-layer KV reuse on Ascend",
+      "by": "goodgoodname",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28085",
+          "title": "[RFC]: Support GLM-5.4 on vLLM Ascend"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28631",
+      "title": "[BugFix][KV Pool] Publish MemCache readiness after buffer registration",
+      "by": "YZYY95K",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28310",
+      "title": "[Doc] Clarify which FlashComm settings were removed in v0.26.0rc1",
+      "by": "Zhaocen",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26460",
+      "title": "[Performance][Qwen4][Qwen3.8] Accelerate GDN prefill with fused kernels and internal prefix-cache checkpoints",
+      "by": "qjgggsse",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28443",
+      "title": "[Feature][Model] Support multi-token prediction for GLM-5.4 on Ascend",
+      "by": "lijiahang226",
+      "stage": "draft",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28085",
+          "title": "[RFC]: Support GLM-5.4 on vLLM Ascend"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28630",
+      "title": "[Feature][Qwen3.5] Enable PCP with tensor parallelism for MoE GDN and INT8 GQA",
+      "by": "qijiajin",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28564",
+      "title": "[Doc][v0.34.0] Refactor UCM deployment guide for UCM v0.11.0 and release/0.34.0",
+      "by": "UnifiedCacheManager",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27290",
+      "title": "[BugFix][ExampleProxy] Restore prefiller active_tokens accounting in PD load balance proxy",
+      "by": "xieyuantao7",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/13338",
+          "title": "[Bug]: PD load balance proxy drops prefiller active_tokens after shared-scheduler refactor"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28234",
+      "title": "[BugFix][SFA] Zero unwritten rows in the NoPE sparse-MLA output",
+      "by": "yancqiang",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28232",
+          "title": "[Bug]: NoPE sparse-MLA (sparse_mla) returns padded query rows unmasked"
+        }
+      ]
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/59624",
+      "title": "[Fix] weight-sync: Preserve non-CUDA tensor reductions in CUDA IPC patch",
+      "by": "charliechenye",
+      "stage": "merged",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28576",
+      "title": "[Refactor][PR #61452 4B] Migrate kv_offload connectors to native KVCacheGroup",
+      "by": "Angazenn",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26398",
+          "title": "[RFC]: Adapt vLLM PR #61452 natively and remove kv_cache_compat"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25596",
+      "title": "[Feature][GDN] Use native FLA prefill states for internal checkpoints",
+      "by": "iKeybot-code",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26202",
+      "title": "[Performance][DSV4.1] Add fused TP-MoE MLP for DeepSeek-V4.1",
+      "by": "Neherio",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28581",
+      "title": "[BugFix][EPLB] Keep idle-DP operator counts on A5 when allgather sentinel is unset",
+      "by": "wenshanchao",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28563",
+      "title": "[Doc] Refactor UCM deployment guide for UCM v0.11.0 and release/0.34.0",
+      "by": "UnifiedCacheManager",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25096",
+      "title": "[Feature][MoE] Add resident expert pooling for DeepSeek-V4.1 and GLM",
+      "by": "pb19834141522-a11y",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27744",
+      "title": "[Feature][SpecDecode] Enable FA3 and CANN FlashAttn for Qwen GQA with DSpark, DFlash and DFlash2",
+      "by": "sunny-rain-63",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28612",
+      "title": "[Feature][MoE] Support CANN WeightNzV2 for routed W4A8 GMM1",
+      "by": "zsponly",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/61681",
+      "title": "[Feat] [NPU] moe: Add optional DeepGEMM MegaGate and shared-expert MegaMoE to AscendOps",
+      "by": "AkiYangDev",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28429",
+      "title": "[Feature][Attention] Add explicit cache-writer ownership for mixed batches",
+      "by": "lhq200",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28413",
+          "title": "[RFC] Define cache-writer ownership for fused operators in mixed attention batches"
+        }
+      ]
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/59860",
+      "title": "[Feat] [NPU] deepseek_v41: Support image inputs on Ascend",
+      "by": "AkiYangDev",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "veomni",
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1696",
+      "title": "[ops, model] refactor: share the FSDP2-safe FP32 RotaryTables wrapper",
+      "by": "Li-Jicheng",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26667",
+      "title": "[Feature][EPLB] Share expert replicas across MoE layers online in Model Runner V2",
+      "by": "sokosad",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27944",
+      "title": "[Performance][MiniMax M3.1] Pre-quantize KV on prefill for multi-head Mooncake V2 Pull",
+      "by": "yingyingzizi",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/15076",
+      "title": "[Feature][LoRA] Support DeepSeek-V4.1 attention and W4A8 MoE LoRA on Ascend",
+      "by": "Liuchenbing-2026",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/20823",
+          "title": "[RFC]: Support DeepSeek-V4.1 language-model LoRA on Ascend"
+        }
+      ]
+    },
+    {
+      "project": "verl",
+      "url": "https://github.com/verl-project/verl/pull/9538",
+      "title": "[rollout, fsdp, vllm, cfg, tests] feat: add shared vision encoder with deduplicated store and vLLM ECConnector",
+      "by": "SelfDLer",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24461",
+      "title": "[Feature] Add compressed-tensors HiF8 C8 KV cache support for GLM-5.3-Flash",
+      "by": "yzmkbk",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24370",
+      "title": "[BugFix][Quantization] Forward compressed-tensors W4A16 group_size to MoE scheme",
+      "by": "ApacheWang",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28618",
+      "title": "[Test][AscendStore] Add unit coverage for RequestTransferState metadata",
+      "by": "xieyuantao7",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28629",
+      "title": "[Revert] Revert \"[CI] Refresh A2/A3/A5 ops-transformer packages to December 24\"",
+      "by": "LQDLove",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28427",
+      "title": "[Feature][ACLGraph] Add execution identity key to ACLGraphWrapper",
+      "by": "lhq200",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28410",
+          "title": "[RFC] Make graph parameter resources explicit for independent fixed-address banks"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26251",
+      "title": "[Feature][Attention] Support PCP for A5 MXFP8 GQA with QuantFlashAttn",
+      "by": "dianWang325",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/24284",
+          "title": "[RFC]: GQA device-side tiling, PCP and CPU length synchronization in MRV2 speculative decoding"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28428",
+      "title": "[Feature][Runner] Add bounded completion lease pool for async output handoff",
+      "by": "lhq200",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28412",
+          "title": "[RFC] Add bounded asynchronous output completion with explicit graph-buffer leases"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28573",
+      "title": "[Revert] Revert \"[Misc][Docker] Pin FlashInfer Ascend to 0.1.0.dev20261225+master for A3 and A5\"",
+      "by": "LQDLove",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26483",
+      "title": "[Doc] Mount the model cache from $HOME so non-root users can start containers",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/10698",
+          "title": "[Doc]: [向我开炮]Quick Start 容器启动脚本缺少非 root用户执行指引"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27360",
+      "title": "[CI] Try the HIXL CLI first and fall back to Mooncake probes for DeepSeek A5 PD",
+      "by": "xiaogan1998-dafeiyu",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26450",
+      "title": "[Doc] Document the arctic-inference wrong-Python pip build failure",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/25728",
+          "title": "[Installation]: vLLM Ascend 0.34.0rc1 fails to build ArcticInference with a separate Python 3.12 on ARM64"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27498",
+      "title": "[BugFix][Qwen] Fix MXFP4 expert quantization across batch sizes and KV cache types",
+      "by": "Hyx098130",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26453",
+      "title": "[Doc] Document the prerequisites for enable_fused_mc2=2 on GLM-5.3-Flash",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/23783",
+          "title": "[Doc]: 基于950DT部署GLM5.3-Flash，mc2特性无法开启"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26481",
+      "title": "[Doc] Document MemCache KV cache pooling for Qwen3.8-27B",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/25781",
+          "title": "[Doc]: Qwen3.8 27B 增加支持Memcache的配置"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26469",
+      "title": "[Doc] Include PCP and PP in the DP launcher NPU capacity constraint",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26224",
+          "title": "[Doc]: Correct NPU capacity constraint for DP launcher with PCP and PP"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26455",
+      "title": "[Doc] Check the NPU TLS switch consistency in the multi-node precheck",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/23468",
+          "title": "[Bug]: v0.30.0 部署glm5.3-w8a8c8 四机Atlas 800I A3 PD分离部署报 ValueDisableforconfig\"tls\"isinvalid.Expectedvalue:\"Allranksareconsistent.\""
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24441",
+      "title": "[Doc] 澄清 `format.sh ci` 只运行 lint，不运行测试",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/17718",
+          "title": "[Doc]: 开发者贡献场景文档不完善——现有文档偏重使用者安装场景，贡献者从零搭建开发/测试环境缺少必要指引 背景与验证环境"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28309",
+      "title": "[Feature][Quantization] Select A4, A8 or A16 for weight-only packed MXFP4 experts",
+      "by": "Dawn952",
+      "stage": "merged",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24443",
+      "title": "[Doc] 为 950DT 容器补充 URMA provider 挂载说明",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "veomni",
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1703",
+      "title": "[ops, model] feat: optimize packed Qwen4-Exp training on Ascend",
+      "by": "wcj99",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27999",
+      "title": "[Test] Update DeepSeek V4.1 Flash W4A8 PD SIT configuration and benchmark coverage on A3",
+      "by": "365614318",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27791",
+      "title": "[Feature][KV Cache] Support fine-grained prefix hits for DFlash sliding windows",
+      "by": "q664171689",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28387",
+      "title": "[Feature][MoE] Bind FlashInfer AddRmsNormMoe per Qwen prefill layer on A3",
+      "by": "Jingluo-nan",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28040",
+      "title": "[Feature][HiSparse] Support Decode DRAM pooling with MemCache and Mooncake Store",
+      "by": "real-CLiang",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28628",
+      "title": "[Feature][Qwen3.5] Keep sequence parallelism within each pipeline stage",
+      "by": "kitaikuyo421esfj-hub",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28627",
+      "title": "[Performance][Qwen3.5] Fuse output projection and ReduceScatter on A5 PP4/TP2",
+      "by": "kitaikuyo421esfj-hub",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28626",
+      "title": "[Performance][Qwen3.5] Fuse GDN AllGather and QKVZ projection on A5 PP4/TP2",
+      "by": "kitaikuyo421esfj-hub",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25455",
+      "title": "[BugFix][EPLB] Fix DeepSeek V4.1 DSpark draft registration, expert loading and rebalancing",
+      "by": "hualimin",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28580",
+      "title": "[Refactor] Remove enable_kv_nz and unmaintained Qwen3-Next / MLA tests",
+      "by": "Angazenn",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28621",
+      "title": "[5/N][Test][Weight Transfer] Share Target update rounds and cold-load checks across IPC and HCCL",
+      "by": "Liccol",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25511",
+      "title": "[BugFix] Replace mixed-quant MLA DSL ops with CANN MQSMLA operators",
+      "by": "lsy0214",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27263",
+      "title": "[3/N][Test][Weight Transfer] Share synthetic tensor generation and checkpoint preparation in E2E tests",
+      "by": "Liccol",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28522",
+      "title": "[BugFix][KV Pool] Adapt MemCache config parsing and port validation for MemCache 1.5",
+      "by": "jiangyinzuo",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28177",
+      "title": "[Perf][Attention] Reuse FA3 scheduler metadata and tiling for unchanged batch inputs",
+      "by": "JhihJian",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/61274",
+      "title": "[Doc] [NPU] docs: update Ascend NPU docs",
+      "by": "amote-i",
+      "stage": "merged",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24557",
+      "title": "[BugFix] Fix XModelConfig index_kpool compatibility",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26449",
+      "title": "[Performance] Bound the CPU walk in GLM-5.3-Flash video frame sampling",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/25688",
+          "title": "[Performance] Bound CPU work for GLM-5.3-Flash video frame sampling"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28583",
+      "title": "[BugFix][Model] Pin DeepSeek V2 residual SP and ShardQ flags on 0.35.0",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26724",
+          "title": "[Bug][Upstream]: 'AscendEagleDeepseekV2Model' object has no attribute 'use_residual_sequence_parallel' case failed: tests/models/deepseek_v32/test_shardq_sequence_parallel.py"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28588",
+      "title": "[Doc] Add a deprecated and removed options page",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26499",
+          "title": "[Usage]: Deprecated parameters after the vllm-ascend update — request for documentation on removed/deprecated startup options"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24442",
+      "title": "[Doc] 为 950DT DeepSeek-V4.1-Flash 示例补充 hrn5 provider 挂载说明",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28625",
+      "title": "[Bugfix] Handle empty/whitespace env vars in get_transfer_timeout_value",
+      "by": "tahffo68hk-hash",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/60196",
+      "title": "[Perf] [NPU] dspark: Fuse ring commit-inject layout into one Triton launch",
+      "by": "lihaoming45",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25104",
+      "title": "[Feature][PCP+DCP] Use decode attention for short prefills",
+      "by": "Sunny66888",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28624",
+      "title": "[Bugfix] Reject unterminated block comments and avoid token gluing in JSONC parser",
+      "by": "tahffo68hk-hash",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28620",
+      "title": "[Test][AscendStore] Add unit coverage for MemCache config and session-placement helpers",
+      "by": "xieyuantao7",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28623",
+      "title": "[Performance][HY4 Flash] Reuse the query projection buffer for expanded-window prefill on A5",
+      "by": "ShySummer",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28622",
+      "title": "[Performance][Spec Decode] Compact DFlash decode KV groups and share MXFP8 verification plans",
+      "by": "kitaikuyo421esfj-hub",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28614",
+      "title": "[Test][AscendStore] Add unit coverage for cache config topology and family inference",
+      "by": "xieyuantao7",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27067",
+      "title": "[BugFix][Attention] Zero unwritten padded query tail rows in attention outputs",
+      "by": "kaitzu868",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26940",
+          "title": "[Bug]: Padded query tail rows in Step5 DSA / FIA / FA / FA3 attention outputs remain uninitialized (NaN/garbage under FlashComm1/SP)"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/23276",
+      "title": "[BugFix][Worker] check_health 中应查询卡 ID 而非逻辑 rank",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/23270",
+          "title": "[Bug]: `check_health` uses a vLLM logical rank as an `npu-smi` card ID"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28187",
+      "title": "[Test] Add Motor API coverage to A3 Weekly",
+      "by": "chen-commits",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24279",
+      "title": "[Feature][Attention] Add MXFP4 indexer KV cache and use packaged CANN indexer ops for DeepSeek-V4 on Ascend 950",
+      "by": "yesyue-w",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/61757",
+      "title": "[NPU] Enable LM-head VP HCCL prewarm, NPU gathered-shards cast, and VocabParallelEmbedding Triton",
+      "by": "AndyLi429",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/21736",
+      "title": "[CI] Enable batch-invariant operators during E2E environment setup",
+      "by": "wangx700",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27889",
+      "title": "[Refactor][Worker] Retire the Ascend UVA buffer patch",
+      "by": "yzeyu71",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28526",
+      "title": "[Doc][Recipe] Align MemCache transport, template, and troubleshooting docs with 1.5",
+      "by": "jiangyinzuo",
+      "stage": "merged",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/22685",
+      "title": "[Feature] Add model-load hooks for worker extensions",
+      "by": "lhq200",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/22684",
+          "title": "[Feature]: Add model-load lifecycle hooks for worker extensions"
+        }
+      ]
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/44719",
+      "title": "[Feat] [NPU] speculative: Enable --speculative-use-block-verification on NPU",
+      "by": "Estrella-xx",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27459",
+      "title": "[BugFix][Observability] Reject non-finite floats (inf/-inf/nan) in runtime_config schema coercion",
+      "by": "tahffo68hk-hash",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25679",
+      "title": "[Feature][Breakable ACLGraph][4/N] Migrate Qwen4 away from torch.compile.",
+      "by": "zhiyu-wa",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28616",
+      "title": "[BugFix][AscendStore] Fix empty-block query_block_hits results and add helper tests",
+      "by": "xieyuantao7",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28589",
+      "title": "[releases/v0.35.0rc][BugFix][SpecDecode] Capture HC-mix inputs for Qwen4-35B-A3B-DFlash2",
+      "by": "lcz479",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28536",
+      "title": "[BugFix][310P] Build encoder attention metadata for hybrid models",
+      "by": "YZYY95K",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26364",
+          "title": "[Bug]: 310P: Decision 3.0 d3-flash (hybrid GDN + ENCODER_ONLY layers) fails on the first request with KeyError in get_attention_context"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/13215",
+      "title": "[BugFix] Clamp decoder active_tokens on release to prevent negative values",
+      "by": "hongweiyi2026",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/49522",
+      "title": "[Feat] [NPU] unlimited-ocr: Support Unlimited-OCR reference sliding windows on Ascend",
+      "by": "chaijiacheng888",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/sgl-project/sglang/issues/43519",
+          "title": "[Roadmap][NPU][Multimodal] Model support and serving features (2026 Q4)"
+        }
+      ]
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/58781",
+      "title": "[Fix] [NPU] attention: Preserve FP32 GDN state and encoder-only prefill for PPLX-Decider",
+      "by": "bocuiyoutiao",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/13957",
+      "title": "[Perf][GDN] Unify chunk state with KV-cache layout",
+      "by": "liuyao0",
+      "stage": "closed",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/61201",
+      "title": "[Doc] [NPU] docs: Show how to profile and tune Ascend operators",
+      "by": "McZyWu",
+      "stage": "merged",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/13943",
+      "title": "[Doc][BugFix] Fix Qwen3-Reranker deploy guide",
+      "by": "Jeaniowang",
+      "stage": "merged",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28184",
+      "title": "[Feature][WeightTransfer] Support multi-source HCCL weight broadcast",
+      "by": "YuhanBai",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/13603",
+      "title": "[BugFix][v0.23.0] Count DeepSeek-V3-style reasoning tokens",
+      "by": "QwertyJack",
+      "stage": "closed",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/12616",
+      "title": "[Doc] 北京淬火行动Qwen2.5-Omni-7B 部署与性能测试报告",
+      "by": "ouyangluwei163",
+      "stage": "closed",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/12560",
+      "title": "Create 淬火培训实验结果-黄玉竹",
+      "by": "Riley221825",
+      "stage": "closed",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/12548",
+      "title": "Add Qwen3-VL-8B-Instruct deployment verification document",
+      "by": "drunk012",
+      "stage": "closed",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/12254",
+      "title": "[Attention][Feature] Support FP8-quantized o_proj path with oproj_tp on Ascend A5",
+      "by": "xmpp777",
+      "stage": "closed",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "swift",
+      "url": "https://github.com/modelscope/ms-swift/pull/10925",
+      "title": "[CI] Restore single-NPU SFT validation for V5 on Ascend A2",
+      "by": "max-star-rgb",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28373",
+      "title": "[Test] Cover AscendC batch-invariant reductions, matrix products and fused attention in nightly tests",
+      "by": "wangx700",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/11728",
+      "title": "[CI] Improve format.sh changed-files mode",
+      "by": "l1l1lkk",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25878",
+      "title": "[Performance][Qwen3.5] Fuse MRoPE lookup and RMSNorm weight offsets into Triton QKV split",
+      "by": "qijiajin",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/11811",
+      "title": "[Doc] Add community testing deliverables for Qwen3-VL-8B-Instruct",
+      "by": "kasimkiller",
+      "stage": "closed",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28519",
+      "title": "[Refactor][KV Cache] Use FA3 for A2/A3 Gemma 4 512-dim full attention and enable unified KV cache",
+      "by": "lilillian",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28180",
+      "title": "[Refactor][Core] Remove stale references to dynamic chunk size CPP",
+      "by": "li1how",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24803",
+      "title": "[Feature][LoRA] Enable Qwen4Exp inference LoRA support on Ascend",
+      "by": "Liuchenbing-2026",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/24816",
+          "title": "[RFC]: Support Qwen4Exp / Qwen4-MoE LoRA inference on Ascend"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28572",
+      "title": "[BugFix][Model] Restore DeepSeek V4 residual clones to recover MTP acceptance",
+      "by": "drslark",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/60812",
+      "title": "[Fix] [NPU] qwen4: Use fused FP4 fake quantization for compressed KV",
+      "by": "Catherinecttt",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25579",
+      "title": "[Test] Add A5 DeepSeek-V4.1 DP8 KV pool watch case (P2 split from #24033)",
+      "by": "xiapeih628-bit",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/61777",
+      "title": "[NPU] Connect BF16 DSV4 fused operators on A5",
+      "by": "HEX1A0A",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28007",
+      "title": "[BugFix][LoRA] Align MoE token slots with hidden states across DP ranks",
+      "by": "Davida1999",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/59292",
+      "title": "[Feat] [NPU] weight-cache: Add AscendCL VMM support to vmm_fd",
+      "by": "xdtbynd",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/60468",
+      "title": "[Perf] [NPU] attention: Simplify MiniMax sparse prefill and fuse draft KV prefix writes",
+      "by": "McZyWu",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25741",
+      "title": "[Performance][MoE] Add microbatch SDMA pipeline for Ascend A2 AllGather W4A8 prefill",
+      "by": "QwertyJack",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25442",
+      "title": "[Test] Add DeepSeek-V4.1-Flash-w4a8 A3 two-node PD KV pool cases",
+      "by": "Shelleyaaa",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28575",
+      "title": "[BugFix][v0.35.0rc][Cherry-pick] Preserve grouped wo_a storage for weight_nz_mode=2",
+      "by": "underfituu",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/58567",
+      "title": "[Feat] [NPU] minimax: Support M3.1 Flash with ModelSlim MXFP8 and DSpark on arch35",
+      "by": "JinyanYi",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28289",
+      "title": "[BugFix][RLHF] Fix DeepSeek-V4.1 MXFP8 weight reloads and add E2E coverage",
+      "by": "shiyuan680",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28606",
+      "title": "[Test] Reduce D3 pooling E2E runtime on A2",
+      "by": "do420",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28604",
+      "title": "[Doc] Translated Doc files 2026-12-26",
+      "by": "vllm-ascend-ci",
+      "stage": "merged",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28042",
+      "title": "[Refactor][KV Cache] Enable unified KV cache allocation for Gemma 4",
+      "by": "lilillian",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25857",
+      "title": "[Performance][MoE] Add small-M UB-resident Triton routing and unpermute for Atlas A5",
+      "by": "Liuchenbing-2026",
+      "stage": "closed",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25182",
+      "title": "[Feature][310P] Support DFlash on Model Runner V2",
+      "by": "zheng9976",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/15331",
+      "title": "[BugFix][310P] Avoid double-counting shared device memory",
+      "by": "MaybeIcanShow",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/14274",
+          "title": "[Bug]: [310P] KV cache sizing double-counts device-global HBM usage"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28540",
+      "title": "[Performance][Spec Decode] Project DFlash features before the native gather and support mixed MXFP8 KV caches",
+      "by": "kitaikuyo421esfj-hub",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28454",
+      "title": "[Feature][SpecDecode] Support DeepSeek-V4.1 tree speculative decoding",
+      "by": "YzTongNiar",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28238",
+      "title": "[CI] Right-size E2E and nightly runner allocation",
+      "by": "zhangxinyuehfad",
+      "stage": "merged",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26785",
+          "title": "[CI] Several E2E PR tests occupy 2/4-card runners but use fewer cards than allocated"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/19805",
+      "title": "[Feature][1/N] Support upstream preload on Ascend Model Runner V2 (ND)",
+      "by": "lio1226",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28608",
+      "title": "[Refactor] Support CANN-delivered mHC and packed attention for DeepSeek-V4.1",
+      "by": "ksiyuan",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28063",
+      "title": "[Refactor][KV Cache] Simplify unified KV cache routing gate and move multi-group pool sizing to config builder",
+      "by": "Angazenn",
+      "stage": "merged",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26443",
+      "title": "[Feature][HiSparse] Add reuse-prioritized Hot KV eviction on Ascend A3",
+      "by": "wangbiao0814",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "veomni",
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1710",
+      "title": "[ops] feat: fuse Gemma 4 tanh-GELU MoE and fix Ascend weighted RMSNorm mixed precision",
+      "by": "Zhuzhzzz",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27295",
+      "title": "[Feature][Quantization] Support compressed-tensors (LLM-Compressor) on 310P",
+      "by": "anyayaan",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/10666",
+          "title": "[Contribution] 任务 #19：310P支持compressed_tensors_config.py"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27985",
+      "title": "[BugFix][Mooncake] Reject incomplete full-attention KV block mappings for pull transfers",
+      "by": "CZT0",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28155",
+      "title": "[BugFix][Scheduler] Track distinct requests in batch-job cold-start quota",
+      "by": "KeBbboy",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28099",
+          "title": "[BugFix][Scheduler] The batch-job cold-start quota counts enqueue events, not distinct requests: three skips of one request spend a job whole cold-start budget"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28611",
+      "title": "[Doc] Clarify draft_tensor_parallel_size behavior on MRV2",
+      "by": "majq92",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28215",
+      "title": "[BugFix][Triton][FLA] Fix batched [B, H, T] decay/beta indexing across chunk_delta_h and sibling kernels",
+      "by": "zabr1314",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27461",
+          "title": "[RFC] Improve Correctness and Regression Coverage of Ascend Triton Operators"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28598",
+      "title": "[Feature][MRV2] Support draft early exit for autoregressive drafters on Ascend",
+      "by": "xiaohaifeng1999",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "verl",
+      "url": "https://github.com/verl-project/verl/pull/9173",
+      "title": "[ckpt, rollout, sglang, tests] feat: support sharded_p2p checkpoint engine for SGLang 1.0 (1/2: named_tensors)",
+      "by": "shsaihdsaiudh",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28609",
+      "title": "[Performance][Attention] Avoid the INT8 QFA output copy on Ascend A2 and A3",
+      "by": "Jingluo-nan",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28596",
+      "title": "[Misc] Main2Main: upgrade the vLLM release tag to v0.36.0",
+      "by": "zhao-stack",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25738",
+      "title": "[Performance][DeepSeek-V4.1] Enable BF16 rotated Engram fused gate on Ascend A2",
+      "by": "QwertyJack",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28605",
+      "title": "[Performance][Ops] Precompute Gemma residual RMSNorm scales and refresh them on reload",
+      "by": "Jingluo-nan",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25739",
+      "title": "[Performance][W4A8] Enable large-batch GMM2 tuning_config on Ascend A2",
+      "by": "QwertyJack",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/23317",
+      "title": "[CI] Configure single-node A5 PD nightly test",
+      "by": "xiaogan1998-dafeiyu",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28607",
+      "title": "[Performance][Qwen4Exp] Fuse no-spec decode QSA metadata and share indexer buffers",
+      "by": "YujianGuo",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26216",
+      "title": "[BugFix][310P][MRV2] Preserve seeded sampling across chunked prefill",
+      "by": "YZYY95K",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/41992",
+      "title": "[Fix] disaggregation: Slice appended hybrid draft KV across heterogeneous TP",
+      "by": "YAMY1234",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27613",
+      "title": "[Test][CP] Cover MLA context parallelism, KV reuse and PD transfers",
+      "by": "wzx0726",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25195",
+      "title": "[Test][Nightly] Validate Qwen3-30B EAGLE3 acceptance on the second GSM8K-lite run",
+      "by": "LongbeeRan",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24221",
+      "title": "[CI] Add weekly A3 single-node cases to nightly a3-560t matrix",
+      "by": "weixinAc",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24033",
+      "title": "[Test] Add A5 P7 DeepSeek-V4.1-Flash memcache/SSD pool watch",
+      "by": "lizy124",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/19817",
+      "title": "[Feature][Quant] add W8A16_FP8 fused MoE and W4A16_MXFP4 linear quantization method",
+      "by": "Jinxiao0302",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27814",
+      "title": "[2/N][Test][Weight Transfer] Unify Target and Draft E2E case parametrization",
+      "by": "Liccol",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27445",
+      "title": "[Performance] Fuse NoPE decode preprocessing with TileLang on Ascend 950",
+      "by": "lijiahang226",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27809",
+          "title": "[RFC]: Integrate TileLang operators for GLM-5.3-Flash on Ascend 950"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
+      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
+      "by": "tgrhn",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26214",
+      "title": "[BugFix][Model Loader] Respect weight revisions when restoring BigTensorLoader snapshots",
+      "by": "YZYY95K",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/22146",
+      "title": "[Feature] Enable GLM-5.3-Flash RecoverSSM with colocated PCP",
+      "by": "lijiahang226",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/15665",
+          "title": "[RFC]: GLM-5.3-Flash Adaptation Roadmap for vLLM Ascend"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26425",
+      "title": "[Feature][EPLB] Add LPLB routing-time load balancing",
+      "by": "aKiii017",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26289",
+      "title": "[BugFix][Quantization] Preserve compressed-tensors selectors when mapping model prefixes",
+      "by": "YZYY95K",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27717",
+      "title": "[Refactor][KV Cache] Use unified KV cache allocation for MiniMax M3 and M3.1-Flash",
+      "by": "yxk-fdu",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/21053",
+          "title": "[RFC]: standardize KV cache allocation process"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28153",
+      "title": "[BugFix][LoRA] Preserve batch invariance in BGMV and SGMV with segmented prefill",
+      "by": "Annarine",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26827",
+      "title": "[BugFix][Quantization] Fix Qwen3.5 W4A8 MXFP4 weight reloads on Ascend 950",
+      "by": "wang2001-hust",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28435",
+      "title": "[Doc] Translated Doc files 2026-12-25",
+      "by": "wjunLu",
+      "stage": "closed",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28434",
+      "title": "[Doc] Translated Doc files 2026-12-25",
+      "by": "vllm-ascend-ci",
+      "stage": "merged",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27619",
+      "title": "[Doc] Use host network for Qwen3.5/3.6 27B Atlas 300I Duo container",
+      "by": "744570676",
+      "stage": "merged",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25587",
+      "title": "[Feature][310P] Prototype Qwen4 multi-request Decode ACLGraph",
+      "by": "zheng9976",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28597",
+      "title": "[Performance][SpecDecode] Fuse DFlash2 candidate edge scoring into sequential selector walk",
+      "by": "WEIXILIN0307",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28585",
+      "title": "[Doc][v0.35.0rc] Clarify DeepSeek-V4.1-Flash DP8 setup for Ascend 950 with 28 Cube cores",
+      "by": "rikakuhi",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28600",
+      "title": "[Doc] Update DeepSeek-V4.1-Flash 28-Cube-core Ascend 950 guidance to use preview image",
+      "by": "zyz111222",
+      "stage": "merged",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28601",
+      "title": "[Doc][v0.35.0rc] Update DeepSeek-V4.1-Flash 28-Cube-core Ascend 950 guidance to use preview image",
+      "by": "zyz111222",
+      "stage": "merged",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28498",
+      "title": "[BugFix][EPLB] Log the original error when the HIXL init rollback fails",
+      "by": "RonnieWang0223",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27499",
+      "title": "[BugFix][EPLB] Raise the HIXL session timeout for slow-rank initialization",
+      "by": "RonnieWang0223",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/60285",
+      "title": "[Feat] xpu: Consolidate simple XPU enablements",
+      "by": "airMeng",
+      "stage": "open",
       "date": "2026-12-26"
     },
     {
@@ -20,27 +1982,257 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28499",
-      "title": "[Feature][A3] Run Qwen3.6-35B TP1 MegaGDN decode with shared RecoverSSM buffers",
-      "by": "DongShuang-view",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27863",
+      "title": "[Feature][MoE] Enable CANN MegaMoE for BF16 routed experts on Ascend 950 (A5)",
+      "by": "wuruiyun",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/53250",
+      "title": "[Perf] [NPU] glm-5.2: Overlap shared down projection with routed combine",
+      "by": "xiedeyantu",
       "stage": "open",
       "date": "2026-12-26"
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/14409",
-      "title": "feat: [MRV2] add dynamic hardware-aware for dspark",
-      "by": "momo609",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
+      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
+      "by": "zhenwenqi2024",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/21053",
+          "title": "[RFC]: standardize KV cache allocation process"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28515",
+      "title": "[Doc][KV Pool] Document Mooncake reset scope for AscendStore",
+      "by": "burningEvil0",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28416",
+          "title": "[Doc]: Clarify which Mooncake Store entries an AscendStore reset can clear in P/D deployments"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28098",
+      "title": "[Performance][KV Pool] Inject shared_prefix_boundary on hybrid Mamba AscendStore lookup",
+      "by": "Liuchenbing-2026",
       "stage": "open",
       "date": "2026-12-26"
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28373",
-      "title": "[Test] Cover AscendC batch-invariant reductions, matrix products and fused attention in nightly tests",
-      "by": "wangx700",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28594",
+      "title": "[Performance][SpecDecode] Preserve FP32 candidate scores and defer INT64 cast in DFlash2 TP gather",
+      "by": "WEIXILIN0307",
       "stage": "open",
       "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28593",
+      "title": "[Performance][Attention] Use closed-form prefix inversion in balanced_indexer_row_shard",
+      "by": "WEIXILIN0307",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27330",
+      "title": "[Performance][GLM-5.3-Flash] Project DFlash auxiliary states before the sequence-parallel gather",
+      "by": "WEIXILIN0307",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27313",
+      "title": "[Performance][GLM-5.3-Flash] Reuse MTP RMSNorm weights across prefill rows on A2",
+      "by": "WEIXILIN0307",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27308",
+      "title": "[Performance][GLM-5.3-Flash] Reuse the KDA output buffer for gated RMSNorm",
+      "by": "WEIXILIN0307",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25430",
+      "title": "[Performance][SpecDecode] Keep one-hot resampling comparisons in INT32 and reuse request metadata",
+      "by": "WEIXILIN0307",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25429",
+      "title": "[Performance][Sample] Resolve argmax in the winning block of the two-kernel categorical sampler",
+      "by": "WEIXILIN0307",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25427",
+      "title": "[BugFix][KDA] Bound RecoverSSM commit grids on A2 and A3 and fix the A5 boundary fallback",
+      "by": "WEIXILIN0307",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25426",
+      "title": "[Performance][SpecDecode] Fuse is_padding writes into prepare_dflash_inputs Triton kernel",
+      "by": "WEIXILIN0307",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25250",
+      "title": "[Performance][Model] Commute GLM-5.3-Flash MTP shared_head norm before SP all-gather and reuse compact scratch",
+      "by": "WEIXILIN0307",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25249",
+      "title": "[Performance][Attention] Use zero-copy block_table slice and avoid fresh-prefill D2H sync in KPool row sharding",
+      "by": "WEIXILIN0307",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25248",
+      "title": "[Performance][MoE] Short-circuit _native_grouped_topk when all expert groups are selected",
+      "by": "WEIXILIN0307",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25428",
+      "title": "[BugFix][Mamba] Vectorize dim-first conv_state precopy/postprocess and fix Triton 3.2.1 compiler crash",
+      "by": "WEIXILIN0307",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25247",
+      "title": "[BugFix][MoE] Support swiglu_limit in W8A8 dynamic MoE and fused Triton swiglu_quant",
+      "by": "WEIXILIN0307",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28174",
+      "title": "[Feature][RLHF] Reuse vLLM load plans for dense HCCL weight updates",
+      "by": "Annarine",
+      "stage": "draft",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27712",
+          "title": "[RFC]: Weight Transfer Roadmap Q1 2027"
+        }
+      ]
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/61735",
+      "title": "[NPU] Skip FIA host updates for DSpark Paged MTP graphs",
+      "by": "wutaosang",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28567",
+      "title": "[Recipes][Ascend] DeepSeek-V4-Flash: add --served-model-name in every rendered Serve command",
+      "by": "fangfeng-2006",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27861",
+          "title": "[Doc][Recipe] DeepSeek-V4-Flash: Serve command lacks --served-model-name, /v1/models id does not match the recipe's own client example"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28535",
+      "title": "[Bugfix][Compilation] npugraph_ex cache: atomic write + arity-guarded load to stop `too many values to unpack` after an interrupted compile",
+      "by": "RonnieWang0223",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28603",
+      "title": "[Test] Add incubating vendor-neutral contract tests to vllm_interface",
+      "by": "ywwuyi-rice",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/61359",
+      "title": "[Perf] DeepSeek-V4.1: Expand and pack image spans without token-type tensors",
+      "by": "AkiYangDev",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/60711",
+      "title": "[Perf] multimodal: Cache DeepSeek-V4.1 PIL patches without a BF16 round trip",
+      "by": "AkiYangDev",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/58018",
+      "title": "[Feat] distributed: Allow platforms to opt into decode context parallelism",
+      "by": "dlal-sgl",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/23000",
+      "title": "[Feature] Capture msprobe weight statistics during startup profiling",
+      "by": "Tjh-UKN",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/18417",
+          "title": "[Feature] [Usability]Add optional weight-stats capture at profiler_run"
+        }
+      ]
     },
     {
       "project": "vllm",
@@ -55,6 +2247,402 @@
           "title": "[Doc]: Feedback for `/zh-cn/latest/tutorials/models/DeepSeek-V4.1-Flash.html`"
         }
       ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27650",
+      "title": "[Performance][Qwen4Exp] Unify INT8 C8 QSA operator fusions and prefill/decode optimizations",
+      "by": "dypforever",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28511",
+      "title": "[Performance][PP] Batch HCCL activation transfers on Ascend 950",
+      "by": "lijiahang226",
+      "stage": "draft",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28507",
+          "title": "[Performance]: Batch pipeline-parallel HCCL activation transfers on Ascend 950"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26195",
+      "title": "[Test][RLHF] Cover Qwen3.8 and GLM-5.3 Flash MXFP8 direct reload over NPU IPC",
+      "by": "wang2001-hust",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28433",
+      "title": "[BugFix][EPLB] Fence expert migration with stream events",
+      "by": "Arno-Barry",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25945",
+      "title": "[Misc][KV Transfer] Retire MooncakeLayerwiseConnector and MooncakeHybridConnector",
+      "by": "wangxiaoteng888",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28487",
+      "title": "[Model][Performance] Add Ascend A3 support and native fusions for Muse Glimmer 1.5 30B",
+      "by": "xuanwang0",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27902",
+      "title": "[Performance][Qwen4Exp] Reuse LightningIndexer block IDs for Union GBSA prefill",
+      "by": "Dean11879",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26386",
+          "title": "[Performance]: Investigate redundant index copies in Qwen4Exp Union GBSA prefill on Ascend A3"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26651",
+      "title": "[CI][Nightly] Add DeepSeek-V4.1-Flash-w4a8-128k-PD-2P1D multi-node case",
+      "by": "weixinAc",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/15081",
+      "title": "[CI] add new nightly case",
+      "by": "guxin108",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28360",
+      "title": "[Performance][DCP] Skip redundant MLA chunked prefill metadata uploads",
+      "by": "delabench",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/32598",
+      "title": "[UT][NPU] Add npu unit test for ascend_gdn_backend and ascend_hybrid_linear_attn_backend",
+      "by": "luz3633",
+      "stage": "closed",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/57158",
+      "title": "[Test] [NPU] unit: Move NPU CPU unit tests to extra-a and add some tests",
+      "by": "xdtbynd",
+      "stage": "closed",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/36073",
+      "title": "[Test] disaggregation: add PD combo unit tests (no CI register)",
+      "by": "LongCatchen",
+      "stage": "closed",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27781",
+      "title": "[Refactor][PR #61452 8] Migrate Kimi K3 and K3.1 cache planners to native KVCacheLayerConfig and KVCacheGroup",
+      "by": "Angazenn",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26398",
+          "title": "[RFC]: Adapt vLLM PR #61452 natively and remove kv_cache_compat"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28082",
+      "title": "[Bugfix][KVTransfer] Enforce bounded timeouts and URL validation for metaserver clients",
+      "by": "ulinkcode",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27577",
+      "title": "[Feature][HiSparse] Support multi-node colocated prefill and decode with AscendStore",
+      "by": "Esir98",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28586",
+      "title": "[CI] Move Kimi K3 MRV2 and K3.1 APC cases to weekly A3",
+      "by": "CuiZ2007",
+      "stage": "merged",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27561",
+      "title": "[Performance] embedding TP: decode-ceiling exchange span for PD decode engines",
+      "by": "HustCGX",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27900",
+      "title": "[BugFix][Triton] Fix softplus negative-tail underflow across uncovered Ascend operators",
+      "by": "zabr1314",
+      "stage": "closed",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27461",
+          "title": "[RFC] Improve Correctness and Regression Coverage of Ascend Triton Operators"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28426",
+      "title": "[Feature][Quantization] Support layerwise and direct BF16-to-MXFP8 online weight update on Ascend 950",
+      "by": "wang2001-hust",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/22067",
+          "title": "[RFC]: Support Online Quantization (load-time weight quantization)"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25889",
+      "title": "[Feature][KV Transfer] Add opt-in peer discovery for Mooncake V2 layerwise push",
+      "by": "ifeidepig",
+      "stage": "draft",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/25661",
+          "title": "[RFC]: Mooncake V2 Layerwise P/D Transfer and Bootstrap-Based Concurrent Dispatch"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27614",
+      "title": "[Performance][GLM-5.3-Flash] Prune unused MTP rows after attention on Ascend",
+      "by": "xbwcj",
+      "stage": "draft",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27406",
+          "title": "[RFC]: Prune unused post-attention GLM-5.3-Flash MTP rows on Ascend"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28425",
+      "title": "[Performance][KV Pool] Skip AscendStore request tracking on capacity-only Decode nodes",
+      "by": "MingjieXu2026",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28415",
+          "title": "[Performance]: Skip AscendStore request tracking on capacity-only Decode nodes"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28543",
+      "title": "[Doc][v0.34.0] Remove the forced DS layout from Qwen3.5-397B-A17B A3 PD examples",
+      "by": "mamashengde",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26457",
+      "title": "[Performance][Qwen4Exp] Fuse GBSA sparse counts and visibility for fixed-width decode",
+      "by": "Lethobenthos20",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26600",
+      "title": "[Performance][Qwen4Exp] Overlap n-gram history preparation with decode embeddings",
+      "by": "Lethobenthos20",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/55067",
+      "title": "[Feat] [NPU] kimi-k3: support KDA DWDP prefill with CANN VMM",
+      "by": "gjsheu",
+      "stage": "merged",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27905",
+      "title": "[BugFix] MooncakeHybridConnector: derive handshake port from data_parallel_index",
+      "by": "syntheticfeather",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26634",
+      "title": "[Performance][Qwen4Exp] Optimize HC prefill on Atlas A2, A3 and Ascend 950",
+      "by": "CaimYin3",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/23405",
+      "title": "[Performance][Model] Run DeepSeek-V4.1 decoder replay layers in ACL graphs and trim them in PIECEWISE graphs",
+      "by": "xiaohaifeng1999",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28499",
+      "title": "[Feature][A3] Run Qwen3.6-35B TP1 MegaGDN decode with shared RecoverSSM buffers",
+      "by": "DongShuang-view",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27904",
+      "title": "[CI] Add fast-track and first-time-contributor labels",
+      "by": "MrZ20",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/59261",
+      "title": "[Fix] [NPU] moe: Preserve BF16 expert weights during disk reload",
+      "by": "Memory-cq-arch",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28595",
+      "title": "[Performance][HiSparse] Allow Host mirror overlap for receive-only Mooncake layerwise Push",
+      "by": "Abstrey",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28584",
+      "title": "[Performance] Fuse the two pre-FC Gemma RMSNorms in Qwen4Exp MTP",
+      "by": "ASH-XING",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27994",
+      "title": "[Feature][Sleep Mode] Allow expandable segments with Ascend sleep mode",
+      "by": "SeaAsters",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/22572",
+          "title": "[Tracking]: Sleep/Wakeup Upstream Alignment"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27892",
+      "title": "[Test] Add Qwen4-35B-A3B BF16 MTP-3 A3-560T accuracy and performance cases",
+      "by": "wangx700",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28504",
+      "title": "[Performance] Fuse Qwen3.5 MXFP8 prefill preparation and output gating around QFA on Ascend 950",
+      "by": "kitaikuyo421esfj-hub",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/23913",
+      "title": "[Refactor][Attention] Split MLA backends and add flash_attn for A5 prefill",
+      "by": "yxk-fdu",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26717",
+      "title": "[BugFix][MRV2] Forward multimodal prefix-LM attention ranges on every PP stage",
+      "by": "wei-yubo",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/26716",
+          "title": "[Bug]: [MRV2] Multimodal prefix-LM attention ranges are dropped on AscendModelState across PP stages"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/14409",
+      "title": "feat: [MRV2] add dynamic hardware-aware for dspark",
+      "by": "momo609",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24880",
+      "title": "[Feature][HIXL sharded_rdt 2/3] Pull weight shards on inference workers",
+      "by": "wangx700",
+      "stage": "draft",
+      "date": "2026-12-26"
     },
     {
       "project": "vllm",
@@ -90,20 +2678,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
-      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "by": "zhenwenqi2024",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/21053",
-          "title": "[RFC]: standardize KV cache allocation process"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26130",
       "title": "[Performance][DSpark] Warm up A5 request kernels when V2 dummy warmup is unsupported",
       "by": "LXX1122",
@@ -115,68 +2689,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28041",
       "title": "[Performance][MoE] Accelerate small-M W4A8 GMM2 for MC2 decode on Ascend A3",
       "by": "Hansenwuwuwu",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/61359",
-      "title": "[Perf] DeepSeek-V4.1: Expand and pack image spans without token-type tensors",
-      "by": "AkiYangDev",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28387",
-      "title": "[Feature][MoE] Bind FlashInfer AddRmsNormMoe per Qwen prefill layer on A3",
-      "by": "Jingluo-nan",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28360",
-      "title": "[Performance][DCP] Skip redundant MLA chunked prefill metadata uploads",
-      "by": "delabench",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28572",
-      "title": "[BugFix][Model] Restore DeepSeek V4 residual clones to recover MTP acceptance",
-      "by": "drslark",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28581",
-      "title": "[BugFix][EPLB] Keep idle-DP operator counts on A5 when allgather sentinel is unset",
-      "by": "wenshanchao",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25889",
-      "title": "[Feature][KV Transfer] Add opt-in peer discovery for Mooncake V2 layerwise push",
-      "by": "ifeidepig",
-      "stage": "draft",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/25661",
-          "title": "[RFC]: Mooncake V2 Layerwise P/D Transfer and Bootstrap-Based Concurrent Dispatch"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27744",
-      "title": "[BugFix][Attention] Use FA3 for Qwen3.5 target and DSpark draft to fix Mooncake PD startup",
-      "by": "sunny-rain-63",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -198,49 +2710,11 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28526",
-      "title": "[Doc][Recipe] Align MemCache transport, template, and troubleshooting docs with 1.5",
-      "by": "jiangyinzuo",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26202",
-      "title": "[Performance][DSV4.1] Add fused TP-MoE MLP for DeepSeek-V4.1",
-      "by": "Neherio",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28309",
-      "title": "[Feature][Quantization] Select A4, A8 or A16 for weight-only packed MXFP4 experts",
-      "by": "Dawn952",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/21708",
       "title": "[Feature][LoRA] Support DeepSeek-V4 text/VL LoRA mapping and indexer wq_b guards",
       "by": "Liuchenbing-2026",
       "stage": "open",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28425",
-      "title": "[Performance][KV Pool] Skip AscendStore request tracking on capacity-only Decode nodes",
-      "by": "MingjieXu2026",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28415",
-          "title": "[Performance]: Skip AscendStore request tracking on capacity-only Decode nodes"
-        }
-      ]
     },
     {
       "project": "vllm",
@@ -304,48 +2778,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27994",
-      "title": "[Feature][Sleep Mode] Allow expandable segments with Ascend sleep mode",
-      "by": "SeaAsters",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/22572",
-          "title": "[Tracking]: Sleep/Wakeup Upstream Alignment"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26732",
-      "title": "[Performance][GLM-5.3-Flash] Fuse KDA decode with TileLang on Ascend 950",
-      "by": "lijiahang226",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/27809",
-          "title": "[RFC]: Integrate TileLang operators for GLM-5.3-Flash on Ascend 950"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27445",
-      "title": "[Performance] Fuse NoPE decode preprocessing with TileLang on Ascend 950",
-      "by": "lijiahang226",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/27809",
-          "title": "[RFC]: Integrate TileLang operators for GLM-5.3-Flash on Ascend 950"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28440",
       "title": "[BugFix][EPLB] Register stair policy in upstream EPLB_POLICIES and set NPU dist_backend",
       "by": "Andy-swag",
@@ -368,111 +2800,11 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28587",
-      "title": "[CI] Move two A3 DeepSeek V4 Flash PD prefix cases from Nightly to Weekly",
-      "by": "365614318",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
       "title": "[Feature][Model] Support Ling-3.x-flash on Ascend A2 and A3",
       "by": "ghphotoframe",
       "stage": "open",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28589",
-      "title": "[releases/v0.35.0rc][BugFix][SpecDecode] Capture HC-mix inputs for Qwen4-35B-A3B-DFlash2",
-      "by": "lcz479",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28063",
-      "title": "[Refactor][KV Cache] Simplify unified KV cache routing gate and move multi-group pool sizing to config builder",
-      "by": "Angazenn",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28586",
-      "title": "[CI] Move Kimi K3 MRV2 and K3.1 APC cases to weekly A3",
-      "by": "CuiZ2007",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/55497",
-      "title": "[Perf] [NPU] qwen3.8-27b: Optimize attention and MTP prefill",
-      "by": "wutaosang",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28585",
-      "title": "[Doc][v0.35.0rc] Clarify DeepSeek-V4.1-Flash DP8 setup for Ascend 950 with 28 Cube cores",
-      "by": "rikakuhi",
-      "stage": "draft",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28498",
-      "title": "[BugFix][EPLB] Log the original error when the HIXL init rollback fails",
-      "by": "RonnieWang0223",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28540",
-      "title": "[Performance][Spec Decode] Shard DFlash prefill context projection and support mixed MXFP8 KV caches",
-      "by": "kitaikuyo421esfj-hub",
-      "stage": "draft",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27330",
-      "title": "[Performance][GLM-5.3-Flash] Project DFlash auxiliary states before the sequence-parallel gather",
-      "by": "WEIXILIN0307",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/15665",
-          "title": "[RFC]: GLM-5.3-Flash Adaptation Roadmap for vLLM Ascend"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26556",
-      "title": "[Misc] Main2Main v0.36.0",
-      "by": "jixuanlu",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28588",
-      "title": "[Doc] Add a deprecated and removed options page",
-      "by": "haidiniao",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/26499",
-          "title": "[Usage]: Deprecated parameters after the vllm-ascend update — request for documentation on removed/deprecated startup options"
-        }
-      ]
     },
     {
       "project": "vllm",
@@ -530,39 +2862,9 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
-      "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
-      "by": "q664171689",
-      "stage": "draft",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28234",
-      "title": "[BugFix][SFA] Zero unwritten rows in the NoPE sparse-MLA output",
-      "by": "yancqiang",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28232",
-          "title": "[Bug]: NoPE sparse-MLA (sparse_mla) returns padded query rows unmasked"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28093",
       "title": "[Refactor] Simplify attention metadata preparation for AR speculative decoding",
       "by": "slippersss",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27566",
-      "title": "[BugFix][QFA] Fix static-kernel graph capture failure with INT8 KV cache",
-      "by": "nicokickcpython",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -572,22 +2874,6 @@
       "title": "[Test][HIXL sharded_rdt 3/3] Verify per-rank weight updates end to end",
       "by": "wangx700",
       "stage": "draft",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26634",
-      "title": "[Performance][Qwen4Exp] Optimize HC prefill on Atlas A2, A3 and Ascend 950",
-      "by": "CaimYin3",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28584",
-      "title": "[Performance][Qwen4Exp] Fuse the two MTP pre-FC Gemma RMSNorms on Ascend",
-      "by": "ASH-XING",
-      "stage": "open",
       "date": "2026-12-26"
     },
     {
@@ -607,49 +2893,11 @@
       "date": "2026-12-26"
     },
     {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/49522",
-      "title": "[Feat] [NPU] unlimited-ocr: Support Unlimited-OCR reference sliding windows on Ascend",
-      "by": "chaijiacheng888",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/sgl-project/sglang/issues/43519",
-          "title": "[Roadmap][NPU][Multimodal] Model support and serving features (2026 Q4)"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/23913",
-      "title": "[Refactor][Attention] Split MLA backends and add flash_attn for A5 prefill",
-      "by": "yxk-fdu",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28385",
       "title": "[BugFix][310P] Resolve registered OOT RoutedExperts in FusedMoEFactory patch",
       "by": "Tzuhao-Chang",
       "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27498",
-      "title": "[BugFix][Qwen] Fix MXFP4 expert quantization across batch sizes and KV cache types",
-      "by": "Hyx098130",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28184",
-      "title": "[Feature][WeightTransfer] Support multi-source HCCL weight broadcast",
-      "by": "YuhanBai",
-      "stage": "draft",
       "date": "2026-12-26"
     },
     {
@@ -662,133 +2910,11 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28433",
-      "title": "[BugFix][EPLB] Fence expert migration with stream events",
-      "by": "Arno-Barry",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28583",
-      "title": "[BugFix][Model] Pin DeepSeek V2 residual SP and ShardQ flags on 0.35.0",
-      "by": "haidiniao",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/26724",
-          "title": "[Bug][Upstream]: 'AscendEagleDeepseekV2Model' object has no attribute 'use_residual_sequence_parallel' case failed: tests/models/deepseek_v32/test_shardq_sequence_parallel.py"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25679",
-      "title": "[Feature][Breakable ACLGraph][4/N] Migrate Qwen4 away from torch.compile.",
-      "by": "zhiyu-wa",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28504",
-      "title": "[Performance] Fuse Qwen3.5 MXFP8 prefill preparation and output gating around QFA on Ascend 950",
-      "by": "kitaikuyo421esfj-hub",
-      "stage": "draft",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27781",
-      "title": "[Refactor][PR #61452 8] Migrate Kimi K3 and K3.1 cache planners to native KVCacheLayerConfig and KVCacheGroup",
-      "by": "Angazenn",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/26398",
-          "title": "[RFC]: Adapt vLLM PR #61452 natively and remove kv_cache_compat"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27128",
       "title": "[Feature][Attention] Integrate A5 GLM 8-rank fused KDA AG + Verify + o_proj mega-operator",
       "by": "zzy1205",
       "stage": "open",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/24279",
-      "title": "[Feature][Attention] Add MXFP4 indexer KV cache and use packaged CANN indexer ops for DeepSeek-V4 on Ascend 950",
-      "by": "yesyue-w",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25249",
-      "title": "[Performance][Attention] Use zero-copy block_table slice and avoid fresh-prefill D2H sync in KPool row sharding",
-      "by": "WEIXILIN0307",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25427",
-      "title": "[BugFix][KDA] Bound RecoverSSM commit grids on A2 and A3 and fix the A5 boundary fallback",
-      "by": "WEIXILIN0307",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25428",
-      "title": "[BugFix][Performance][Mamba] Vectorize dim-first conv_state precopy/postprocess and fix Triton 3.2.1 compiler crash",
-      "by": "WEIXILIN0307",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25426",
-      "title": "[Performance][SpecDecode] Fuse is_padding writes into prepare_dflash_inputs Triton kernel",
-      "by": "WEIXILIN0307",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25430",
-      "title": "[Performance][SpecDecode] Keep one-hot resampling comparisons in INT32 and reuse request metadata",
-      "by": "WEIXILIN0307",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25247",
-      "title": "[BugFix][Performance][MoE] Support swiglu_limit in W8A8 dynamic MoE and fused Triton swiglu_quant",
-      "by": "WEIXILIN0307",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/23000",
-      "title": "[Feature] Capture msprobe weight statistics during startup profiling",
-      "by": "Tjh-UKN",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/18417",
-          "title": "[Feature] [Usability]Add optional weight-stats capture at profiler_run"
-        }
-      ]
     },
     {
       "project": "vllm",
@@ -800,41 +2926,9 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28580",
-      "title": "[Refactor] Remove enable_kv_nz and unmaintained Qwen3-Next / DeepSeek-V3 / R1 tests",
-      "by": "Angazenn",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26425",
-      "title": "[Feature][EPLB] Add LPLB routing-time load balancing",
-      "by": "aKiii017",
-      "stage": "draft",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26917",
       "title": "[Feature][SpecDecode] Support HY4 Flash DFly with pipeline parallelism on Ascend 950",
       "by": "wenxy233",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "veomni",
-      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1703",
-      "title": "[ops, model] feat: optimize packed Qwen4-Exp training on Ascend",
-      "by": "wcj99",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25596",
-      "title": "[Feature][GDN] Use native FLA prefill states for internal checkpoints",
-      "by": "iKeybot-code",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -843,14 +2937,6 @@
       "url": "https://github.com/sgl-project/sglang/pull/60796",
       "title": "[Refactor] [NPU] deepseek-v4.1: Simplify SWA bounded replay and support breakable prefill graphs and CP",
       "by": "vstone-w",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26827",
-      "title": "[BugFix][Quantization] Fix Qwen3.5 W4A8 MXFP4 weight reloads on Ascend 950",
-      "by": "wang2001-hust",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -872,39 +2958,9 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26251",
-      "title": "[Feature][Attention] Support PCP for A5 MXFP8 GQA with QuantFlashAttn",
-      "by": "dianWang325",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/24284",
-          "title": "[RFC]: GQA device-side tiling, PCP and CPU length synchronization in MRV2 speculative decoding"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26460",
-      "title": "[Performance][Qwen4][Qwen3.8] Accelerate GDN prefill with fused kernels and internal prefix-cache checkpoints",
-      "by": "qjgggsse",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/25553",
       "title": "[Feat][Refactor] Refactor the logging of vllm-ascend",
       "by": "wenjinhust",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25741",
-      "title": "[Performance][MoE] Add microbatch SDMA pipeline for Ascend A2 AllGather W4A8 prefill",
-      "by": "QwertyJack",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -955,58 +3011,10 @@
       ]
     },
     {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28519",
-      "title": "[Refactor][KV Cache] Use FA3 for A2/A3 Gemma 4 512-dim full attention and enable unified KV cache",
-      "by": "lilillian",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
       "project": "sglang",
       "url": "https://github.com/sgl-project/sglang/pull/61422",
       "title": "[Perf] deepseek_v41: Assemble image embeddings without device masks",
       "by": "AkiYangDev",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28573",
-      "title": "[Revert] Revert \"[Misc][Docker] Pin FlashInfer Ascend to 0.1.0.dev20261225+master for A3 and A5\"",
-      "by": "LQDLove",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/60711",
-      "title": "[Perf] multimodal: Cache DeepSeek-V4.1 PIL patches without a BF16 round trip",
-      "by": "AkiYangDev",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27814",
-      "title": "[2/N][Test][Weight Transfer] Unify Target and Draft E2E case parametrization",
-      "by": "Liccol",
-      "stage": "draft",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25248",
-      "title": "[Performance][MoE] Short-circuit _native_grouped_topk when all expert groups are selected",
-      "by": "WEIXILIN0307",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28007",
-      "title": "[BugFix][LoRA] Align MoE token slots with hidden states across DP ranks",
-      "by": "Davida1999",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -1017,50 +3025,6 @@
       "by": "li1how",
       "stage": "open",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25738",
-      "title": "[Performance][DeepSeek-V4.1] Enable BF16 rotated Engram fused gate on Ascend A2",
-      "by": "QwertyJack",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25930",
-      "title": "[Refactor] Align Ascend pipeline parallel communication with upstream PPTransport",
-      "by": "millerluo18",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28238",
-      "title": "[CI] Right-size E2E and nightly runner allocation",
-      "by": "zhangxinyuehfad",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/26785",
-          "title": "[CI] Several E2E PR tests occupy 2/4-card runners but use fewer cards than allocated"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28576",
-      "title": "[Refactor][PR #61452 4B] Migrate kv_offload connectors to native KVCacheGroup",
-      "by": "Angazenn",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/26398",
-          "title": "[RFC]: Adapt vLLM PR #61452 natively and remove kv_cache_compat"
-        }
-      ]
     },
     {
       "project": "verl",
@@ -1088,52 +3052,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28040",
-      "title": "[Feature][HiSparse] Support Decode DRAM pooling with MemCache and Mooncake Store",
-      "by": "real-CLiang",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26667",
-      "title": "[Feature][EPLB] Share expert replicas across MoE layers online in Model Runner V2",
-      "by": "sokosad",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25429",
-      "title": "[Performance][Sample] Resolve argmax in the winning block of the two-kernel categorical sampler",
-      "by": "WEIXILIN0307",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/24803",
-      "title": "[Feature][LoRA] Enable Qwen4Exp inference LoRA support on Ascend",
-      "by": "Liuchenbing-2026",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/24816",
-          "title": "[RFC]: Support Qwen4Exp / Qwen4-MoE LoRA inference on Ascend"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27619",
-      "title": "[Doc] Use host network for Qwen3.5/3.6 27B Atlas 300I Duo container",
-      "by": "744570676",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/23324",
       "title": "[Feature][Spec Decode] Add Tree Speculative Decoding on Ascend",
       "by": "magneto0124",
@@ -1145,14 +3063,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/23263",
       "title": "[Feature][HiSparse] Unify Ascend sparse-cache layouts with GLM-5.3-Flash",
       "by": "LZZhang-HW",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25250",
-      "title": "[Performance][Model] Commute GLM-5.3-Flash MTP shared_head norm before SP all-gather and reuse compact scratch",
-      "by": "WEIXILIN0307",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -1218,25 +3128,9 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25104",
-      "title": "[Feature][PCP+DCP] Use decode attention for short prefills",
-      "by": "Sunny66888",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/23738",
       "title": "[Revert] Revert \"[Feature][DCP] Support split-query MLA and masked DCP output merging\" (#23220)",
       "by": "vllm-ascend-ci",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27499",
-      "title": "[BugFix][EPLB] Raise the HIXL session timeout for slow-rank initialization",
-      "by": "RonnieWang0223",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -1247,28 +3141,6 @@
       "by": "HXL0024",
       "stage": "open",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28180",
-      "title": "[Refactor][Core] Remove stale references to dynamic chunk size CPP",
-      "by": "li1how",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25556",
-      "title": "[Performance] Optimize GLM-5.3-Flash KDA prefill on Ascend A5 with TileLang",
-      "by": "lijiahang226",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/27809",
-          "title": "[RFC]: Integrate TileLang operators for GLM-5.3-Flash on Ascend 950"
-        }
-      ]
     },
     {
       "project": "sglang",
@@ -1287,27 +3159,11 @@
       "date": "2026-12-26"
     },
     {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25579",
-      "title": "[Test] Add A5 DeepSeek-V4.1 DP8 KV pool watch case (P2 split from #24033)",
-      "by": "xiapeih628-bit",
-      "stage": "draft",
-      "date": "2026-12-26"
-    },
-    {
       "project": "mooncake",
       "url": "https://github.com/kvcache-ai/Mooncake/pull/6620",
       "title": "[Bugfix][Conductor] Parse vLLM-Ascend Store keys without a PCP field",
       "by": "Starick-L",
       "stage": "merged",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27308",
-      "title": "[Performance][GLM-5.3-Flash] Reuse the KDA output buffer for gated RMSNorm",
-      "by": "WEIXILIN0307",
-      "stage": "open",
       "date": "2026-12-26"
     },
     {
@@ -1328,28 +3184,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/22146",
-      "title": "[Feature] Enable GLM-5.3-Flash RecoverSSM with colocated PCP",
-      "by": "lijiahang226",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/15665",
-          "title": "[RFC]: GLM-5.3-Flash Adaptation Roadmap for vLLM Ascend"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28558",
-      "title": "[CI] Use Squid for dependency installation in multi-node Nightly jobs",
-      "by": "365614318",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28534",
       "title": "[BugFix][Ops] Use Triton for local GDN chunks when AscendC operators are missing",
       "by": "Probiotics5333",
@@ -1358,33 +3192,9 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28153",
-      "title": "[BugFix][LoRA] Preserve batch invariance in BGMV and SGMV with segmented prefill",
-      "by": "Annarine",
-      "stage": "draft",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/24877",
       "title": "[Feature][SpecDecode] Support Qwen4Exp DSpark speculative decoding and unified r0-shared draft KV cache",
       "by": "Liuchenbing-2026",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/61681",
-      "title": "[Feat] [NPU] moe: Add optional DeepGEMM MegaGate and shared-expert MegaMoE to AscendOps",
-      "by": "AkiYangDev",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28563",
-      "title": "[Doc] Refactor UCM deployment guide for UCM v0.11.0 and release/0.34.0",
-      "by": "UnifiedCacheManager",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -1422,71 +3232,11 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27904",
-      "title": "[CI] Add fast-track and first-time-contributor labels",
-      "by": "MrZ20",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28575",
-      "title": "[BugFix][v0.35.0rc] Preserve grouped wo_a storage for weight_nz_mode=2",
-      "by": "underfituu",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/25028",
       "title": "[Performance][Qwen4Exp] Fuse QSA indexer metadata construction on Ascend",
       "by": "Wfd567",
       "stage": "open",
       "date": "2026-12-26"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/41992",
-      "title": "[Fix] disaggregation: Slice appended hybrid draft KV across heterogeneous TP",
-      "by": "YAMY1234",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28426",
-      "title": "[Feature][Quantization] Support layerwise and direct BF16-to-MXFP8 online weight update on Ascend 950",
-      "by": "wang2001-hust",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/22067",
-          "title": "[RFC]: Support Online Quantization (load-time weight quantization)"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27791",
-      "title": "[Feature][KV Cache] Support fine-grained prefix hits for DFlash sliding windows",
-      "by": "q664171689",
-      "stage": "draft",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28174",
-      "title": "[Feature][RLHF] Reuse vLLM load plans for dense HCCL weight updates",
-      "by": "Annarine",
-      "stage": "draft",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/27712",
-          "title": "[RFC]: Weight Transfer Roadmap Q1 2027"
-        }
-      ]
     },
     {
       "project": "vllm",
@@ -1530,20 +3280,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28511",
-      "title": "[Performance][PP] Batch HCCL activation transfers on Ascend 950",
-      "by": "lijiahang226",
-      "stage": "draft",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28507",
-          "title": "[Performance]: Batch pipeline-parallel HCCL activation transfers on Ascend 950"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/22941",
       "title": "[BugFix] Fix MXFP8 weight reload and add Qwen3.5 HCCL and NPU IPC E2E tests",
       "by": "wang2001-hust",
@@ -1560,40 +3296,10 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/21736",
-      "title": "[CI] Enable batch-invariant operators during E2E environment setup",
-      "by": "wangx700",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28571",
       "title": "[Performance][MRV2] Read single-token KV slots directly on Atlas A2",
       "by": "YujianGuo",
       "stage": "draft",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27717",
-      "title": "[Refactor][KV Cache] Use unified KV cache allocation for MiniMax M3 and M3.1-Flash",
-      "by": "yxk-fdu",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/21053",
-          "title": "[RFC]: standardize KV cache allocation process"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25945",
-      "title": "[Misc][KV Transfer] Retire MooncakeLayerwiseConnector and MooncakeHybridConnector",
-      "by": "wangxiaoteng888",
-      "stage": "open",
       "date": "2026-12-26"
     },
     {
@@ -1622,22 +3328,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28082",
-      "title": "[Bugfix][KVTransfer] Enforce bounded timeouts and URL validation for metaserver clients",
-      "by": "ulinkcode",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27985",
-      "title": "[BugFix][Mooncake] Reject incomplete full-attention KV block mappings for pull transfers",
-      "by": "CZT0",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27018",
       "title": "[Refactor][KV Transfer] Drop the pre-v0.34 Mooncake prefill hash fallback",
       "by": "Yuli-yx",
@@ -1649,14 +3339,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/25495",
       "title": "[BugFix][Mooncake] Pair missing KV pages by logical group position in Pull worker",
       "by": "Alicewithrabbit",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/59860",
-      "title": "[Feat] [NPU] deepseek_v41: Support image inputs on Ascend",
-      "by": "AkiYangDev",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -1683,27 +3365,11 @@
       ]
     },
     {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/59624",
-      "title": "[Fix] weight-sync: Preserve non-CUDA tensor reductions in CUDA IPC patch",
-      "by": "charliechenye",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27530",
       "title": "[Feature] Add multimodal load benchmark example",
       "by": "yeyida",
       "stage": "merged",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26534",
-      "title": "[Performance][Qwen4Exp] Gather aligned GDN prefill rows in request order",
-      "by": "CaimYin3",
-      "stage": "open",
       "date": "2026-12-26"
     },
     {
@@ -1784,28 +3450,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27360",
-      "title": "[CI] Try the HIXL CLI first and fall back to Mooncake probes for DeepSeek A5 PD",
-      "by": "xiaogan1998-dafeiyu",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/15076",
-      "title": "[Feature][LoRA] Support DeepSeek-V4.1 attention and W4A8 MoE LoRA on Ascend",
-      "by": "Liuchenbing-2026",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/20823",
-          "title": "[RFC]: Support DeepSeek-V4.1 language-model LoRA on Ascend"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28298",
       "title": "[Doc] Correct DeepSeek TurboQuant support in the v0.30.0rc1 release notes",
       "by": "slipfre",
@@ -1844,14 +3488,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/23317",
-      "title": "[CI] Configure single-node A5 PD nightly test",
-      "by": "xiaogan1998-dafeiyu",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28569",
       "title": "[BugFix][v0.35.0rc][Qwen4] Stabilize INT8 C8 prefill across block sizes and token budgets",
       "by": "Nothing-98",
@@ -1865,20 +3501,6 @@
       "by": "Rain6ow",
       "stage": "closed",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27614",
-      "title": "[Performance][GLM-5.3-Flash] Prune unused MTP rows after attention on Ascend",
-      "by": "xbwcj",
-      "stage": "draft",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/27406",
-          "title": "[RFC]: Prune unused post-attention GLM-5.3-Flash MTP rows on Ascend"
-        }
-      ]
     },
     {
       "project": "sglang",
@@ -1901,22 +3523,6 @@
           "title": "[Bug][A2] Shared Engram HIXL connect fails with rc=503900 when owner and reader are on the same pod"
         }
       ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/23405",
-      "title": "[Performance][Model] Run DeepSeek-V4.1 decoder replay layers in ACL graphs and trim them in PIECEWISE graphs",
-      "by": "xiaohaifeng1999",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28254",
-      "title": "[Feature][KV Transfer] Support GLM-5.4 disaggregated prefill and cross-layer KV reuse on Ascend",
-      "by": "goodgoodname",
-      "stage": "draft",
-      "date": "2026-12-26"
     },
     {
       "project": "vllm",
@@ -1945,14 +3551,6 @@
           "title": "[Sleep Mode] Release ACL Graph workspaces independently during sleep while keeping capture-size metadata for wake-time re-capture"
         }
       ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25857",
-      "title": "[Performance][MoE] Add small-M UB-resident Triton routing and unpermute on A2/A5",
-      "by": "Liuchenbing-2026",
-      "stage": "open",
-      "date": "2026-12-26"
     },
     {
       "project": "vllm",
@@ -2034,14 +3632,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25587",
-      "title": "[Feature][310P] Prototype Qwen4 multi-request Decode ACLGraph",
-      "by": "zheng9976",
-      "stage": "draft",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/25318",
       "title": "[Test][Nightly] Validate Qwen3.5-397B MTP acceptance on AIME 2025",
       "by": "LongbeeRan",
@@ -2053,28 +3643,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28250",
       "title": "[CI]add nightly Qwen3.6-35B-w4a8c8-A3",
       "by": "pigss",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28567",
-      "title": "[Recipes][Ascend] DeepSeek-V4-Flash: add --served-model-name in every rendered Serve command",
-      "by": "fangfeng-2006",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/27861",
-          "title": "[Doc][Recipe] DeepSeek-V4-Flash: Serve command lacks --served-model-name, /v1/models id does not match the recipe's own client example"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28549",
-      "title": "[Misc] Main2main 1226",
-      "by": "zhao-stack",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -2094,20 +3662,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27295",
-      "title": "[Feature][Quantization] Support compressed-tensors (LLM-Compressor) on 310P",
-      "by": "anyayaan",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/10666",
-          "title": "[Contribution] 任务 #19：310P支持compressed_tensors_config.py"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/11427",
       "title": "[Feature][Quantization] Support Qwen3 W8A8 compressed-tensors on 310P",
       "by": "treason258",
@@ -2119,14 +3673,6 @@
           "title": "[Contribution] 任务 #19：310P支持compressed_tensors_config.py"
         }
       ]
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/60812",
-      "title": "[Fix] [NPU] qwen4: Use fused FP4 fake quantization for compressed KV",
-      "by": "Catherinecttt",
-      "stage": "open",
-      "date": "2026-12-26"
     },
     {
       "project": "vllm",
@@ -2166,31 +3712,9 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27902",
-      "title": "[Performance][Qwen4Exp] Reuse LightningIndexer block IDs for Union GBSA prefill",
-      "by": "Dean11879",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/26386",
-          "title": "[Performance]: Investigate redundant index copies in Qwen4Exp Union GBSA prefill on Ascend A3"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27739",
       "title": "[Refactor][Attention] Remove pre-profiling FA3 scheduler warmup",
       "by": "sunny-rain-63",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27313",
-      "title": "[Performance][GLM-5.3-Flash] Reuse MTP RMSNorm weights across prefill rows on A2",
-      "by": "WEIXILIN0307",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -2209,20 +3733,6 @@
       "by": "AndyLi429",
       "stage": "merged",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28358",
-      "title": "[Feature][Attention] Support local HiSparse for GLM-5.4 on Ascend (R05)",
-      "by": "LifeOfCoffee",
-      "stage": "draft",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28085",
-          "title": "[RFC]: Support GLM-5.4 on vLLM Ascend"
-        }
-      ]
     },
     {
       "project": "vllm",
@@ -2342,14 +3852,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28487",
-      "title": "[Model][Performance] Add Ascend A3 support and native fusions for Muse Glimmer 1.5 30B",
-      "by": "xuanwang0",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/23535",
       "title": "[CI]Pr e2e ops 20261127",
       "by": "shiqiangA",
@@ -2430,34 +3932,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25580",
-      "title": "[Performance][GLM-5.3-Flash] Add TileLang C8 QSFA for prefill and decode",
-      "by": "lijiahang226",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/27809",
-          "title": "[RFC]: Integrate TileLang operators for GLM-5.3-Flash on Ascend 950"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27473",
-      "title": "[Performance] Add TileLang PoolKeyIndexer for GLM-5.3-Flash on Ascend 950",
-      "by": "lijiahang226",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/27809",
-          "title": "[RFC]: Integrate TileLang operators for GLM-5.3-Flash on Ascend 950"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/24704",
       "title": "[BugFix] Track sequence-parallel layout explicitly in GLM5.3(DeepSeekV2Model) forward to fix T=1 decode corruption",
       "by": "lumen183",
@@ -2526,36 +4000,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28312",
-      "title": "[Feature][Model] Support context parallelism, MTP draft replay and EPLB for GLM-5.4 on Ascend",
-      "by": "vrooml",
-      "stage": "draft",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28085",
-          "title": "[RFC]: Support GLM-5.4 on vLLM Ascend"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25878",
-      "title": "[Performance][Qwen3.5] Fuse MRoPE lookup and RMSNorm weight offsets into Triton QKV split",
-      "by": "qijiajin",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28564",
-      "title": "[Doc][v0.34.0] Refactor UCM deployment guide for UCM v0.11.0 and release/0.34.0",
-      "by": "UnifiedCacheManager",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27832",
       "title": "[Performance][SpecDecode] Use device lengths for GLM-5.2 and Kimi-K3.1-Pro MLA DSpark with DCP",
       "by": "wzx0726",
@@ -2583,14 +4027,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28206",
       "title": "[Refactor] Register Kimi K3.1 model config hooks instead of patch-time registration",
       "by": "menogrey",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/44719",
-      "title": "[Feat] [NPU] speculative: Enable --speculative-use-block-verification on NPU",
-      "by": "Estrella-xx",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -2757,14 +4193,6 @@
       "date": "2026-12-26"
     },
     {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/59292",
-      "title": "[Feat] [NPU] weight-cache: Add AscendCL VMM support to vmm_fd",
-      "by": "xdtbynd",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28556",
       "title": "[Doc][v0.34.0] Refactor UCM deployment guide for UCM v0.11.0 and release/0.34.0",
@@ -2857,14 +4285,6 @@
       "date": "2026-12-26"
     },
     {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26443",
-      "title": "[Feature][HiSparse] Add reuse-prioritized Hot KV eviction on Ascend A3",
-      "by": "wangbiao0814",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
       "project": "verl",
       "url": "https://github.com/verl-project/verl/pull/9513",
       "title": "[veomni, vllm, hardware] feat: support DeepSeek-V4.1 VeOmni to vLLM-Ascend weight sync and R3 alignment",
@@ -2948,22 +4368,6 @@
       "title": "[NPU] Support DeepSeek-V4.1 pipeline parallelism and CPU PP communication",
       "by": "AndyLi429",
       "stage": "closed",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27734",
-      "title": "[Refactor][KV Cache] Use unified KV cache allocation for Step-3.5 and Step-3.7",
-      "by": "Spicy-Stick",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25739",
-      "title": "[Performance][W4A8] Enable large-batch GMM2 tuning_config on Ascend A2",
-      "by": "QwertyJack",
-      "stage": "open",
       "date": "2026-12-26"
     },
     {
@@ -3115,14 +4519,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26072",
       "title": "[Feature][KV Transfer] Support heterogeneous PD KV layouts for DeepSeek V4-Flash",
       "by": "ltdo111",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/58567",
-      "title": "[Feat] [NPU] minimax: Support M3.1 Flash with ModelSlim MXFP8 and DSpark on arch35",
-      "by": "JinyanYi",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -3381,14 +4777,6 @@
       "date": "2026-12-26"
     },
     {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25511",
-      "title": "[BugFix] Replace mixed-quant MLA DSL ops with CANN MQSMLA operators",
-      "by": "lsy0214",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
       "project": "sglang",
       "url": "https://github.com/sgl-project/sglang/pull/61679",
       "title": "[Fix] spec: Reject rejection sampling with NGRAM at startup",
@@ -3506,33 +4894,11 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
-      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
-      "by": "tgrhn",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27574",
       "title": "[Misc]feat: adapt to vLLM main (628f5ce8)",
       "by": "submitter-dev",
       "stage": "open",
       "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28155",
-      "title": "[BugFix][Scheduler] Track distinct requests in batch-job cold-start quota",
-      "by": "KeBbboy",
-      "stage": "open",
-      "date": "2026-12-25",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28099",
-          "title": "[BugFix][Scheduler] The batch-job cold-start quota counts enqueue events, not distinct requests: three skips of one request spend a job whole cold-start budget"
-        }
-      ]
     },
     {
       "project": "vllm",
@@ -3719,22 +5085,6 @@
       "date": "2026-12-25"
     },
     {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28544",
-      "title": "[Doc][Recipe] Omit inherited DeepGEMM and SSM layout overrides for Qwen3.5-397B-A17B on A2, A3 and A5",
-      "by": "mamashengde",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/58018",
-      "title": "[Feat] distributed: Allow platforms to opt into decode context parallelism",
-      "by": "dlal-sgl",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
       "project": "sglang",
       "url": "https://github.com/sgl-project/sglang/pull/61502",
       "title": "[Perf] kimi_k3: Skip MegaMoE padding masks for full interleaved shards",
@@ -3747,14 +5097,6 @@
       "url": "https://github.com/sgl-project/sglang/pull/61555",
       "title": "[Perf] [NPU] distributed: Add opt-in dim-0 sharding for HCCL collectives",
       "by": "WangX0111",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28543",
-      "title": "[Doc][v0.34.0] Remove the forced DS layout from Qwen3.5-397B-A17B A3 PD examples",
-      "by": "mamashengde",
       "stage": "open",
       "date": "2026-12-25"
     },
@@ -3963,20 +5305,6 @@
       "date": "2026-12-25"
     },
     {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28536",
-      "title": "[BugFix][310P] Build encoder attention metadata for hybrid models",
-      "by": "YZYY95K",
-      "stage": "draft",
-      "date": "2026-12-25",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/26364",
-          "title": "[Bug]: 310P: Decision 3.0 d3-flash (hybrid GDN + ENCODER_ONLY layers) fails on the first request with KeyError in get_attention_context"
-        }
-      ]
-    },
-    {
       "project": "sglang",
       "url": "https://github.com/sgl-project/sglang/pull/59515",
       "title": "[CI] diffusion: Exclude 5090 canary cases from H100 1-GPU suite",
@@ -4032,14 +5360,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/24033",
-      "title": "[Test] Add A5 P7 DeepSeek-V4.1-Flash memcache/SSD pool watch",
-      "by": "lizy124",
-      "stage": "draft",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28512",
       "title": "[CI] Refresh A2/A3/A5 ops-transformer packages to December 24",
       "by": "underfituu",
@@ -4071,38 +5391,6 @@
       "date": "2026-12-25"
     },
     {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/55067",
-      "title": "[Feat] [NPU] kimi-k3: support KDA DWDP prefill with CANN VMM",
-      "by": "gjsheu",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26216",
-      "title": "[BugFix][310P][MRV2] Preserve seeded sampling across chunked prefill",
-      "by": "YZYY95K",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26289",
-      "title": "[BugFix][Quantization] Preserve compressed-tensors selectors when mapping model prefixes",
-      "by": "YZYY95K",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26214",
-      "title": "[BugFix][Model Loader] Respect weight revisions when restoring BigTensorLoader snapshots",
-      "by": "YZYY95K",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28484",
       "title": "[Performance][MRV2] Optimize apply_penalties Triton kernel on Ascend NPU (#14157)",
@@ -4115,14 +5403,6 @@
           "title": "[Contribution] [Perf][MRV2] apply_penalties 算子性能优化"
         }
       ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28535",
-      "title": "[Bugfix][Compilation] npugraph_ex cache: atomic write + arity-guarded load to stop `too many values to unpack` after an interrupted compile",
-      "by": "RonnieWang0223",
-      "stage": "open",
-      "date": "2026-12-25"
     },
     {
       "project": "vllm",
@@ -4160,14 +5440,6 @@
       "title": "[Performance][Qwen4] Tile MoE gate add across 4 rows (Q4_GATE_ROWS=4)",
       "by": "Karryking3",
       "stage": "draft",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25455",
-      "title": "[BugFix][EPLB] Fix DeepSeek V4.1 DSpark draft registration, expert loading and rebalancing",
-      "by": "hualimin",
-      "stage": "open",
       "date": "2026-12-25"
     },
     {
@@ -4265,14 +5537,6 @@
       "date": "2026-12-25"
     },
     {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28522",
-      "title": "[BugFix][KV Pool] Adapt MemCache config parsing and port validation for MemCache 1.5",
-      "by": "jiangyinzuo",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
       "project": "mooncake",
       "url": "https://github.com/kvcache-ai/Mooncake/pull/6912",
       "title": "[Bugfix][TE] Stop handshake daemon before transport teardown",
@@ -4317,14 +5581,6 @@
           "title": "[RFC]: Expert weight offloading for multi-device Kimi K3.1 prefill on Ascend"
         }
       ]
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/61274",
-      "title": "[Doc] [NPU] docs: update Ascend NPU docs",
-      "by": "amote-i",
-      "stage": "open",
-      "date": "2026-12-25"
     },
     {
       "project": "sglang",
@@ -4390,14 +5646,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28524",
-      "title": "[Feature][Model] Ling 3.3 Flash support on Ascend",
-      "by": "sustech-lz",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/22651",
       "title": "[Feature][KV Pool] Add structured KV recovery evidence to AscendStore",
       "by": "valvarl",
@@ -4421,14 +5669,6 @@
           "title": "[Bug][Upstream]: sampling-mask Triton kernel fails to compile on Ascend (ub overflow / uint32->uint64 vcast) case failed: tests/v1/test_outputs.py"
         }
       ]
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/60196",
-      "title": "[Perf] [NPU] dspark: Fuse ring commit-inject layout into one Triton launch",
-      "by": "lihaoming45",
-      "stage": "open",
-      "date": "2026-12-25"
     },
     {
       "project": "vllm",
@@ -4523,22 +5763,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27897",
       "title": "[Feature][HiSparse] Share the Host pool across colocated MLA TP ranks",
       "by": "Esir98",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26457",
-      "title": "[Performance][Qwen4Exp] Fuse GBSA sparse counts and visibility for fixed-width decode",
-      "by": "Lethobenthos20",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26600",
-      "title": "[Performance][Qwen4Exp] Overlap n-gram history preparation with decode embeddings",
-      "by": "Lethobenthos20",
       "stage": "open",
       "date": "2026-12-25"
     },
@@ -4657,14 +5881,6 @@
       "date": "2026-12-25"
     },
     {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/55840",
-      "title": "[Fix] diffusion: support Cache-DiT under hybrid TP x SP x CFG parallelism",
-      "by": "PuppyLu",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28517",
       "title": "init glm53 megatree",
@@ -4691,20 +5907,6 @@
         {
           "url": "https://github.com/sgl-project/sglang/issues/52274",
           "title": "[Bug] gemma4: Vision attention ignores the padding mask on fa3 / fa4 / triton_attn"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28515",
-      "title": "[Doc][KV Pool] Document Mooncake reset scope for AscendStore",
-      "by": "burningEvil0",
-      "stage": "open",
-      "date": "2026-12-25",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28416",
-          "title": "[Doc]: Clarify which Mooncake Store entries an AscendStore reset can clear in P/D deployments"
         }
       ]
     },
@@ -4744,14 +5946,6 @@
       "title": "[Doc] Raise --max-num-batched-tokens to 16384 for the A2 single-node example",
       "by": "simon-147258",
       "stage": "merged",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27577",
-      "title": "[Feature][HiSparse] Support multi-node colocated prefill and decode with AscendStore",
-      "by": "Esir98",
-      "stage": "open",
       "date": "2026-12-25"
     },
     {
@@ -4810,14 +6004,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28177",
-      "title": "[Perf][Attention] Reuse FA3 scheduler metadata and tiling for unchanged batch inputs",
-      "by": "JhihJian",
-      "stage": "draft",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26305",
       "title": "[BugFix][Attention] Use a single FA3 KV split to reduce greedy decoding divergence",
       "by": "sunny-rain-63",
@@ -4862,14 +6048,6 @@
       "title": "[Perf] [AMD] qwen3_5: enable GDN fused decode projection+Conv1D on HIP",
       "by": "sushildubey171",
       "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27944",
-      "title": "[Performance][MiniMax M3.1] Pre-quantize KV on prefill for multi-head Mooncake V2 Pull",
-      "by": "yingyingzizi",
-      "stage": "draft",
       "date": "2026-12-25"
     },
     {
@@ -4945,14 +6123,6 @@
       "date": "2026-12-25"
     },
     {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/60468",
-      "title": "[Perf] [NPU] attention: Simplify MiniMax sparse prefill and fuse draft KV prefix writes",
-      "by": "McZyWu",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28501",
       "title": "[Performance][Worker] Reuse block copy plans and batch KV cache CoW transfers",
@@ -5018,14 +6188,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27892",
-      "title": "[Test] Add Qwen4-35B-A3B BF16 MTP-3 A3-560T accuracy and performance cases",
-      "by": "wangx700",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28199",
       "title": "[Doc] Clarify MemFabric UBoE settings for DeepSeek V4 MemCache pooling",
       "by": "zouyida2052",
@@ -5059,14 +6221,6 @@
           "title": "[RFC] Improve Correctness and Regression Coverage of Ascend Triton Operators"
         }
       ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28207",
-      "title": "[Feature][EPLB] Support per-expert MXFP8 weights in GmmSwigluOaiMxQuant",
-      "by": "Liamup777",
-      "stage": "open",
-      "date": "2026-12-25"
     },
     {
       "project": "vllm",
@@ -5104,14 +6258,6 @@
       "title": "[Feat] multimodal: Add ViT patch limits for requests and prefill batches",
       "by": "gjsheu",
       "stage": "merged",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27999",
-      "title": "[Test] Update DeepSeek V4.1 Flash W4A8 PD SIT configuration and benchmark coverage on A3",
-      "by": "365614318",
-      "stage": "open",
       "date": "2026-12-25"
     },
     {
@@ -5229,14 +6375,6 @@
       "url": "https://github.com/sgl-project/sglang/pull/61053",
       "title": "[Perf] [NPU] dsv41: Use DeepGEMM-Ascend for DSV4.1 projections",
       "by": "ShaqG",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25096",
-      "title": "[Feature][MoE] Add resident expert pooling for DeepSeek-V4.1 and GLM",
-      "by": "pb19834141522-a11y",
       "stage": "open",
       "date": "2026-12-25"
     },
@@ -5376,14 +6514,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25442",
-      "title": "[Test] Add DeepSeek-V4.1-Flash-w4a8 A3 two-node PD KV pool cases",
-      "by": "Shelleyaaa",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28016",
       "title": "[BugFix] Preserve FP32 deq_scale bits when loading 310P W8A8 static weights",
       "by": "spoon1116",
@@ -5458,14 +6588,6 @@
       "title": "[Performance][A3] Fuse INT8 QFA quantization and paged cache writes for 16Q/2KV",
       "by": "zhangjinchi0013",
       "stage": "closed",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27863",
-      "title": "[Feature][MoE] Enable CANN MegaMoE for BF16 routed experts on Ascend 950 (A5)",
-      "by": "wuruiyun",
-      "stage": "draft",
       "date": "2026-12-25"
     },
     {
@@ -5762,14 +6884,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27650",
-      "title": "[Performance][Qwen4Exp] Unify INT8 C8 QSA operator fusions and prefill/decode optimizations",
-      "by": "dypforever",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26814",
       "title": "[Performance][Qwen4Exp] Deduplicate shared attention metadata preparation across QSA layers",
       "by": "Thymos2027",
@@ -5966,14 +7080,6 @@
       "title": "[Performance][KV Transfer] Reuse packed Mooncake whole-block pull descriptors",
       "by": "YujianGuo",
       "stage": "draft",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26427",
-      "title": "[Feature][KV Pool] Support sharded GLM KPool transfers with Mooncake and MemCache",
-      "by": "Zyang123123",
-      "stage": "open",
       "date": "2026-12-25"
     },
     {
@@ -6521,20 +7627,6 @@
       "date": "2026-12-25"
     },
     {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27290",
-      "title": "[BugFix][ExampleProxy] Restore prefiller active_tokens accounting in PD load balance proxy",
-      "by": "xieyuantao7",
-      "stage": "open",
-      "date": "2026-12-25",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/13338",
-          "title": "[Bug]: PD load balance proxy drops prefiller active_tokens after shared-scheduler refactor"
-        }
-      ]
-    },
-    {
       "project": "sglang",
       "url": "https://github.com/sgl-project/sglang/pull/57063",
       "title": "[Perf] [NPU] dsv4: Eliminate redundant graph replay metadata ops and unused SWA mask allocation",
@@ -6647,20 +7739,6 @@
       "by": "zouyida2052",
       "stage": "draft",
       "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28443",
-      "title": "[Feature][Model] Support multi-token prediction for GLM-5.4 on Ascend",
-      "by": "lijiahang226",
-      "stage": "draft",
-      "date": "2026-12-25",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28085",
-          "title": "[RFC]: Support GLM-5.4 on vLLM Ascend"
-        }
-      ]
     },
     {
       "project": "vllm",
@@ -6865,14 +7943,6 @@
       ]
     },
     {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/61201",
-      "title": "[Doc] [NPU] docs: Show how to profile and tune Ascend operators",
-      "by": "McZyWu",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/21429",
       "title": "[BugFix][KV Cache] Align GLM indexer tail caches with the upstream circular cache contract",
@@ -6894,14 +7964,6 @@
       "title": "[ckpt, model] feat: export MiniMax M3 rollout weights",
       "by": "yeyeyeping",
       "stage": "merged",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28454",
-      "title": "[Feature][SpecDecode] Support DeepSeek-V4.1 tree speculative decoding",
-      "by": "YzTongNiar",
-      "stage": "open",
       "date": "2026-12-25"
     },
     {
@@ -7963,14 +9025,6 @@
       "date": "2026-12-24"
     },
     {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/59261",
-      "title": "[Fix] [NPU] moe: Preserve BF16 expert weights during disk reload",
-      "by": "Memory-cq-arch",
-      "stage": "open",
-      "date": "2026-12-24"
-    },
-    {
       "project": "veomni",
       "url": "https://github.com/ByteDance-Seed/VeOmni/pull/896",
       "title": "[ops, dist] feat: add all-gather dispatcher for EP on Ascend",
@@ -8411,14 +9465,6 @@
           "title": "[Bug]: MOONCAKE_OFFLOAD_BUCKET_DIRECT_WRITE=aligned: every bucket write fails with EFAULT on Ascend (aclrtMallocHost host segments)"
         }
       ]
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/36073",
-      "title": "[Test] disaggregation: add PD combo unit tests (no CI register)",
-      "by": "LongCatchen",
-      "stage": "open",
-      "date": "2026-12-24"
     },
     {
       "project": "veomni",
