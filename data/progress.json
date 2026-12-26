@@ -1,7 +1,15 @@
 {
-  "since": "2026-12-26T15:22:32Z",
+  "since": "2026-12-26T15:29:10Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
+      "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
+      "by": "q664171689",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
@@ -35,6 +43,22 @@
       "url": "https://github.com/verl-project/verl/pull/8887",
       "title": "[vllm, perf] feat: preallocate SHM payload pages during weight sync",
       "by": "wanhaozhang",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28549",
+      "title": "[Misc] Main2main 1226",
+      "by": "zhao-stack",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/53837",
+      "title": "[Perf] [NPU] engram: Reuse the Triton gate on Ascend 950",
+      "by": "AkiYangDev",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -209,14 +233,6 @@
       ]
     },
     {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
-      "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
-      "by": "q664171689",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
       "project": "sglang",
       "url": "https://github.com/sgl-project/sglang/pull/60711",
       "title": "[Perf] multimodal: Cache DeepSeek-V4.1 image patches without a BF16 round trip",
@@ -365,14 +381,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28433",
       "title": "[BugFix][EPLB] Fence expert migration with stream events",
       "by": "Arno-Barry",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/53837",
-      "title": "[Perf] [NPU] engram: Fuse the gate on Ascend 950",
-      "by": "AkiYangDev",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -713,14 +721,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27561",
       "title": "[Performance] embedding TP: decode-ceiling exchange span for PD decode engines",
       "by": "HustCGX",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28549",
-      "title": "[Misc] Main2main 1226",
-      "by": "zhao-stack",
       "stage": "open",
       "date": "2026-12-26"
     },

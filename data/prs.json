@@ -1,32 +1,41 @@
 {
-  "since": "2026-12-26T15:22:32Z",
+  "since": "2026-12-26T15:29:10Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T15:22:32Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T15:22:32Z",
-    "verl-project/verl": "2026-12-26T15:22:32Z",
-    "sgl-project/sglang": "2026-12-26T15:22:32Z",
-    "kvcache-ai/Mooncake": "2026-12-26T15:22:32Z",
-    "Ascend/TransferQueue": "2026-12-26T15:22:32Z",
-    "Ascend/pytorch": "2026-12-26T15:22:32Z",
-    "modelscope/ms-swift": "2026-12-26T15:22:32Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T15:22:32Z",
-    "LMCache/LMCache": "2026-12-26T15:22:32Z",
-    "hw-native-sys/pto-isa": "2026-12-26T15:22:32Z",
-    "ggml-org/llama.cpp": "2026-12-26T15:22:32Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T15:22:32Z",
-    "Ascend/MindSpeed": "2026-12-26T15:22:32Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T15:22:32Z",
-    "Ascend/MindIE-LLM": "2026-12-26T15:22:32Z"
+    "vllm-project/vllm-ascend": "2026-12-26T15:29:10Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T15:29:10Z",
+    "verl-project/verl": "2026-12-26T15:29:10Z",
+    "sgl-project/sglang": "2026-12-26T15:29:10Z",
+    "kvcache-ai/Mooncake": "2026-12-26T15:29:10Z",
+    "Ascend/TransferQueue": "2026-12-26T15:29:10Z",
+    "Ascend/pytorch": "2026-12-26T15:29:10Z",
+    "modelscope/ms-swift": "2026-12-26T15:29:10Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T15:29:10Z",
+    "LMCache/LMCache": "2026-12-26T15:29:10Z",
+    "hw-native-sys/pto-isa": "2026-12-26T15:29:10Z",
+    "ggml-org/llama.cpp": "2026-12-26T15:29:10Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T15:29:10Z",
+    "Ascend/MindSpeed": "2026-12-26T15:29:10Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T15:29:10Z",
+    "Ascend/MindIE-LLM": "2026-12-26T15:29:10Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "q664171689",
+      "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
+      "updated_at": "2026-12-26T15:28:26Z",
+      "references": []
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
       "framework": "vLLM-Ascend",
       "stage": "open",
       "author": "zhenwenqi2024",
       "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "updated_at": "2026-12-26T15:22:29Z",
+      "updated_at": "2026-12-26T15:27:37Z",
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/21053"
       ]
@@ -37,7 +46,7 @@
       "stage": "open",
       "author": "Liuchenbing-2026",
       "title": "[Feature][LoRA] Enable Qwen4Exp inference LoRA support on Ascend",
-      "updated_at": "2026-12-26T15:22:19Z",
+      "updated_at": "2026-12-26T15:27:30Z",
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/24816"
       ]
@@ -48,7 +57,25 @@
       "stage": "open",
       "author": "wanhaozhang",
       "title": "[vllm, perf] feat: preallocate SHM payload pages during weight sync",
-      "updated_at": "2026-12-26T15:22:00Z",
+      "updated_at": "2026-12-26T15:26:28Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28549",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "zhao-stack",
+      "title": "[Misc] Main2main 1226",
+      "updated_at": "2026-12-26T15:24:47Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/sgl-project/sglang/pull/53837",
+      "framework": "SGLang",
+      "stage": "open",
+      "author": "AkiYangDev",
+      "title": "[Perf] [NPU] engram: Reuse the Triton gate on Ascend 950",
+      "updated_at": "2026-12-26T15:23:51Z",
       "references": []
     },
     {
@@ -231,15 +258,6 @@
       ]
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "q664171689",
-      "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
-      "updated_at": "2026-12-26T15:07:03Z",
-      "references": []
-    },
-    {
       "url": "https://github.com/sgl-project/sglang/pull/60711",
       "framework": "SGLang",
       "stage": "open",
@@ -389,15 +407,6 @@
       "author": "Arno-Barry",
       "title": "[BugFix][EPLB] Fence expert migration with stream events",
       "updated_at": "2026-12-26T14:45:28Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/sgl-project/sglang/pull/53837",
-      "framework": "SGLang",
-      "stage": "open",
-      "author": "AkiYangDev",
-      "title": "[Perf] [NPU] engram: Fuse the gate on Ascend 950",
-      "updated_at": "2026-12-26T14:40:20Z",
       "references": []
     },
     {
@@ -735,15 +744,6 @@
       "author": "HustCGX",
       "title": "[Performance] embedding TP: decode-ceiling exchange span for PD decode engines",
       "updated_at": "2026-12-26T13:52:38Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28549",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "zhao-stack",
-      "title": "[Misc] Main2main 1226",
-      "updated_at": "2026-12-26T13:50:04Z",
       "references": []
     },
     {
