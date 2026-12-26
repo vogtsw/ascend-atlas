@@ -6883,6 +6883,39 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-gc60-tnd",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc60-tnd",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4",
+      "framework": "MindSpeed-LLM",
+      "project": "mindspeed-llm",
+      "chips": [],
+      "problem": "CSA 反向卡住：无压缩 KV 的 CP 分片仍须参加通信",
+      "solution": "CSA 反向卡住：无压缩 KV 的 CP 分片仍须参加通信",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "packed TND 中分片可能有 token 却凑不出完整压缩块。!5086 在空分片回退滑窗注意力，为索引器和压缩器保留零梯度依赖，反向仍参与融合索引损失的 CP all_gather。已合入；原记录为静态检查与控制流审查，未报告多卡恢复实测。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindSpeed-LLM/merge_requests/5086",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
     }
   ]
 }

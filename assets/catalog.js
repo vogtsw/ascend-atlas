@@ -14366,6 +14366,131 @@ window.ATLAS = {
       "note": "SGLang 集成样例：Gated Attention 采用 CP+TP，将序列切成 2×CP 块，用 All-to-All 调整成 ZigZag 排列，平衡因果注意力负载。GDN 含序列卷积，改按头切分；解码时两类注意力都用 TP，MoE 用 EP。BF16 开 CP 推荐 1P1D、每节点 8 卡，未给出对照增益。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "gh60-v41-size",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "服务返回空内容或乱码：核对建缓存与解码时的块长",
+      "status": "社区实践",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/20550",
+      "note": "v0.30.0rc2、2P2D、TP4×DP2、DSpark 5，同环境只改 --block-size 128 即恢复正常。旧路径在按 128 建缓存后可能把元数据块长改回 16。#20826 已合入，#22636 回移至 v0.32.0rc；回移验证为 CPU 测试，不能据此认定省略参数已完成 A2 端到端复测。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/pull/20826",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ha60-v41-hccs",
+      "project": "mindie-motor",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "W8A8 跨机 KV 写入失败、首字延迟骤升：核对 FabricMem 跨域访问",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02195229081231417084",
+      "note": "MindIE-Motor 3.2、SuperPod 直连 HCCS、P 端 DP4×TP4、D 端 DP8×TP2。检查跨 DP 写入时的 remoteBuffer 与 EL0003 设备范围错误。原帖换用包含 CANN 9.2.0_20261022115200 的 v0.30.0 A3 镜像后，KV 池与首字延迟恢复正常。FabricMem 不能和非零中转池同时启用。",
+      "scene": "推理",
+      "guide": "https://github.com/kvcache-ai/Mooncake/issues/4872",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ha60-render",
+      "project": "mindie-motor",
+      "name": "DeepSeek-V4-Flash",
+      "route": "0731 W8A8 亲和调度零命中：检查思考前缀是否被分词器删除",
+      "status": "社区实践",
+      "chips": [
+        "910B"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02202229081014710056",
+      "note": "vLLM 0.26.0 特定镜像，PD 分离、块长 128。引擎已写入 54 块、6912 token，协调器因 drop_thinking=True 只算出 6419 token。启用 render_config.enable，统一两端 token ID；复查 prompt_length 与 matched_workers，勿将非主注意力组事件被过滤误当故障。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh60-qsl",
+      "project": "vllm",
+      "name": "DeepSeek-V4-Flash",
+      "route": "0731 DSpark 7 解码出现 MTE 越界：先查累计长度是否单调（未闭环）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/14122",
+      "note": "1P1D、D 端 DP16×TP1，W8A8。两次故障 KV 占用约 51% 和 93%，首错均为 SparseAttnSharedkv；查询仅 60 行，累计长度却从 120 回落到 16。保留首个设备日志，核对 cu_seqlens_q 首项为零、非递减、末项等于查询行数。缓冲区复用时序仍是假设。",
+      "scene": "推理",
+      "guide": "https://www.hiascend.com/developer/blog/details/02202228763604159993",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh60-dsv4-pro",
+      "project": "vllm",
+      "name": "DeepSeek-V4-Pro",
+      "route": "W4A8 图回放首 token 正常、次 token 漂移：检查共享专家的 SwiGLU 截断",
+      "status": "社区实践",
+      "chips": [
+        "910B"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/10151",
+      "note": "v0.20.2rc 修复：保留 group_index=None，arch32 INT32、swiglu_mode=1 的无分组分支也要执行 clamp_limit。FULL_DECODE_ONLY 图回放用 17 和 120 token 两个提示，修复后开关 MTP 均输出 4 继而 EOS。属于定向回归，不能推断整体准确率。",
+      "scene": "推理",
+      "guide": "https://www.hiascend.com/developer/blog/details/02201228907894879007",
+      "topic": "算子优化"
+    },
+    {
+      "id": "ha60-c4",
+      "project": "vllm",
+      "name": "DeepSeek-V4",
+      "route": "C4 缓存只量化 NoPE：两机 128K 下对照吞吐和单请求延迟",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://www.hiascend.com/developer/blog/details/02200228827624155016",
+      "note": "原帖双池实现将 C4 的 NoPE 转为 INT8，RoPE 保持原精度，仅反量化选中位置；SWA 和 C128 不变。C4 每页 128→72.5 KiB。两机混合部署，最大并发 14 起采样吞吐高于基线，40 时约高三分之一，但 16 起单个输出 token 等待更长。非全量 KV 压缩，未注明测试卡型。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc60-tnd",
+      "project": "mindspeed-llm",
+      "name": "DeepSeek-V4",
+      "route": "CSA 反向卡住：无压缩 KV 的 CP 分片仍须参加通信",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/MindSpeed-LLM/merge_requests/5086",
+      "note": "packed TND 中分片可能有 token 却凑不出完整压缩块。!5086 在空分片回退滑窗注意力，为索引器和压缩器保留零梯度依赖，反向仍参与融合索引损失的 CP all_gather。已合入；原记录为静态检查与控制流审查，未报告多卡恢复实测。",
+      "scene": "训练",
+      "guide": "https://www.hiascend.com/developer/blog/details/02195229192192282099",
+      "topic": "训练优化"
+    },
+    {
+      "id": "ha60-a2-v1",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1017 W8A8 双机混合部署：V1 执行器配 Engram 主机共享与 DSpark",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02201229050644444028",
+      "note": "Atlas 800T A2 两机，v0.30.0rc2，VLLM_USE_V2_MODEL_RUNNER=0。每节点本地 DP1，全局 DP2、TP8、启用 EP，块长 128。Engram 卸载到 CPU 并共享，DSpark 5 使用 eager，目标端仅解码入图。示例将长度上限设为 1048576，不代表完成该长度的压力测试。",
+      "scene": "推理"
+    },
+    {
+      "id": "ha60-glm52-pool",
+      "project": "mooncake",
+      "name": "GLM-5.2",
+      "route": "W4A8C8 单机 KV 池：先确认 Mooncake 服务，再接入推理实例",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02201228969296674013",
+      "note": "vLLM-Ascend v0.23.0-a3，DP2×TP8，启用 EP。先确认容器可读 hccn.conf、KV 池就绪和哈希种子一致，再接 AscendStoreConnector 的 Mooncake 后端。示例上限 200000 token、12 条序列，无命中率或时延对照；配置字段需按所用版本核对。",
+      "scene": "推理"
     }
   ],
   "pulls": [

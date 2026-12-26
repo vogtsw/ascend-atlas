@@ -18731,6 +18731,251 @@
       "strategies": [
         "并行与通信"
       ]
+    },
+    {
+      "id": "model-gh60-v41-size",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh60-v41-size",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A2"
+      ],
+      "problem": "服务返回空内容或乱码：核对建缓存与解码时的块长",
+      "solution": "服务返回空内容或乱码：核对建缓存与解码时的块长",
+      "environment": "A2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "v0.30.0rc2、2P2D、TP4×DP2、DSpark 5，同环境只改 --block-size 128 即恢复正常。旧路径在按 128 建缓存后可能把元数据块长改回 16。#20826 已合入，#22636 回移至 v0.32.0rc；回移验证为 CPU 测试，不能据此认定省略参数已完成 A2 端到端复测。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/issues/20550",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/20550"
+      ],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-ha60-v41-hccs",
+      "generatedBy": "atlas-models-v1",
+      "config": "ha60-v41-hccs",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "MindIE-Motor",
+      "project": "mindie-motor",
+      "chips": [
+        "A3"
+      ],
+      "problem": "W8A8 跨机 KV 写入失败、首字延迟骤升：核对 FabricMem 跨域访问",
+      "solution": "W8A8 跨机 KV 写入失败、首字延迟骤升：核对 FabricMem 跨域访问",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "MindIE-Motor 3.2、SuperPod 直连 HCCS、P 端 DP4×TP4、D 端 DP8×TP2。检查跨 DP 写入时的 remoteBuffer 与 EL0003 设备范围错误。原帖换用包含 CANN 9.2.0_20261022115200 的 v0.30.0 A3 镜像后，KV 池与首字延迟恢复正常。FabricMem 不能和非零中转池同时启用。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02195229081231417084",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "量化与精度",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-ha60-render",
+      "generatedBy": "atlas-models-v1",
+      "config": "ha60-render",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4-Flash",
+      "framework": "MindIE-Motor",
+      "project": "mindie-motor",
+      "chips": [
+        "910B"
+      ],
+      "problem": "0731 W8A8 亲和调度零命中：检查思考前缀是否被分词器删除",
+      "solution": "0731 W8A8 亲和调度零命中：检查思考前缀是否被分词器删除",
+      "environment": "910B",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "vLLM 0.26.0 特定镜像，PD 分离、块长 128。引擎已写入 54 块、6912 token，协调器因 drop_thinking=True 只算出 6419 token。启用 render_config.enable，统一两端 token ID；复查 prompt_length 与 matched_workers，勿将非主注意力组事件被过滤误当故障。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02202229081014710056",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-gh60-qsl",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh60-qsl",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "0731 DSpark 7 解码出现 MTE 越界：先查累计长度是否单调（未闭环）",
+      "solution": "0731 DSpark 7 解码出现 MTE 越界：先查累计长度是否单调（未闭环）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "1P1D、D 端 DP16×TP1，W8A8。两次故障 KV 占用约 51% 和 93%，首错均为 SparseAttnSharedkv；查询仅 60 行，累计长度却从 120 回落到 16。保留首个设备日志，核对 cu_seqlens_q 首项为零、非递减、末项等于查询行数。缓冲区复用时序仍是假设。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/issues/14122",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/14122"
+      ],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-gh60-dsv4-pro",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh60-dsv4-pro",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4-Pro",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B"
+      ],
+      "problem": "W4A8 图回放首 token 正常、次 token 漂移：检查共享专家的 SwiGLU 截断",
+      "solution": "W4A8 图回放首 token 正常、次 token 漂移：检查共享专家的 SwiGLU 截断",
+      "environment": "910B",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "v0.20.2rc 修复：保留 group_index=None，arch32 INT32、swiglu_mode=1 的无分组分支也要执行 clamp_limit。FULL_DECODE_ONLY 图回放用 17 和 120 token 两个提示，修复后开关 MTP 均输出 4 继而 EOS。属于定向回归，不能推断整体准确率。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/10151",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-ha60-c4",
+      "generatedBy": "atlas-models-v1",
+      "config": "ha60-c4",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [],
+      "problem": "C4 缓存只量化 NoPE：两机 128K 下对照吞吐和单请求延迟",
+      "solution": "C4 缓存只量化 NoPE：两机 128K 下对照吞吐和单请求延迟",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "原帖双池实现将 C4 的 NoPE 转为 INT8，RoPE 保持原精度，仅反量化选中位置；SWA 和 C128 不变。C4 每页 128→72.5 KiB。两机混合部署，最大并发 14 起采样吞吐高于基线，40 时约高三分之一，但 16 起单个输出 token 等待更长。非全量 KV 压缩，未注明测试卡型。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02200228827624155016",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-gc60-tnd",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc60-tnd",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4",
+      "framework": "MindSpeed-LLM",
+      "project": "mindspeed-llm",
+      "chips": [],
+      "problem": "CSA 反向卡住：无压缩 KV 的 CP 分片仍须参加通信",
+      "solution": "CSA 反向卡住：无压缩 KV 的 CP 分片仍须参加通信",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "packed TND 中分片可能有 token 却凑不出完整压缩块。!5086 在空分片回退滑窗注意力，为索引器和压缩器保留零梯度依赖，反向仍参与融合索引损失的 CP all_gather。已合入；原记录为静态检查与控制流审查，未报告多卡恢复实测。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindSpeed-LLM/merge_requests/5086",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
     }
   ]
 }
