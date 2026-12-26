@@ -1,7 +1,45 @@
 {
-  "since": "2026-12-26T17:38:02Z",
+  "since": "2026-12-26T17:45:42Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28777",
+      "title": "[Misc] Main2main 1227",
+      "by": "zhao-stack",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
+      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
+      "by": "zhenwenqi2024",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/21053",
+          "title": "[RFC]: standardize KV cache allocation process"
+        }
+      ]
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/58640",
+      "title": "[Feat] [AMD] pd: Support GLM-5.x DSA DCP decodes on ROCm Mooncake",
+      "by": "EricKing626",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/61113",
+      "title": "[Perf] disagg: Build Mori and Ascend KV transfer plans from NumPy runs",
+      "by": "eatingDream",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28551",
@@ -23,14 +61,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
       "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
       "by": "tgrhn",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28777",
-      "title": "[Misc] Main2main 1227",
-      "by": "zhao-stack",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -101,20 +131,6 @@
         {
           "url": "https://github.com/vllm-project/vllm-ascend/issues/21472",
           "title": "[Bug]: `_swiglu_quant_kernel` tail block slices past the end of `out` when `HALF_COLS % COL_BLOCK_SIZE != 0`"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
-      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "by": "zhenwenqi2024",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/21053",
-          "title": "[RFC]: standardize KV cache allocation process"
         }
       ]
     },
@@ -1443,14 +1459,6 @@
           "title": "[Feature] [Usability]Add optional weight-stats capture at profiler_run"
         }
       ]
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/58640",
-      "title": "[Feat] [AMD] pd: Support GLM-5.x DSA DCP decodes on ROCm Mooncake",
-      "by": "EricKing626",
-      "stage": "open",
-      "date": "2026-12-26"
     },
     {
       "project": "vllm",
@@ -21022,14 +21030,6 @@
       "title": "[omni, model, data, config, docs] feat: add multimodal tool-use training support for DeepSeek-V4.1",
       "by": "Coach257",
       "stage": "merged",
-      "date": "2026-12-24"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/61113",
-      "title": "[Perf] disagg: Build Mori and Ascend KV transfer plans from NumPy runs",
-      "by": "eatingDream",
-      "stage": "open",
       "date": "2026-12-24"
     },
     {

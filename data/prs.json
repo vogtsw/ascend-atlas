@@ -1,25 +1,63 @@
 {
-  "since": "2026-12-26T17:38:02Z",
+  "since": "2026-12-26T17:45:42Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T17:38:02Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T17:38:02Z",
-    "verl-project/verl": "2026-12-26T17:38:02Z",
-    "sgl-project/sglang": "2026-12-26T17:38:02Z",
-    "kvcache-ai/Mooncake": "2026-12-26T17:38:02Z",
-    "Ascend/TransferQueue": "2026-12-26T17:38:02Z",
-    "Ascend/pytorch": "2026-12-26T17:38:02Z",
-    "modelscope/ms-swift": "2026-12-26T17:38:02Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T17:38:02Z",
-    "LMCache/LMCache": "2026-12-26T17:38:02Z",
-    "hw-native-sys/pto-isa": "2026-12-26T17:38:02Z",
-    "ggml-org/llama.cpp": "2026-12-26T17:38:02Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T17:38:02Z",
-    "Ascend/MindSpeed": "2026-12-26T17:38:02Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T17:38:02Z",
-    "Ascend/MindIE-LLM": "2026-12-26T17:38:02Z"
+    "vllm-project/vllm-ascend": "2026-12-26T17:45:42Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T17:45:42Z",
+    "verl-project/verl": "2026-12-26T17:45:42Z",
+    "sgl-project/sglang": "2026-12-26T17:45:42Z",
+    "kvcache-ai/Mooncake": "2026-12-26T17:45:42Z",
+    "Ascend/TransferQueue": "2026-12-26T17:45:42Z",
+    "Ascend/pytorch": "2026-12-26T17:45:42Z",
+    "modelscope/ms-swift": "2026-12-26T17:45:42Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T17:45:42Z",
+    "LMCache/LMCache": "2026-12-26T17:45:42Z",
+    "hw-native-sys/pto-isa": "2026-12-26T17:45:42Z",
+    "ggml-org/llama.cpp": "2026-12-26T17:45:42Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T17:45:42Z",
+    "Ascend/MindSpeed": "2026-12-26T17:45:42Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T17:45:42Z",
+    "Ascend/MindIE-LLM": "2026-12-26T17:45:42Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28777",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "zhao-stack",
+      "title": "[Misc] Main2main 1227",
+      "updated_at": "2026-12-26T17:45:38Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "zhenwenqi2024",
+      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
+      "updated_at": "2026-12-26T17:45:16Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/21053"
+      ]
+    },
+    {
+      "url": "https://github.com/sgl-project/sglang/pull/58640",
+      "framework": "SGLang",
+      "stage": "open",
+      "author": "EricKing626",
+      "title": "[Feat] [AMD] pd: Support GLM-5.x DSA DCP decodes on ROCm Mooncake",
+      "updated_at": "2026-12-26T17:44:48Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/sgl-project/sglang/pull/61113",
+      "framework": "SGLang",
+      "stage": "open",
+      "author": "eatingDream",
+      "title": "[Perf] disagg: Build Mori and Ascend KV transfer plans from NumPy runs",
+      "updated_at": "2026-12-26T17:43:36Z",
+      "references": []
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28551",
       "framework": "vLLM-Ascend",
@@ -45,15 +83,6 @@
       "author": "tgrhn",
       "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
       "updated_at": "2026-12-26T17:31:14Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28777",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "zhao-stack",
-      "title": "[Misc] Main2main 1227",
-      "updated_at": "2026-12-26T17:25:17Z",
       "references": []
     },
     {
@@ -128,17 +157,6 @@
       "updated_at": "2026-12-26T17:00:20Z",
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/21472"
-      ]
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "zhenwenqi2024",
-      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "updated_at": "2026-12-26T16:47:47Z",
-      "references": [
-        "https://github.com/vllm-project/vllm-ascend/issues/21053"
       ]
     },
     {
@@ -1503,15 +1521,6 @@
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/18417"
       ]
-    },
-    {
-      "url": "https://github.com/sgl-project/sglang/pull/58640",
-      "framework": "SGLang",
-      "stage": "open",
-      "author": "EricKing626",
-      "title": "[Feat] [AMD] pd: Support GLM-5.x DSA DCP decodes on ROCm Mooncake",
-      "updated_at": "2026-12-26T12:30:35Z",
-      "references": []
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/25737",
@@ -21798,15 +21807,6 @@
       "author": "Coach257",
       "title": "[omni, model, data, config, docs] feat: add multimodal tool-use training support for DeepSeek-V4.1",
       "updated_at": "2026-12-24T04:06:07Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/sgl-project/sglang/pull/61113",
-      "framework": "SGLang",
-      "stage": "open",
-      "author": "eatingDream",
-      "title": "[Perf] disagg: Build Mori and Ascend KV transfer plans from NumPy runs",
-      "updated_at": "2026-12-24T03:53:34Z",
       "references": []
     },
     {
