@@ -5786,6 +5786,317 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-hablog-02232231933285083160",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02232231933285083160",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B4"
+      ],
+      "problem": "W4A8 八卡：双 TP4 提升总吞吐，继续拆分要看首字延迟",
+      "solution": "W4A8 八卡：双 TP4 提升总吞吐，继续拆分要看首字延迟",
+      "environment": "910B4",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "Day-0 镜像，8×64 GB。16K 上下文、总并发 32，TP8 / 双 TP4 / TP4 加两个 TP2 的总吞吐分别为 244.8 / 415.3 / 506.5 tokens/s；86K、并发 16 时为 60.4 / 102.7 / 110.0。混合形态首字延迟恶化约四成。另测单流纯解码，max_num_seqs 从 256 调到 16 时为 66.2→88.6 tokens/s，降到 8 或 4 反而回落。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02232231933285083160",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "并行与通信",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-hablog-02232231990776693161",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02232231990776693161",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A2"
+      ],
+      "problem": "W8A8 四机 2P2D：按本机大页粒度配置 MemCache，混跑时检查短请求排队",
+      "solution": "W8A8 四机 2P2D：按本机大页粒度配置 MemCache，混跑时检查短请求排队",
+      "environment": "A2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "Atlas 800T A2 每机 8 卡，v0.30.0、CANN 9.2.1。按 /proc/meminfo 的 Hugepagesize 计算页数，本例是 512 MB。192K 预填充挡住 2K 短请求时，先确认版本支持，再仅在 P 侧 FCFS 试 short_request_first_config，threshold=4096 为严格小于，long_max_wait_ms=30000 防止长请求一直排队。核对 ShortRequestFirst stats 日志，文中未给加速比。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02232231990776693161",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-hablog-02234231404460166053",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02234231404460166053",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A2"
+      ],
+      "problem": "V2 解码：分别验证缓存写地址融合与 SMLA、QLI 元数据辅流",
+      "solution": "V2 解码：分别验证缓存写地址融合与 SMLA、QLI 元数据辅流",
+      "environment": "A2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "Slot mapping 融合保留无效位置和未完成压缩组的 −1 标识，10 对实验中 ITL 配对改善 4.56%。另一个独立实验只开 VLLM_ASCEND_V2_METADATA_AUX=1，消费前再等待辅流。输入 65536、输出 1024、并发 32，每轮 64 请求，3 轮 P50 等权均值：ITL 69.60→68.57 ms，TPOT 15.50→14.93 ms/token。收益不可相加，未指明权重版本。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02234231404460166053",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-hablog-02235231856845697138",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02235231856845697138",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.5-9B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "单卡 BF16：逐步对照 eager、ACLGraph 与 MTP 深度",
+      "solution": "单卡 BF16：逐步对照 eager、ACLGraph 与 MTP 深度",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "单请求生成 128 tokens，Transformers 默认 7.65 tokens/s；vLLM-Ascend 0.32.0 eager 11.49、ACLGraph 58.82，再启用 MTP k=1/2/3 分别为 67.89/90.90/109.44。各阶段小样本验收均为 10/12。标题的 14 倍以更换框架前为基线，不能归给 MTP 单项。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02235231856845697138",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-hablog-02233231515498216099",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02233231515498216099",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.8-27B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "W8A8 TP2：切换解码图模式时先控制缓存命中",
+      "solution": "W8A8 TP2：切换解码图模式时先控制缓存命中",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "vLLM-Ascend 0.30.0，输入输出各 2048、8 请求并发 8。剔除首轮后取两轮平均：FULL_DECODE_ONLY 与 FULL_AND_PIECEWISE 加 19 档捕获，开缓存为 451.01 / 433.91，关缓存为 290.87 / 278.82 输出 tokens/s。此负载下缓存影响大于图配置差异，不能外推至无共享前缀请求。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02233231515498216099",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "并行与通信",
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-hablog-02233231681950282123",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02233231681950282123",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.5-0.8B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A2"
+      ],
+      "problem": "ViT 冷图：将缩放与归一化合并到 NPU，单独测热缓存",
+      "solution": "ViT 冷图：将缩放与归一化合并到 NPU，单独测热缓存",
+      "environment": "A2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "单卡实验将 CPU 图像预处理中的缩放、归一化移至 NPU，保留真实通道布局，用生成文本一致性检查重复归一化。冷图基线两轮 TTFT 为 405.83、422.23 ms，补丁后两次重测 355.47、376.79 ms；首轮输出长度不齐，热图收益接近零。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02233231681950282123",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-hablog-02235231402957953045",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02235231402957953045",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3-VL",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B4"
+      ],
+      "problem": "新图请求组不成批：先检查输入队列和图片预处理",
+      "solution": "新图请求组不成批：先检查输入队列和图片预处理",
+      "environment": "910B4",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "并发 10、21 个请求，重复压测会命中图片缓存。用 --mm-processor-cache-gb 0 复现冷图，分析 _process_input_queue 等待，再用纯文本和缩图作对照。图片改为异步、多线程处理并增加 CPU 后，性能分析中 Free 占比从 31% 降到 2%，不是端到端提速倍数。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02235231402957953045",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-hablog-02235231504692644092",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02235231504692644092",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "LingBot-VA",
+      "framework": "PyTorch · torch_npu",
+      "project": "pytorch",
+      "chips": [
+        "A3"
+      ],
+      "problem": "LIBERO 四路评测：隔离服务缓存，按任务和集号断点续跑",
+      "solution": "LIBERO 四路评测：隔离服务缓存，按任务和集号断点续跑",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "两个 64 GB die 各开两个服务，每个服务只接一个客户端，隔离 VAE 与 KV 状态。按套件、任务和集号去重补跑，44 小时完成 2000 集，1922 集成功，单 die 峰值 53.6 GB。另测把 KV 簿记移到主机，6 对样本 chunk 中位耗时 13.582→13.306 秒，未过跨集标准差门槛。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02235231504692644092",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-hablog-02234231237367935032",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02234231237367935032",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4-Flash",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "A3"
+      ],
+      "problem": "A3 单设备：长预填充分块搬专家，解码时重叠 CPU 与 NPU 计算",
+      "solution": "A3 单设备：长预填充分块搬专家，解码时重叠 CPU 与 NPU 计算",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "回放相同请求，分开记录首字延迟、输出吞吐和准确率。"
+      },
+      "result": "64 GB HBM 配鲲鹏 CPU。长预填充复用 6.44 GB 工作区，分批把专家放到 NPU；短预填充和解码由 CPU 处理未驻留专家，图回放中把 CPU 提交放到侧流，与常驻专家 GEMM 重叠。作者报告 batch=1 约 20 tokens/s，未给同负载基线，不适用于 V4.1 实测速率。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02234231237367935032",
+      "reproduce": "先查看来源，核对版本、数据与设备。回放相同请求，分开记录首字延迟、输出吞吐和准确率。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "推理调度"
+      ]
     }
   ]
 }

@@ -3781,6 +3781,77 @@
       "strategies": [
         "算子与编图"
       ]
+    },
+    {
+      "id": "model-hablog-02234231261896038042",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02234231261896038042",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3-30B-A3B",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "910B"
+      ],
+      "problem": "GRPO 路由回放：生成端记录专家，训练端开启 R3",
+      "solution": "GRPO 路由回放：生成端记录专家，训练端开启 R3",
+      "environment": "910B",
+      "recipe": {
+        "task": "GRPO",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "4 卡 GSM8K，vLLM-Ascend TP4 启用 enable_rollout_routing_replay，Megatron PP4 设 router_replay.mode=R3。100 步首末各 10 步平均奖励 0.709→0.926。四卡生成吞吐 882.78、端到端吞吐 254.29 tokens/s；两者统计区间不同，未对照关闭 R3 的基线。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02234231261896038042",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-hablog-02235231261843272035",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02235231261843272035",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "MiMo-7B-RL",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "910B"
+      ],
+      "problem": "训练侧 MTP：把保存检查点的耗时计入全程吞吐",
+      "solution": "训练侧 MTP：把保存检查点的耗时计入全程吞吐",
+      "environment": "910B",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "4 卡 Megatron + MBridge，enable_train=True、enable_rollout=False、辅助损失系数 0.1、detach_encoder=True。100 步首末各 10 步平均 MTP loss 0.598→0.356。含保存的四卡吞吐 533.3 tokens/s，去首步和存档步后 801.9。SGLang-Ascend 未开投机解码，不能据此推算推理加速。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02235231261843272035",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样",
+        "推理调度"
+      ]
     }
   ]
 }

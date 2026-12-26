@@ -10124,6 +10124,164 @@ window.ATLAS = {
       "note": "Atlas 800T A2 八卡，先以 TP8/DP1 复核服务。启用 DP 时在启动脚本显式设置 DP_MOVE_UP_ENABLE=1。作者改为 TP8/DP2 后吞吐 26→41 tokens/s，但 P99 从约 1.9 增至 3.4 秒，最终选纯 TP。回退后 3 轮各 512 请求，首字 P50 780 ms。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02232231933285083160",
+      "project": "vllm",
+      "name": "Qwen4-35B-A3B",
+      "route": "W4A8 八卡：双 TP4 提升总吞吐，继续拆分要看首字延迟",
+      "status": "社区实践",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02232231933285083160",
+      "note": "Day-0 镜像，8×64 GB。16K 上下文、总并发 32，TP8 / 双 TP4 / TP4 加两个 TP2 的总吞吐分别为 244.8 / 415.3 / 506.5 tokens/s；86K、并发 16 时为 60.4 / 102.7 / 110.0。混合形态首字延迟恶化约四成。另测单流纯解码，max_num_seqs 从 256 调到 16 时为 66.2→88.6 tokens/s，降到 8 或 4 反而回落。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02232231990776693161",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "W8A8 四机 2P2D：按本机大页粒度配置 MemCache，混跑时检查短请求排队",
+      "status": "社区实践",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02232231990776693161",
+      "note": "Atlas 800T A2 每机 8 卡，v0.30.0、CANN 9.2.1。按 /proc/meminfo 的 Hugepagesize 计算页数，本例是 512 MB。192K 预填充挡住 2K 短请求时，先确认版本支持，再仅在 P 侧 FCFS 试 short_request_first_config，threshold=4096 为严格小于，long_max_wait_ms=30000 防止长请求一直排队。核对 ShortRequestFirst stats 日志，文中未给加速比。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02234231404460166053",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1",
+      "route": "V2 解码：分别验证缓存写地址融合与 SMLA、QLI 元数据辅流",
+      "status": "社区实践",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02234231404460166053",
+      "note": "Slot mapping 融合保留无效位置和未完成压缩组的 −1 标识，10 对实验中 ITL 配对改善 4.56%。另一个独立实验只开 VLLM_ASCEND_V2_METADATA_AUX=1，消费前再等待辅流。输入 65536、输出 1024、并发 32，每轮 64 请求，3 轮 P50 等权均值：ITL 69.60→68.57 ms，TPOT 15.50→14.93 ms/token。收益不可相加，未指明权重版本。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02234231261896038042",
+      "project": "verl",
+      "name": "Qwen3-30B-A3B",
+      "route": "GRPO 路由回放：生成端记录专家，训练端开启 R3",
+      "status": "社区实践",
+      "chips": [
+        "910B"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02234231261896038042",
+      "note": "4 卡 GSM8K，vLLM-Ascend TP4 启用 enable_rollout_routing_replay，Megatron PP4 设 router_replay.mode=R3。100 步首末各 10 步平均奖励 0.709→0.926。四卡生成吞吐 882.78、端到端吞吐 254.29 tokens/s；两者统计区间不同，未对照关闭 R3 的基线。",
+      "scene": "训练",
+      "guide": "https://github.com/verl-project/verl-ascend-recipe/pull/92",
+      "topic": "训练优化"
+    },
+    {
+      "id": "hablog-02235231261843272035",
+      "project": "verl",
+      "name": "MiMo-7B-RL",
+      "route": "训练侧 MTP：把保存检查点的耗时计入全程吞吐",
+      "status": "社区实践",
+      "chips": [
+        "910B"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02235231261843272035",
+      "note": "4 卡 Megatron + MBridge，enable_train=True、enable_rollout=False、辅助损失系数 0.1、detach_encoder=True。100 步首末各 10 步平均 MTP loss 0.598→0.356。含保存的四卡吞吐 533.3 tokens/s，去首步和存档步后 801.9。SGLang-Ascend 未开投机解码，不能据此推算推理加速。",
+      "scene": "训练",
+      "guide": "https://github.com/verl-project/verl-ascend-recipe/pull/87",
+      "topic": "训练优化"
+    },
+    {
+      "id": "hablog-02235231856845697138",
+      "project": "vllm",
+      "name": "Qwen3.5-9B",
+      "route": "单卡 BF16：逐步对照 eager、ACLGraph 与 MTP 深度",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02235231856845697138",
+      "note": "单请求生成 128 tokens，Transformers 默认 7.65 tokens/s；vLLM-Ascend 0.32.0 eager 11.49、ACLGraph 58.82，再启用 MTP k=1/2/3 分别为 67.89/90.90/109.44。各阶段小样本验收均为 10/12。标题的 14 倍以更换框架前为基线，不能归给 MTP 单项。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Qianqiuer/qwen3.5-9b-ascend-course",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02233231515498216099",
+      "project": "vllm",
+      "name": "Qwen3.8-27B",
+      "route": "W8A8 TP2：切换解码图模式时先控制缓存命中",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02233231515498216099",
+      "note": "vLLM-Ascend 0.30.0，输入输出各 2048、8 请求并发 8。剔除首轮后取两轮平均：FULL_DECODE_ONLY 与 FULL_AND_PIECEWISE 加 19 档捕获，开缓存为 451.01 / 433.91，关缓存为 290.87 / 278.82 输出 tokens/s。此负载下缓存影响大于图配置差异，不能外推至无共享前缀请求。",
+      "scene": "推理",
+      "guide": "https://www.hiascend.com/developer/blog/details/02233231433093149062",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02233231681950282123",
+      "project": "vllm",
+      "name": "Qwen3.5-0.8B",
+      "route": "ViT 冷图：将缩放与归一化合并到 NPU，单独测热缓存",
+      "status": "社区实践",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02233231681950282123",
+      "note": "单卡实验将 CPU 图像预处理中的缩放、归一化移至 NPU，保留真实通道布局，用生成文本一致性检查重复归一化。冷图基线两轮 TTFT 为 405.83、422.23 ms，补丁后两次重测 355.47、376.79 ms；首轮输出长度不齐，热图收益接近零。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02235231402957953045",
+      "project": "vllm",
+      "name": "Qwen3-VL",
+      "route": "新图请求组不成批：先检查输入队列和图片预处理",
+      "status": "社区实践",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02235231402957953045",
+      "note": "并发 10、21 个请求，重复压测会命中图片缓存。用 --mm-processor-cache-gb 0 复现冷图，分析 _process_input_queue 等待，再用纯文本和缩图作对照。图片改为异步、多线程处理并增加 CPU 后，性能分析中 Free 占比从 31% 降到 2%，不是端到端提速倍数。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02235231504692644092",
+      "project": "pytorch",
+      "name": "LingBot-VA",
+      "route": "LIBERO 四路评测：隔离服务缓存，按任务和集号断点续跑",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02235231504692644092",
+      "note": "两个 64 GB die 各开两个服务，每个服务只接一个客户端，隔离 VAE 与 KV 状态。按套件、任务和集号去重补跑，44 小时完成 2000 集，1922 集成功，单 die 峰值 53.6 GB。另测把 KV 簿记移到主机，6 对样本 chunk 中位耗时 13.582→13.306 秒，未过跨集标准差门槛。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02234231237367935032",
+      "project": "cann-recipes-infer",
+      "name": "DeepSeek-V4-Flash",
+      "route": "A3 单设备：长预填充分块搬专家，解码时重叠 CPU 与 NPU 计算",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02234231237367935032",
+      "note": "64 GB HBM 配鲲鹏 CPU。长预填充复用 6.44 GB 工作区，分批把专家放到 NPU；短预填充和解码由 CPU 处理未驻留专家，图回放中把 CPU 提交放到侧流，与常驻专家 GEMM 重叠。作者报告 batch=1 约 20 tokens/s，未给同负载基线，不适用于 V4.1 实测速率。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [
