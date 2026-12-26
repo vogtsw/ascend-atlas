@@ -14243,6 +14243,129 @@ window.ATLAS = {
       "note": "A3 的 128K 参考脚本用 CP16 和逐层全量重算。另做细粒度实验时，--recompute-csa-attention 覆盖 Q 投影、索引器和稀疏注意力等；--mhc-recompute 需同时启用 --enable-mhc 与 --use-fused-mhc。两项独立、默认关闭，MTP 层不生效。未给出与全量重算的性能对照。",
       "scene": "训练",
       "guide": "https://gitcode.com/Ascend/MindSpeed-LLM/blob/c3e07aa13ca517efe28d1a4b8e0cf4b3f1742610/examples/mcore/deepseek4_flash/pretrain_deepseek4_flash_128k_A3_ptd.sh"
+    },
+    {
+      "id": "gh59-k3-hp",
+      "project": "hyperparallel",
+      "name": "Kimi-K3",
+      "route": "图文缩模训练：用相同断点和批次逐步对齐总损失与全局梯度",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/mindspore-ai/hyper-parallel/pull/1758",
+      "note": "13 层解码器，图文另加 3 层视觉塔。序列 4096、全局批量 8、BF16 配 FP32 主权重，逐步对照单卡参考。15 种配置各 500 步，总损失绝对误差 <0.01、裁剪前全局梯度范数相对误差 ≤5%。八卡混合并行未开 PP/SP；视觉塔与投影局部梯度仍可能超限。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/mindspore/hyper-parallel/merge_requests/2111",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gh59-sw-ple",
+      "project": "swift",
+      "name": "Qwen3.8-Flash-Next",
+      "route": "文本 LoRA：冻结约 96 GiB 的 PLE 词表并在 CPU 查表",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/pull/10534",
+      "note": "FSDP2 下避免整表参与设备 all-gather。all-linear 保留 PLE 两个投影、排除 QSA 索引器，保存时检查重算包装前缀。8 卡、4 层、缩词表，3 步后保存 126 个有限值适配器张量，63 个 LoRA B 均非零。早期版另有 16 卡 48 层短测，后续修复未按全尺寸复测。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gh59-ve-weight",
+      "project": "veomni",
+      "name": "Qwen3.8-Flash-Next",
+      "route": "Qwen4-Exp 加权 SFT：打包后同步移位标签和权重（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1415",
+      "note": "按全局有效监督权重之和归一化，避免直接平均各分片损失。早期版本 16 卡 FSDP2、单 SP 组单微批，FP32/BF16 分别覆盖混合与全零权重，4 组损失、权重梯度和输入梯度对照通过。未覆盖整网 256K、独立 DP×SP 或梯度累积；不与 MTP 或路由辅助损失混用。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gh59-ve-wgrad",
+      "project": "veomni",
+      "name": "Qwen3.8-Flash-Next",
+      "route": "Qwen4-Exp 专家梯度：分片归约前避免 BF16 二次舍入（在审）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1382",
+      "note": "FSDP2、SiLU fused_npu、TP=PP=1、原生通信和 FP32 归约下，开启 npu_expert_fp32_wgrad，前向和输入梯度仍用 BF16。99ab50e 的三项 NPU 定向测试通过：对照 CPU 权重梯度，以及 EP1/EP2 小模型新进程恢复后的下一次更新。汇总脚本失败，非官方 CI 通过或跨 EP 整网等价。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gh59-sf-adamw",
+      "project": "pytorch",
+      "name": "Qwen3.5-4B",
+      "route": "SpecForge DFlash：限定本地 FP32 主权重走融合 AdamW（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/sgl-project/SpecForge/pull/1443",
+      "note": "双卡 FSDP1、BF16、序列 512。检查 PrivateUse1 已注册融合内核；CPU 卸载、NPU DTensor 或混合设备组保留默认路径。随机冻结目标表与合成批次，两次交换测试顺序，前向至更新中位数分别 136.10→116.74、122.98→110.00 ms。不含数据管线及目标服务。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gh59-pi-lb",
+      "project": "rlinf",
+      "name": "π0.5",
+      "route": "OpenPI LIBERO：跳过被遮蔽的相机，合批编码有效视角（社区分支在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/YeeyangHsia/RLinf/pull/2",
+      "note": "4 卡 FSDP、全局批量 256，先排查右腕相机掩码和无效占位符，再调重算层数。早期 E1 累计配置含 FSDP 预取和缩短文本填充，40 步中第 6–40 步计时，10.965→5.615 秒/步。未计入原生 GQA 或 foreach AdamW；当前分支未复测整链路，不能推断任务成功率。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gh59-glm53-kda",
+      "project": "sglang",
+      "name": "GLM-5.3-Flash",
+      "route": "KDA 普通解码：按状态池布局连续读写 V、K 维（16 专家变体，在审）",
+      "status": "社区实践",
+      "chips": [
+        "950"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/60202",
+      "note": "将状态块朝向改成 [BV,BK] 并同步调整 K 轴归约。8 卡 TP8/EP8，128 请求、并发 64、输入 2048、输出 8192。FP8 解码 2865→3584 token/s，BF16 2816→3520。测试将 288 专家缩至 16，不能外推原版；投机验证、树注意力和环形缓存不走此路径。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc59-q35-decode",
+      "project": "cann-recipes-infer",
+      "name": "Qwen3.5-MoE",
+      "route": "小批量解码：纯 EP 路由融合与纯 TP 图模式分开选",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/qwen3_5/qwen3_5_moe_optimization.md",
+      "note": "纯 EP 要求 moe_ep_size>1、moe_tp_size=1，打开 enable_decode_moe_dispatch_combine_v2，用融合分发和聚合替换多次重排。样例的 ge_graph 仅支持 TP，预填充仍用普通前向，单 token 解码才进入编译图。不支持专家混合 EP+TP；文档未报实测加速比。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc59-qnext-zigzag",
+      "project": "cann-recipes-infer",
+      "name": "Qwen3-Next",
+      "route": "长序列预填充：按层选择上下文并行，GDN 保持纯 TP",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/integration/sglang/qwen3-next/qwen3_next_optimization.md",
+      "note": "SGLang 集成样例：Gated Attention 采用 CP+TP，将序列切成 2×CP 块，用 All-to-All 调整成 ZigZag 排列，平衡因果注意力负载。GDN 含序列卷积，改按头切分；解码时两类注意力都用 TP，MoE 用 EP。BF16 开 CP 推荐 1P1D、每节点 8 卡，未给出对照增益。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [

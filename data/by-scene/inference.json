@@ -11695,6 +11695,114 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-gh59-glm53-kda",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh59-glm53-kda",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "GLM-5.3-Flash",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "950"
+      ],
+      "problem": "KDA 普通解码：按状态池布局连续读写 V、K 维（16 专家变体，在审）",
+      "solution": "KDA 普通解码：按状态池布局连续读写 V、K 维（16 专家变体，在审）",
+      "environment": "950",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "将状态块朝向改成 [BV,BK] 并同步调整 K 轴归约。8 卡 TP8/EP8，128 请求、并发 64、输入 2048、输出 8192。FP8 解码 2865→3584 token/s，BF16 2816→3520。测试将 288 专家缩至 16，不能外推原版；投机验证、树注意力和环形缓存不走此路径。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/60202",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/60202",
+          "date": "2026-12-25",
+          "stage": "open",
+          "by": "lizhenfc"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-gc59-q35-decode",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc59-q35-decode",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.5-MoE",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [],
+      "problem": "小批量解码：纯 EP 路由融合与纯 TP 图模式分开选",
+      "solution": "小批量解码：纯 EP 路由融合与纯 TP 图模式分开选",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "纯 EP 要求 moe_ep_size>1、moe_tp_size=1，打开 enable_decode_moe_dispatch_combine_v2，用融合分发和聚合替换多次重排。样例的 ge_graph 仅支持 TP，预填充仍用普通前向，单 token 解码才进入编译图。不支持专家混合 EP+TP；文档未报实测加速比。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/qwen3_5/qwen3_5_moe_optimization.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-gc59-qnext-zigzag",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc59-qnext-zigzag",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3-Next",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "A3"
+      ],
+      "problem": "长序列预填充：按层选择上下文并行，GDN 保持纯 TP",
+      "solution": "长序列预填充：按层选择上下文并行，GDN 保持纯 TP",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "SGLang 集成样例：Gated Attention 采用 CP+TP，将序列切成 2×CP 块，用 All-to-All 调整成 ZigZag 排列，平衡因果注意力负载。GDN 含序列卷积，改按头切分；解码时两类注意力都用 TP，MoE 用 EP。BF16 开 CP 推荐 1P1D、每节点 8 卡，未给出对照增益。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/integration/sglang/qwen3-next/qwen3_next_optimization.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信"
+      ]
     }
   ]
 }
