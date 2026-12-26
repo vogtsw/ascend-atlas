@@ -1,25 +1,34 @@
 {
-  "since": "2026-12-26T18:30:35Z",
+  "since": "2026-12-26T18:34:21Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T18:30:35Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T18:30:35Z",
-    "verl-project/verl": "2026-12-26T18:30:35Z",
-    "sgl-project/sglang": "2026-12-26T18:30:35Z",
-    "kvcache-ai/Mooncake": "2026-12-26T18:30:35Z",
-    "Ascend/TransferQueue": "2026-12-26T18:30:35Z",
-    "Ascend/pytorch": "2026-12-26T18:30:35Z",
-    "modelscope/ms-swift": "2026-12-26T18:30:35Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T18:30:35Z",
-    "LMCache/LMCache": "2026-12-26T18:30:35Z",
-    "hw-native-sys/pto-isa": "2026-12-26T18:30:35Z",
-    "ggml-org/llama.cpp": "2026-12-26T18:30:35Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T18:30:35Z",
-    "Ascend/MindSpeed": "2026-12-26T18:30:35Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T18:30:35Z",
-    "Ascend/MindIE-LLM": "2026-12-26T18:30:35Z"
+    "vllm-project/vllm-ascend": "2026-12-26T18:34:21Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T18:34:21Z",
+    "verl-project/verl": "2026-12-26T18:34:21Z",
+    "sgl-project/sglang": "2026-12-26T18:34:21Z",
+    "kvcache-ai/Mooncake": "2026-12-26T18:34:21Z",
+    "Ascend/TransferQueue": "2026-12-26T18:34:21Z",
+    "Ascend/pytorch": "2026-12-26T18:34:21Z",
+    "modelscope/ms-swift": "2026-12-26T18:34:21Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T18:34:21Z",
+    "LMCache/LMCache": "2026-12-26T18:34:21Z",
+    "hw-native-sys/pto-isa": "2026-12-26T18:34:21Z",
+    "ggml-org/llama.cpp": "2026-12-26T18:34:21Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T18:34:21Z",
+    "Ascend/MindSpeed": "2026-12-26T18:34:21Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T18:34:21Z",
+    "Ascend/MindIE-LLM": "2026-12-26T18:34:21Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28780",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "SijieFu",
+      "title": "[Performance][xlite] Slice the RoPE frequency cache to max_model_len",
+      "updated_at": "2026-12-26T18:33:38Z",
+      "references": []
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28774",
       "framework": "vLLM-Ascend",
@@ -27,15 +36,6 @@
       "author": "JosephYouNew",
       "title": "[Doc][Recipe] Align Tencent overlay labels, descriptions and runbooks with the Ascend tutorial",
       "updated_at": "2026-12-26T18:29:25Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28780",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "SijieFu",
-      "title": "[Performance][xlite] Slice the RoPE frequency cache to max_model_len",
-      "updated_at": "2026-12-26T18:27:48Z",
       "references": []
     },
     {
