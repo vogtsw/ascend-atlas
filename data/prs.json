@@ -1,25 +1,52 @@
 {
-  "since": "2026-12-26T17:15:48Z",
+  "since": "2026-12-26T17:19:07Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T17:15:48Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T17:15:48Z",
-    "verl-project/verl": "2026-12-26T17:15:48Z",
-    "sgl-project/sglang": "2026-12-26T17:15:48Z",
-    "kvcache-ai/Mooncake": "2026-12-26T17:15:48Z",
-    "Ascend/TransferQueue": "2026-12-26T17:15:48Z",
-    "Ascend/pytorch": "2026-12-26T17:15:48Z",
-    "modelscope/ms-swift": "2026-12-26T17:15:48Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T17:15:48Z",
-    "LMCache/LMCache": "2026-12-26T17:15:48Z",
-    "hw-native-sys/pto-isa": "2026-12-26T17:15:48Z",
-    "ggml-org/llama.cpp": "2026-12-26T17:15:48Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T17:15:48Z",
-    "Ascend/MindSpeed": "2026-12-26T17:15:48Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T17:15:48Z",
-    "Ascend/MindIE-LLM": "2026-12-26T17:15:48Z"
+    "vllm-project/vllm-ascend": "2026-12-26T17:19:07Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T17:19:07Z",
+    "verl-project/verl": "2026-12-26T17:19:07Z",
+    "sgl-project/sglang": "2026-12-26T17:19:07Z",
+    "kvcache-ai/Mooncake": "2026-12-26T17:19:07Z",
+    "Ascend/TransferQueue": "2026-12-26T17:19:07Z",
+    "Ascend/pytorch": "2026-12-26T17:19:07Z",
+    "modelscope/ms-swift": "2026-12-26T17:19:07Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T17:19:07Z",
+    "LMCache/LMCache": "2026-12-26T17:19:07Z",
+    "hw-native-sys/pto-isa": "2026-12-26T17:19:07Z",
+    "ggml-org/llama.cpp": "2026-12-26T17:19:07Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T17:19:07Z",
+    "Ascend/MindSpeed": "2026-12-26T17:19:07Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T17:19:07Z",
+    "Ascend/MindIE-LLM": "2026-12-26T17:19:07Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "tgrhn",
+      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
+      "updated_at": "2026-12-26T17:18:27Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/verl-project/verl/pull/9498",
+      "framework": "verl",
+      "stage": "open",
+      "author": "Strandingsism",
+      "title": "[rollout, tool, cfg] fix: forward priority in ToolAgentLoop and support continuation priority boost",
+      "updated_at": "2026-12-26T17:18:17Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/sgl-project/sglang/pull/41992",
+      "framework": "SGLang",
+      "stage": "merged",
+      "author": "YAMY1234",
+      "title": "[Fix] disaggregation: Slice appended hybrid draft KV across heterogeneous TP",
+      "updated_at": "2026-12-26T17:17:57Z",
+      "references": []
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
       "framework": "vLLM-Ascend",
@@ -879,15 +906,6 @@
       "author": "linkewy",
       "title": "[Feat] sail: compressed DSA index KPool and FlashMLA topk_length chain for GLM-5.3-Flash",
       "updated_at": "2026-12-26T15:01:34Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "tgrhn",
-      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
-      "updated_at": "2026-12-26T14:57:14Z",
       "references": []
     },
     {
@@ -3122,15 +3140,6 @@
       "author": "BBuf",
       "title": "[Perf] diffusion: Bit-exact BNSD GQA SDPA, fused 3D QK-Norm+RoPE CUDA kernel, and add+RMSNorm for SenseNova-U1",
       "updated_at": "2026-12-26T09:41:59Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/sgl-project/sglang/pull/41992",
-      "framework": "SGLang",
-      "stage": "open",
-      "author": "YAMY1234",
-      "title": "[Fix] disaggregation: Slice appended hybrid draft KV across heterogeneous TP",
-      "updated_at": "2026-12-26T09:40:50Z",
       "references": []
     },
     {
@@ -21159,15 +21168,6 @@
       "author": "mailcode",
       "title": "[Feat] [NPU] deepseek_v4: Support DeepSeek-V4-Flash-Vision-Exp",
       "updated_at": "2026-12-24T12:43:56Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/verl-project/verl/pull/9498",
-      "framework": "verl",
-      "stage": "open",
-      "author": "Strandingsism",
-      "title": "[rollout, tool, cfg] fix: forward priority in ToolAgentLoop and support continuation priority boost",
-      "updated_at": "2026-12-24T12:35:49Z",
       "references": []
     },
     {

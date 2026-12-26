@@ -1,7 +1,31 @@
 {
-  "since": "2026-12-26T17:15:48Z",
+  "since": "2026-12-26T17:19:07Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
+      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
+      "by": "tgrhn",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "verl",
+      "url": "https://github.com/verl-project/verl/pull/9498",
+      "title": "[rollout, tool, cfg] fix: forward priority in ToolAgentLoop and support continuation priority boost",
+      "by": "Strandingsism",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/41992",
+      "title": "[Fix] disaggregation: Slice appended hybrid draft KV across heterogeneous TP",
+      "by": "YAMY1234",
+      "stage": "merged",
+      "date": "2026-12-26"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
@@ -835,14 +859,6 @@
       "url": "https://github.com/sgl-project/sglang/pull/58390",
       "title": "[Feat] sail: compressed DSA index KPool and FlashMLA topk_length chain for GLM-5.3-Flash",
       "by": "linkewy",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
-      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
-      "by": "tgrhn",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -2979,14 +2995,6 @@
       "url": "https://github.com/sgl-project/sglang/pull/61621",
       "title": "[Perf] diffusion: Bit-exact BNSD GQA SDPA, fused 3D QK-Norm+RoPE CUDA kernel, and add+RMSNorm for SenseNova-U1",
       "by": "BBuf",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/41992",
-      "title": "[Fix] disaggregation: Slice appended hybrid draft KV across heterogeneous TP",
-      "by": "YAMY1234",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -20475,14 +20483,6 @@
       "url": "https://github.com/sgl-project/sglang/pull/58792",
       "title": "[Feat] [NPU] deepseek_v4: Support DeepSeek-V4-Flash-Vision-Exp",
       "by": "mailcode",
-      "stage": "open",
-      "date": "2026-12-24"
-    },
-    {
-      "project": "verl",
-      "url": "https://github.com/verl-project/verl/pull/9498",
-      "title": "[rollout, tool, cfg] fix: forward priority in ToolAgentLoop and support continuation priority boost",
-      "by": "Strandingsism",
       "stage": "open",
       "date": "2026-12-24"
     },
