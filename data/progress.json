@@ -1,5 +1,5 @@
 {
-  "since": "2026-12-26T19:16:17Z",
+  "since": "2026-12-26T19:22:00Z",
   "failed": [],
   "records": [
     {
@@ -15,6 +15,38 @@
           "title": "[RFC]: standardize KV cache allocation process"
         }
       ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28782",
+      "title": "[Misc]feat: adapt to vLLM main (a2bf3a18)",
+      "by": "submitter-dev",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27819",
+      "title": "[Misc]feat: adapt to vLLM main (1d225020)",
+      "by": "submitter-dev",
+      "stage": "merged",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28078",
+      "title": "[Misc]feat: adapt to vLLM main (c966421b)",
+      "by": "submitter-dev",
+      "stage": "merged",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28354",
+      "title": "[Misc]feat: adapt to vLLM main (cd32c411)",
+      "by": "submitter-dev",
+      "stage": "merged",
+      "date": "2026-12-26"
     },
     {
       "project": "sglang",
@@ -19488,14 +19520,6 @@
       "title": "[Doc] [NPU] GLM: Add GLM-5.4 deployment tutorial for Ascend 950PR and 950DT",
       "by": "wanerlee",
       "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28354",
-      "title": "[Misc]feat: adapt to vLLM main (cd32c411)",
-      "by": "submitter-dev",
-      "stage": "merged",
       "date": "2026-12-25"
     },
     {

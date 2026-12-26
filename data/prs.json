@@ -1,22 +1,22 @@
 {
-  "since": "2026-12-26T19:16:17Z",
+  "since": "2026-12-26T19:22:00Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T19:16:17Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T19:16:17Z",
-    "verl-project/verl": "2026-12-26T19:16:17Z",
-    "sgl-project/sglang": "2026-12-26T19:16:17Z",
-    "kvcache-ai/Mooncake": "2026-12-26T19:16:17Z",
-    "Ascend/TransferQueue": "2026-12-26T19:16:17Z",
-    "Ascend/pytorch": "2026-12-26T19:16:17Z",
-    "modelscope/ms-swift": "2026-12-26T19:16:17Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T19:16:17Z",
-    "LMCache/LMCache": "2026-12-26T19:16:17Z",
-    "hw-native-sys/pto-isa": "2026-12-26T19:16:17Z",
-    "ggml-org/llama.cpp": "2026-12-26T19:16:17Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T19:16:17Z",
-    "Ascend/MindSpeed": "2026-12-26T19:16:17Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T19:16:17Z",
-    "Ascend/MindIE-LLM": "2026-12-26T19:16:17Z"
+    "vllm-project/vllm-ascend": "2026-12-26T19:22:00Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T19:22:00Z",
+    "verl-project/verl": "2026-12-26T19:22:00Z",
+    "sgl-project/sglang": "2026-12-26T19:22:00Z",
+    "kvcache-ai/Mooncake": "2026-12-26T19:22:00Z",
+    "Ascend/TransferQueue": "2026-12-26T19:22:00Z",
+    "Ascend/pytorch": "2026-12-26T19:22:00Z",
+    "modelscope/ms-swift": "2026-12-26T19:22:00Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T19:22:00Z",
+    "LMCache/LMCache": "2026-12-26T19:22:00Z",
+    "hw-native-sys/pto-isa": "2026-12-26T19:22:00Z",
+    "ggml-org/llama.cpp": "2026-12-26T19:22:00Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T19:22:00Z",
+    "Ascend/MindSpeed": "2026-12-26T19:22:00Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T19:22:00Z",
+    "Ascend/MindIE-LLM": "2026-12-26T19:22:00Z"
   },
   "failed": [],
   "records": [
@@ -26,10 +26,46 @@
       "stage": "open",
       "author": "zhenwenqi2024",
       "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "updated_at": "2026-12-26T19:15:16Z",
+      "updated_at": "2026-12-26T19:21:43Z",
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/21053"
       ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28782",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "submitter-dev",
+      "title": "[Misc]feat: adapt to vLLM main (a2bf3a18)",
+      "updated_at": "2026-12-26T19:17:37Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27819",
+      "framework": "vLLM-Ascend",
+      "stage": "merged",
+      "author": "submitter-dev",
+      "title": "[Misc]feat: adapt to vLLM main (1d225020)",
+      "updated_at": "2026-12-26T19:17:04Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28078",
+      "framework": "vLLM-Ascend",
+      "stage": "merged",
+      "author": "submitter-dev",
+      "title": "[Misc]feat: adapt to vLLM main (c966421b)",
+      "updated_at": "2026-12-26T19:17:00Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28354",
+      "framework": "vLLM-Ascend",
+      "stage": "merged",
+      "author": "submitter-dev",
+      "title": "[Misc]feat: adapt to vLLM main (cd32c411)",
+      "updated_at": "2026-12-26T19:16:57Z",
+      "references": []
     },
     {
       "url": "https://github.com/sgl-project/sglang/pull/59149",
@@ -20059,15 +20095,6 @@
       "author": "wanerlee",
       "title": "[Doc] [NPU] GLM: Add GLM-5.4 deployment tutorial for Ascend 950PR and 950DT",
       "updated_at": "2026-12-25T07:39:35Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28354",
-      "framework": "vLLM-Ascend",
-      "stage": "merged",
-      "author": "submitter-dev",
-      "title": "[Misc]feat: adapt to vLLM main (cd32c411)",
-      "updated_at": "2026-12-25T07:39:06Z",
       "references": []
     },
     {
