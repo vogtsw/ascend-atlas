@@ -1,7 +1,15 @@
 {
-  "since": "2026-12-26T19:28:01Z",
+  "since": "2026-12-26T19:33:05Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27000",
+      "title": "[Performance][HiSparse] Optimize KV cache management for decode on Ascend 950",
+      "by": "liser0019",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
@@ -3523,14 +3531,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28040",
       "title": "[Feature][HiSparse] Support Decode DRAM pooling with MemCache and Mooncake Store",
       "by": "real-CLiang",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27000",
-      "title": "[Performance][HiSparse] Optimize KV cache management for decode on Ascend 950",
-      "by": "liser0019",
       "stage": "open",
       "date": "2026-12-26"
     },

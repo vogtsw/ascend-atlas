@@ -1,25 +1,34 @@
 {
-  "since": "2026-12-26T19:28:01Z",
+  "since": "2026-12-26T19:33:05Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T19:28:01Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T19:28:01Z",
-    "verl-project/verl": "2026-12-26T19:28:01Z",
-    "sgl-project/sglang": "2026-12-26T19:28:01Z",
-    "kvcache-ai/Mooncake": "2026-12-26T19:28:01Z",
-    "Ascend/TransferQueue": "2026-12-26T19:28:01Z",
-    "Ascend/pytorch": "2026-12-26T19:28:01Z",
-    "modelscope/ms-swift": "2026-12-26T19:28:01Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T19:28:01Z",
-    "LMCache/LMCache": "2026-12-26T19:28:01Z",
-    "hw-native-sys/pto-isa": "2026-12-26T19:28:01Z",
-    "ggml-org/llama.cpp": "2026-12-26T19:28:01Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T19:28:01Z",
-    "Ascend/MindSpeed": "2026-12-26T19:28:01Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T19:28:01Z",
-    "Ascend/MindIE-LLM": "2026-12-26T19:28:01Z"
+    "vllm-project/vllm-ascend": "2026-12-26T19:33:05Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T19:33:05Z",
+    "verl-project/verl": "2026-12-26T19:33:05Z",
+    "sgl-project/sglang": "2026-12-26T19:33:05Z",
+    "kvcache-ai/Mooncake": "2026-12-26T19:33:05Z",
+    "Ascend/TransferQueue": "2026-12-26T19:33:05Z",
+    "Ascend/pytorch": "2026-12-26T19:33:05Z",
+    "modelscope/ms-swift": "2026-12-26T19:33:05Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T19:33:05Z",
+    "LMCache/LMCache": "2026-12-26T19:33:05Z",
+    "hw-native-sys/pto-isa": "2026-12-26T19:33:05Z",
+    "ggml-org/llama.cpp": "2026-12-26T19:33:05Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T19:33:05Z",
+    "Ascend/MindSpeed": "2026-12-26T19:33:05Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T19:33:05Z",
+    "Ascend/MindIE-LLM": "2026-12-26T19:33:05Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27000",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "liser0019",
+      "title": "[Performance][HiSparse] Optimize KV cache management for decode on Ascend 950",
+      "updated_at": "2026-12-26T19:32:39Z",
+      "references": []
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
       "framework": "vLLM-Ascend",
@@ -3698,15 +3707,6 @@
       "author": "real-CLiang",
       "title": "[Feature][HiSparse] Support Decode DRAM pooling with MemCache and Mooncake Store",
       "updated_at": "2026-12-26T09:04:51Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27000",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "liser0019",
-      "title": "[Performance][HiSparse] Optimize KV cache management for decode on Ascend 950",
-      "updated_at": "2026-12-26T09:03:43Z",
       "references": []
     },
     {
