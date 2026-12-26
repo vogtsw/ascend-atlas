@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-26T10:10:08.222Z",
+  "updated": "2026-12-26T10:42:21.225Z",
   "items": [
+    {
+      "number": 29,
+      "title": "[社区提问:vllm] A2 上的 Embedding 和 Rerank 服务，Prometheus 应该看哪些指标？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 1,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：A2\n- 链接：https://modelscope.cn/models/Qwen/Qwen3-Embedding-8B/feedback/issueDetail/98068\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【魔搭社区求助整理 · 2026-12-26】原帖在 A2 上使用 vLLM-Ascend，Prometheus 能监控 DeepSeek 的输入输出 token，但相同思路未获取到向量和重排服务的对应数据。\n\n请注明版本、服务任务类型和启动参数。分别发送一批向量与重排请求，比较前后 /metrics 的实际指标名及增量。如何统计输入 token、请求量、延迟和返回条数？\n\n以上为原帖记录，本站未独立复测。"
+    },
     {
       "number": 30,
       "title": "[社区提问:other] Qwen4-35B-A3B 在 910B2 上反复循环、偶尔不调用工具，如何排查？",
@@ -9,15 +18,6 @@
       },
       "comments": 0,
       "body": "- 框架：Qwen4\n- 卡型：910B2\n- 链接：https://modelscope.cn/models/Qwen/Qwen4-35B-A3B/feedback/issueDetail/102446\n- 领域：Agent\n- 来源：社区发布\n\n### 问题与目标\n【魔搭社区求助整理 · 2026-12-26】魔搭原帖反馈，Qwen4-35B-A3B 在 910B2 上部署后出现循环和偶发不调用工具的现象。原帖没有给出推理框架、权重精度和工具调用配置。\n\n请提供脱敏的最小工具定义、请求、模板和后端版本。固定输入与采样，对比直连模型的原始输出、解析后的 tool_calls 和 Agent 重试记录，确认首次出现差异的环节。\n\n以上为原帖记录，本站未独立复测。"
-    },
-    {
-      "number": 29,
-      "title": "[社区提问:vllm] A2 上的 Embedding 和 Rerank 服务，Prometheus 应该看哪些指标？",
-      "user": {
-        "login": "vogtsw"
-      },
-      "comments": 0,
-      "body": "- 框架：vLLM-Ascend\n- 卡型：A2\n- 链接：https://modelscope.cn/models/Qwen/Qwen3-Embedding-8B/feedback/issueDetail/98068\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【魔搭社区求助整理 · 2026-12-26】原帖在 A2 上使用 vLLM-Ascend，Prometheus 能监控 DeepSeek 的输入输出 token，但相同思路未获取到向量和重排服务的对应数据。\n\n请注明版本、服务任务类型和启动参数。分别发送一批向量与重排请求，比较前后 /metrics 的实际指标名及增量。如何统计输入 token、请求量、延迟和返回条数？\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 28,
