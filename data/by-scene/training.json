@@ -1673,6 +1673,231 @@
       "strategies": [
         "训练与采样"
       ]
+    },
+    {
+      "id": "model-relax-1275-ple",
+      "generatedBy": "atlas-models-v1",
+      "config": "relax-1275-ple",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "Relax",
+      "project": "relax",
+      "chips": [
+        "910C"
+      ],
+      "problem": "多模态 SFT：CPU 卸载后首步 loss 突升",
+      "solution": "多模态 SFT：CPU 卸载后首步 loss 突升",
+      "environment": "910C",
+      "recipe": {
+        "task": "SFT",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "单机 16 个 NPU，BF16、TP4 / PP2 / EP8、关闭 MTP。加载权重后同步刷新优化器在 CPU 上的 FP32 副本，避免第一次更新用旧值覆盖 A_log 等参数。作者报告 50 步内与 GPU 的 loss 相对差异在 ±2% 内，未测吞吐收益。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/redai-studio/Relax/pull/1275",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-verl-9338-q4-r3",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-9338-q4-r3",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "FSDP-Turbo：冻结 PLE 后验证 GRPO 训推一致性",
+      "solution": "FSDP-Turbo：冻结 PLE 后验证 GRPO 训推一致性",
+      "environment": "950DT",
+      "recipe": {
+        "task": "GRPO",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "8 卡 DAPO 同机训推，FSDP / EP / Host VP 均为 8，采样 TP4。冻结 BF16 PLE 表并放在主机，保留投影、门控与卷积训练，用 R3 回放采样专家。200 步的平均绝对 LogP 差均低于 0.01，均值 0.006966、最高 0.009760。分离部署仅跑 2 步。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/verl-project/verl/pull/9338",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-verl-9450-dsv41-sft",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-9450-dsv41-sft",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "VeOmni 40 层图文 SFT：按验证集选择检查点",
+      "solution": "VeOmni 40 层图文 SFT：按验证集选择检查点",
+      "environment": "950DT",
+      "recipe": {
+        "task": "SFT",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "8 机共 64 卡，FSDP2、EP16 / CP2 / EMB64，冻结量化 Engram，卸载 SwapAdamW 状态。图文描述任务长度上限 2048，batch 64。50 步每设备已分配显存稳定在 76.75 GiB；训练 loss 分段均值 1.9254 → 0.4116，验证 loss 第 10 步最低 1.7226、第 50 步回升到 2.3572。与 VeOmni #1686 为同一次实验。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/verl-project/verl/pull/9450",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/verl-project/verl/pull/9450",
+          "date": "2026-12-24",
+          "stage": "merged",
+          "by": "wuxibin89"
+        }
+      ],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-veomni-1680-mhc",
+      "generatedBy": "atlas-models-v1",
+      "config": "veomni-1680-mhc",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "VeOmni",
+      "project": "veomni",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "缩减模型消融：分别测试 mHC pre-mix 融合与 compressor",
+      "solution": "缩减模型消融：分别测试 mHC pre-mix 融合与 compressor",
+      "environment": "910B3",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "16 卡，CANN 9.3.0-beta.2，序列 4096、GBS8、EP8。6 层、8 个路由专家，每组跑 100 步，前 50 步步时中位数从基线 4.90 秒降至单开 mHC 融合的 3.54 秒（−27.8%）；单开 compressor 为 4.88 秒。仅适用于该裁剪检查点。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ByteDance-Seed/VeOmni/pull/1680",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1680",
+          "date": "2026-12-24",
+          "stage": "merged",
+          "by": "SZ789"
+        }
+      ],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-swift-10616-32k-lora",
+      "generatedBy": "atlas-models-v1",
+      "config": "swift-10616-32k-lora",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1（文本）",
+      "framework": "ms-swift",
+      "project": "swift",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "FSDP-Turbo 40 层文本 LoRA：32K 千步稳定性（草稿）",
+      "solution": "FSDP-Turbo 40 层文本 LoRA：32K 千步稳定性（草稿）",
+      "environment": "950DT",
+      "recipe": {
+        "task": "LoRA",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "4 机共 32 卡，PG19，BF16 基座、FP32 LoRA r16/alpha32，CP32 / FS32 / EP32、GBS1。仅卸载激活，普通参数留在设备。指定版本 1000 步验证 loss 1.58725 → 1.38164，adapter、Adam 与 RNG 状态检查通过。草稿结果不覆盖视觉或全参训练。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/modelscope/ms-swift/pull/10616",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-kt-2301-arm-lora",
+      "generatedBy": "atlas-models-v1",
+      "config": "kt-2301-arm-lora",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1（文本）",
+      "framework": "KTransformers",
+      "project": "ktransformers",
+      "chips": [],
+      "problem": "KT-FT：4 个昇腾 Die 放不下专家时用 Arm CPU 训练 LoRA",
+      "solution": "KT-FT：4 个昇腾 Die 放不下专家时用 Arm CPU 训练 LoRA",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": "LoRA",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "40 层文本模型放置专家时 OOM。将路由专家的前反向和 LoRA 更新转到 CPU，注意力与路由保留在 NPU。首次 3072 个监督 token 用时 2581.5 秒，峰值 18.41 GiB/Die，恢复后再更新一次。共两步，卡型与权重版本未注明，Die 不等于物理卡。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/kvcache-ai/ktransformers/issues/2301",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/kvcache-ai/ktransformers/issues/2301"
+      ],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
     }
   ]
 }

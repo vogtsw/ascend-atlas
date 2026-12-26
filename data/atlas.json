@@ -7467,6 +7467,215 @@
       "note": "同一份 CANN 配方中，GLM5.2 单独测试为 5.50 → 2.91 秒/步，每训练卡 1430 → 2700 tok/s。生成隐藏状态另需算力，不能直接用 Qwen 的吞吐估算。",
       "scene": "训练",
       "topic": "训练优化"
+    },
+    {
+      "id": "relax-1275-ple",
+      "project": "relax",
+      "name": "Qwen4-35B-A3B",
+      "route": "多模态 SFT：CPU 卸载后首步 loss 突升",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://github.com/redai-studio/Relax/pull/1275",
+      "note": "单机 16 个 NPU，BF16、TP4 / PP2 / EP8、关闭 MTP。加载权重后同步刷新优化器在 CPU 上的 FP32 副本，避免第一次更新用旧值覆盖 A_log 等参数。作者报告 50 步内与 GPU 的 loss 相对差异在 ±2% 内，未测吞吐收益。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "verl-9338-q4-r3",
+      "project": "verl",
+      "name": "Qwen4-35B-A3B",
+      "route": "FSDP-Turbo：冻结 PLE 后验证 GRPO 训推一致性",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/verl-project/verl/pull/9338",
+      "note": "8 卡 DAPO 同机训推，FSDP / EP / Host VP 均为 8，采样 TP4。冻结 BF16 PLE 表并放在主机，保留投影、门控与卷积训练，用 R3 回放采样专家。200 步的平均绝对 LogP 差均低于 0.01，均值 0.006966、最高 0.009760。分离部署仅跑 2 步。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "verl-9450-dsv41-sft",
+      "project": "verl",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "VeOmni 40 层图文 SFT：按验证集选择检查点",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/verl-project/verl/pull/9450",
+      "note": "8 机共 64 卡，FSDP2、EP16 / CP2 / EMB64，冻结量化 Engram，卸载 SwapAdamW 状态。图文描述任务长度上限 2048，batch 64。50 步每设备已分配显存稳定在 76.75 GiB；训练 loss 分段均值 1.9254 → 0.4116，验证 loss 第 10 步最低 1.7226、第 50 步回升到 2.3572。与 VeOmni #1686 为同一次实验。",
+      "scene": "训练",
+      "guide": "https://github.com/verl-project/verl/pull/9450#issuecomment-8029777912",
+      "topic": "训练优化"
+    },
+    {
+      "id": "veomni-1680-mhc",
+      "project": "veomni",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "缩减模型消融：分别测试 mHC pre-mix 融合与 compressor",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1680",
+      "note": "16 卡，CANN 9.3.0-beta.2，序列 4096、GBS8、EP8。6 层、8 个路由专家，每组跑 100 步，前 50 步步时中位数从基线 4.90 秒降至单开 mHC 融合的 3.54 秒（−27.8%）；单开 compressor 为 4.88 秒。仅适用于该裁剪检查点。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "vllm-q4-26765-mtp",
+      "project": "vllm",
+      "name": "Qwen4-35B-A3B",
+      "route": "1215：128K 预填充时只计算末行 MTP 输出",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26765",
+      "note": "W4A8C8、MTP3、eager。完整写入 KV 和索引缓存，选择、注意力与 MoE 只处理每请求末行。128K 无热前缀、并发 2，纯预填充输入吞吐每实例 23940.07 → 25374.27 tok/s（+5.99%）。另测 PD 分离并发 4，平均首字延迟 16600 → 15114 ms。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-dsv41-910b3-dp8",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1214 W4A8：DP8 提高总吞吐时的单用户速度",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://huggingface.co/gpuworks/DeepSeek-V4.1-Flash-1214-w4a8-Ascend/blob/a57338e3a25ee5bee073bac1079a012a90a50f39/README.md",
+      "note": "GPUWorks 单机 8 卡，vLLM-Ascend 0.34.0rc1，DP8 / TP1 / EP8，Engram 卸载到主机，DSpark K=5。输出 512 tokens，并发从 64 增至 256，聚合输出 4034.5 → 8507.9 tok/s，单用户 P50 从 77.8 降到 38.8 tok/s。两档负载不同。",
+      "scene": "推理",
+      "guide": "https://modelscope.cn/posts/440698",
+      "topic": "推理优化"
+    },
+    {
+      "id": "swift-10616-32k-lora",
+      "project": "swift",
+      "name": "DeepSeek-V4.1（文本）",
+      "route": "FSDP-Turbo 40 层文本 LoRA：32K 千步稳定性（草稿）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/pull/10616",
+      "note": "4 机共 32 卡，PG19，BF16 基座、FP32 LoRA r16/alpha32，CP32 / FS32 / EP32、GBS1。仅卸载激活，普通参数留在设备。指定版本 1000 步验证 loss 1.58725 → 1.38164，adapter、Adam 与 RNG 状态检查通过。草稿结果不覆盖视觉或全参训练。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "kt-2301-arm-lora",
+      "project": "ktransformers",
+      "name": "DeepSeek-V4.1（文本）",
+      "route": "KT-FT：4 个昇腾 Die 放不下专家时用 Arm CPU 训练 LoRA",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://github.com/kvcache-ai/ktransformers/issues/2301",
+      "note": "40 层文本模型放置专家时 OOM。将路由专家的前反向和 LoRA 更新转到 CPU，注意力与路由保留在 NPU。首次 3072 个监督 token 用时 2581.5 秒，峰值 18.41 GiB/Die，恢复后再更新一次。共两步，卡型与权重版本未注明，Die 不等于物理卡。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "ms-glm54-441494",
+      "project": "vllm",
+      "name": "GLM-5.4",
+      "route": "MSE-W4A8：按单流和并发负载选择 DFlash2 或 MTP",
+      "status": "社区实践",
+      "chips": [
+        "910B2"
+      ],
+      "url": "https://modelscope.cn/posts/441494",
+      "note": "GPUWorks 单机 8 × 64 GiB，ModelSlim 量化。DFlash2 TP8 单流数学 104.6、Go 代码 67.5 tok/s，32 路聚合输出 375.8 tok/s。另一套内置 MTP K3 配置 32 路为 420.7 tok/s，无需额外草稿权重。两套部署配置有差异。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ms-qwen4-441090",
+      "project": "sglang",
+      "name": "Qwen4-35B-A3B",
+      "route": "单卡原生 MXFP8：对话吞吐与数学单流解码分档",
+      "status": "社区实践",
+      "chips": [
+        "950PR"
+      ],
+      "url": "https://modelscope.cn/posts/441090",
+      "note": "GPUWorks 单卡 128 GiB，SGLang 0.5.21。MTP 3 步 4 草稿，真实对话输出 512 tokens，64 路聚合输出 2454.2 tok/s。DFlash2 数学开思考单流热态解码 450.6、端到端 399.3 tok/s，代码解码 335.9 tok/s。按任务与并发分别选档。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ms-dsv41-441161",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1214：双机 32 GiB 卡复用代码前缀，区分排队开销",
+      "status": "社区实践",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://modelscope.cn/posts/441161",
+      "note": "GPUWorks 双机 16 卡，vLLM 0.34.0 / vLLM-Ascend 0.34.0rc1。W4A8、Engram 主机卸载、DSpark，按 PCIe 拓扑采用 DP4 + TP4。128 路 Agent 共用代码上下文，合计输出 4055.2 tok/s，含排队整机 3245.3 tok/s，TTFT 1.44 秒。不适用于冷前缀估算。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vl-m31-27944",
+      "project": "vllm",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "PD 分离：预填充端先压缩 C4 KV 再传输（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27944",
+      "note": "双机 W4A4，预填充 TP4 eager、解码 TP1 / DP8、Mooncake Pull。与拉取后在解码端量化相比，52 个压缩层各少传 37.5% KV 字节。DSpark7 合成短请求输出 64 tokens，六档 TTFT 中位数下降 9.30%–39.76%，常驻解码吞吐无稳定提升。早期补丁实测，新修订仅离线验证。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vl-step5-23841",
+      "project": "vllm",
+      "name": "Step-5-Preview",
+      "route": "统一分配 BLNHC KV：同显存预算扩大缓存（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/23841",
+      "note": "双机 16 卡，TP4 / DP4 / EP16、MTP3，预填充与解码同置。LBNHC 改为 BLNHC 后每个 DP 副本平均 KV 容量 580786.5 → 696716.75 tokens（+19.96%），输出吞吐 3218.74 → 3276.38 tok/s（+1.79%）。数据来自变基前版本，容量增幅不能当作吞吐增幅。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vl-mistral5-28441",
+      "project": "vllm",
+      "name": "NemoChonk-Nano-95B-A7B-Preview",
+      "route": "解码图：避免反复转换 FP32 词表权重",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28441",
+      "note": "4 卡 TP4，BF16 模型、FP32 输出头，关闭前缀缓存和 MTP。相同 KV 预算，预热后重复三次。输入 16384、输出 512、并发 8，TPOT 51.74 → 51.23 ms，吞吐 111.46 → 112.20 tok/s；TTFT 从 9232.22 升至 9269.30 ms。仅 Nano 版本。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hf-flagos-glm54-int8",
+      "project": "sglang",
+      "name": "GLM-5.4",
+      "route": "FlagOS INT8：双机 SGLang 启动配方",
+      "status": "有配方",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://huggingface.co/FlagRelease/GLM-5.4-INT8-ascend-FlagOS/blob/07ea5fe03ea0c5e27a0f2f68e750392ab6e53f89/README.md",
+      "note": "两台 910C，每机 16 个逻辑 NPU，SGLang 0.5.24。TP32 / EP32、注意力 DP2，禁用 radix cache。按模型卡核对两端节点编号与通信地址；仅作为部署配方，未提供同条件性能对照。",
+      "scene": "推理"
     }
   ],
   "pulls": [
