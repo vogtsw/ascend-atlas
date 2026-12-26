@@ -1,11 +1,27 @@
 {
-  "since": "2026-12-26T16:01:50Z",
+  "since": "2026-12-26T16:09:12Z",
   "failed": [],
   "records": [
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
-      "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28773",
+      "title": "[Performance] Reuse INT8 C8 GBSA schedules for Qwen4 grouped prefill",
+      "by": "Hansenwuwuwu",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/58968",
+      "title": "[Perf] disagg: generalize non-blocking decode metadata readback and offload ZMQ send_metadata",
+      "by": "weireweire",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28325",
+      "title": "[Doc][Recipe] Rewrite GLM-5.2 overlay labels, descriptions and runbooks",
       "by": "JosephYouNew",
       "stage": "open",
       "date": "2026-12-26"
@@ -15,6 +31,36 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27574",
       "title": "[Misc]feat: adapt to vLLM main (628f5ce8)",
       "by": "submitter-dev",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27561",
+      "title": "[Performance] embedding TP: decode-ceiling exchange span for PD decode engines",
+      "by": "HustCGX",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28771",
+      "title": "[BugFix][KV Pool] Unify AscendStore attention prefetch gate predicate",
+      "by": "twrsm666",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27590",
+          "title": "[Audit][KV Pool] attention fence 的 gate 挂载条件与释放条件分属两套谓词，缺一条把二者钉死的回归测试"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
+      "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
+      "by": "JosephYouNew",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -82,14 +128,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28325",
-      "title": "[Doc][Recipe] Rewrite GLM-5.2 overlay labels, descriptions and runbooks",
-      "by": "JosephYouNew",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27823",
       "title": "[Feature] Add hybrid paged-verify backend for head_dim=512 MTP layers",
       "by": "JinGuoju001",
@@ -103,20 +141,6 @@
       "by": "Liuchenbing-2026",
       "stage": "open",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28771",
-      "title": "[BugFix][KV Pool] Unify AscendStore attention prefetch gate predicate",
-      "by": "twrsm666",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/27590",
-          "title": "[Audit][KV Pool] attention fence 的 gate 挂载条件与释放条件分属两套谓词，缺一条把二者钉死的回归测试"
-        }
-      ]
     },
     {
       "project": "veomni",
@@ -857,14 +881,6 @@
           "title": "[RFC] Improve Correctness and Regression Coverage of Ascend Triton Operators"
         }
       ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27561",
-      "title": "[Performance] embedding TP: decode-ceiling exchange span for PD decode engines",
-      "by": "HustCGX",
-      "stage": "open",
-      "date": "2026-12-26"
     },
     {
       "project": "sglang",
@@ -2949,14 +2965,6 @@
       "url": "https://github.com/sgl-project/sglang/pull/40720",
       "title": "[Fix] [XPU] weight_sync: stage serialized XPU tensors through host shared memory",
       "by": "siju-samuel",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/58968",
-      "title": "[Perf] disagg: generalize non-blocking decode metadata readback and offload ZMQ send_metadata",
-      "by": "weireweire",
       "stage": "open",
       "date": "2026-12-26"
     },

@@ -1,32 +1,50 @@
 {
-  "since": "2026-12-26T16:01:50Z",
+  "since": "2026-12-26T16:09:12Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T16:01:50Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T16:01:50Z",
-    "verl-project/verl": "2026-12-26T16:01:50Z",
-    "sgl-project/sglang": "2026-12-26T16:01:50Z",
-    "kvcache-ai/Mooncake": "2026-12-26T16:01:50Z",
-    "Ascend/TransferQueue": "2026-12-26T16:01:50Z",
-    "Ascend/pytorch": "2026-12-26T16:01:50Z",
-    "modelscope/ms-swift": "2026-12-26T16:01:50Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T16:01:50Z",
-    "LMCache/LMCache": "2026-12-26T16:01:50Z",
-    "hw-native-sys/pto-isa": "2026-12-26T16:01:50Z",
-    "ggml-org/llama.cpp": "2026-12-26T16:01:50Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T16:01:50Z",
-    "Ascend/MindSpeed": "2026-12-26T16:01:50Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T16:01:50Z",
-    "Ascend/MindIE-LLM": "2026-12-26T16:01:50Z"
+    "vllm-project/vllm-ascend": "2026-12-26T16:09:12Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T16:09:12Z",
+    "verl-project/verl": "2026-12-26T16:09:12Z",
+    "sgl-project/sglang": "2026-12-26T16:09:12Z",
+    "kvcache-ai/Mooncake": "2026-12-26T16:09:12Z",
+    "Ascend/TransferQueue": "2026-12-26T16:09:12Z",
+    "Ascend/pytorch": "2026-12-26T16:09:12Z",
+    "modelscope/ms-swift": "2026-12-26T16:09:12Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T16:09:12Z",
+    "LMCache/LMCache": "2026-12-26T16:09:12Z",
+    "hw-native-sys/pto-isa": "2026-12-26T16:09:12Z",
+    "ggml-org/llama.cpp": "2026-12-26T16:09:12Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T16:09:12Z",
+    "Ascend/MindSpeed": "2026-12-26T16:09:12Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T16:09:12Z",
+    "Ascend/MindIE-LLM": "2026-12-26T16:09:12Z"
   },
   "failed": [],
   "records": [
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28773",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "Hansenwuwuwu",
+      "title": "[Performance] Reuse INT8 C8 GBSA schedules for Qwen4 grouped prefill",
+      "updated_at": "2026-12-26T16:09:05Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/sgl-project/sglang/pull/58968",
+      "framework": "SGLang",
+      "stage": "open",
+      "author": "weireweire",
+      "title": "[Perf] disagg: generalize non-blocking decode metadata readback and offload ZMQ send_metadata",
+      "updated_at": "2026-12-26T16:08:28Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28325",
       "framework": "vLLM-Ascend",
       "stage": "open",
       "author": "JosephYouNew",
-      "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
-      "updated_at": "2026-12-26T16:01:37Z",
+      "title": "[Doc][Recipe] Rewrite GLM-5.2 overlay labels, descriptions and runbooks",
+      "updated_at": "2026-12-26T16:05:00Z",
       "references": []
     },
     {
@@ -35,7 +53,36 @@
       "stage": "open",
       "author": "submitter-dev",
       "title": "[Misc]feat: adapt to vLLM main (628f5ce8)",
-      "updated_at": "2026-12-26T16:01:20Z",
+      "updated_at": "2026-12-26T16:04:33Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27561",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "HustCGX",
+      "title": "[Performance] embedding TP: decode-ceiling exchange span for PD decode engines",
+      "updated_at": "2026-12-26T16:03:11Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28771",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "twrsm666",
+      "title": "[BugFix][KV Pool] Unify AscendStore attention prefetch gate predicate",
+      "updated_at": "2026-12-26T16:02:58Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/27590"
+      ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "JosephYouNew",
+      "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
+      "updated_at": "2026-12-26T16:02:22Z",
       "references": []
     },
     {
@@ -44,7 +91,7 @@
       "stage": "open",
       "author": "shuaiqi361",
       "title": "[Feature][MoE] Serve absent decode experts with resident substitutes",
-      "updated_at": "2026-12-26T16:01:08Z",
+      "updated_at": "2026-12-26T16:02:08Z",
       "references": []
     },
     {
@@ -104,15 +151,6 @@
       "references": []
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28325",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "JosephYouNew",
-      "title": "[Doc][Recipe] Rewrite GLM-5.2 overlay labels, descriptions and runbooks",
-      "updated_at": "2026-12-26T15:56:44Z",
-      "references": []
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27823",
       "framework": "vLLM-Ascend",
       "stage": "open",
@@ -129,17 +167,6 @@
       "title": "[Feature][StateTier] Support StateTier elastic recurrent-state prefix caching on Ascend",
       "updated_at": "2026-12-26T15:54:36Z",
       "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28771",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "twrsm666",
-      "title": "[BugFix][KV Pool] Unify AscendStore attention prefetch gate predicate",
-      "updated_at": "2026-12-26T15:52:33Z",
-      "references": [
-        "https://github.com/vllm-project/vllm-ascend/issues/27590"
-      ]
     },
     {
       "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1713",
@@ -895,15 +922,6 @@
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/27461"
       ]
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27561",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "HustCGX",
-      "title": "[Performance] embedding TP: decode-ceiling exchange span for PD decode engines",
-      "updated_at": "2026-12-26T13:52:38Z",
-      "references": []
     },
     {
       "url": "https://github.com/sgl-project/sglang/pull/61863",
@@ -3095,15 +3113,6 @@
       "author": "siju-samuel",
       "title": "[Fix] [XPU] weight_sync: stage serialized XPU tensors through host shared memory",
       "updated_at": "2026-12-26T09:26:08Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/sgl-project/sglang/pull/58968",
-      "framework": "SGLang",
-      "stage": "open",
-      "author": "weireweire",
-      "title": "[Perf] disagg: generalize non-blocking decode metadata readback and offload ZMQ send_metadata",
-      "updated_at": "2026-12-26T09:26:00Z",
       "references": []
     },
     {
