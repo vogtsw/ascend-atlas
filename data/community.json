@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T11:36:58.674Z",
+  "updated": "2026-12-26T11:43:56.753Z",
   "items": [
     {
       "number": 23,
@@ -7,7 +7,7 @@
       "user": {
         "login": "vogtsw"
       },
-      "comments": 2,
+      "comments": 3,
       "body": "- 框架：Omni-Reason-1\n- 卡型：A3 双卡\n- 链接：https://github.com/hokindeng/omni-reason/issues/6\n- 领域：其他\n- 来源：社区发布\n\n### 问题与目标\n【适配记录 · 征集对照 · 2026-12-26】Omni-Reason-1（13B，LTX-2.3 派生）已在 A3 双卡用原生管线跑通：Gemma3 与 VideoDiT 分占两卡，VAE/connectors 回退 CPU；25 帧 448×256、50 步时 cold 111.89s、warm 73.21s。当前 driver 24.1.0.3/CANN 9.0.0 下，原生 VAE 的 Conv3d 对 (1,48,25,64,112) 返回全零，SDPA 无/布尔 mask 失败。详见上游 issue #6 与 PR #7。有人在 CANN 9.1.0/driver 25.2.3 或 vLLM-Omni 0.28.0 A3 环境复测过吗？VAE 是否已可上 NPU？"
     },
     {
