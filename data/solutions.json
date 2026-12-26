@@ -15290,6 +15290,155 @@
       "strategies": [
         "并行与通信"
       ]
+    },
+    {
+      "id": "model-closed43-20352",
+      "generatedBy": "atlas-models-v1",
+      "config": "closed43-20352",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.8-Flash-Next",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "problem": "启用 KVPool 后显存不足或跨实例零命中：核对 GDN 分组和外部缓存",
+      "solution": "启用 KVPool 后显存不足或跨实例零命中：核对 GDN 分组和外部缓存",
+      "environment": "A2 / A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "旧集成版中 GDN 分组从 4 增到 39。结合 #20353、#20354，检查请求私有状态和 768/8 token 哈希粒度，核对 #16973 分组逻辑与 #20261 的 QSA/GDN 适配。用冷请求、跨 DP 重放、同 DP 重放分开测。早期 A3 TP8 补丁栈两次重放 9217 token 均外部命中 8192、本地命中 0，输出与冷请求一致。非最终合并版全量验证。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/issues/20352",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/20352"
+      ],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-closed43-21406",
+      "generatedBy": "atlas-models-v1",
+      "config": "closed43-21406",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A2",
+        "910B3"
+      ],
+      "problem": "1017 W8A8：Mooncake 注册报 INVALID_PARAMS 时核对显式大页",
+      "solution": "1017 W8A8：Mooncake 注册报 INVALID_PARAMS 时核对显式大页",
+      "environment": "A2 / 910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "A2 上单卡 25 GB 主机段经 RoCE 注册间歇失败。先在宿主机检查 2 MiB HugeTLB 大页的实际预留和剩余数量，避免内存碎片造成部分分配；还要设置 MC_STORE_USE_HUGEPAGE=1。仅预留不会改变 Mooncake 分配方式。报告者确认解决。文档也适用 A3 RoCE，不适用 A3 HCCS 和 A5。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/issues/21406",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/21406"
+      ],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-closed43-22817",
+      "generatedBy": "atlas-models-v1",
+      "config": "closed43-22817",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A2",
+        "910B"
+      ],
+      "problem": "1017 W4A8 四机 3P1D 冷启动超时：确认 Gloo 收到了 CPU 超时参数",
+      "solution": "1017 W4A8 四机 3P1D 冷启动超时：确认 Gloo 收到了 CPU 超时参数",
+      "environment": "A2 / 910B",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "NFS 冷缓存、lazy 加载、Engram 使用 dp_shared_memory，其他进程在 all_gather_object 等待本节点 rank 0 读表。旧实现漏传 --cpu-distributed-timeout-seconds，默认 1800000 ms 超时。镜像应用同一行修复并设 7200 秒后，单张表最长等待约 44 分钟，三个预填充节点均完成加载。只解决超时，未证明读盘变快。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/issues/22817",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/22817"
+      ],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-closed43-24487",
+      "generatedBy": "atlas-models-v1",
+      "config": "closed43-24487",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "1017 报 507015 / 341：在 QSLI 读取之前先检查 QLI 候选块",
+      "solution": "1017 报 507015 / 341：在 QSLI 读取之前先检查 QLI 候选块",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "36 个 Cube 核时旧算子预留 72 个暂存槽，视图仅覆盖 64 个，可能留下未写的候选行。先在 eager 下对比 36/32 个 worker，验长度、范围和唯一性。CANN 9.3.0.P257 同步切换 QLI 和元数据构造。P/D 各 8 卡，解码 FULL_DECODE_ONLY，并发 100、32768 输入和 1024 输出，30 分钟 5198 个请求全部成功。仅对应此根因。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/issues/24487",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/24487"
+      ],
+      "prs": [],
+      "strategies": []
     }
   ]
 }
