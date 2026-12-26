@@ -13626,6 +13626,151 @@
       "scene": "推理",
       "guide": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/kimi_k3_1/README.md",
       "topic": "推理优化"
+    },
+    {
+      "id": "gc53-ms-28",
+      "project": "msmodelslim",
+      "name": "Kimi-K3",
+      "route": "逐层多卡 W4A8：路由和共享专家降到 4 位，大投影保留 8 位",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/docs/zh/best_practices/kimi_k3_adaptation_case.md",
+      "note": "逐层加载并用专家并行分摊单层权重。路由及共享专家动态 W4A8，routed_expert_up_proj 和 routed_expert_down_proj 动态 W8A8。按 AscendV1 导出后用 vLLM-Ascend 与 AISBench 评测。报告基线→量化：GPQA 92.9→94.4，OCRBench 89.1→91.7。单次波动不能视为稳定提升。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/lab_practice/kimi_k3/kimi_k3_w4a8.yaml",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc53-ms-44",
+      "project": "msmodelslim",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "W4A8C8 校准：核对末三层专家回退与 FlexAWQSSZ 覆盖率",
+      "status": "社区实践",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/lab_practice/minimax_m3/minimax_m3_1_w4a8c8.yaml",
+      "note": "按逐层敏感度保留 57、58、59 层路由专家 W8A8，其余路由专家 W4A8。注意力投影为 BF16，但 FA3 的 Q/K/V 仍有 INT8 误差。上游记录过一次仅 11/60 层生效，导出后逐层检查 Successfully applied FlexAWQSSZ。与旧版相比回退数和投影精度都改变，不能单独归因。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/example/multimodal_vlm/MiniMax-M3/README.md",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc53-ms-37",
+      "project": "msmodelslim",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "950 混合量化：一次校准导出 W4A4，部署时再选缓存精度",
+      "status": "有配方",
+      "chips": [
+        "950"
+      ],
+      "url": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/lab_practice/minimax_m3/minimax_m3_1_w4a4.yaml",
+      "note": "按 Transformers 5.19.0 的逐索引头掩码校准，不沿用 M3 的合并掩码。路由专家用分块 MXFP4，注意力、索引器、稠密和共享专家用 MXFP8，两组共用一次校准前向。DSpark 草稿单独导出 BF16。W4A4C4 和 W4A4C8 共用该权重，缓存精度在推理侧指定。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/example/multimodal_vlm/MiniMax-M3/README.md"
+    },
+    {
+      "id": "gc53-ms-46",
+      "project": "msmodelslim",
+      "name": "MiniMax-H3",
+      "route": "分组件校准：区分 A3 的 INT W4A4 和 950 的 MXFP W4A4F8",
+      "status": "有配方",
+      "chips": [
+        "A3",
+        "950"
+      ],
+      "url": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/lab_practice/minimax_h3/minimax_h3_w4a4f8_mxfp_bundle.yaml",
+      "note": "A3 用 w4a4，950 用 w4a4f8 并指定 --tags vLLM-Ascend Ascend_950，分别保存产物。按 lab_calib/minimax_h3/index.jsonl 提供多模态输入，DiT 校准使用 256×256、22 帧、20 步。950 配置中 FL2VA 和 Ref2VA 另启用 FP8 FA3 量化。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/example/multimodal_sd/MiniMax-H3/README.md"
+    },
+    {
+      "id": "gc53-ms-20",
+      "project": "msmodelslim",
+      "name": "Step-5-Preview",
+      "route": "950 专家量化：区分 W4A4 的平滑步骤与 W8A8 路径",
+      "status": "有配方",
+      "chips": [
+        "950"
+      ],
+      "url": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/example/multimodal_vlm/Step-5-Preview/README.md",
+      "note": "示例指定 4 个 NPU，使用 mix_calib.jsonl。W4A4 先在 norm-linear 子图上执行 Flex SmoothQuant，再将 MoE 专家按块量化为 MXFP4，权重 Ceil-X 取 7.25；W8A8 配置直接对专家做分块 MXFP8。两者均未开启 KV 量化。文档未附模型精度与吞吐对照。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/lab_practice/step_5_preview/step_5_w4a4.yaml"
+    },
+    {
+      "id": "gc53-ms-41",
+      "project": "msmodelslim",
+      "name": "Step-3.7-Flash",
+      "route": "图像校准 MoE 专家：分块 MXFP8 动态范围估计",
+      "status": "有配方",
+      "chips": [
+        "950"
+      ],
+      "url": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/lab_practice/step_3_7_flash/step3_7_flash_w8a8_mxfp.yaml",
+      "note": "使用 Step-3.7-Flash 对应的 w8a8 配置，在 lab_calib 中定位 calibImages。仅匹配 *moe.experts* 线性层，权重和激活逐块用对称 MinMax，AscendV1 分片 4 GB。不包含 KV 量化，不应按全模型 MXFP8 估算显存。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/example/multimodal_vlm/Step-3.7-Flash/README.md"
+    },
+    {
+      "id": "gc53-ms-39",
+      "project": "msmodelslim",
+      "name": "Gemma-4-26B-A4B-it",
+      "route": "MoE 混合精度：专家使用 MXFP4，排除路由器与视觉塔",
+      "status": "有配方",
+      "chips": [
+        "950PR",
+        "950DT"
+      ],
+      "url": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/lab_practice/gemma4_moe/gemma4_moe_mxfp8_mxfp4.yaml",
+      "note": "确认 enable_moe_block=True，使用 Transformers 5.5.3 与 gemma-4-26B-A4B-it 适配器。注意力和常规 MLP 使用 MXFP8，专家用 MXFP4，4 位规则排除 router 和视觉模块。用 calibImages 校准，不套用 31B 稠密配置。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/example/multimodal_vlm/Gemma4-MoE/README.md"
+    },
+    {
+      "id": "gc53-ms-38",
+      "project": "msmodelslim",
+      "name": "Gemma-4-31B-it",
+      "route": "稠密版 MXFP4：排除六层语言 MLP，视觉塔另用 MXFP8",
+      "status": "有配方",
+      "chips": [
+        "950PR",
+        "950DT"
+      ],
+      "url": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/lab_practice/gemma4/gemma4_mxfp8_mxfp4.yaml",
+      "note": "使用 gemma-4-31B-it 与 Transformers 5.5.3。4 位 MLP 规则排除语言层 1、9、10、11、27、28 及视觉模块；注意力和视觉塔的线性层另用 MXFP8，排除 embed_vision。权重 Ceil-X 搜索 6–12，步长 0.25。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/example/multimodal_vlm/Gemma4/README.md"
+    },
+    {
+      "id": "gc53-ms-25",
+      "project": "msmodelslim",
+      "name": "MiMo-V2-Flash",
+      "route": "W8A8 自动选型：检查是否意外回退到默认配置",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/example/MiMo-V2-Flash/README.md",
+      "note": "适配器依赖 Transformers 4.57.6。核对模型名 MiMo-V2-Flash 和模型族 mimo_v2，日志应命中 mimo-v2-flash-w8a8 而非 default-w8a8。激活逐 token、权重逐通道做对称 INT8 MinMax，按 AscendV1 保存，每片最多 4 GB。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/lab_practice/mimo_v2/mimo-v2-flash-w8a8.yaml"
+    },
+    {
+      "id": "gc53-ms-42",
+      "project": "msmodelslim",
+      "name": "Hy3",
+      "route": "动态 W8A8：排除路由门、专家偏置和输出头",
+      "status": "有配方",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/lab_practice/hy3/hy3_w8a8.yaml",
+      "note": "使用 Transformers 5.6.0，模型名区分大小写，指定 Hy3 匹配 hy3_w8a8。激活按 token、权重按通道量化，排除 lm_head、*.router.gate 和 *.mlp.expert_bias，降低路由选择偏移的风险。检查 MTP 模块也已加载，勿只核对主干。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/example/Hy3/README.md"
     }
   ],
   "pulls": [

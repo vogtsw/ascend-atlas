@@ -17420,6 +17420,77 @@
       "strategies": [
         "推理调度"
       ]
+    },
+    {
+      "id": "model-gc53-ms-28",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc53-ms-28",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Kimi-K3",
+      "framework": "msModelSlim",
+      "project": "msmodelslim",
+      "chips": [
+        "A3"
+      ],
+      "problem": "逐层多卡 W4A8：路由和共享专家降到 4 位，大投影保留 8 位",
+      "solution": "逐层多卡 W4A8：路由和共享专家降到 4 位，大投影保留 8 位",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "逐层加载并用专家并行分摊单层权重。路由及共享专家动态 W4A8，routed_expert_up_proj 和 routed_expert_down_proj 动态 W8A8。按 AscendV1 导出后用 vLLM-Ascend 与 AISBench 评测。报告基线→量化：GPQA 92.9→94.4，OCRBench 89.1→91.7。单次波动不能视为稳定提升。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/docs/zh/best_practices/kimi_k3_adaptation_case.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-gc53-ms-44",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc53-ms-44",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-M3.1-Flash",
+      "framework": "msModelSlim",
+      "project": "msmodelslim",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "problem": "W4A8C8 校准：核对末三层专家回退与 FlexAWQSSZ 覆盖率",
+      "solution": "W4A8C8 校准：核对末三层专家回退与 FlexAWQSSZ 覆盖率",
+      "environment": "A2 / A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "按逐层敏感度保留 57、58、59 层路由专家 W8A8，其余路由专家 W4A8。注意力投影为 BF16，但 FA3 的 Q/K/V 仍有 INT8 误差。上游记录过一次仅 11/60 层生效，导出后逐层检查 Successfully applied FlexAWQSSZ。与旧版相比回退数和投影精度都改变，不能单独归因。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/lab_practice/minimax_m3/minimax_m3_1_w4a8c8.yaml",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
     }
   ]
 }
