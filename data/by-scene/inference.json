@@ -2475,6 +2475,116 @@
         }
       ],
       "strategies": []
+    },
+    {
+      "id": "model-ms-k31-mxfp4-1367",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms-k31-mxfp4-1367",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "Kimi-K3.1-Pro",
+      "framework": "msModelSlim",
+      "project": "msmodelslim",
+      "chips": [
+        "A3"
+      ],
+      "problem": "MXFP4 转 BF16：逐字节查表与分块广播（在审）",
+      "solution": "MXFP4 转 BF16：逐字节查表与分块广播（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "回放相同请求，分开记录首字延迟、输出吞吐和准确率。"
+      },
+      "result": "K3 与 K3.1 共用转换代码：同设备复用 2 KiB 查找表，每 32 个权重广播一个缩放因子。A3 连续转换 K3.1 的 27 个真实专家矩阵，493.951 → 135.756 ms，临时显存峰值 241.50 → 63.00 MiB，BF16 与 CPU 基线逐字节一致。仅测权重转换，不代表生成速度或 K3 实测。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/msmodelslim/merge_requests/1367",
+      "reproduce": "先查看来源，核对版本、数据与设备。回放相同请求，分开记录首字延迟、输出吞吐和准确率。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-hf-q3omni-twu31",
+      "generatedBy": "atlas-models-v1",
+      "config": "hf-q3omni-twu31",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3-Omni-30B-A3B-Instruct",
+      "framework": "PyTorch · torch_npu",
+      "project": "pytorch",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "语音输出：混合 W8A8 与 BF16 缩小常驻权重",
+      "solution": "语音输出：混合 W8A8 与 BF16 缩小常驻权重",
+      "environment": "910B2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "Twu31 单卡 CANN 9.2.1、torch 2.10。保留 Thinker 与 Talker，Talker 四层路由专家使用 BF16。与同样支持语音生成的 MetaX W8A8 相比，加载后 NPU 模型张量从 40.675 降至 39.172 GB。仅比较常驻张量，不能推算整卡峰值或主观音质。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/Twu31/Qwen3-Omni-30B-A3B-Instruct-Ascend-W8A8-BF16/blob/45fe704a40fe1a0c72715bc8fb97f91ea589dac5/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-sg-dsv41-60182",
+      "generatedBy": "atlas-models-v1",
+      "config": "sg-dsv41-60182",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A5"
+      ],
+      "problem": "1017 DSpark：解码图回放时减少长度信息的主机往返",
+      "solution": "1017 DSpark：解码图回放时减少长度信息的主机往返",
+      "environment": "A5",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "8 卡 CANN 9.2.0，TP8 / Attention DP8 / EP8，目标和草稿后端都将长度保留在设备。每个 DP rank 一个请求，预热后测 30 个解码步，聚合生成 884.07 → 1026.05 tok/s，1536 个对比 token 一致。仅一次配对实验，模拟轮转专家路由，不含预填充。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/60182",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/60182",
+          "date": "2026-12-26",
+          "stage": "merged",
+          "by": "AndyLi429"
+        }
+      ],
+      "strategies": []
     }
   ]
 }

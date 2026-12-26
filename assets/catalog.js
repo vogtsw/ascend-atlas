@@ -7677,6 +7677,155 @@ window.ATLAS = {
       "url": "https://huggingface.co/FlagRelease/GLM-5.4-INT8-ascend-FlagOS/blob/07ea5fe03ea0c5e27a0f2f68e750392ab6e53f89/README.md",
       "note": "两台 910C，每机 16 个逻辑 NPU，SGLang 0.5.24。TP32 / EP32、注意力 DP2，禁用 radix cache。按模型卡核对两端节点编号与通信地址；仅作为部署配方，未提供同条件性能对照。",
       "scene": "推理"
+    },
+    {
+      "id": "ft-minimax-586",
+      "project": "fsdpturbo",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "16K ChunkMoE：拆分共享专家并与两段通信重叠（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/586",
+      "note": "950 系列单机 8 卡，60 层 8 专家缩减配置，MBS3、EP8、2 个 chunk，关闭 chunk 内重算。将共享专家上投影和下投影分别与分发、回收重叠，并提前缩放路由权重。相对仅分发重叠，第 4–5 步均值 42.253 → 41.669 秒（−1.38%），峰值已分配显存减少 568.5 MB。每组仅 5 步。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "ft-minimax-576",
+      "project": "fsdpturbo",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "CCE 反向显存尖峰：动态分块缩放权重梯度",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/576",
+      "note": "可选 enable_dynamic_weight_grad_tiling 默认关闭，训练 YAML 需要配套补丁。单卡 CANN 9.2.0，词表 200064、hidden 6144 的算子测试：整表改为分块，额外显存峰值 7034.5 → 384 MiB，缩放中位耗时 11.919 → 19.631 ms。适合显存紧张时复测，非整网提速。",
+      "scene": "训练",
+      "topic": "算子优化"
+    },
+    {
+      "id": "fs-hy4-combined",
+      "project": "fsdp",
+      "name": "Hy4-Flash",
+      "route": "4K 图文：MXFP8 投影与调度组合实验（草稿）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/Ascend/MindSpeed-Agent/blob/a287d86d65e9ee09adbc75b94c591a67fdf2b9d2/knowledge/cases/training/system-level/hy4-flash-training-optimization.md",
+      "note": "MindSpeed-Agent 案例：8 卡 FSDP8 / EP8，42 层文本、27 层视觉、64 专家固定 Top16，随机初始化。提前绑核，两组各跑 20 步。路由专家和部分注意力投影改用 MXFP8 并调整调度后，第 11–20 步平均 31.514 → 25.634 秒，最高单卡 HBM 增加 4918 MB。未通过等精度验收，不能外推至 Hy4.1。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "fs-step5-dsa",
+      "project": "fsdp",
+      "name": "Step-5-Preview",
+      "route": "5K 固定路由：切换 DSA 掩码注意力路径",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://gitcode.com/Ascend/MindSpeed-Agent/blob/9bf2d75f3eb91f814bdb038e62ab0256cab0ca88/knowledge/cases/training/system-level/step5-training-optimization.md",
+      "note": "MindSpeed-Agent 的 Step5 减参实验：8 卡，32 层文本、2 层视觉、每层 MoE 88 专家，固定 Top8。将索引 Mask FA 有效长度上限从 0 调至 32768，使用压缩因果前缀与稀疏尾部。每档 15 步，第 5–15 步均值 2.233 → 2.079 秒（−6.89%），已分配峰值 64.116 → 64.077 GiB。非完整权重实测。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "ft-step5-720",
+      "project": "fsdpturbo",
+      "name": "Step-5-Preview",
+      "route": "FlashInfer 选区首次调用报 561002：核对算子注册顺序（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/720",
+      "note": "单卡 CANN 9.2.5，ops.select_indexer_regions 仍选 ascendc。先在启动环境注册 FlashInfer-Ascend 算子路径，再初始化 NPU；Python 模块可以稍后导入。1225 版适配器复现两次，调整后 5K BF16 / FP16 的索引、计数与对齐前缀正确。只验证加载顺序，不含完整训练。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "ms-k31-mxfp4-1367",
+      "project": "msmodelslim",
+      "name": "Kimi-K3.1-Pro",
+      "route": "MXFP4 转 BF16：逐字节查表与分块广播（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/Ascend/msmodelslim/merge_requests/1367",
+      "note": "K3 与 K3.1 共用转换代码：同设备复用 2 KiB 查找表，每 32 个权重广播一个缩放因子。A3 连续转换 K3.1 的 27 个真实专家矩阵，493.951 → 135.756 ms，临时显存峰值 241.50 → 63.00 MiB，BF16 与 CPU 基线逐字节一致。仅测权重转换，不代表生成速度或 K3 实测。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "ms-k31-w4a8",
+      "project": "msmodelslim",
+      "name": "Kimi-K3.1-Pro",
+      "route": "语言侧 W4A8：区分 INT 与 MXFP 的量化标签",
+      "status": "有配方",
+      "chips": [
+        "950"
+      ],
+      "url": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/example/multimodal_vlm/Kimi-K3.1/README.md",
+      "note": "只量化语言解码器，视觉塔保留浮点，校准集需同时覆盖图像和文本。两套配方均为 w4a8；MXFP 另指定 vLLM-Ascend 与 Ascend_950 标签，路由专家使用 MXFP4，共享专家与注意力等使用 MXFP8。按文档在权重副本核对 quantization_config。",
+      "scene": "推理"
+    },
+    {
+      "id": "hf-minicpm5-15b-flagos",
+      "project": "sglang",
+      "name": "MiniCPM5-15B-A2.5B",
+      "route": "单卡 BF16：分块预填充与精度核对",
+      "status": "有配方",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://huggingface.co/FlagRelease/MiniCPM5-15B-A2.5B-BF16-ascend-FlagOS/blob/fd37e6f157a3d58092a9c06905ba58b0f42bf14e/README.md",
+      "note": "FlagOS 在单张 910C 上使用 SGLang 0.5.18、CANN 9.2，TP1、关闭 radix cache，预填充分块 32768、最大预填充 65536 tokens。模型卡报告 Math_500 为 97、MMLU 为 90.65，未给出同条件速度对照。",
+      "scene": "推理"
+    },
+    {
+      "id": "hf-minicpm5-2b-flagos",
+      "project": "sglang",
+      "name": "MiniCPM5-2B",
+      "route": "BF16：多流与算子后端选择",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://huggingface.co/FlagRelease/MiniCPM5-2B-BF16-ascend-FlagOS/blob/c72e18eb6d741d3055de69bcaff090f1fee52c24/README.md",
+      "note": "FlagOS 模型卡在 NPU 开启 SGLANG_NPU_USE_MULTI_STREAM 与计划流重叠，默认使用厂商算子，silu_and_mul 指向 FlagOS，关闭 radix cache。Math_500 为 92.8、MMLU Pro other 为 51.41。卡型未标明，不套用 15B 的环境或性能。",
+      "scene": "推理"
+    },
+    {
+      "id": "hf-q3omni-twu31",
+      "project": "pytorch",
+      "name": "Qwen3-Omni-30B-A3B-Instruct",
+      "route": "语音输出：混合 W8A8 与 BF16 缩小常驻权重",
+      "status": "社区实践",
+      "chips": [
+        "910B2"
+      ],
+      "url": "https://huggingface.co/Twu31/Qwen3-Omni-30B-A3B-Instruct-Ascend-W8A8-BF16/blob/45fe704a40fe1a0c72715bc8fb97f91ea589dac5/README.md",
+      "note": "Twu31 单卡 CANN 9.2.1、torch 2.10。保留 Thinker 与 Talker，Talker 四层路由专家使用 BF16。与同样支持语音生成的 MetaX W8A8 相比，加载后 NPU 模型张量从 40.675 降至 39.172 GB。仅比较常驻张量，不能推算整卡峰值或主观音质。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "sg-dsv41-60182",
+      "project": "sglang",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1017 DSpark：解码图回放时减少长度信息的主机往返",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/60182",
+      "note": "8 卡 CANN 9.2.0，TP8 / Attention DP8 / EP8，目标和草稿后端都将长度保留在设备。每个 DP rank 一个请求，预热后测 30 个解码步，聚合生成 884.07 → 1026.05 tok/s，1536 个对比 token 一致。仅一次配对实验，模拟轮转专家路由，不含预填充。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [

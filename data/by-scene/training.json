@@ -1898,6 +1898,179 @@
       "strategies": [
         "训练与采样"
       ]
+    },
+    {
+      "id": "model-ft-minimax-586",
+      "generatedBy": "atlas-models-v1",
+      "config": "ft-minimax-586",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "MiniMax-M3.1-Flash",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [
+        "A5"
+      ],
+      "problem": "16K ChunkMoE：拆分共享专家并与两段通信重叠（在审）",
+      "solution": "16K ChunkMoE：拆分共享专家并与两段通信重叠（在审）",
+      "environment": "A5",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "950 系列单机 8 卡，60 层 8 专家缩减配置，MBS3、EP8、2 个 chunk，关闭 chunk 内重算。将共享专家上投影和下投影分别与分发、回收重叠，并提前缩放路由权重。相对仅分发重叠，第 4–5 步均值 42.253 → 41.669 秒（−1.38%），峰值已分配显存减少 568.5 MB。每组仅 5 步。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/586",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-ft-minimax-576",
+      "generatedBy": "atlas-models-v1",
+      "config": "ft-minimax-576",
+      "category": "算子优化",
+      "scene": "训练",
+      "model": "MiniMax-M3.1-Flash",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "CCE 反向显存尖峰：动态分块缩放权重梯度",
+      "solution": "CCE 反向显存尖峰：动态分块缩放权重梯度",
+      "environment": "910B3",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "可选 enable_dynamic_weight_grad_tiling 默认关闭，训练 YAML 需要配套补丁。单卡 CANN 9.2.0，词表 200064、hidden 6144 的算子测试：整表改为分块，额外显存峰值 7034.5 → 384 MiB，缩放中位耗时 11.919 → 19.631 ms。适合显存紧张时复测，非整网提速。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/576",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-fs-hy4-combined",
+      "generatedBy": "atlas-models-v1",
+      "config": "fs-hy4-combined",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Hy4-Flash",
+      "framework": "FSDPTraining",
+      "project": "fsdp",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "4K 图文：MXFP8 投影与调度组合实验（草稿）",
+      "solution": "4K 图文：MXFP8 投影与调度组合实验（草稿）",
+      "environment": "950DT",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "MindSpeed-Agent 案例：8 卡 FSDP8 / EP8，42 层文本、27 层视觉、64 专家固定 Top16，随机初始化。提前绑核，两组各跑 20 步。路由专家和部分注意力投影改用 MXFP8 并调整调度后，第 11–20 步平均 31.514 → 25.634 秒，最高单卡 HBM 增加 4918 MB。未通过等精度验收，不能外推至 Hy4.1。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindSpeed-Agent/blob/a287d86d65e9ee09adbc75b94c591a67fdf2b9d2/knowledge/cases/training/system-level/hy4-flash-training-optimization.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-fs-step5-dsa",
+      "generatedBy": "atlas-models-v1",
+      "config": "fs-step5-dsa",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Step-5-Preview",
+      "framework": "FSDPTraining",
+      "project": "fsdp",
+      "chips": [
+        "A5"
+      ],
+      "problem": "5K 固定路由：切换 DSA 掩码注意力路径",
+      "solution": "5K 固定路由：切换 DSA 掩码注意力路径",
+      "environment": "A5",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "MindSpeed-Agent 的 Step5 减参实验：8 卡，32 层文本、2 层视觉、每层 MoE 88 专家，固定 Top8。将索引 Mask FA 有效长度上限从 0 调至 32768，使用压缩因果前缀与稀疏尾部。每档 15 步，第 5–15 步均值 2.233 → 2.079 秒（−6.89%），已分配峰值 64.116 → 64.077 GiB。非完整权重实测。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindSpeed-Agent/blob/9bf2d75f3eb91f814bdb038e62ab0256cab0ca88/knowledge/cases/training/system-level/step5-training-optimization.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-ft-step5-720",
+      "generatedBy": "atlas-models-v1",
+      "config": "ft-step5-720",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Step-5-Preview",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "FlashInfer 选区首次调用报 561002：核对算子注册顺序（在审）",
+      "solution": "FlashInfer 选区首次调用报 561002：核对算子注册顺序（在审）",
+      "environment": "950DT",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "单卡 CANN 9.2.5，ops.select_indexer_regions 仍选 ascendc。先在启动环境注册 FlashInfer-Ascend 算子路径，再初始化 NPU；Python 模块可以稍后导入。1225 版适配器复现两次，调整后 5K BF16 / FP16 的索引、计数与对齐前缀正确。只验证加载顺序，不含完整训练。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/720",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
     }
   ]
 }
