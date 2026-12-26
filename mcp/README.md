@@ -4,18 +4,18 @@
 
 ## 接入
 
-按客户端任选一种。配置完成后重新打开会话，确认工具列表出现 `search_models` 等 14 个工具。
+按客户端任选一种。配置完成后重新打开会话，确认工具列表出现 `search_models` 等 15 个工具。
 
 **Claude Code**
 
 ```sh
-claude mcp add --transport stdio ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.2.0.tgz ascend-atlas-mcp
+claude mcp add --transport stdio ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.3.0.tgz ascend-atlas-mcp
 ```
 
 **Codex CLI**
 
 ```sh
-codex mcp add ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.2.0.tgz ascend-atlas-mcp
+codex mcp add ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.3.0.tgz ascend-atlas-mcp
 ```
 
 **Cursor 或兼容 JSON 的客户端**
@@ -29,7 +29,7 @@ codex mcp add ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-a
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.2.0.tgz",
+        "--package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.3.0.tgz",
         "ascend-atlas-mcp"
       ]
     }
@@ -55,7 +55,7 @@ query 可用空格分隔多个关键词。limit 默认为 5，最大 20。返回
 
 服务只读 [公开数据](../data/)，优先从 GitHub Pages 下载，失败时从 GitHub 原始文件读取，本地进程缓存 5 分钟。工具在本机筛选，不向数据源发送查询词。返回的帖子和链接仅供参考。工具没有发帖、写仓库或访问私有分析的功能。
 
-## 解决方案（1.2.0）
+## 解决方案（1.3.0）
 
 - `search_solutions({"query":"DeepSeek V4 显存","chip":"A3"})` 查修复和优化，可按 category、model、framework、verification 筛选。
 - `trace_solution({"id":"dsv4-breakable"})` 查看原问题、PR、后续修正和适用限制。也可用 query 传完整链接或 #编号。
@@ -70,3 +70,15 @@ query 可用空格分隔多个关键词。limit 默认为 5，最大 20。返回
 - `compare_benchmarks({"id":"glm53-mhc"})`：返回同一记录内的基线与候选结果。用 trace_solution 查看关联实验。没有实测或存在回退时不要推荐旧收益。
 
 - `prepare_experiment`：传 `id`、`source`（公开 PR 或报告链接）、`chip`、`setup`（版本与条件）、`change`、`outcome`（复现成功 / 有提升 / 无提升 / 出现回退 / 复现失败）、`result`。可补 `metric`（含单位）、数值字符串 `before` / `after` 和布尔值 `sameConditions`。仅返回草稿，需检查脱敏并确认后再公开。long 为真时需手动粘贴正文。
+
+## 公开基线（MCP 1.3）
+
+没有本地设备时，调用 `search_solutions({"publicOnly":true,"chip":"910B3"})`，先核对 source、environment、limits 和版本。compare_benchmarks 返回的 items 和 total 只统计可对照的成对结果；references 是单组参考值，没有 changePercent。get_recipe 的 publicReferences 不计入 trials。
+
+`prepare_reference` 只生成预览，value 用数值字符串，不要填提升预测。提供已有方案 id 时自动带入框架、模型、方向；独立投稿请填 framework、category 和可选 model。
+
+```json
+{"id":"qwen35-grpo","source":"https://github.com/verl-project/verl-ascend-recipe/pull/146","chip":"910B3","setup":"4 卡，BF16，100 步，FSDP2，TP1 采样","metric":"单卡平均训练吞吐","value":"131.72","unit":"tokens/s","notes":"训练结果表；非整机吞吐"}
+```
+
+仅测了本轮时，prepare_experiment 可传 outcome「仅本轮实测」、metric 和 after，省略 before。不会与网络数据自动配对，也不计算变化率。

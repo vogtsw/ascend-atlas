@@ -4,6 +4,30 @@ import sync_solutions as sync
 
 
 class TrackingTest(unittest.TestCase):
+    def test_reference_does_not_count_as_local_evidence(self):
+        rows = [{'id':'base'}]
+        body = """- 来源类型：公开基线
+- 关联方案：base
+- 方案链接：https://arxiv.org/abs/2501.12345
+- 框架：Example
+- 方向：训练优化
+- 测试条件：单机四卡
+- 卡型：910B3
+- 指标：训练吞吐
+- 参考值：131.72
+- 单位：tokens/s"""
+        item = dict(number=56,title='[方案跟踪] 参考',updated_at='2026-12-26',user={'login':'test'},
+                    body=body,labels=[{'name':'已收录'},{'name':'已复核'}])
+        sync.apply_event(rows,dict(action='labeled',label={'name':'已收录'},issue=item))
+        self.assertEqual(rows[0]['verification'],'公开资料')
+        self.assertEqual(rows[0]['referenceFor'],'base')
+        self.assertNotIn('parent',rows[0])
+        self.assertEqual(rows[0]['referenceValues'][0]['value'],131.72)
+        self.assertEqual(rows[0]['metrics'],[])
+        item['body']=body.replace('131.72','NaN')
+        with self.assertRaises(ValueError):
+            sync.card(item)
+
     def test_approval_tracks_negative_result_without_losing_baseline(self):
         rows = [{'id':'base'}]
         item = dict(number=55, title='[方案跟踪] 复测', updated_at='2026-12-26', user={'login':'tester'},
@@ -27,6 +51,10 @@ class TrackingTest(unittest.TestCase):
         self.assertEqual(len(rows[0]['issues']), 2)
         self.assertEqual(rows[0]['metrics'][0]['after'], 90)
         self.assertEqual(rows[0]['outcome'], '出现回退')
+        single = sync.card(dict(item,body=item['body'].replace('基线值：96','基线值：')))
+        self.assertFalse(single['sameConditions'])
+        self.assertEqual(single['measurement']['value'],90)
+        self.assertEqual(single['metrics'],[])
         self.assertEqual(rows[0]['contributor'], 'tester')
         with patch.object(sync, 'urlopen') as get:
             get.return_value.__enter__.return_value.read.return_value = (

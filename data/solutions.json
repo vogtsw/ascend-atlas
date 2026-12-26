@@ -55,7 +55,8 @@
         "commands": [],
         "signatures": [],
         "next": "在真实层数下固定配置重复三次，同时核对损失与每步耗时。"
-      }
+      },
+      "baselineOrigin": "public"
     },
     {
       "id": "dsv4-indexer",
@@ -152,7 +153,68 @@
         "commands": [],
         "signatures": [],
         "next": "在 63/64 行边界复核输出，再单测预填充耗时。"
-      }
+      },
+      "baselineOrigin": "public"
+    },
+    {
+      "id": "mistral-serving-16k",
+      "category": "推理优化",
+      "project": "vllm",
+      "framework": "vLLM-Ascend",
+      "model": "Mistral 5 Flash",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "长输入并发推理的端到端吞吐",
+      "solution": "显式批量矩阵向量乘优化宽残差读取，固定相同的 MXFP4 补丁。",
+      "environment": "4 × 950DT 96 GiB，TP4，BF16 激活、FP32 头，FULL_DECODE_ONLY，关闭 APC 和 MTP。输入 16384，输出 256，并发 4。",
+      "result": "端到端输出吞吐 36.09 → 40.39 tokens/s，首字延迟 10329.52 → 8420.60 ms。",
+      "limits": "两组均叠加 #27306 的 MXFP4 补丁。仅限此输入与并发，不能用单算子加速比代替。",
+      "reproduce": "见原 PR 的 Flash serving A/B。固定 2048 token 分块预算，在同一组卡上依次预热并分别测 3 次，取中位数。",
+      "metrics": [
+        {
+          "metric": "端到端输出吞吐",
+          "before": 36.09,
+          "after": 40.39,
+          "unit": "tokens/s"
+        },
+        {
+          "metric": "端到端 TTFT",
+          "before": 10329.52,
+          "after": 8420.6,
+          "unit": "ms"
+        }
+      ],
+      "verification": "作者实测",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28451",
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/26873"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28451",
+          "by": "do420",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ],
+      "reviewed": "2026-12-26",
+      "config": "vllm-practice-28451",
+      "recipe": {
+        "task": "inference",
+        "cards": 4,
+        "precision": "BF16",
+        "batch": null,
+        "sequence": 16384,
+        "parallel": "TP4",
+        "versions": {},
+        "commands": [],
+        "signatures": [],
+        "next": "保持卡型、精度与输入长度一致，分别核对输出一致性、TTFT 与吞吐。",
+        "concurrency": 4,
+        "outputTokens": 256
+      },
+      "baselineOrigin": "public"
     },
     {
       "id": "kimi-kda",
@@ -165,7 +227,7 @@
       ],
       "problem": "KDA 解码和预填充耗时",
       "solution": "使用 PyPTO-FlashKDA 对照 pypto-lib",
-      "environment": "910C，使用 GLM 输入形状，未加载 Kimi 整模。",
+      "environment": "910C，驱动 26.0.rc1；GLM 输入形状，预热 5 轮、测量 100 轮，取有效耗时中位数。",
       "result": "Decode 97.2 → 23.35 μs，211 token 预填充 337.6 → 292 μs。",
       "limits": "仅限报告中的算子与输入形状，不能代表 Kimi 整模吞吐。",
       "reproduce": "固定原仓库提交和输入形状，分别测 decode、211 token prefill，并核对输出误差。",
@@ -200,7 +262,8 @@
         "commands": [],
         "signatures": [],
         "next": "在真实 Kimi 输入形状下核对误差与时延。"
-      }
+      },
+      "baselineOrigin": "public"
     },
     {
       "id": "qwen35-grpo",
@@ -249,7 +312,85 @@
         ],
         "next": "固定数据与种子，仅调整 rollout 并发，对比有效吞吐和奖励。",
         "requires": "先按原 PR 配置设备、数据、模型、日志、Ray 路径及 100 步训练参数；RECIPE_ROOT 指向已核对的仓库。此处仅为入口，不能直接运行。"
-      }
+      },
+      "baselineOrigin": "public",
+      "referenceValues": [
+        {
+          "metric": "单卡平均训练吞吐",
+          "value": 131.72,
+          "unit": "tokens/s"
+        },
+        {
+          "metric": "四卡聚合训练吞吐",
+          "value": 526.88,
+          "unit": "tokens/s"
+        },
+        {
+          "metric": "平均步时",
+          "value": 571.27,
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "id": "qwen3-lora-grpo",
+      "category": "训练优化",
+      "project": "verl",
+      "framework": "verl",
+      "model": "Qwen3-8B",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "GRPO 合并 LoRA 后的吞吐与精度参考",
+      "solution": "FSDP2 训练，vLLM-Ascend 采样，复用 verl 权重合并。",
+      "environment": "单机 4 × 910B3，100 步历史训练。按总 token 数除以累计步时和卡数计算。",
+      "result": "每卡 655.51 tokens/s。GSM8K 第 80 步为 89.08%，最终为 80.67%。",
+      "limits": "不是作业墙钟吞吐。后期精度下降原因未定；历史镜像曾无法下载。不能和其他模型直接比较。",
+      "reproduce": "见原 PR 的固定版本报告、完整训练日志及 grpo/lora_rl_merge/ 配置。复查补丁和统计窗口。",
+      "metrics": [],
+      "verification": "作者实测",
+      "source": "https://github.com/verl-project/verl-ascend-recipe/pull/116",
+      "issues": [
+        "https://github.com/verl-project/verl-ascend-recipe/issues/78"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/verl-project/verl-ascend-recipe/pull/116",
+          "by": "xchencehn",
+          "stage": "merged",
+          "date": "2026-12-02"
+        }
+      ],
+      "reviewed": "2026-12-26",
+      "config": "verl-practice-116",
+      "recipe": {
+        "task": "GRPO",
+        "cards": 4,
+        "precision": null,
+        "batch": null,
+        "sequence": null,
+        "parallel": "FSDP2",
+        "versions": {
+          "verl": "bc72e38edba78e778bfbd462638f9634b9140a76",
+          "vllm-ascend": "a43c8cc8057f490ed1df2c6ed66253e2d7817da4 + 采样器补丁"
+        },
+        "commands": [],
+        "signatures": [],
+        "next": "检查权重合并和末段精度变化，分开报告训练步与端到端吞吐。"
+      },
+      "baselineOrigin": "public",
+      "referenceValues": [
+        {
+          "metric": "单卡训练吞吐",
+          "value": 655.51,
+          "unit": "tokens/s"
+        },
+        {
+          "metric": "最终 GSM8K 准确率",
+          "value": 80.67,
+          "unit": "%"
+        }
+      ]
     },
     {
       "id": "tq-sleep",
@@ -305,7 +446,7 @@
       ],
       "problem": "SiTU 激活组合算子耗时",
       "solution": "用 Ascend C 实现 SiTU-GLU，与等价 PyTorch 运算对拍",
-      "environment": "A3，随机输入，不加载整模权重。",
+      "environment": "A3，随机输入，不加载整模权重。torch_npu 路径使用 8 × 512 × 22016。",
       "result": "作者报告大形状下 SiTU 激活加速 4.45 倍，小块下 7.68 倍。",
       "limits": "不是端到端收益；不同形状不可合并为一个加速比。",
       "reproduce": "按原仓库 ops 说明编译算子，分别验证 aclnn 与 torch_npu 路径，在同形状下对照输出和时间。",
@@ -327,7 +468,20 @@
         "commands": [],
         "signatures": [],
         "next": "固定 dtype 和形状，检查精度，测量大小块分界点。"
-      }
+      },
+      "baselineOrigin": "public",
+      "referenceValues": [
+        {
+          "metric": "torch_npu 路径耗时",
+          "value": 0.4568,
+          "unit": "ms"
+        },
+        {
+          "metric": "torch_npu 路径带宽",
+          "value": 987,
+          "unit": "GB/s"
+        }
+      ]
     },
     {
       "id": "dsv4-breakable",

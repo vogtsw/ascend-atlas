@@ -15,9 +15,31 @@ MR = re.compile(r'https://gitcode\.com/' + REPO + r'/merge_requests/([1-9]\d*)',
 KINDS = ['问题修复', '训练优化', '推理优化', '算子优化']
 
 
+def reference_card(item, fields):
+    source = fields['方案链接']
+    if not re.fullmatch(r'https://(?:github\.com|gitcode\.com|huggingface\.co|(?:www\.)?modelscope\.cn|arxiv\.org|(?:www\.)?hiascend\.com)/[\w./%~-]+(?:#[-\w.]+)?', source, re.ASCII):
+        raise ValueError('Missing public report URL')
+    if fields['方向'] not in KINDS or not all(fields[k].strip() for k in ['框架','卡型','测试条件','指标','单位']):
+        raise ValueError('Incomplete public baseline')
+    value = float(fields['参考值'])
+    if not math.isfinite(value):
+        raise ValueError('Invalid reference value')
+    metric, unit = fields['指标'][:60], fields['单位'][:30]
+    return dict(id=f"atlas-{item['number']}", category=fields['方向'], model=fields.get('模型','')[:90],
+                framework=fields['框架'][:70], chips=[fields['卡型'][:40]], problem=metric+'参考值',
+                baselineOrigin='public', referenceFor=fields.get('关联方案',''), source=source,
+                referenceValues=[dict(metric=metric, value=value, unit=unit)], metrics=[], issues=[], prs=[],
+                environment=fields['测试条件'][:350], result=f"{metric}：{fields['参考值']} {unit}",
+                solution='引用原作者公开测量数据', limits=fields.get('限制','')[:350],
+                verification='公开资料', post=SITE+str(item['number']), contributor=item['user']['login'],
+                reviewed=item['updated_at'][:10])
+
+
 def card(item):
     """Only called on an explicit maintainer approval, using the event's frozen text."""
     fields = dict(re.findall(r'^- ([^\n：]+)：(.*)$', item['body'].replace('\r', ''), re.M))
+    if fields.get('来源类型') == '公开基线':
+        return reference_card(item, fields)
     issue, source = fields['原问题'], fields['方案链接'].rstrip('/')
     if not re.fullmatch(r'https://(?:github\.com|gitcode\.com|huggingface\.co|(?:www\.)?modelscope\.cn)/[\w./%-]+', issue):
         raise ValueError('Invalid public issue URL')
@@ -39,10 +61,15 @@ def card(item):
                 prs=prs, verification='已有方案', reviewed=item['updated_at'][:10])
     if fields.get('基线'):
         outcome = fields['实验结果']
-        if outcome not in ['复现成功', '有提升', '无提升', '出现回退', '复现失败']:
+        if outcome not in ['仅本轮实测', '复现成功', '有提升', '无提升', '出现回退', '复现失败']:
             raise ValueError('Unknown experiment outcome')
         row.update(parent=fields['基线'], outcome=outcome, sameConditions=fields.get('对照条件') == '同条件对照')
-        if fields.get('指标'):
+        if fields.get('指标') and not fields.get('基线值'):
+            value = float(fields['本轮值'])
+            if not math.isfinite(value):
+                raise ValueError('Invalid measurement')
+            row.update(sameConditions=False, outcome='复现失败' if outcome=='复现失败' else '仅本轮实测', measurement=dict(metric=fields['指标'][:60], value=value))
+        elif fields.get('指标'):
             values = [float(fields[k]) for k in ('基线值', '本轮值')]
             if not all(map(math.isfinite, values)):
                 raise ValueError('Invalid benchmark')
@@ -63,6 +90,8 @@ def apply_event(records, event):
         return
     if label == '已收录' and item['title'].startswith('[方案跟踪] '):
         new = card(item)
+        if new.get('referenceFor') and not any(r['id']==new['referenceFor'] and r!=current for r in records):
+            raise ValueError('Unknown public baseline target')
         if new.get('parent'):
             ancestors = {r['id']: r.get('parent') for r in records}
             seen = {new['id']}
@@ -79,6 +108,9 @@ def apply_event(records, event):
     if not current:
         return
     labels = {v['name'] for v in item['labels']}
+    if current.get('baselineOrigin') == 'public':
+        current['verification'] = '已失效' if '已失效' in labels else '公开资料'
+        return
     current['verification'] = next((v for v in ['已失效', '已复核', '社区复现', '作者实测'] if v in labels), '已有方案')
     for pr in current['prs']:
         if MR.fullmatch(pr['url']):

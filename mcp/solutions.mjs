@@ -1,11 +1,16 @@
 // Public, reviewed cases. A PR status is never a verification level.
+import {referenceDraft} from './reference.mjs';
 const field={type:'string',maxLength:180};
-const filters={id:field,model:field,framework:field,chip:field,category:field,verification:field};
+const filters={id:field,model:field,framework:field,chip:field,category:field,verification:field,publicOnly:{type:'boolean',description:'Require a public benchmark with traceable source, not a local reproduction.'}};
 const resources={...filters,task:field,cards:{type:'integer',minimum:1,maximum:99999},precision:field,cann:field,torch_npu:field,version:field};
 export const solutionTools={
+  prepare_reference:['Draft an unpublished citation without local hardware. Cite one measured value and unit, source and conditions. Never count this as an independent run.',{
+    id:field,model:field,framework:field,chip:field,category:field,metric:field,value:{...field,description:'Numeric string, e.g. 131.72'},unit:field,
+    source:{type:'string',maxLength:350},setup:{type:'string',maxLength:350},notes:{type:'string',maxLength:350}
+  }],
   prepare_experiment:['Create a local, unpublished Atlas experiment preview from a baseline id, public report/PR URL, change, setup, outcome and result. Redact first. Show user before public submission.',{
     id:field,source:{type:'string',maxLength:350},chip:field,change:field,setup:field,result:field,
-    outcome:{type:'string',enum:['复现成功','有提升','无提升','出现回退','复现失败']},
+    outcome:{type:'string',enum:['仅本轮实测','复现成功','有提升','无提升','出现回退','复现失败']},
     sameConditions:{type:'boolean'},metric:field,before:field,after:field
   }],
   get_recipe:['Read a solution by id including its baseline, setup, verification, next experiment and trial reports. Missing commands are unknown. Never auto-run third party code.',{id:field}],
@@ -37,6 +42,7 @@ export async function solutions(name,args,get){
   if(['get_recipe','check_compatibility','compare_benchmarks'].includes(name)&&!args.id)throw Error('Missing field: id');
   if(name==='diagnose_error'&&!args.query?.trim())throw Error('Use a sanitized error keyword');
   const {records}=await get('solutions');
+  if(name==='prepare_reference')return referenceDraft(args,records);
   if(name==='prepare_experiment'){
     const base=records.find(r=>r.id===args.id);
     if(!base)throw Error('Unknown baseline id');
@@ -44,9 +50,11 @@ export async function solutions(name,args,get){
     if(missing.length)return {published:false,missing};
     if(args.source===(base.issues[0]||base.source)||!/^https:\/\/(github\.com|gitcode\.com)\/[\w.-]+\/[\w./-]+$/.test(args.source))throw Error('Use a public GitHub or GitCode link');
     if(Object.values(args).some(v=>/[\r\n]|(?:token|password|secret|api[_-]?key)\s*[:=]|gh[pousr]_|github_pat_|-----BEGIN|\b(?:10|127|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d+\.\d+\b/i.test(String(v))))throw Error('Remove credentials, internal IPs and line breaks');
-    if([args.metric,args.before,args.after].some(Boolean)&&(!args.metric?.trim()||![args.before,args.after].every(v=>v?.trim()&&Number.isFinite(Number(v)))))throw Error('Include metric with units and two numeric values');
+    const single=args.after&&!args.before;
+    if([args.metric,args.before,args.after].some(Boolean)&&(!args.metric?.trim()||!(single?[args.after]:[args.before,args.after]).every(v=>v?.trim()&&Number.isFinite(Number(v)))))throw Error('Include metric with units and numeric measurement');
     const fields={原问题:base.issues[0]||base.source,方案链接:args.source,方向:base.category,框架:base.framework,模型:base.model,卡型:args.chip,
       解决方法:args.change,复现:args.setup,结果:args.result,基线:base.id,实验结果:args.outcome,对照条件:args.sameConditions?'同条件对照':'条件不同或不完整',指标:args.metric,基线值:args.before,本轮值:args.after};
+    if(single)Object.assign(fields,{实验结果:args.outcome==='复现失败'?'复现失败':'仅本轮实测',对照条件:'无本地基线'});
     const title='[方案跟踪] '+base.problem;
     const body=Object.entries(fields).map(([k,v])=>'- '+k+'：'+(v||'')).join('\n');
     const url='https://github.com/vogtsw/ascend-atlas/issues/new?';
@@ -57,19 +65,25 @@ export async function solutions(name,args,get){
   const unsafe=r=>r.caution||r.verification==='已失效'||r.prs.some(p=>p.stale)||['复现失败','出现回退'].includes(r.outcome);
   const words=(args.query||'').trim().replace(/\b(deepseek|ds)\s+v?4(?!\d)/gi,'DeepSeek-V4')
     .split(/\s+/).map(t=>t.startsWith('https://')?t.toLowerCase():norm(t));
-  const rows=records.filter(r=>{
-    if(args.id&&args.id!==r.id)return false;
+  const matchesFilters=r=>{
     if(args.category&&args.category!==r.category||args.verification&&args.verification!==r.verification)return false;
     if(args.framework&&![r.framework,r.project].some(f=>norm(f)===norm(args.framework)))return false;
     if(args.model&&!norm(r.model).includes(norm(args.model)))return false;
     if(name!=='check_compatibility'&&args.chip&&!r.chips.some(c=>norm(c)===norm(args.chip)||args.chip==='950'&&c.startsWith('950')))return false;
+    return true;
+  };
+  const rows=records.filter(r=>{
+    if(!matchesFilters(r))return false;
+    if(args.publicOnly&&(r.baselineOrigin!=='public'||unsafe(r)))return false;
+    if(args.id&&args.id!==r.id)return false;
     if(comparing&&(!r.metrics.length||unsafe(r)||r.sameConditions===false||r.verification==='已有方案'))return false;
-    if(name==='recommend_solution'&&(unsafe(r)||compatibility(r,args).conflicts.length||args.task&&!r.recipe?.task))return false;
+    if(name==='recommend_solution'&&(unsafe(r)||r.referenceFor||r.verification==='公开资料'||compatibility(r,args).conflicts.length||args.task&&!r.recipe?.task))return false;
     if(name==='diagnose_error')return r.recipe?.signatures.some(s=>norm(args.query).includes(norm(s)));
     const urls=[r.source,r.post,...r.issues,...r.prs.map(p=>p.url)].filter(Boolean);
     const nums=urls.map(u=>'#'+u.split('/').pop());
     const line=norm([r.id,r.model,r.project,r.framework,r.chips,r.category,r.problem,r.solution,r.environment,
-      r.result,r.limits,r.verification,r.caution,r.contributor,...urls,...r.prs.map(p=>p.by)].join(' '));
+      r.result,r.limits,r.verification,r.caution,r.contributor,r.baselineOrigin==='public'?'公开基线':'',
+      ...(r.referenceValues||[]).map(m=>m.metric),...r.metrics.map(m=>m.metric),...urls,...r.prs.map(p=>p.by)].join(' '));
     return words.every(w=>/^#\d+$/.test(w)?nums.includes(w):w.startsWith('https://')?
       urls.some(url=>url.toLowerCase()===w):line.includes(w));
   });
@@ -78,7 +92,7 @@ export async function solutions(name,args,get){
     result.items=result.items.map(r=>({...r,compatibility:compatibility(r,args)}));
   }
   if(['trace_solution','get_recipe'].includes(name)){
-    result.items=result.items.map(r=>({...r,trials:records.filter(t=>t.parent===r.id).map(t=>({
+    result.items=result.items.map(r=>({...r,publicReferences:records.filter(t=>t.referenceFor===r.id&&!unsafe(t)&&matchesFilters(t)),trials:records.filter(t=>t.parent===r.id).map(t=>({
       id:t.id,outcome:t.outcome,verification:t.verification,post:t.post,source:t.source
     }))}));
   }
@@ -95,7 +109,9 @@ export async function solutions(name,args,get){
       })}));
   }
   if(comparing){
-    result.comparison='Independent paired measurements only; do not rank unrelated configurations or extrapolate kernel gains.';
+    result.comparison='Only within-report pairs. Public data are not independent reproductions. Never compare different environments or extrapolate kernel gains.';
+    result.references=records.filter(r=>r.baselineOrigin==='public'&&!unsafe(r)&&matchesFilters(r)&&
+      (r.id===args.id||r.referenceFor===args.id)&&r.referenceValues?.length);
     result.items=result.items.map(r=>({...r,metrics:r.metrics.map(m=>({...m,
       changePercent:m.before?Number(((m.after-m.before)*100/m.before).toFixed(2)):null}))}));
   }

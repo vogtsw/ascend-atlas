@@ -30,6 +30,8 @@
 
 ## 从问题到解决方案
 
+**没有昇腾卡也能参与**：[查看公开基线](https://vogtsw.github.io/ascend-atlas/#people?stage=公开基线)，点「补充公开基线」，提交可核验的原文、卡型、条件和一项指标即可。也可以在具体方案旁补充参考资料。只有原作者在同一测试条件下公布前后值，才能引用其收益。公开资料和个人实测分开，不计作本站独立复现。
+
 **接力实验（RSI）**：[选择一个基线](https://vogtsw.github.io/ascend-atlas/#people?q=glm53-mhc) → 复制给 Agent → 在自己的昇腾设备上复现并只改一项 → 点「继续实验」提交结果。收录后每轮有独立编号，能查基线和后续实验。无提升、回退和失败同样可以提交。本站不提供公共算力，不自动执行仓库命令。入口：[llms.txt](https://vogtsw.github.io/ascend-atlas/llms.txt)。
 
 1. 在[社区提问](https://vogtsw.github.io/ascend-atlas/#tasks?tab=社区提问)或[开放的 Issue](https://vogtsw.github.io/ascend-atlas/#people?tab=Issue%20追踪&issueState=开放中)里选问题，先到原帖沟通。

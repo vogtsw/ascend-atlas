@@ -4,11 +4,12 @@
  const el=selector=>root.querySelector(selector);
  const all=selector=>[...root.querySelectorAll(selector)];
  const skill='https://vogtsw.github.io/ascend-atlas/skills/ascend-atlas/SKILL.md';
- const pkg='https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.2.0.tgz';
+ const pkg='https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.3.0.tgz';
  const args=['-y','--package='+pkg,'ascend-atlas-mcp'];
  const config={command:'npx',args};
  const cases=[
   ['查找方案','Find recipes','帮我查找 DeepSeek-V4-Flash 在昇腾 A3 上的推理方案，列出配置、实测结果和来源。','Find DeepSeek-V4-Flash inference recipes for Ascend A3. Include settings, measurements and sources.'],
+  ['公开基线','Public results','我没有本地昇腾卡。用 search_solutions（publicOnly: true）或 data/solutions.json 查 Qwen3.5-2B 的公开训练基线。核对原文、版本、卡数、统计口径和限制。没有同条件对照就只列参考值，勿算提升。可用 prepare_reference 生成资料草稿，仅预览。','I have no local NPU. Find public Qwen3.5-2B training measurements, verify sources and conditions, and distinguish them from local runs. Do not infer speedup. Draft only.'],
   ['接力实验','Continue a trial','在 Ascend Atlas 读取 glm53-mhc 的配方和后续实验。先核对我的卡型、版本和设备授权，再设计单变量对照，记录精度、耗时、失败与限制。只生成脱敏投稿预览。','Read the glm53-mhc recipe and follow-ups. Check hardware, versions and authorization before designing a controlled trial. Record accuracy, time, failures and limits. Only draft a redacted report.'],
   ['分析经验','Compare results','分析 Kimi Linear 在昇腾 910C 上的 KDA 算子优化经验，核对基线、精度和耗时，注明适用范围和来源。','Review Kimi Linear KDA optimization on Ascend 910C. Check baselines, accuracy and timings, and cite the evidence.'],
   ['分享实测','Share a run','帮我把昇腾实测整理成社区投稿。先问我模型、框架、卡型、命令和结果，去除敏感信息，只生成预览。','Help me prepare a community post. Ask for model, framework, hardware, commands and results. Remove sensitive details and only draft a preview.']
@@ -41,7 +42,7 @@
    el('#connectHelp').textContent=prompt?
      l('修改示例，复制给 Codex、Claude Code 等可联网的 Agent。','Edit an example and send it to a web-enabled agent like Codex or Claude Code.'):
      index===2?l('将配置合并到 Cursor 的 mcp.json，重启客户端。需安装 Node.js 18+。','Merge this into Cursor’s mcp.json and restart. Requires Node.js 18+.'):
-     l('在终端运行命令，为 '+formats[index][0]+' 添加 14 个本地只读工具。需安装 Node.js 18+。','Run this in a terminal to add 14 local tools to '+formats[index][0]+'. Requires Node.js 18+.');
+     l('在终端运行命令，为 '+formats[index][0]+' 添加 15 个本地只读工具。需安装 Node.js 18+。','Run this in a terminal to add 15 local tools to '+formats[index][0]+'. Requires Node.js 18+.');
    box.readOnly=!prompt;
    box.setAttribute('aria-label',prompt?l('Agent 指令','Agent prompt'):l('MCP 配置','MCP configuration'));
    box.value=prompt?(drafts.get(draftKey())??(l('请读取 ','Read ')+skill+'\n'+cases[index][lang==='zh'?2:3])):formats[index][1];

@@ -7,6 +7,8 @@ description: Use the public Ascend Atlas community to find Huawei Ascend NPU tra
 
 ## 解决方案
 
+没有本地卡或尚无自测基线：先用 search_solutions({"publicOnly":true}) 按模型、任务和卡型筛选，或读取 solutions.json 中 baselineOrigin=public、未失效且无 caution 的记录。核对原始 PR、论文或作者报告，标明“公开基线，本站未独立复测”、原文、版本、卡数、精度、负载和限制；信息未知就注明。referenceValues / references 是单组参考值，不能拿来减本地结果或推算提升。只有原文同条件配对的 metrics 才能报告该实验的变化。没有记录时查找原始资料，可用 prepare_reference 起草引用，不能把网络数据当成本人的复现，不要求用户准备设备。
+
 接力实验：查 [llms.txt](https://vogtsw.github.io/ascend-atlas/llms.txt) 发现数据。用 get_recipe 查基线、实验与下一步；check_compatibility 比对设备，未知字段先查原文；recommend_solution 只提供候选。用 diagnose_error 查脱敏错误特征。经设备拥有者授权，在本机固定模型版本、卡数、精度、输入、并行和环境，先复现基线再只改一项。记录失败、回退和原始统计，不以未复现数据冒充成功。用 compare_benchmarks 按 id 查同条件对照。用 prepare_experiment 或网页「继续实验」生成带 parent 的预览，代码提交原项目，用户确认后再发布。
 
 遇到故障或性能问题，先调用 `search_solutions`（模型、硬件、错误关键词），再用 `trace_solution` 按 id 核对原始 Issue、PR 状态和后续修正。用 `compare_optimizations` 查看同一实验前后值，不跨环境排名。无工具时读取 [solutions.json](https://vogtsw.github.io/ascend-atlas/data/solutions.json) 的 records。检查 verification、caution、limits 和 prs[].stale，已失效或需复测的数字不得作为当前收益推荐。未收录时继续查原帖。代码提交到原项目；需要跟踪时，在 [解决方案](https://vogtsw.github.io/ascend-atlas/#people) 点「关联 PR / 方案」，公开前请用户确认。
