@@ -11841,6 +11841,112 @@
       "scene": "训练",
       "guide": "https://github.com/mindspore-ai/hyper-parallel/pull/2160",
       "topic": "训练优化"
+    },
+    {
+      "id": "vl-closed36-26097",
+      "project": "vllm",
+      "name": "Qwen4-35B-A3B",
+      "route": "分离部署 Mooncake 初始化失败：排查沿用的 A3 内存开关",
+      "status": "社区实践",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/26097",
+      "note": "A2 配置中出现 ASCEND_ENABLE_USE_FABRIC_MEM=1，发帖者移除这一环境变量后确认 Mooncake 正常初始化。适用于该预填充与解码分离示例，未测后续传输吞吐。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/issues/26097#issuecomment-7697790435",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vl-closed36-26864",
+      "project": "vllm",
+      "name": "Qwen4-35B-A3B",
+      "route": "DFlash2 启动报 QSA 混合缓存布局不完整：核对草稿层识别",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/26864",
+      "note": "vLLM 0.34.0，W4A8、TP2、dflash 7 个候选。该版 KVCacheGroupSpec 不提供 manager_config，DFlash 也不是 EAGLE 组，旧逻辑漏认草稿滑窗层。vLLM-Ascend 的 0.34.0 发布分支已合入 8f505e66，按 spec.is_draft 识别。先核对插件分支和提交。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/pull/27225",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vl-closed36-16870",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "双机混部输出乱码：检查高物理页上的 QLI 反量化地址",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/16870",
+      "note": "W8A8 复现实验：K-scale 步长 73856 个元素，物理块号 29198 时，旧内核与 CPU 参考 Top-K 命中 0/512；偏移改用 int64 后 512/512，回退旧内核再次出错。需确认部署的算子二进制和元数据已更新，不能只改头文件。原帖未提供实际块号，不能认定所有乱码同源。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/pull/16824",
+      "topic": "算子优化"
+    },
+    {
+      "id": "vl-closed36-21821",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1017 W8A8：解码端 Mooncake 传输超时，检查网卡与交换机队列",
+      "status": "社区实践",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/21821",
+      "note": "A2 x86 分离部署，128K 入、2K 出、批量 64。出现 EE1002、HixlBatchGet 超时和传输重试。案例中网卡 PFC 与传输 SL 使用优先级 4，交换机启用 PFC 的 RoCE 队列为 5。作者对齐两端配置后复测通过，优先级数值需按现场网络确定。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/issues/21821#issuecomment-7545351265",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vl-closed36-23325",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "W4A8 预填充在 12288 token 报 MTE 错误：核对融合 MC2 通信窗口",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/23325",
+      "note": "v0.32、16 卡、TP1，启用融合 MC2、HCCL_BUFFSIZE=1024 时 profile_run 连续失败 3 次。单独关闭融合或将窗口调至 2048 MiB 均通过，对应可用 KV 为 19.96 和 18.40 GiB。原窗口下 11264、11776 也通过，8192 不是通用硬上限。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/issues/23325#issuecomment-7181942495",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vl-closed36-24082",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1",
+      "route": "CPU 卸载 Engram：按预填充和解码各自的 DP、PCP 判断是否共享",
+      "status": "社区实践",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/24082",
+      "note": "Ascend Model Runner V2 在 CPU 卸载时，任一服务的 DP 或 PCP 大于 1，就要设 dp_shared_memory=true 或省略该项。旧版可能静默改回共享，合入 #24129 后显式 false 会在加载权重前报错。DP=PCP=1 或未启用 CPU 卸载可设 false。早期私有表原型已撤回。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/pull/24129",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vl-closed36-20180",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1017 图像编码独立启动：区分 RoPE 的 meta 设备错误与 EPLB 初始化（补丁在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/20180",
+      "note": "W4A8、TP8、vLLM 0.34.0、插件 f5033417，旧 EPLB 初始化路径已移除。单测 --mm-encoder-only，应用 #20185 初版 RoPE 修复前后再回退，分别失败、通过、失败。单图请求 HTTP 200，214 输入、0 生成符合仅编码行为。未测下游缓存传输。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/pull/20185",
+      "topic": "推理优化"
     }
   ],
   "pulls": [
