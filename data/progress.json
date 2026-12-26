@@ -1,5 +1,5 @@
 {
-  "since": "2026-12-26T18:12:47Z",
+  "since": "2026-12-26T18:16:31Z",
   "failed": [],
   "records": [
     {
@@ -21,7 +21,7 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28779",
       "title": "[BugFix][Recipe] Remove redundant /dev/loop0 from DeepSeek-V4.1-Flash A3 DRAM memcache preset",
       "by": "wang-ling1",
-      "stage": "open",
+      "stage": "closed",
       "date": "2026-12-26",
       "issues": [
         {
@@ -29,6 +29,22 @@
           "title": "[Doc][Recipe] ascend_a3_memcache preset: --device /dev/loop0 breaks container creation on fresh A3 hosts"
         }
       ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28774",
+      "title": "[Doc][Recipe] Align Tencent overlay labels, descriptions and runbooks with the Ascend tutorial",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26162",
+      "title": "[Feature][MoE] Serve absent decode experts with resident substitutes",
+      "by": "shuaiqi361",
+      "stage": "open",
+      "date": "2026-12-26"
     },
     {
       "project": "vllm",
@@ -138,14 +154,6 @@
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
       "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
-      "by": "JosephYouNew",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28774",
-      "title": "[Doc][Recipe] Align Tencent overlay labels, descriptions and runbooks with the Ascend tutorial",
       "by": "JosephYouNew",
       "stage": "open",
       "date": "2026-12-26"
@@ -532,14 +540,6 @@
       "title": "[Test] Add A5 DeepSeek-V4.1 DP8 KV pool watch case (P2 split from #24033)",
       "by": "xiapeih628-bit",
       "stage": "draft",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26162",
-      "title": "[Feature][MoE] Serve absent decode experts with resident substitutes",
-      "by": "shuaiqi361",
-      "stage": "open",
       "date": "2026-12-26"
     },
     {

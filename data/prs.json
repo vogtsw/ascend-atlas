@@ -1,22 +1,22 @@
 {
-  "since": "2026-12-26T18:12:47Z",
+  "since": "2026-12-26T18:16:31Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T18:12:47Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T18:12:47Z",
-    "verl-project/verl": "2026-12-26T18:12:47Z",
-    "sgl-project/sglang": "2026-12-26T18:12:47Z",
-    "kvcache-ai/Mooncake": "2026-12-26T18:12:47Z",
-    "Ascend/TransferQueue": "2026-12-26T18:12:47Z",
-    "Ascend/pytorch": "2026-12-26T18:12:47Z",
-    "modelscope/ms-swift": "2026-12-26T18:12:47Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T18:12:47Z",
-    "LMCache/LMCache": "2026-12-26T18:12:47Z",
-    "hw-native-sys/pto-isa": "2026-12-26T18:12:47Z",
-    "ggml-org/llama.cpp": "2026-12-26T18:12:47Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T18:12:47Z",
-    "Ascend/MindSpeed": "2026-12-26T18:12:47Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T18:12:47Z",
-    "Ascend/MindIE-LLM": "2026-12-26T18:12:47Z"
+    "vllm-project/vllm-ascend": "2026-12-26T18:16:31Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T18:16:31Z",
+    "verl-project/verl": "2026-12-26T18:16:31Z",
+    "sgl-project/sglang": "2026-12-26T18:16:31Z",
+    "kvcache-ai/Mooncake": "2026-12-26T18:16:31Z",
+    "Ascend/TransferQueue": "2026-12-26T18:16:31Z",
+    "Ascend/pytorch": "2026-12-26T18:16:31Z",
+    "modelscope/ms-swift": "2026-12-26T18:16:31Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T18:16:31Z",
+    "LMCache/LMCache": "2026-12-26T18:16:31Z",
+    "hw-native-sys/pto-isa": "2026-12-26T18:16:31Z",
+    "ggml-org/llama.cpp": "2026-12-26T18:16:31Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T18:16:31Z",
+    "Ascend/MindSpeed": "2026-12-26T18:16:31Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T18:16:31Z",
+    "Ascend/MindIE-LLM": "2026-12-26T18:16:31Z"
   },
   "failed": [],
   "records": [
@@ -26,7 +26,7 @@
       "stage": "open",
       "author": "zhenwenqi2024",
       "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "updated_at": "2026-12-26T18:12:28Z",
+      "updated_at": "2026-12-26T18:16:24Z",
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/21053"
       ]
@@ -34,13 +34,31 @@
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28779",
       "framework": "vLLM-Ascend",
-      "stage": "open",
+      "stage": "closed",
       "author": "wang-ling1",
       "title": "[BugFix][Recipe] Remove redundant /dev/loop0 from DeepSeek-V4.1-Flash A3 DRAM memcache preset",
-      "updated_at": "2026-12-26T18:11:51Z",
+      "updated_at": "2026-12-26T18:16:17Z",
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/27804"
       ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28774",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "JosephYouNew",
+      "title": "[Doc][Recipe] Align Tencent overlay labels, descriptions and runbooks with the Ascend tutorial",
+      "updated_at": "2026-12-26T18:15:11Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26162",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "shuaiqi361",
+      "title": "[Feature][MoE] Serve absent decode experts with resident substitutes",
+      "updated_at": "2026-12-26T18:13:22Z",
+      "references": []
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28778",
@@ -166,15 +184,6 @@
       "author": "JosephYouNew",
       "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
       "updated_at": "2026-12-26T17:07:05Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28774",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "JosephYouNew",
-      "title": "[Doc][Recipe] Align Tencent overlay labels, descriptions and runbooks with the Ascend tutorial",
-      "updated_at": "2026-12-26T17:03:03Z",
       "references": []
     },
     {
@@ -550,15 +559,6 @@
       "author": "xiapeih628-bit",
       "title": "[Test] Add A5 DeepSeek-V4.1 DP8 KV pool watch case (P2 split from #24033)",
       "updated_at": "2026-12-26T16:28:00Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26162",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "shuaiqi361",
-      "title": "[Feature][MoE] Serve absent decode experts with resident substitutes",
-      "updated_at": "2026-12-26T16:26:56Z",
       "references": []
     },
     {
