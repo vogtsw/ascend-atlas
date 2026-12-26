@@ -14491,6 +14491,186 @@ window.ATLAS = {
       "url": "https://www.hiascend.com/developer/blog/details/02201228969296674013",
       "note": "vLLM-Ascend v0.23.0-a3，DP2×TP8，启用 EP。先确认容器可读 hccn.conf、KV 池就绪和哈希种子一致，再接 AscendStoreConnector 的 Mooncake 后端。示例上限 200000 token、12 条序列，无命中率或时延对照；配置字段需按所用版本核对。",
       "scene": "推理"
+    },
+    {
+      "id": "gc61-gemma-ge",
+      "project": "cann-recipes-infer",
+      "name": "Gemma-4-26B-A4B",
+      "route": "语言解码器分开管理滑窗和全注意力缓存，对照两种图后端",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/gemma_4/agentic/optimization_report.md",
+      "note": "8 卡 BF16、批量 8、输入 256。滑窗层 head_dim 256，全注意力层 512，各自管理块池；后者使用 BNSD，需要批内等长。原报告同代码 GE 与 npugraph_ex 的解码单步分别为 10.20、11.59 ms。预填充仍为 eager，未覆盖视觉路径。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/gemma_4/README.md",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc61-gemma-e2b",
+      "project": "cann-recipes-infer",
+      "name": "Gemma-4-E2B",
+      "route": "基础版短文本对齐：预计算 RoPE，保留参考实现的矩阵乘顺序",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/gemma_4_e2b/docs/gemma_4_e2b_optimization.md",
+      "note": "单设备 BF16、批量 1。用批量矩阵乘生成频率表，避免改用 outer 引入舍入差；短预填充保留显式 QK、FP32 softmax 和 PV。eager 和 npugraph_ex 生成 10/10 一致，对参考端完整生成 9/10 一致。是基础版离线文本路径，非多模态指令版。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/gemma_4_e2b/docs/gemma_4_e2b_validation.md",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh61-gemma-fa3",
+      "project": "vllm",
+      "name": "Gemma-4-26B-A4B-it",
+      "route": "长上下文：全注意力改用 FA3，滑窗层保留 FIA（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28519",
+      "note": "早期版本 CANN 9.3、TP4、ACLGraph、LBHNC、预填充分块 4096。输入 16384、批量 1、输出 1024，连续 K/V 的 ATB PA 换为统一缓存的 FA3 后，输出 71.0→79.6 token/s，TPOT 13.45→11.93 ms。短输入变化小；数据早于混合 MTP 改动。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc61-oss20",
+      "project": "cann-recipes-infer",
+      "name": "gpt-oss-20b",
+      "route": "单设备 BF16 离线推理：先转换 MXFP4 权重，再预留缓存",
+      "status": "社区实践",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/gpt_oss/README.md",
+      "note": "CANN 9.0.0、PyTorch 2.8.0、批量 1。仓库报告在 20B 上验证过 converter/convert.py，需将 MXFP4 还原为分片 BF16，并把 gpt_oss_20b.yaml 指向转换目录。按最大输入与生成长度之和预留 KV，用 scatter_update 更新对应位置。非原生 4 位运行。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/gpt-oss/gpt_oss_optimization.md",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc61-oss120",
+      "project": "cann-recipes-infer",
+      "name": "gpt-oss-120b",
+      "route": "八卡 TP：合并 QKV 和专家投影，分组执行矩阵乘",
+      "status": "有配方",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/gpt-oss/gpt_oss_optimization.md",
+      "note": "CANN 示例使用单机 8 卡、批量 1、BF16，仅支持张量并行。按列切分并合并 gate、up，按行切分 down，专家使用 npu_grouped_matmul，可对照测试 AIV AllReduce。文档只明确说 20B 转换实测有效，未报告 120B 提速幅度。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/models/gpt_oss/README.md"
+    },
+    {
+      "id": "gh61-ibm42",
+      "project": "sglang",
+      "name": "granite-4.2-3b",
+      "route": "单卡 8K 输入：分开记录输出吞吐与长上下文检索",
+      "status": "社区实践",
+      "chips": [
+        "950PR"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/54341",
+      "note": "TP1、BF16、ACLGraph。随机输入 8192、输出 1024，预热 4 次、32 请求、最大并发 16。总吞吐 5966.41 token/s，其中输出 675.18；首字 P50 654.29 ms，TPOT P50 18.52 ms。另测 118018 token 单次检索正确，不能视作上述并发负载。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh61-ibm-swa",
+      "project": "sglang",
+      "name": "granite-swash-3b-a600m",
+      "route": "混合滑窗模型先核对缓存池映射，再测单卡容量（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/55602",
+      "note": "Transformers 5.19.0，窗口 127，8 层全注意力、20 层滑窗，原生后端已有混合缓存池和可学习注意力汇点，无须改模型。单逻辑设备 TP1、eager，配置 8192 上下文、批量 16、随机 4096+256，总吞吐 696.9 token/s。另测 200 题五样本 GSM8K 得分 0.37。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh61-nano4",
+      "project": "sglang",
+      "name": "NVIDIA-Nemotron-3-Nano-4B-BF16",
+      "route": "Mamba2 完整解码图：同时看 TP1、TP2 的首字和输出速度（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/55752",
+      "note": "输入 1024、输出 256，并发 1、8 请求。TP1 从 eager 切至解码图，输出 19.79→58.44 token/s，首字 P50 230.01→183.87 ms。TP2 解码图输出升至 65.34 token/s，但首字 P50 增至 305.06 ms。低并发先区分首字和持续生成目标。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh61-super120",
+      "project": "sglang",
+      "name": "NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+      "route": "MC2 解码预热挂起：用 TP8/EP1 验证混合模型和线性 MTP（在审）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://github.com/sgl-project/sglang/pull/55752",
+      "note": "8 卡 BF16，关闭 MoE All-to-All，保留非门控 ReLU² 和路由缩放；原报告平台标签与设备枚举不一致。无思考、贪心、约束 JSON，1319 题 GSM8K 正确数：eager 1264、解码图 1265、图加线性 MTP 1263。25 条固定请求逐条相同仍不能替代整集评估。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh61-mellum",
+      "project": "sglang",
+      "name": "Mellum2-12B-A2.5B-Base",
+      "route": "Qwen3-MoE 类架构：按层取 RoPE，避免滑窗参数覆盖 YaRN（在审）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://github.com/sgl-project/sglang/pull/57667",
+      "note": "JetBrains 模型的 21 层滑窗用默认 RoPE，7 层全注意力用 YaRN；不能在流水线首层只填一次公共频率缓存。按当前层取 cos/sin，无注意力汇点的滑窗仍需正确的掩码与块表。BF16、原生 ATB、TP1，Base 版五样本 GSM8K 1319 题得分 82.18%。原文平台与芯片标注不一致。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh61-falcon",
+      "project": "sglang",
+      "name": "Falcon-H1-34B-Instruct",
+      "route": "GQA 与 Mamba2 并行：TP 大于分组数时复制组并同步归一化（在审）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://github.com/sgl-project/sglang/pull/57697",
+      "note": "n_groups=2、TP4，每组复制到两个 rank，门控 RMSNorm 需要组内归约。BF16、CANN 9.0、ACLGraph、GSM8K 五样本 200 题，两次得分 94% 和 93%，输出 53.4 和 53.9 token/s。原文 Atlas 与芯片型号标注不一致，不按具体卡型推荐。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh61-cohere",
+      "project": "sglang-omni",
+      "name": "Cohere-Transcribe-2.0-nano",
+      "route": "语音识别：先保守串行，再核对批量解码的跨注意力缓存依赖（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang-omni/pull/6060",
+      "note": "单设备保留编码和预填充图，禁用解码图；默认最大在途 1、不混合预填充与解码。外部并发 16 时，英文串行 4.138 请求/秒，配合 #61428 的 64 路混合配置为 6.603。各档只测一次，英文词错率 1.35%–1.36%，不能当成默认开箱表现。",
+      "scene": "推理",
+      "guide": "https://github.com/sgl-project/sglang/pull/61428",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh61-mistral5",
+      "project": "sglang",
+      "name": "Mistral 5 Flash",
+      "route": "NemoChonk Nano 与 Flash 共用 Sparse MQA：对照分块数量（草稿）",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/61086",
+      "note": "共享内核微基准，不是完整 Flash 权重推理。单卡 BF16、CANN 9.3，B4/H32/D256/K128，预热 10 次后回放 NPUGraph 50 次。split=1→4，3373.4→1237.1 微秒，较 FP32 参考最大误差 0.00021→0.00018。依赖上游改动，整网尚未验证。",
+      "scene": "推理",
+      "topic": "算子优化"
     }
   ],
   "pulls": [
