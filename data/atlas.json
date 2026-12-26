@@ -10281,6 +10281,114 @@
       "note": "64 GB HBM 配鲲鹏 CPU。长预填充复用 6.44 GB 工作区，分批把专家放到 NPU；短预填充和解码由 CPU 处理未驻留专家，图回放中把 CPU 提交放到侧流，与常驻专家 GEMM 重叠。作者报告 batch=1 约 20 tokens/s，未给同负载基线，不适用于 V4.1 实测速率。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "ft-exp-701",
+      "project": "fsdpturbo",
+      "name": "DeepSeek-V4.1",
+      "route": "全层 BF16 SFT：上下文并行复用有序 Top-K，减少重复排序（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/701",
+      "note": "128 张物理卡、256 逻辑设备，GBS 512、CP4、EP32、整层重算。BSND 非量化 eager 路径只排序入选块再补齐，保留未声明有序输入的排序。第 2–8 步每物理卡 265.12→344.32 tokens/s（+29.87%），8 步 loss 和梯度范数差为零。两版均有 4 项融合注意力测试未过，不能与同基线其他单项相加。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "ft-exp-702",
+      "project": "fsdpturbo",
+      "name": "DeepSeek-V4.1",
+      "route": "全层 BF16 SFT：原生 EP 用 BF16 回传专家输出，源端再转 FP32（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/702",
+      "note": "仅对原生 EP 的 BF16 返回张量推迟类型转换，回传字节数减半，源端仍以 FP32 累加。128 张物理卡、256 逻辑设备，GBS 512、CP4、EP32、整层重算。第 2–8 步每物理卡 265.12→277.55 tokens/s（+4.69%），8 步 loss 和梯度范数差为零，未验证长期收敛。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "ft-exp-708",
+      "project": "fsdpturbo",
+      "name": "DeepSeek-V4.1",
+      "route": "全层 BF16 SFT：整层重算复用冻结索引器结果，检查裁剪阈值（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/708",
+      "note": "仅适用 BSND CP 下冻结且无辅助损失的非量化 eager 索引器。每次前向独立保存 Top-K 与候选块。128 张物理卡、GBS 512、CP4、EP32，第 2–8 步每物理卡 265.12→280.41 tokens/s（+5.77%）。另一组合配置复测第 8 步梯度范数 1.159 与 0.771 分处裁剪阈值两侧，重复同配置也见差异，原因未定。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "ft-exp-706",
+      "project": "fsdpturbo",
+      "name": "DeepSeek-V4.1",
+      "route": "注意力输出投影：融合逆向 RoPE、头重排和分组 wo_a（在审）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/706",
+      "note": "Ascend910_9382、CANN 9.2.0，ops.grouped_rope_projection 选 triton。H64、D512、旋转维度 64、8 组，batch 1、本地序列 4096，作者报告该段前反向总耗时从分步 eager 的 14.606 降至 4.740 ms。与 PR 内已有融合版比基本持平；未计全模型训练步时。",
+      "scene": "训练",
+      "topic": "算子优化"
+    },
+    {
+      "id": "ft-exp-670",
+      "project": "fsdpturbo",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "多轮 SFT 与 LoRA：思考字段丢失或重复插入结束标记时检查模板",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/670",
+      "note": "即使只有文本，读取 messages 也需 data.is_multimodal=true，配合 model.enable_thinking=true。同一轮只用 reasoning_content 或正文开头完整思考块之一。离线 TND 同步传 --enable-thinking，切换后重新打包，续训保持一致。已合并，CPU 与真实分词器核对在线、离线 TND 和 BSND 标签，未报告 NPU 性能。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "ft-exp-733",
+      "project": "fsdpturbo",
+      "name": "Qwen4-35B-A3B",
+      "route": "32K 打包：一个右补齐 token 触发整行 SearchSorted 回退（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/733",
+      "note": "Qwen4 MoE 架构实验，4 卡、40 层 64 专家、Top-8、BF16、GBS 16，并非完整 35B。识别 32767 个连续有效 token，屏蔽右补齐查询。第 4–9 步原版、仅改 QSA、再改 GDN 分别 148.93、29.22、28.39 秒/步。不覆盖左补齐和中间空洞。数据来自移植前版本，最终提交未重跑整机。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "ft-exp-694",
+      "project": "fsdpturbo",
+      "name": "GLM-5.4",
+      "route": "16K 多模态预训练：MoonEP 主权重与稀疏算子融合，区分两组 8 卡配置",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/694",
+      "note": "78 层 16 专家缩模，8 卡、model.dtype=auto、lf 管线。融合算子叠加 AdamWSwap 和 SLIG，6 步无 OOM 或 NaN，报告稳态 35.03 秒/步、MFU 42.21%。配套训练仓另测非固定路由，稳态均值 46.37 秒/步。两份记录配置不同，不能据此推算单项提速。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/229",
+      "topic": "训练优化"
+    },
+    {
+      "id": "ft-exp-735",
+      "project": "fsdpturbo",
+      "name": "GLM-5.4",
+      "route": "A3 反向编译报 getIndexingMaps：连续写回 RoPE 与 Hadamard 梯度（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/735",
+      "note": "将奇偶通道 BF16 梯度按位打包后连续写回，替代 stride=2 离散写入。16K BF16 单算子验证；配合训练仓启用 model.use_cann_smla=true，在 78 层 32 专家缩模、16 卡多步训练中用 Profiling 确认 SMLA 前向和 SMLAG 反向执行。未给整网加速比。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/249",
+      "topic": "算子优化"
     }
   ],
   "pulls": [
