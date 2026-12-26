@@ -14147,6 +14147,102 @@ window.ATLAS = {
       "note": "上游脚本 827aa6b 计划用单机 16 个 NPU、FSDP2 卸载、TP8 采样、批量 64、每题 5 条，默认关闭推理思考。REWARD_FILE 指向 placeholder_reward.py，compute_score 无条件返回 0.0。先换成真实评分函数，分别用已知正确与错误答案检查奖励。未见有效奖励的训练对照。",
       "scene": "训练",
       "guide": "https://github.com/zhouruiapple/verl/blob/827aa6bc3c925055b54c8c1cc04ad59ba0c78a3c/examples/sapo_trainer/placeholder_reward.py"
+    },
+    {
+      "id": "gh58-ve-cp",
+      "project": "veomni",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "256K SFT：按查询和键分块，避免完整物化稀疏索引分数",
+      "status": "社区实践",
+      "chips": [
+        "910B"
+      ],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1602",
+      "note": "256 张 910B2C（每卡 64 GB）、CP32/EP32。索引器按查询 256、键 4096 分块，训练时分块重算；稀疏注意力按 128 个查询分块。长掩码边界使用有限哨兵和尾部保护块。报告完成至少 21 步，已分配显存峰值 47.42 GB，未出现 OOM 或 TopKV2 507035，第 20 步已保存断点。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gh58-ve-kv",
+      "project": "veomni",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "eager KV 舍入：绕过 AICPU LeftShift 回退，复核 E4M3 边界",
+      "status": "社区实践",
+      "chips": [
+        "910B"
+      ],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1600",
+      "note": "在不支持原生 FP8 转型的 NPU 路径上，用 FP32/INT32 模拟 E4M3 舍入，张量移位改用整数乘法。67993 个测试值与参考逐位一致。256 张 910B2C、256K SFT、CP32/EP32 的同组长序列验证至少 21 步未见 LeftShift 0x7110012。",
+      "scene": "训练",
+      "guide": "https://github.com/ByteDance-Seed/VeOmni/pull/1602",
+      "topic": "算子优化"
+    },
+    {
+      "id": "gh58-ve-qat",
+      "project": "veomni",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "四层 QAT 冒烟：区分量化训练与 950PR 的 KV 舍入算子测试",
+      "status": "社区实践",
+      "chips": [
+        "950DT",
+        "950PR"
+      ],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1686",
+      "note": "950DT 上四层 QAT，线性层与门控 MLP 按块量化、MoE 使用 FP4，配 CANN RoPE 和 Triton kv_round。5 步 loss 14.5589→12.5052，不是 40 层 QAT 收敛。另在 950PR 做 BF16 输入、序列 8192 的算子对照：FP8 滑窗 KV 2.375→0.213 ms，FP4 索引 Q 3.879→0.401 ms，不代表整网提速。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc58-tt-sft",
+      "project": "torchtitan",
+      "name": "DeepSeek-V4.1",
+      "route": "图像零交叉切分：只监督助手正文和 EOS，并用留出集验收",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/cann/torchtitan-npu/merge_requests/864",
+      "note": "LLaVA-Instruct 划分 512 条训练、64 条评测，图片无重叠。沿用 CPT 启动脚本替换数据加载器，提示与图像 token 不计损失。8 个昇腾计算芯片、40 层裁到 16 专家、AdamW、全局批量 8、学习率 3e-5，128 步后固定留出集 teacher-forced loss 7.4062→1.9740。非全专家模型。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gh58-xtuner-sp",
+      "project": "xtuner",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "30B 文本训练配置：256K 下比较 SP4 与 SP8（社区分支在审）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://github.com/Ascend-SHL-SACT/xtuner/pull/199",
+      "note": "社区分支 16 NPU、10 步配对。SP4→SP8，已分配显存 45.8→27.41 GB，步时 65.21→98.66 秒，loss 平均相对差 8.4e-4。另测 EP1 不分块在第 2 步 OOM，mHC 分块 8192 后跑通；EP2 采用同样分块却增加 21.2% 步时。不要跨 EP 直接比较损失。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc58-tt-host",
+      "project": "torchtitan",
+      "name": "DeepSeek-V4.1（文本）",
+      "route": "GraphTrainer 主机查表：分开验证 FP32 与 MXFP8 的稀疏更新",
+      "status": "社区实践",
+      "chips": [
+        "950"
+      ],
+      "url": "https://gitcode.com/cann/torchtitan-npu/blob/c8990d9ad56fbbc2353fb6057f5530dceba2d90f/docs/feature_guides/deepseek_v4_1_graph_trainer.md",
+      "note": "A5 双卡小规模纯文本图训练。EP 大于 1，按每卡最大 token 数乘每 token 哈希行数预留 num_max_tokens_per_rank。CANN MXFP8 查表后转 BF16，FP32 累加梯度，CPU SparseAdam 更新主权重，仅重新量化修改行。已验证校准隔离与更新；完整词表和图路径断点恢复尚未验证。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc58-ml-csa",
+      "project": "mindspeed-llm",
+      "name": "DeepSeek-V4-Flash",
+      "route": "MCore 激活重算：分开测试 CSA 注意力和融合 mHC",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/Ascend/MindSpeed-LLM/blob/c3e07aa13ca517efe28d1a4b8e0cf4b3f1742610/docs/zh/pytorch/features/mcore/deepseek4_fine_grained_recompute.md",
+      "note": "A3 的 128K 参考脚本用 CP16 和逐层全量重算。另做细粒度实验时，--recompute-csa-attention 覆盖 Q 投影、索引器和稀疏注意力等；--mhc-recompute 需同时启用 --enable-mhc 与 --use-fused-mhc。两项独立、默认关闭，MTP 层不生效。未给出与全量重算的性能对照。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/MindSpeed-LLM/blob/c3e07aa13ca517efe28d1a4b8e0cf4b3f1742610/examples/mcore/deepseek4_flash/pretrain_deepseek4_flash_128k_A3_ptd.sh"
     }
   ],
   "pulls": [

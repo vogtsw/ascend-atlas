@@ -18203,6 +18203,222 @@
         "训练与采样",
         "推理调度"
       ]
+    },
+    {
+      "id": "model-gh58-ve-cp",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh58-ve-cp",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "VeOmni",
+      "project": "veomni",
+      "chips": [
+        "910B"
+      ],
+      "problem": "256K SFT：按查询和键分块，避免完整物化稀疏索引分数",
+      "solution": "256K SFT：按查询和键分块，避免完整物化稀疏索引分数",
+      "environment": "910B",
+      "recipe": {
+        "task": "SFT",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "256 张 910B2C（每卡 64 GB）、CP32/EP32。索引器按查询 256、键 4096 分块，训练时分块重算；稀疏注意力按 128 个查询分块。长掩码边界使用有限哨兵和尾部保护块。报告完成至少 21 步，已分配显存峰值 47.42 GB，未出现 OOM 或 TopKV2 507035，第 20 步已保存断点。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ByteDance-Seed/VeOmni/pull/1602",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-gh58-ve-kv",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh58-ve-kv",
+      "category": "算子优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "VeOmni",
+      "project": "veomni",
+      "chips": [
+        "910B"
+      ],
+      "problem": "eager KV 舍入：绕过 AICPU LeftShift 回退，复核 E4M3 边界",
+      "solution": "eager KV 舍入：绕过 AICPU LeftShift 回退，复核 E4M3 边界",
+      "environment": "910B",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "在不支持原生 FP8 转型的 NPU 路径上，用 FP32/INT32 模拟 E4M3 舍入，张量移位改用整数乘法。67993 个测试值与参考逐位一致。256 张 910B2C、256K SFT、CP32/EP32 的同组长序列验证至少 21 步未见 LeftShift 0x7110012。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ByteDance-Seed/VeOmni/pull/1600",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-gh58-ve-qat",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh58-ve-qat",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "VeOmni",
+      "project": "veomni",
+      "chips": [
+        "950DT",
+        "950PR"
+      ],
+      "problem": "四层 QAT 冒烟：区分量化训练与 950PR 的 KV 舍入算子测试",
+      "solution": "四层 QAT 冒烟：区分量化训练与 950PR 的 KV 舍入算子测试",
+      "environment": "950DT / 950PR",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "950DT 上四层 QAT，线性层与门控 MLP 按块量化、MoE 使用 FP4，配 CANN RoPE 和 Triton kv_round。5 步 loss 14.5589→12.5052，不是 40 层 QAT 收敛。另在 950PR 做 BF16 输入、序列 8192 的算子对照：FP8 滑窗 KV 2.375→0.213 ms，FP4 索引 Q 3.879→0.401 ms，不代表整网提速。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ByteDance-Seed/VeOmni/pull/1686",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1686",
+          "date": "2026-12-24",
+          "stage": "merged",
+          "by": "wuxibin89"
+        }
+      ],
+      "strategies": [
+        "显存与缓存",
+        "量化与精度",
+        "算子与编图",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-gc58-tt-sft",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc58-tt-sft",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1",
+      "framework": "TorchTitan",
+      "project": "torchtitan",
+      "chips": [],
+      "problem": "图像零交叉切分：只监督助手正文和 EOS，并用留出集验收",
+      "solution": "图像零交叉切分：只监督助手正文和 EOS，并用留出集验收",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "LLaVA-Instruct 划分 512 条训练、64 条评测，图片无重叠。沿用 CPT 启动脚本替换数据加载器，提示与图像 token 不计损失。8 个昇腾计算芯片、40 层裁到 16 专家、AdamW、全局批量 8、学习率 3e-5，128 步后固定留出集 teacher-forced loss 7.4062→1.9740。非全专家模型。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/torchtitan-npu/merge_requests/864",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-gh58-xtuner-sp",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh58-xtuner-sp",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "XTuner",
+      "project": "xtuner",
+      "chips": [],
+      "problem": "30B 文本训练配置：256K 下比较 SP4 与 SP8（社区分支在审）",
+      "solution": "30B 文本训练配置：256K 下比较 SP4 与 SP8（社区分支在审）",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "社区分支 16 NPU、10 步配对。SP4→SP8，已分配显存 45.8→27.41 GB，步时 65.21→98.66 秒，loss 平均相对差 8.4e-4。另测 EP1 不分块在第 2 步 OOM，mHC 分块 8192 后跑通；EP2 采用同样分块却增加 21.2% 步时。不要跨 EP 直接比较损失。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/Ascend-SHL-SACT/xtuner/pull/199",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-gc58-tt-host",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc58-tt-host",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1（文本）",
+      "framework": "TorchTitan",
+      "project": "torchtitan",
+      "chips": [
+        "950"
+      ],
+      "problem": "GraphTrainer 主机查表：分开验证 FP32 与 MXFP8 的稀疏更新",
+      "solution": "GraphTrainer 主机查表：分开验证 FP32 与 MXFP8 的稀疏更新",
+      "environment": "950",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "A5 双卡小规模纯文本图训练。EP 大于 1，按每卡最大 token 数乘每 token 哈希行数预留 num_max_tokens_per_rank。CANN MXFP8 查表后转 BF16，FP32 累加梯度，CPU SparseAdam 更新主权重，仅重新量化修改行。已验证校准隔离与更新；完整词表和图路径断点恢复尚未验证。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/torchtitan-npu/blob/c8990d9ad56fbbc2353fb6057f5530dceba2d90f/docs/feature_guides/deepseek_v4_1_graph_trainer.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
     }
   ]
 }
