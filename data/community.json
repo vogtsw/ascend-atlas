@@ -1,6 +1,42 @@
 {
-  "updated": "2026-12-26T06:09:18.402Z",
+  "updated": "2026-12-26T06:09:42.463Z",
   "items": [
+    {
+      "number": 22,
+      "title": "[社区提问:vllm] Qwen3.5-4B 带 LoRA 请求为何从 1.09 秒变成 108 秒？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：310P3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/28436\n\n### 问题与目标\n【外部求助整理 · 征集对照 · 2026-12-26】原帖用 v0.35.0rc1、FP16 和 FULL_DECODE_ONLY。约 600 token 的同一输入，裸模型耗时约 1.09 秒，带 LoRA 约 108.30 秒；作者称生成阶段正常，rank 32 和 64 都慢。\n\n固定输入、输出和并发，预热后对比未加载、已加载但未指定、指定 LoRA 三组。请分别记录首次加载、首字延迟和逐 token 耗时。\n\n以上为原帖记录，本站未独立复测。"
+    },
+    {
+      "number": 21,
+      "title": "[社区提问:mindie] Qwen3.8-27B 同为 TP2，首字延迟为何相差近 60 倍？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：MindIE-LLM\n- 卡型：300I A2\n- 链接：https://gitcode.com/Ascend/MindIE-LLM/issues/728\n\n### 问题与目标\n【外部求助整理 · 征集对照 · 2026-12-26】原帖用 PI Agent 提问，A 机跨 CPU 两卡约 5–6 秒返回首字，B 机同一 CPU 下两卡却要 5–6 分钟。两机 CPU 和拓扑不同；评论讨论了 ACS 重定向，尚缺实际带宽证据。\n\n用相同请求直连服务，固定模型、版本和上下文，比较两机首字延迟、P2P 带宽与 HCCL 实际传输路径。哪一步开始出现差异？\n\n以上为原帖记录，本站未独立复测。"
+    },
+    {
+      "number": 20,
+      "title": "[社区提问:other] GLM-5.3-Flash 开启投机解码后，单请求真的更快吗？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：FlagOS\n- 卡型：910C\n- 链接：https://huggingface.co/FlagRelease/GLM-5.3-Flash-BF16-ascend-FlagOS/discussions/1\n\n### 问题与目标\n【外部求助整理 · 征集对照 · 2026-12-26】原帖按 BF16 模型卡部署，并发 1、输入 128、输出 1024 token。TPOT 为 639 ms，解码约 1.56 tokens/s，报告接受率 0.2%。12 月 19 日有人追问部署参数。\n\n同一台机器预热后只切换投机解码，补充镜像、卡数、TP、采样参数和接受率指标名。开关两组的 TPOT、首字延迟和吞吐分别是多少？\n\n以上为原帖记录，本站未独立复测。"
+    },
+    {
+      "number": 19,
+      "title": "[社区提问:vllm] Qwen4-35B-A3B 为什么读不全图表里的文字？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：A3 双卡\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/27921\n\n### 问题与目标\n【外部求助整理 · 征集对照 · 2026-12-26】原帖用 W4A8C8 权重和 v0.35.0rc1-a3 镜像，输入 750 × 340 PNG，模型未正确描述图表。模型自述的图片尺寸并不等于真实预处理尺寸。\n\n用四角带标记、文字已知的测试图复测。请记录请求格式、实际预处理尺寸或视觉 token 数，以及四角和文字识别结果。\n\n以上为原帖记录，本站未独立复测。"
+    },
     {
       "number": 18,
       "title": "[社区提问:other] DeepSeek-V4-Flash 外部缓存命中时，升级后为何更慢？",
