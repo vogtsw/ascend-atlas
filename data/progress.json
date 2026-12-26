@@ -1,20 +1,20 @@
 {
-  "since": "2026-12-26T18:34:21Z",
+  "since": "2026-12-26T18:42:13Z",
   "failed": [],
   "records": [
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28780",
-      "title": "[Performance][xlite] Slice the RoPE frequency cache to max_model_len",
-      "by": "SijieFu",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28774",
       "title": "[Doc][Recipe] Align Tencent overlay labels, descriptions and runbooks with the Ascend tutorial",
       "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28780",
+      "title": "[Performance][xlite] Slice the RoPE frequency cache to max_model_len",
+      "by": "SijieFu",
       "stage": "open",
       "date": "2026-12-26"
     },
