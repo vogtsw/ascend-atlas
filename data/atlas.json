@@ -15045,6 +15045,20 @@
       "note": "文章按 16 张 32GB 910B4 评估：Qwen3.8-27B W8A8 约 30GB，单卡可留 KV 与并发余量；DeepSeek-V4.1-Flash W8A8 约 728GB，不适合这组卡。对短中上下文请求建议 TP1 多副本并配网关，只有单请求 KV 超过单卡预算时才考虑 TP2。无统一压测数据，属于容量和部署拓扑判断。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "gc68-glm52-train",
+      "project": "fsdpturbo",
+      "name": "GLM-5.2",
+      "route": "512K 文本训练：KV-AllGather、EP+EFSDP 与激活交换组合",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/blob/main/examples/glm5_2/README.md",
+      "note": "默认 128 NPU、16 节点×8 卡、512K 序列；FSDP2=128、KV-AllGather CP=64、EP=64、专家 FSDP=2，配合重计算和激活交换。256 路由专家必须能被 EP 整除，batch 固定 1。默认随机初始化适合链路验证，加载真实权重需额外分片。未提供吞吐或收敛结果。",
+      "scene": "训练",
+      "topic": "训练优化"
     }
   ],
   "pulls": [
