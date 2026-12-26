@@ -1,5 +1,5 @@
 {
-  "since": "2026-12-26T19:52:15Z",
+  "since": "2026-12-26T19:56:36Z",
   "failed": [],
   "records": [
     {
@@ -15,6 +15,14 @@
           "title": "[BugFix][Scheduler] The batch-job cold-start quota counts enqueue events, not distinct requests: three skips of one request spend a job whole cold-start budget"
         }
       ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27215",
+      "title": "[BugFix][Triton] Bound Q RMSNorm tail stores to each core's row range",
+      "by": "liangkw16",
+      "stage": "open",
+      "date": "2026-12-26"
     },
     {
       "project": "vllm",
@@ -12687,14 +12695,6 @@
           "title": "[Bug] `triton_rms_kernel` computes `tl.sum(x * x, axis=-1)` directly in `fp16`/`bf16`, overflowing to `+inf` and zeroing out the entire output row on normal FP16 hidden states"
         }
       ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27215",
-      "title": "[BugFix][Triton] Bound Q RMSNorm tail stores to each core's row range",
-      "by": "liangkw16",
-      "stage": "open",
-      "date": "2026-12-26"
     },
     {
       "project": "vllm",
