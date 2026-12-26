@@ -8125,6 +8125,334 @@
       ],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-npu37-60812-qwen4-35b-a3b",
+      "generatedBy": "atlas-models-v1",
+      "config": "npu37-60812-qwen4-35b-a3b",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A3",
+        "950DT"
+      ],
+      "problem": "压缩 KV 的 FP4 伪量化：一次处理 K 和 V，分别保留缩放因子",
+      "solution": "压缩 KV 的 FP4 伪量化：一次处理 K 和 V，分别保留缩放因子",
+      "environment": "A3 / 950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "较高精度缓存下合并 K/V 伪量化，仍使用独立 E4M3 缩放。SGLang 6d613fe45，BF16、TP8，关闭 Radix、开启解码图，并发上限 32。1024 入、128 出，3 轮取后两轮均值，A3 与 A5 输出分别为 738.46、997.48 tok/s。不同平台数据，不是算子开关对照。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/60812",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/60812",
+          "date": "2026-12-26",
+          "stage": "merged",
+          "by": "Catherinecttt"
+        }
+      ],
+      "strategies": [
+        "显存与缓存",
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-npu37-58359-qwen4-35b-a3b",
+      "generatedBy": "atlas-models-v1",
+      "config": "npu37-58359-qwen4-35b-a3b",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "910C"
+      ],
+      "problem": "W4A8 启动成功但输出乱码：检查 INT8 PLE 的分片缩放（在审）",
+      "solution": "W4A8 启动成功但输出乱码：检查 INT8 PLE 的分片缩放（在审）",
+      "environment": "910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "Eco-Tech 权重的 PLE 表每 32 列有一组 FP32 缩放因子。按模块和分片编号配对 weight 与 scale，各 TP 进程切相同词表行，分块以 FP32 反量化再存 BF16。两张 910C 在适配分支修复后可生成连贯文本，尚非完整精度评测。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/58359",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-npu37-61520-qwen4-35b-a3b",
+      "generatedBy": "atlas-models-v1",
+      "config": "npu37-61520-qwen4-35b-a3b",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A3"
+      ],
+      "problem": "注意力数据并行：按本地行数选择 HC 的 Cube 投影（在审）",
+      "solution": "注意力数据并行：按本地行数选择 HC 的 Cube 投影（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "图捕获前设置 SGLANG_NPU_HC_CUBE 并核对内核支持范围。作者原部署单设备 16 行时，完整 HC mix 图回放中位耗时默认 27.003 μs、Cube 25.616 μs。另测四个逻辑设备 64/64 请求完成。上游移植版只做本地分发测试，不能推算全模提速。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/61520",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/61520",
+          "date": "2026-12-25",
+          "stage": "open",
+          "by": "ssshinigami"
+        }
+      ],
+      "strategies": [
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-npu37-61586-qwen4-35b-a3b",
+      "generatedBy": "atlas-models-v1",
+      "config": "npu37-61586-qwen4-35b-a3b",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "950PR"
+      ],
+      "problem": "单卡 BF16：专家分层缓存省显存，但长前缀首字延迟可能上升（在审）",
+      "solution": "单卡 BF16：专家分层缓存省显存，但长前缀首字延迟可能上升（在审）",
+      "environment": "950PR",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "TP1，9/40 层专家卸载，每层 160/256 槽，配合完整 ACLGraph、跨两层预取、先验和 WAIT。相对全 HBM 方案，模型占用 103.54→91.00 GB，批量 1 解码 TPOT 8.96→8.65 ms；512 token 前缀批量 1 的 TTFT 却从 86.5 升至 147.7 ms。缓存和调度预算同时变化，非单项消融。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/61586",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/61586",
+          "date": "2026-12-25",
+          "stage": "open",
+          "by": "appleinsky"
+        }
+      ],
+      "strategies": [
+        "显存与缓存",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-npu37-54155-qwen3-8-flash-next",
+      "generatedBy": "atlas-models-v1",
+      "config": "npu37-54155-qwen3-8-flash-next",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.8-Flash-Next",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "950PR"
+      ],
+      "problem": "W4A8_MXFP 单卡：合并 HC 归一化并展平 QSA 页表索引（在审）",
+      "solution": "W4A8_MXFP 单卡：合并 HC 归一化并展平 QSA 页表索引（在审）",
+      "environment": "950PR",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "CANN 9.2.0、TP1，配合 sgl-kernel-npu #1134。主线、Triton 组合、TileLang 组合在并发 1 时分别为 31.66、54.75、57.24 tok/s，并发 16 时为 105.24、453.22、473.97 tok/s。多项改动联合测试，未给固定输入长度；这组速度不适用于同一 PR 提到的 Qwen4-35B。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/54155",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-npu37-60476-qwen3-8-flash-next",
+      "generatedBy": "atlas-models-v1",
+      "config": "npu37-60476-qwen3-8-flash-next",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.8-Flash-Next",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "多模态预填充图回放：主模型与 MTP 草稿分开判断（在审）",
+      "solution": "多模态预填充图回放：主模型与 MTP 草稿分开判断（在审）",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "8 卡 BF16、TP8/EP8、NEXTN 3/1/4，QSA 和解码图开启。主模型把图文嵌入复制到静态槽位；草稿因补齐后 token 不对齐保留 eager，已捕获 DP gather 时不放宽前缀限制。75/75 请求成功且输入 token 数匹配，20 个正式请求的三组 TTFT 中位数分别为 502→378、407→259、296→149 ms。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/60476",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/60476",
+          "date": "2026-12-24",
+          "stage": "open",
+          "by": "dongyang1006"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-npu37-28460-ling-3-1-flash",
+      "generatedBy": "atlas-models-v1",
+      "config": "npu37-28460-ling-3-1-flash",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Ling-3.1-flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "problem": "W4A8：区分 KDA 与 MLA 的输出投影，验证 MTP3（在审）",
+      "solution": "W4A8：区分 KDA 与 MLA 的输出投影，验证 MTP3（在审）",
+      "environment": "A2 / A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "ModelSlim 加载保留 KDA 的 self_attn.o_proj 和 MLA 的 dense 名称，避免误用旧版百灵映射。同置服务 TP8、EP、FULL_DECODE_ONLY，GSM8K 全部 1319 题，A2/A3 分别答对 1280/1283 题，较 eager 均低 0.08 个百分点，草稿接受率 69.24%/69.46%。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28460",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "ghphotoframe"
+        }
+      ],
+      "strategies": [
+        "量化与精度",
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-npu37-28460-ling-3-2-flash",
+      "generatedBy": "atlas-models-v1",
+      "config": "npu37-28460-ling-3-2-flash",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Ling-3.2-flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "problem": "图文 W4A8：融合 Q/KV 投影前检查两路量化类型（在审）",
+      "solution": "图文 W4A8：融合 Q/KV 投影前检查两路量化类型（在审）",
+      "environment": "A2 / A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "核对量化描述中 q_a_proj 与 kv_a_proj_with_mqa 的权重类型相同，再选择融合层方法。TP8、EP、FULL_DECODE_ONLY、MTP3，同置服务的 GSM8K 准确率 A2 97.42%、A3 96.89%，较 eager 分别变化 +0.30、−0.30 个百分点。该基准只覆盖文本数学能力。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28460",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "ghphotoframe"
+        }
+      ],
+      "strategies": [
+        "显存与缓存",
+        "量化与精度",
+        "算子与编图"
+      ]
     }
   ]
 }
