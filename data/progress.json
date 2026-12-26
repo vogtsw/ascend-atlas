@@ -1,7 +1,23 @@
 {
-  "since": "2026-12-26T17:02:18Z",
+  "since": "2026-12-26T17:06:21Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28775",
+      "title": "[Doc][Recipe] Align Step-5-Preview Ascend labels, descriptions and runbooks with the naming spec",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28774",
+      "title": "[Doc][Recipe] Align Tencent overlay labels, descriptions and runbooks with the Ascend tutorial",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
@@ -23,14 +39,6 @@
           "title": "[Bug]: `_swiglu_quant_kernel` tail block slices past the end of `out` when `HALF_COLS % COL_BLOCK_SIZE != 0`"
         }
       ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28774",
-      "title": "[Doc][Recipe] Align Tencent overlay labels, descriptions and runbooks with the Ascend tutorial",
-      "by": "JosephYouNew",
-      "stage": "open",
-      "date": "2026-12-26"
     },
     {
       "project": "vllm",
