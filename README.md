@@ -10,7 +10,7 @@
 | --- | --- |
 | [框架适配](https://vogtsw.github.io/ascend-atlas/#projects) | 选已适配、部分适配、[待适配](https://vogtsw.github.io/ascend-atlas/#projects?tab=待适配)或待验证，再按领域、卡型筛选。点框架看范围和出处。待适配是建议任务，待验证表示公开证据不足。 |
 | [模型适配](https://vogtsw.github.io/ascend-atlas/#models) | 选 [DeepSeek](https://vogtsw.github.io/ascend-atlas/#models?family=DeepSeek)、[Kimi](https://vogtsw.github.io/ascend-atlas/#models?family=Kimi)、[Qwen](https://vogtsw.github.io/ascend-atlas/#models?family=Qwen)、[MiniMax](https://vogtsw.github.io/ascend-atlas/#models?family=MiniMax)、[腾讯混元](https://vogtsw.github.io/ascend-atlas/#models?family=Hunyuan) 或 [智谱 GLM](https://vogtsw.github.io/ascend-atlas/#models?family=GLM)，也可直接搜索型号。点开一行，分训练、推理查看框架、卡型、教程和实测。可再按框架、状态和卡型筛选。 |
-| [问题与任务](https://vogtsw.github.io/ascend-atlas/#tasks) | 提问或发布任务，可附 GitHub / GitCode 链接。预览后按提示登录并确认公开。点帖子进入 GitHub 讨论、认领和更新进度。 |
+| [问题与任务](https://vogtsw.github.io/ascend-atlas/#tasks) | 提问或发布任务，可附 GitHub、GitCode 或 Hugging Face 模型讨论链接。点「原帖」查看来源，点「参与讨论」在 Atlas 的 GitHub 帖子中回复。 |
 | [Issue 追踪](https://vogtsw.github.io/ascend-atlas/#people) | 查看各开源仓库的昇腾 Issue。展开关联 PR 查看标题、合入状态和代码改动；也能单独按 PR 状态、作者或编号检索。 |
 | [学术进展](https://vogtsw.github.io/ascend-atlas/#papers) | 按首次公开日期倒序浏览昇腾论文，按年份或方向筛选。点标题看原文，点标签找同方向研究。支持补充论文和更正已有记录。 |
 

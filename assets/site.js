@@ -292,7 +292,7 @@ function projectCard(p){
 function taskCard(p) {
  if(p.issue)return `<article class="card task"><div class="ctop">${mark(p)}${p.id==='other'?`<strong>${esc(p.name)}</strong>`:`<button data-project="${p.id}">${esc(p.name)}</button>`}${badge(p.task.kind)}</div>
  <h3>${esc(p.task.title)}</h3><p>${esc(p.task.accept)}</p>
- <div class="cfoot"><span>@${esc(p.by)} ${chipList(p.chips.slice(0,1))}</span>${p.link?ext(p.link,new URL(p.link).hostname==='github.com'?'GitHub':'GitCode'):''}${ext(repo+'/issues/'+p.issue,(p.task.kind==='社区提问'?'参与讨论':'讨论 / 认领')+' · '+p.comments+' 条回复','accent')}</div></article>`;
+ <div class="cfoot"><span>@${esc(p.by)} ${chipList(p.chips.slice(0,1))}</span>${p.link?ext(p.link,community.taskSource(p.link)+(p.task.kind==='社区提问'?' 原帖':'')):''}${ext(repo+'/issues/'+p.issue,(p.task.kind==='社区提问'?'参与讨论':'讨论 / 认领')+' · '+p.comments+' 条回复','accent')}</div></article>`;
  return `<article class="card task"><div class="ctop">${mark(p)}<button data-project="${p.id}">${esc(p.name)}</button>${badge(p.task.kind)}</div>
  <h3>${esc(p.task.title)}</h3><p>${esc(p.task.accept)}</p>
  <div class="cfoot"><span data-claims="${p.id}">${ext(taskQuery(p),'查看认领')}</span>${ext(claim(p),'认领任务','accent')}</div></article>`;
@@ -567,7 +567,7 @@ function details(p){
 }
 function decodeURL(u){try{return decodeURI(u.replace('https://',''))}catch{return u}}
 function guide(){
- if(page==='tasks')return openPanel('社区交流',`<p>有疑问，点「提问」；想请人协作，点「发布任务」。可附 GitHub 或 GitCode 链接。在 GitHub 确认发布后回到本站，点击卡片上的讨论链接回复或认领。</p>
+ if(page==='tasks')return openPanel('社区交流',`<p>有疑问，点「提问」；想请人协作，点「发布任务」。可附 GitHub、GitCode 或 Hugging Face 模型讨论链接。点「原帖」查看来源，点「参与讨论」在本站对应的 GitHub 帖子回复。</p>
  <p>「社区提问」和「社区任务」展示近期开放的帖子。「待适配」「待优化」「待验证」是本站建议任务。</p>
  <a class="goto" href="#people">查看开源仓库的 Issue 进展 →</a>`);
  if(issueView())return openPanel('Issue 收录范围',`<p>收录北京时间 2026 年 10 月 1 日起创建或更新的公开 GitHub Issue，包含已关闭记录。历史精选单独展示。</p>
@@ -724,7 +724,7 @@ function taskForm(id,question=false){
  <label hidden>框架名称<input name="framework" maxlength="70"></label>
  <label>${question?'问题':'任务'}标题<input name="title" required maxlength="100" placeholder="如：A3 上多卡推理显存不足"></label>
  <label>卡型（选填）<input name="chip" maxlength="40" list="chips" value="${esc(state.chip)}" placeholder="如 A3 或 910B"><datalist id="chips">${chips.map(c=>`<option>${esc(c)}</option>`).join('')}</datalist></label>
- <label>GitHub / GitCode 链接（选填）<input type="url" name="link" maxlength="350" placeholder="仓库、Issue 或 PR 的 https:// 链接"></label>
+ <label>来源链接（选填）<input type="url" name="link" maxlength="350" placeholder="GitHub、GitCode 或 Hugging Face 模型讨论"></label>
  <label>${question?'问题描述':'任务要求'}<textarea name="description" required rows="5" maxlength="1200" placeholder="${question?'描述使用环境、报错和已尝试的方法。':'说明当前问题、期望结果和验收标准。'}"></textarea></label>
  <small>公开发布后，大家可在原帖${question?'回复和讨论':'认领和更新进度'}。</small>
  <button class="primary">预览${question?'问题':'任务'} ${icon('arrow')}</button></form><div id="preview"></div>`);

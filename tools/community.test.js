@@ -39,4 +39,11 @@ test('community tasks support known and new frameworks and reject misleading lin
   assert.equal(task(issue({...input,project:'other',framework:'New'})).name,'New');
   assert.throws(()=>issue({...input,link:'https://github.com.example.org/a/b'}));
   assert.equal(task({...post,body:post.body.replace('gitcode.com','github.com@invalid.example')}),undefined);
+  const link='https://huggingface.co/owner/model-3.5_Ascend/discussions/1';
+  const hf=issue({...input,type:'question',link});
+  assert.equal(task(hf).link,link);
+  for(const bad of [link.replace('.co/','.co.example/'),link.replace('discussions','resolve'),link.replace('https:','http:')]){
+    assert.throws(()=>issue({...input,link:bad}));
+    assert.equal(task({...hf,body:hf.body.replace(link,bad)}),undefined);
+  }
 });

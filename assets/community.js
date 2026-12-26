@@ -39,8 +39,12 @@ const community = (() => {
         !/[\s\\<>"]/.test(link) && u.pathname.split('/').filter(Boolean).length >= 2;
     } catch { return false; }
   }
-  function taskLink(link) {
-    return repository(link) && ['github.com','gitcode.com'].includes(new URL(link).host);
+  function taskSource(link) {
+    if (!repository(link)) return;
+    const {host,pathname}=new URL(link);
+    if (host==='github.com') return 'GitHub';
+    if (host==='gitcode.com') return 'GitCode';
+    if (host==='huggingface.co' && /^\/[\w.-]+\/[\w.-]+\/discussions\/[1-9]\d*\/?$/.test(pathname)) return 'Hugging Face';
   }
   function field(body,key) {
     return body.split('\n').find(line=>line.startsWith('- '+key+'：'))?.slice(key.length+3).trim();
@@ -53,7 +57,7 @@ const community = (() => {
     const project=find(id), name=project?.name||field(body,'框架');
     const link=field(body,'链接'), chip=field(body,'卡型');
     const description=body.split('\n### 问题与目标\n')[1]?.trim();
-    if ((!project && id!=='other') || !name || !description || (link && !taskLink(link))) return;
+    if ((!project && id!=='other') || !name || !description || (link && !taskSource(link))) return;
     return {id,name:name.slice(0,70),group:project?.group||'其他',chips:chip?[chip.slice(0,40)]:[],
       issue:item.number, by:item.user.login, link, comments:Number.isSafeInteger(item.comments)?item.comments:0, task:{kind,title:title.slice(0,120),accept:description.slice(0,350)}};
   }
@@ -109,7 +113,7 @@ const community = (() => {
       if (!p && id!=='other') throw Error('请检查框架编号');
       const name=p?.name||text('framework',70);
       const link=text('link',350,false);
-      if(link&&!taskLink(link))throw Error('请使用 GitHub 或 GitCode 的 HTTPS 仓库、Issue 或 PR 链接');
+      if(link&&!taskSource(link))throw Error('请使用 GitHub、GitCode 或 Hugging Face 模型讨论的 HTTPS 链接');
       const kind=input.type==='question'?'社区提问':'社区任务';
       return {title:'['+kind+':'+id+'] '+text('title',100),
         body:['- 框架：'+name,'- 卡型：'+text('chip',40,false),'- 链接：'+link,'','### 问题与目标',text('description',1200,true,true)].join('\n')};
@@ -198,6 +202,6 @@ const community = (() => {
     if (!rows.length) throw Error('No updates');
     return {rows, partial:answers.some(a=>a.status==='rejected')};
   }
-  return {issues, report, repository, submission, task, paper, progress, draftLink, parsePost};
+  return {issues, report, repository, submission, task, taskSource, paper, progress, draftLink, parsePost};
 })();
 if(typeof module!=='undefined')module.exports=community;
