@@ -1,7 +1,39 @@
 {
-  "since": "2026-12-26T20:14:29Z",
+  "since": "2026-12-26T20:19:21Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28783",
+      "title": "[Doc][Recipe] Update Qwen3-30B-A3B Ascend overlay labels and measured runbook",
+      "by": "johnyu2007428-cmyk",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28786",
+      "title": "[Doc][Recipe] Add Qwen3.5-122B-A10B overlay and standardize Qwen3.5 overlay metadata",
+      "by": "johnyu2007428-cmyk",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28785",
+      "title": "[Doc][Recipe] Standardize Qwen3-VL instruct overlay labels and descriptions",
+      "by": "johnyu2007428-cmyk",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28784",
+      "title": "[Doc][Recipe] Standardize Qwen3-ASR-1.7B and Qwen3-Next-80B-A3B-Instruct overlay metadata",
+      "by": "johnyu2007428-cmyk",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
     {
       "project": "sglang",
       "url": "https://github.com/sgl-project/sglang/pull/61934",
