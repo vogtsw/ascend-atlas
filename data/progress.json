@@ -1,5 +1,5 @@
 {
-  "since": "2026-12-26T16:21:33Z",
+  "since": "2026-12-26T16:29:27Z",
   "failed": [],
   "records": [
     {
@@ -12,56 +12,8 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28325",
-      "title": "[Doc][Recipe] Rewrite GLM-5.2 overlay labels, descriptions and runbooks",
-      "by": "JosephYouNew",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27566",
-      "title": "[BugFix][QFA] Fix static-kernel graph capture failure with INT8 KV cache",
-      "by": "nicokickcpython",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
-      "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
-      "by": "JosephYouNew",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28240",
-      "title": "[Doc][Recipe] Align GLM-5.4 Ascend PD preset labels, descriptions and runbooks",
-      "by": "JosephYouNew",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28324",
       "title": "[Doc][Recipe] Align GLM-5.3 Ascend labels, descriptions and runbooks with the naming spec",
-      "by": "JosephYouNew",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28769",
-      "title": "[Doc][Recipe] Align GLM-4.7 Ascend labels, descriptions and runbooks with the naming spec",
-      "by": "JosephYouNew",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28290",
-      "title": "[Doc][Recipe] Align GLM-5.3-Flash Ascend labels, descriptions and runbooks with the naming spec",
       "by": "JosephYouNew",
       "stage": "open",
       "date": "2026-12-26"
@@ -79,6 +31,94 @@
           "title": "[RFC]: standardize KV cache allocation process"
         }
       ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25579",
+      "title": "[Test] Add A5 DeepSeek-V4.1 DP8 KV pool watch case (P2 split from #24033)",
+      "by": "xiapeih628-bit",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26460",
+      "title": "[Performance][Qwen4][Qwen3.8] Accelerate GDN prefill with fused kernels and internal prefix-cache checkpoints",
+      "by": "qjgggsse",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
+      "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26162",
+      "title": "[Feature][MoE] Serve absent decode experts with resident substitutes",
+      "by": "shuaiqi361",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/61042",
+      "title": "[Feat] [NPU] dspine2: Enable BF16 Qwen4-DSpine2 draft and NPUGraph on Ascend",
+      "by": "leedongkun30-arch",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28290",
+      "title": "[Doc][Recipe] Align GLM-5.3-Flash Ascend labels, descriptions and runbooks with the naming spec",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28325",
+      "title": "[Doc][Recipe] Rewrite GLM-5.2 overlay labels, descriptions and runbooks",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25397",
+      "title": "[Feature][StateTier] Support StateTier elastic recurrent-state prefix caching on Ascend",
+      "by": "Liuchenbing-2026",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28240",
+      "title": "[Doc][Recipe] Align GLM-5.4 Ascend PD preset labels, descriptions and runbooks",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27566",
+      "title": "[BugFix][QFA] Fix static-kernel graph capture failure with INT8 KV cache",
+      "by": "nicokickcpython",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28769",
+      "title": "[Doc][Recipe] Align GLM-4.7 Ascend labels, descriptions and runbooks with the naming spec",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
     },
     {
       "project": "vllm",
@@ -158,14 +198,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26162",
-      "title": "[Feature][MoE] Serve absent decode experts with resident substitutes",
-      "by": "shuaiqi361",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/25289",
       "title": "[Test] Add a mooncake SSD tier-3 case to the GLM-5.3-Flash PD pool watch",
       "by": "xiapeih628-bit",
@@ -193,14 +225,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27823",
       "title": "[Feature] Add hybrid paged-verify backend for head_dim=512 MTP layers",
       "by": "JinGuoju001",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25397",
-      "title": "[Feature][StateTier] Support StateTier elastic recurrent-state prefix caching on Ascend",
-      "by": "Liuchenbing-2026",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -690,14 +714,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25579",
-      "title": "[Test] Add A5 DeepSeek-V4.1 DP8 KV pool watch case (P2 split from #24033)",
-      "by": "xiapeih628-bit",
-      "stage": "draft",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28346",
       "title": "[Feature] HiFloat4 (HiF4) W4A4 and DSpark support",
       "by": "ksiyuan",
@@ -732,14 +748,6 @@
       "title": "[Perf] [NPU] dspark: Skip the unused CPU length copy during draft verify replay",
       "by": "AkiYangDev",
       "stage": "closed",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26460",
-      "title": "[Performance][Qwen4][Qwen3.8] Accelerate GDN prefill with fused kernels and internal prefix-cache checkpoints",
-      "by": "qjgggsse",
-      "stage": "open",
       "date": "2026-12-26"
     },
     {
@@ -20542,14 +20550,6 @@
       "title": "[Feature] runtime: Enable Qwen3.5/Qwen3.8 full-attention loops",
       "by": "wutaosang",
       "stage": "closed",
-      "date": "2026-12-24"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/61042",
-      "title": "[Feat] [NPU] dspine2: Enable BF16 Qwen4-DSpine2 draft and NPUGraph on Ascend",
-      "by": "leedongkun30-arch",
-      "stage": "draft",
       "date": "2026-12-24"
     },
     {
