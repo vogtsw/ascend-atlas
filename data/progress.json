@@ -1,7 +1,115 @@
 {
-  "since": "2026-12-26T15:45:32Z",
+  "since": "2026-12-26T15:56:05Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28325",
+      "title": "[Doc][Recipe] Rewrite GLM-5.2 overlay labels, descriptions and runbooks",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27823",
+      "title": "[Feature] Add hybrid paged-verify backend for head_dim=512 MTP layers",
+      "by": "JinGuoju001",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25397",
+      "title": "[Feature][StateTier] Support StateTier elastic recurrent-state prefix caching on Ascend",
+      "by": "Liuchenbing-2026",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "transferqueue",
+      "url": "https://github.com/Ascend/TransferQueue/pull/273",
+      "title": "[feat] Add an optional NIXL/UCX payload transfer backend for SimpleStorage",
+      "by": "shun001",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28771",
+      "title": "[BugFix][KV Pool] Unify AscendStore attention prefetch gate predicate",
+      "by": "twrsm666",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27590",
+          "title": "[Audit][KV Pool] attention fence 的 gate 挂载条件与释放条件分属两套谓词，缺一条把二者钉死的回归测试"
+        }
+      ]
+    },
+    {
+      "project": "veomni",
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1713",
+      "title": "fix(deepseek_v3): cast pid_b to int64 in _bmm_kernel when large tensor flags are set",
+      "by": "aplatogg",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24803",
+      "title": "[Feature][LoRA] Enable Qwen4Exp inference LoRA support on Ascend",
+      "by": "Liuchenbing-2026",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/24816",
+          "title": "[RFC]: Support Qwen4Exp / Qwen4-MoE LoRA inference on Ascend"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28769",
+      "title": "[Doc][Recipe] Align GLM-4.7 Ascend labels, descriptions and runbooks with the naming spec",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25289",
+      "title": "[Test] Add a mooncake SSD tier-3 case to the GLM-5.3-Flash PD pool watch",
+      "by": "xiapeih628-bit",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26556",
+      "title": "[Misc] Main2Main v0.36.0",
+      "by": "jixuanlu",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28770",
+      "title": "[Performance][Ops] Fuse FatreluAndMul and MulAndSilu with Triton on Ascend",
+      "by": "ShawnZL",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "verl",
+      "url": "https://github.com/verl-project/verl/pull/8887",
+      "title": "[vllm, perf] feat: preallocate SHM payload pages during weight sync",
+      "by": "wanhaozhang",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
@@ -21,7 +129,7 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26654",
       "title": "[BugFix] Clear all 23 open CodeQL alerts blocking the full-scan gate",
       "by": "zhangxinyuehfad",
-      "stage": "open",
+      "stage": "merged",
       "date": "2026-12-26"
     },
     {
@@ -42,25 +150,9 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28769",
-      "title": "[Doc][Recipe] Align GLM-4.7 Ascend labels, descriptions and runbooks with the naming spec",
-      "by": "JosephYouNew",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28324",
       "title": "[Doc][Recipe] Align GLM-5.3 Ascend labels, descriptions and runbooks with the naming spec",
       "by": "JosephYouNew",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "veomni",
-      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1713",
-      "title": "fix(deepseek_v3): cast pid_b to int64 in _bmm_kernel when large tensor flags are set",
-      "by": "aplatogg",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -118,28 +210,6 @@
       "title": "[Misc] Main2main 1226",
       "by": "zhao-stack",
       "stage": "merged",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/24803",
-      "title": "[Feature][LoRA] Enable Qwen4Exp inference LoRA support on Ascend",
-      "by": "Liuchenbing-2026",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/24816",
-          "title": "[RFC]: Support Qwen4Exp / Qwen4-MoE LoRA inference on Ascend"
-        }
-      ]
-    },
-    {
-      "project": "verl",
-      "url": "https://github.com/verl-project/verl/pull/8887",
-      "title": "[vllm, perf] feat: preallocate SHM payload pages during weight sync",
-      "by": "wanhaozhang",
-      "stage": "open",
       "date": "2026-12-26"
     },
     {
@@ -366,14 +436,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27823",
-      "title": "[Feature] Add hybrid paged-verify backend for head_dim=512 MTP layers",
-      "by": "JinGuoju001",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
       "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
       "by": "tgrhn",
@@ -437,14 +499,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28516",
       "title": "[BugFix][KV Transfer] Handle unequal Mamba speculative scratch counts in MooncakeLayerwiseConnector",
       "by": "yangsiqt",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26556",
-      "title": "[Misc] Main2Main v0.36.0",
-      "by": "jixuanlu",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -1278,14 +1332,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25289",
-      "title": "[Test] Add a mooncake SSD tier-3 case to the GLM-5.3-Flash PD pool watch",
-      "by": "xiapeih628-bit",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28580",
       "title": "[Refactor] Deprecate enable_kv_nz (remove internal NZ paths) and remove unmaintained Qwen3-Next / MLA tests",
       "by": "Angazenn",
@@ -1443,14 +1489,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26536",
       "title": "[BugFix][Worker] Fix chunked pooling with pipeline and prefill context parallelism",
       "by": "Hartwell666",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "transferqueue",
-      "url": "https://github.com/Ascend/TransferQueue/pull/273",
-      "title": "[feat] Add an optional NIXL/UCX payload transfer backend for SimpleStorage",
-      "by": "shun001",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -14433,14 +14471,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27745",
       "title": "[BugFix] logging: honour VLLM_LOGGING_LEVEL, harden file/console setup, tag modules by logger name",
       "by": "djh95",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25397",
-      "title": "[Feature][StateTier] Support StateTier elastic recurrent-state prefix caching on Ascend",
-      "by": "Liuchenbing-2026",
       "stage": "open",
       "date": "2026-12-26"
     },
