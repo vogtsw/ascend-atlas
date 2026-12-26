@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-26T18:03:16.474Z",
+  "updated": "2026-12-26T18:52:21.924Z",
   "items": [
+    {
+      "number": 36,
+      "title": "[社区提问:torchair] Qwen3.5 单步解码编译报 weakref，如何找到真正失败的节点？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 4,
+      "body": "- 框架：TorchAir\n- 卡型：910 A3\n- 链接：https://gitcode.com/Ascend/torchair/issues/1098\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】原帖为 910 A3、CANN 8.5.0、torch 与 torch_npu 2.11.0。torch.compile(backend=\"npu\") 报错指向 position_ids.expand(3,-1,-1)，但单测 expand 通过，StaticCache 预填充也与 eager 一致。未见回复。\n\n有没有人能给出触发 weakref 的最小解码图，或说明哪个 TorchAir 版本可正常编译？"
+    },
     {
       "number": 39,
       "title": "[社区提问:vllm] Qwen4-35B-A3B BF16 在两张 64 GB 910B 上，实际可用上下文有多长？",
@@ -27,15 +36,6 @@
       },
       "comments": 1,
       "body": "- 框架：Qwen4\n- 卡型：910B2\n- 链接：https://modelscope.cn/models/Qwen/Qwen4-35B-A3B/feedback/issueDetail/102446\n- 领域：Agent\n- 来源：社区发布\n\n### 问题与目标\n【魔搭社区求助整理 · 2026-12-26】魔搭原帖反馈，Qwen4-35B-A3B 在 910B2 上部署后出现循环和偶发不调用工具的现象。原帖没有给出推理框架、权重精度和工具调用配置。\n\n请提供脱敏的最小工具定义、请求、模板和后端版本。固定输入与采样，对比直连模型的原始输出、解析后的 tool_calls 和 Agent 重试记录，确认首次出现差异的环节。\n\n以上为原帖记录，本站未独立复测。"
-    },
-    {
-      "number": 36,
-      "title": "[社区提问:torchair] Qwen3.5 单步解码编译报 weakref，如何找到真正失败的节点？",
-      "user": {
-        "login": "vogtsw"
-      },
-      "comments": 3,
-      "body": "- 框架：TorchAir\n- 卡型：910 A3\n- 链接：https://gitcode.com/Ascend/torchair/issues/1098\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】原帖为 910 A3、CANN 8.5.0、torch 与 torch_npu 2.11.0。torch.compile(backend=\"npu\") 报错指向 position_ids.expand(3,-1,-1)，但单测 expand 通过，StaticCache 预填充也与 eager 一致。未见回复。\n\n有没有人能给出触发 weakref 的最小解码图，或说明哪个 TorchAir 版本可正常编译？"
     },
     {
       "number": 43,
