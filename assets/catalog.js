@@ -11486,6 +11486,84 @@ window.ATLAS = {
       "note": "独立 HiSparseConnector、BLHNC、PP/PCP/DCP 均为 1。开启前缀缓存，131072 长度下，A5 TP8 FP8 每请求每 rank 预计从 1026.60 降至 671.86 MiB；A3 TP16 INT8 仍选单页。两页打包使恢复粒度变为 256 token，示例共享 384 只能复用 256。仅 CPU 规划，非 NPU 显存或吞吐实测。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "gc-npu-ft610",
+      "project": "fsdpturbo",
+      "name": "Qwen4-35B-A3B",
+      "route": "GRPO 路由重放：复用采样专家编号，重算可微路由权重",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/610",
+      "note": "FSDPTurbo 配合 verl da54a3f6，单机 8 卡，冻结主机 NGram 表，每步采样 16×5 条，激活重算时也保留 R3。200 步有效回复 token 的训推对数概率平均绝对差均值 0.006825，最高 0.009537，旧策略不匹配计数为 0。验证用 Transformers 5.26.0，仓库当时声明的上限 5.22.2 不含 qwen4_moe。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc-npu-ft719",
+      "project": "fsdpturbo",
+      "name": "Qwen3.8-Flash-Next",
+      "route": "加载无 MTP 权重的断点后出现 NaN：检查路由器初始化（在审）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/719",
+      "note": "将缺失权重的初始化放到路由器自身，按 initializer_range 采样，已有权重不覆盖。4 层、512 专家、MTP1，BF16、FSDP8/EP8/CP1，NPU 5 步对照。8 个 rank 的路由权重标准差均为 0.019879（预期 0.02）；相同初值下主损失与 MTP 损失逐步一致。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc-npu-ft689",
+      "project": "fsdpturbo",
+      "name": "Step-5-Preview",
+      "route": "图文训推对齐：先逐算子比对 QuickGELU 与视觉注意力（在审）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/689",
+      "note": "对齐视觉投影、RoPE、LayerNorm 和 QuickGELU 精度，冻结视觉编码器时支持 FIA；同步检查 MoE 输出类型转换顺序和 CSA 压缩归一化。83 项单测通过；NPU 单算子与 vLLM-Ascend 对照，QuickGELU 前反向和视觉 FIA 输出最大绝对差均为 0。未报告全模误差。",
+      "scene": "训练",
+      "topic": "算子优化"
+    },
+    {
+      "id": "gc-npu-ft639",
+      "project": "fsdpturbo",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "路由精度：在矩阵乘前将输入和权重都转成 FP32",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/639",
+      "note": "仅在 sigmoid 前转换 logits 无法恢复 BF16 投影的精度。改为 FP32 执行路由线性层，检查专家编号、路由权重和反向梯度。单卡 BF16 前反向测试，logits 对 FP32 参考最大差小于 1e-4，输入及权重的 BF16 梯度均有限。未报告整模性能。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc-npu-ft640",
+      "project": "fsdpturbo",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "多图打包：替换第二张图，检查第一张图的输出和梯度隔离",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/640",
+      "note": "视觉注意力按图传入累计序列长度，并显式设置 is_causal=False。单卡 BF16 FA2，拼接 4×4 和 4×6 两组图块。首图单独与打包的输出最大差为 0，替换次图后首图不变，首图损失对次图像素的梯度为 0。FA2 对 eager 最大差为 0.015625。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc-npu-ft641",
+      "project": "fsdpturbo",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "稀疏注意力反向：保留每个 KV 头独立的选块结果（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/641",
+      "note": "去除索引头间的最大值归并，保留四维 TopK。单卡 B2、64 查询头、4 个 KV 头、序列 512、头维 128、块长 128、TopK 2。四个头分别选块时，CSR 和反向索引元数据与参考逐位一致，dQ/dK/dV 对 eager 最大差为 0.01562/0.06250/0.06250。",
+      "scene": "训练",
+      "topic": "算子优化"
     }
   ],
   "pulls": [
