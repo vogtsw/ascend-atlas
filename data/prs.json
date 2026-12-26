@@ -1,44 +1,44 @@
 {
-  "since": "2026-12-26T17:45:42Z",
+  "since": "2026-12-26T17:50:06Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T17:45:42Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T17:45:42Z",
-    "verl-project/verl": "2026-12-26T17:45:42Z",
-    "sgl-project/sglang": "2026-12-26T17:45:42Z",
-    "kvcache-ai/Mooncake": "2026-12-26T17:45:42Z",
-    "Ascend/TransferQueue": "2026-12-26T17:45:42Z",
-    "Ascend/pytorch": "2026-12-26T17:45:42Z",
-    "modelscope/ms-swift": "2026-12-26T17:45:42Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T17:45:42Z",
-    "LMCache/LMCache": "2026-12-26T17:45:42Z",
-    "hw-native-sys/pto-isa": "2026-12-26T17:45:42Z",
-    "ggml-org/llama.cpp": "2026-12-26T17:45:42Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T17:45:42Z",
-    "Ascend/MindSpeed": "2026-12-26T17:45:42Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T17:45:42Z",
-    "Ascend/MindIE-LLM": "2026-12-26T17:45:42Z"
+    "vllm-project/vllm-ascend": "2026-12-26T17:50:06Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T17:50:06Z",
+    "verl-project/verl": "2026-12-26T17:50:06Z",
+    "sgl-project/sglang": "2026-12-26T17:50:06Z",
+    "kvcache-ai/Mooncake": "2026-12-26T17:50:06Z",
+    "Ascend/TransferQueue": "2026-12-26T17:50:06Z",
+    "Ascend/pytorch": "2026-12-26T17:50:06Z",
+    "modelscope/ms-swift": "2026-12-26T17:50:06Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T17:50:06Z",
+    "LMCache/LMCache": "2026-12-26T17:50:06Z",
+    "hw-native-sys/pto-isa": "2026-12-26T17:50:06Z",
+    "ggml-org/llama.cpp": "2026-12-26T17:50:06Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T17:50:06Z",
+    "Ascend/MindSpeed": "2026-12-26T17:50:06Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T17:50:06Z",
+    "Ascend/MindIE-LLM": "2026-12-26T17:50:06Z"
   },
   "failed": [],
   "records": [
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28777",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "zhao-stack",
-      "title": "[Misc] Main2main 1227",
-      "updated_at": "2026-12-26T17:45:38Z",
-      "references": []
-    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
       "framework": "vLLM-Ascend",
       "stage": "open",
       "author": "zhenwenqi2024",
       "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "updated_at": "2026-12-26T17:45:16Z",
+      "updated_at": "2026-12-26T17:49:50Z",
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/21053"
       ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28777",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "zhao-stack",
+      "title": "[Misc] Main2main 1227",
+      "updated_at": "2026-12-26T17:46:24Z",
+      "references": []
     },
     {
       "url": "https://github.com/sgl-project/sglang/pull/58640",

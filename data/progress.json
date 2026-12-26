@@ -1,15 +1,7 @@
 {
-  "since": "2026-12-26T17:45:42Z",
+  "since": "2026-12-26T17:50:06Z",
   "failed": [],
   "records": [
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28777",
-      "title": "[Misc] Main2main 1227",
-      "by": "zhao-stack",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
@@ -23,6 +15,14 @@
           "title": "[RFC]: standardize KV cache allocation process"
         }
       ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28777",
+      "title": "[Misc] Main2main 1227",
+      "by": "zhao-stack",
+      "stage": "open",
+      "date": "2026-12-26"
     },
     {
       "project": "sglang",
