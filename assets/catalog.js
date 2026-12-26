@@ -10956,6 +10956,91 @@ window.ATLAS = {
       "note": "16 卡仅取 2 层，保留 896 专家。flash-linear-attention 0.6.0 配 triton-ascend 3.2.2，naive 与融合 KDA 等 5 组配置均完成 10 步 SFT，末步 loss 显示为 8.67。作者报告旧组合 0.5.2 / 3.2.1 可死锁，建议改用 kda_implementation: naive。未验证整模质量。",
       "scene": "训练",
       "topic": "训练优化"
+    },
+    {
+      "id": "sglang-field-60857",
+      "project": "sglang",
+      "name": "PaddleOCR-VL-1.8",
+      "route": "OCR 结果不符：核对独立输出头和检查点对话模板（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/60857",
+      "note": "CANN 9.2.0、Transformers 5.19.0。按权重配置恢复根配置与文本配置中的 tie_word_embeddings=False，使用检查点模板，避免内置 Assistant 前缀干扰。两个短样本分别 40/40、128/128 token 与 HF 一致。OmniDocBench v1.6 共 1651 页，Overall 96.29，文本与公式仍低于模型卡。未测速度。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "lmdeploy-field-5448",
+      "project": "lmdeploy",
+      "name": "NCP-9B",
+      "route": "自有 KV 与状态缓存：解码图使用静态读取窗口",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/InternLM/lmdeploy/pull/5448",
+      "note": "LMDeploy PyTorch 路径使用 torch_npu，无需 dlinfer。图预热保留模型状态，按页表区分图，NCP_GRAPH_WINDOW 默认 2048。BF16、TP1 单卡逐 token 对照 XTuner，6 组共 24576 个位置中 24557 个 Top-1 相同。原始评测与后续修复版本区分，不对应特定 Instruct 或 Agent 变体。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-omni-field-12091",
+      "project": "vllm-omni",
+      "name": "LongCat-AudioDiT2-AR-2.5B",
+      "route": "A3 非流式合成：并发增加时同时记录完整音频延迟和吞吐",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/12091",
+      "note": "单设备 eager FP32，批量 1。两张物理卡运行 4 个独立服务，DMDR 合成在 1 / 2 / 8 客户端下分别为 1.015 / 1.224 / 1.205 请求每秒，P95 为 1.24 / 3.81 / 8.21 秒。每档固定在不同设备，不能排除共卡竞争。完整 WAV 返回时间不是首包延迟。",
+      "scene": "推理",
+      "guide": "https://github.com/lailoo/vllm-omni/blob/acc49b45f131e6c354e45b7582ae39656bcf1c23/recipes/meituan-longcat/LongCat-AudioDiT2-AR-2.5B-Ascend-A3.md",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-omni-field-9801",
+      "project": "vllm-omni",
+      "name": "HunyuanImage-3.0-Instruct-Distil",
+      "route": "VAE 沿高度切分，用全局统计量做分布式 GroupNorm（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950PR"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/9801",
+      "note": "4 卡 TP4、EP 关闭，BF16、1024×1024、batch 1、8 步。由分块 VAE 切换到 spatial_shard_height 与 DistGN 后，解码从 363.69 降至 160.41 ms，整次请求 1.9359→1.7386 秒。各 3 次请求。精度对照来自另一组双卡 MXFP8，不能替代该 BF16 组合验收。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-omni-field-9869",
+      "project": "vllm-omni",
+      "name": "MiniCPM-o-4.5",
+      "route": "A5 音频输入输出：用 FFT 替换 STFT / ISTFT 并核对回退日志（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950PR"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/9869",
+      "note": "Python 3.12、torch_npu 2.10.0.post4，双卡关闭 code2wav_enable_npu_graph。音频输入和语音生成分别验证 rfft 与 irfft 路径，Hann 窗用 CPU NumPy 构造。两次请求的 DEBUG 日志未见 FFT 回退 CPU。实测在 950PR，未提供 950DT 吞吐。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-omni-field-8017",
+      "project": "vllm-omni",
+      "name": "Qwen-Image-2.1",
+      "route": "QKV 预处理融合：控制温度后复测文生图和图生图（未合并）",
+      "status": "社区实践",
+      "chips": [
+        "950PR"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/8017",
+      "note": "历史提交 d4d012316，MindIE-SD 3.1.0 另加载接口和算子。仅对新投影 token 在缓存写入前融合，确认 32 次注意力均命中 NormRopeConcat。每次请求前温度降到 67°C 以内，各组预热 2 次再测 5 次，文生图中位 12.942→12.906 秒，图生图 15.628→15.753 秒，频率仍波动，未证实整体提速。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [

@@ -11452,6 +11452,218 @@
       "strategies": [
         "算子与编图"
       ]
+    },
+    {
+      "id": "model-sglang-field-60857",
+      "generatedBy": "atlas-models-v1",
+      "config": "sglang-field-60857",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "PaddleOCR-VL-1.8",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "910B"
+      ],
+      "problem": "OCR 结果不符：核对独立输出头和检查点对话模板（在审）",
+      "solution": "OCR 结果不符：核对独立输出头和检查点对话模板（在审）",
+      "environment": "910B",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "CANN 9.2.0、Transformers 5.19.0。按权重配置恢复根配置与文本配置中的 tie_word_embeddings=False，使用检查点模板，避免内置 Assistant 前缀干扰。两个短样本分别 40/40、128/128 token 与 HF 一致。OmniDocBench v1.6 共 1651 页，Overall 96.29，文本与公式仍低于模型卡。未测速度。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/60857",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/60857",
+          "date": "2026-12-24",
+          "stage": "open",
+          "by": "chaijiacheng888"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-lmdeploy-field-5448",
+      "generatedBy": "atlas-models-v1",
+      "config": "lmdeploy-field-5448",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "NCP-9B",
+      "framework": "LMDeploy",
+      "project": "lmdeploy",
+      "chips": [
+        "A3"
+      ],
+      "problem": "自有 KV 与状态缓存：解码图使用静态读取窗口",
+      "solution": "自有 KV 与状态缓存：解码图使用静态读取窗口",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "LMDeploy PyTorch 路径使用 torch_npu，无需 dlinfer。图预热保留模型状态，按页表区分图，NCP_GRAPH_WINDOW 默认 2048。BF16、TP1 单卡逐 token 对照 XTuner，6 组共 24576 个位置中 24557 个 Top-1 相同。原始评测与后续修复版本区分，不对应特定 Instruct 或 Agent 变体。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/InternLM/lmdeploy/pull/5448",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-vllm-omni-field-12091",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-omni-field-12091",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "LongCat-AudioDiT2-AR-2.5B",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "A3"
+      ],
+      "problem": "A3 非流式合成：并发增加时同时记录完整音频延迟和吞吐",
+      "solution": "A3 非流式合成：并发增加时同时记录完整音频延迟和吞吐",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "回放相同请求，分开记录首字延迟、输出吞吐和准确率。"
+      },
+      "result": "单设备 eager FP32，批量 1。两张物理卡运行 4 个独立服务，DMDR 合成在 1 / 2 / 8 客户端下分别为 1.015 / 1.224 / 1.205 请求每秒，P95 为 1.24 / 3.81 / 8.21 秒。每档固定在不同设备，不能排除共卡竞争。完整 WAV 返回时间不是首包延迟。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-omni/pull/12091",
+      "reproduce": "先查看来源，核对版本、数据与设备。回放相同请求，分开记录首字延迟、输出吞吐和准确率。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-vllm-omni-field-9801",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-omni-field-9801",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "HunyuanImage-3.0-Instruct-Distil",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "950PR"
+      ],
+      "problem": "VAE 沿高度切分，用全局统计量做分布式 GroupNorm（在审）",
+      "solution": "VAE 沿高度切分，用全局统计量做分布式 GroupNorm（在审）",
+      "environment": "950PR",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "4 卡 TP4、EP 关闭，BF16、1024×1024、batch 1、8 步。由分块 VAE 切换到 spatial_shard_height 与 DistGN 后，解码从 363.69 降至 160.41 ms，整次请求 1.9359→1.7386 秒。各 3 次请求。精度对照来自另一组双卡 MXFP8，不能替代该 BF16 组合验收。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-omni/pull/9801",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-vllm-omni-field-9869",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-omni-field-9869",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniCPM-o-4.5",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "950PR"
+      ],
+      "problem": "A5 音频输入输出：用 FFT 替换 STFT / ISTFT 并核对回退日志（在审）",
+      "solution": "A5 音频输入输出：用 FFT 替换 STFT / ISTFT 并核对回退日志（在审）",
+      "environment": "950PR",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "Python 3.12、torch_npu 2.10.0.post4，双卡关闭 code2wav_enable_npu_graph。音频输入和语音生成分别验证 rfft 与 irfft 路径，Hann 窗用 CPU NumPy 构造。两次请求的 DEBUG 日志未见 FFT 回退 CPU。实测在 950PR，未提供 950DT 吞吐。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-omni/pull/9869",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-vllm-omni-field-8017",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-omni-field-8017",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen-Image-2.1",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "950PR"
+      ],
+      "problem": "QKV 预处理融合：控制温度后复测文生图和图生图（未合并）",
+      "solution": "QKV 预处理融合：控制温度后复测文生图和图生图（未合并）",
+      "environment": "950PR",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "历史提交 d4d012316，MindIE-SD 3.1.0 另加载接口和算子。仅对新投影 token 在缓存写入前融合，确认 32 次注意力均命中 NormRopeConcat。每次请求前温度降到 67°C 以内，各组预热 2 次再测 5 次，文生图中位 12.942→12.906 秒，图生图 15.628→15.753 秒，频率仍波动，未证实整体提速。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-omni/pull/8017",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "算子与编图"
+      ]
     }
   ]
 }
