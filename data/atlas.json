@@ -12062,6 +12062,84 @@
       "note": "核对量化描述中 q_a_proj 与 kv_a_proj_with_mqa 的权重类型相同，再选择融合层方法。TP8、EP、FULL_DECODE_ONLY、MTP3，同置服务的 GSM8K 准确率 A2 97.42%、A3 96.89%，较 eager 分别变化 +0.30、−0.30 个百分点。该基准只覆盖文本数学能力。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "hf38-9",
+      "project": "vllm",
+      "name": "Qwen4-35B-A3B",
+      "route": "只量化路由专家：逐层确认 MXFP4 权重与 MXFP8 激活的加载路径",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://huggingface.co/ai-v5/Qwen4-35B-A3B-Ascend-MXFP4-W4A8/blob/3582268043f3563a51ecbb47cb49f4e4bb82a16a/README.md",
+      "note": "配套单卡方案要求日志中 0–39 层均命中 W4A8_MXFP，共享专家、注意力、PLE 和 MTP 保留基座加载路径。模型卡用相同提示、贪心解码做 8 项配对评测：相对官方 FP8，MATH-500 为 96.40% 对 96.60%，MMLU-Pro 为 48.95% 对 50.76%。评测未注明与部署指南使用同一设备，不推算加速。",
+      "scene": "推理",
+      "guide": "https://ai-v5.github.io/LLMDeploy/en/a5/950dt/vllm-qwen4-w4a8-routed.html",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hf38-3",
+      "project": "vllm",
+      "name": "Gemma-4-31B-it",
+      "route": "单卡 W8A8：按投影误差选择性保留 BF16",
+      "status": "社区实践",
+      "chips": [
+        "910B2"
+      ],
+      "url": "https://huggingface.co/Twu31/Gemma-4-31B-it-Ascend-W8A8-BF16/blob/618cffd9cee2565f5341b5e82ff549b1564cc104/README.md",
+      "note": "64 GB 单卡，比复现的官方配方额外保留 39 个 BF16 投影。MGSM-Rev2 留出 178 题及四语版本，共 712 个短答，关闭思考、贪心解码，答对 426→458。模型显存 32.27→34.03 GiB。16128 输入、固定输出 96，单流热态解码中位数 26.96→26.10 tok/s。未测并发。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hf38-26",
+      "project": "msmodelslim",
+      "name": "Qwen3.8-27B",
+      "route": "W8A8C8：导出后检查 MTP 是否也启用了注意力量化",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://huggingface.co/KingsonHO/Qwen3.8-27B-w8a8c8/blob/2c2f6c634fb47d9ab2aac27a18495ab857a999bf/README.md",
+      "note": "CANN 9.3.0.P250、msModelSlim 90ce1fd7 加 !1314 的适配。fa3_quant 选 16 个主干全注意力层及 1 个 MTP 层，排除线性注意力和视觉模块。核对 mtp.layers.0.self_attn.quant_type 为 QK_INT8_DYNAMIC_V_INT8，检查 optional/quarot.safetensors。模型卡报 MMMU-Pro 75.52、DeepSWE 42.48，参考值并非同机对照。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/msmodelslim/merge_requests/1314",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hf38-24",
+      "project": "msmodelslim",
+      "name": "Qwen3.8-Flash-Next",
+      "route": "W4A8C8：固定实验配方版本后复测 GPQA",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://huggingface.co/KingsonHO/Qwen3.8-Flash-Next-w4a8c8/blob/f4f1a04f6f46b52274d3a3ea2260a9eee3dbe2ff/README.md",
+      "note": "msModelSlim 26.1.0、提交 576f46b0，模型类型为 Qwen3.8-Flash-Next，使用 qwen4_exp_flash_next 下的 qwen3_8_flash_next_w4a8c8.yaml，单设备量化。模型卡报告 GPQA 91.9%，官方参考为 91.7%，未给重复次数和波动范围，不能据此断言量化提高精度。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hf38-15",
+      "project": "sglang",
+      "name": "Qwen3.8-Flash-Next",
+      "route": "FlagOS BF16：先用 TP4、DP4 建立无图的图文模型基线",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://huggingface.co/FlagRelease/Qwen3.8-Flash-Next-BF16-ascend-FlagOS/blob/3ced7819fd4219a58d5145759af6d3093b410cdf/README.md",
+      "note": "SGLang Ascend 后端，16 个可见设备，轮询分发，关闭图回放和 Radix 缓存。分块预填充 8192，预填充 token 上限 32768，运行中请求与 Mamba 缓存上限均为 4。模型卡报告 GPQA Diamond 92.8，MuSR 仍在评测；没有多模态质量或吞吐对照。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hf38-23",
+      "project": "sglang",
+      "name": "Qwen3.8-2.4T-A95B",
+      "route": "FlagOS INT8 四节点：用 TP16、PP4 区分节点内与节点间切分",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://huggingface.co/FlagRelease/Qwen3.8-2.4T-A95B-INT8-ascend-FlagOS/blob/1fe0a23dc27d5556915bec11ef67657180a2ff21/README.md",
+      "note": "每节点 16 个可见设备，显存静态比例 0.87、关闭 Radix 缓存，预填充分块 16384、上限 32768，最多 256 个运行中请求。原文为节点 0 的启动示例。昇腾版 GPQA Diamond 92.42、MuSR murder mysteries 80.8；未给同机 TP64 吞吐对照。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [
