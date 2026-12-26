@@ -16284,6 +16284,256 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-gh49-pypto-lib2337",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh49-pypto-lib2337",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "Qwen3.8-27B",
+      "framework": "PyPTO-Lib",
+      "project": "pypto-lib",
+      "chips": [
+        "910B2",
+        "950PR"
+      ],
+      "problem": "GDN 三角求解：按分块和 V 头分配任务，分长度复测（在审）",
+      "solution": "GDN 三角求解：按分块和 V 头分配任务，分长度复测（在审）",
+      "environment": "910B2 / 950PR",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "回放相同请求，分开记录首字延迟、输出吞吐和准确率。"
+      },
+      "result": "预热 5 次后取 100 次设备计时中位数。2048 tokens 的 GDN 六阶段耗时在 910B2 下降 13.74%，950PR 下降 21.87%；8192 tokens 分别下降 1.39% 和 13.05%。两卡 CANN 版本不同，仅作各自前后对照。910B2 四层组合另做有限值检查后复测降幅 2.37%，不外推整模。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/hw-native-sys/pypto-lib/pull/2337",
+      "reproduce": "先查看来源，核对版本、数据与设备。回放相同请求，分开记录首字延迟、输出吞吐和准确率。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-gh49-pypto-lib2344",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh49-pypto-lib2344",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "Qwen3.8-27B",
+      "framework": "PyPTO-Lib",
+      "project": "pypto-lib",
+      "chips": [
+        "950PR"
+      ],
+      "problem": "GDN 的 WY 步骤：拆分 48 个 V 头，重置输入状态后再测（在审）",
+      "solution": "GDN 的 WY 步骤：拆分 48 个 V 头，重置输入状态后再测（在审）",
+      "environment": "950PR",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "单卡 957b、CANN 9.3.0-beta.1，2048 tokens 按 16 块×48 头拆成 768 个任务。合成输入，WY 中位数 180.3→136.4 μs，六阶段 GDN 1776.1→1736.2 μs；每次重置状态后 GDN 降幅 2.06%。不含投影和 MLP，四层基线偶发非有限值，未计收益。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/hw-native-sys/pypto-lib/pull/2344",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-gh49-pypto-lib1697",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh49-pypto-lib1697",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "GLM-5.3-Flash",
+      "framework": "PyPTO-Lib",
+      "project": "pypto-lib",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "problem": "mHC、KDA 和路由投影：向量化行点积后用冻结输入复核",
+      "solution": "mHC、KDA 和路由投影：向量化行点积后用冻结输入复核",
+      "environment": "A2 / A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "A2/A3 后端，PTOAS 0.67、TP8/EP8。将标量 K 循环换成带补偿的向量点积。冻结输入预热 5 轮后测 100 轮，KDA 前端中位数 79.531→8.413 ms；16 行仅 1 行活跃时路由含归一化与 Top-K 为 11.338→0.282 ms。八设备生成的 320 个 token ID 与留存基线一致，仅测一种提示长度。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/hw-native-sys/pypto-lib/pull/1697",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-gh49-pypto-lib1693",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh49-pypto-lib1693",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "GLM-5.3-Flash",
+      "framework": "PyPTO-Lib",
+      "project": "pypto-lib",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "problem": "按头并行吸收查询：小 TP 算子加速未延伸至 TP8 服务",
+      "solution": "按头并行吸收查询：小 TP 算子加速未延伸至 TP8 服务",
+      "environment": "A2 / A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "保留补偿 FP32 累加与 BF16 输出；只有 Top-K 中无效位置全为后缀时才跳过整块填充。A2/A3 后端，17 行查询，预热 5 轮后测 100 轮，TP1 中位数 77.8978→17.8008 ms，TP2 为 38.9932→9.4154 ms，输出与基线逐位一致。TP8/EP8 服务形状生成的代码未变，未测到收益。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/hw-native-sys/pypto-lib/pull/1693",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信",
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-gh49-vllm-ascend21738",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh49-vllm-ascend21738",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.8-27B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "DSpine-b16：先检查输出头布局，再对照自适应验证下的吞吐与精度",
+      "solution": "DSpine-b16：先检查输出头布局，再对照自适应验证下的吞吐与精度",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "回放相同请求，分开记录首字延迟、输出吞吐和准确率。"
+      },
+      "result": "MRV2 用 dflash 加载腾讯 DSpine 草稿，15 个候选，输出头与细化投影需保持未量化 ND。A3 TP2、完整解码图、自适应验证，GSM8K 100 题、输出上限 512；并发 2→8，总吞吐 206.52→503.93 tok/s，平均 TPOT 8.5→13.7 ms。另测 GPQA 同 100 题，关闭推测解码答对 90，启用后 89。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/21738",
+      "reproduce": "先查看来源，核对版本、数据与设备。回放相同请求，分开记录首字延迟、输出吞吐和准确率。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-gh49-sglang1323",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh49-sglang1323",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniCPM-V-2_6",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A3"
+      ],
+      "problem": "图片推理重复输出感叹号：检查视觉注意力回填后的空行",
+      "solution": "图片推理重复输出感叹号：检查视觉注意力回填后的空行",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "FIA 前压紧有效图块，写回时先将填充区清零。复现样本 3108 行中有效 3086 行，首次视觉注意力的填充区出现 49 个非有限值并传入重采样器。A3、CANN 9.1.0 B083 应用修复后，6 组端到端用例通过，原单图用例在 42 个 token 后自然停止。未给出吞吐对照。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/Ascend/sglang/pull/1323",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-gh49-sglang60888",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh49-sglang60888",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "Qwen3-8B",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "DSpine 草稿图回放：避免误选 CUDA 路径和主机同步（在审）",
+      "solution": "DSpine 草稿图回放：避免误选 CUDA 路径和主机同步（在审）",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "单卡 BF16、TP1、CANN 9.0.0，腾讯 DSpine-b16 配原模型输出头。设备类型按 NPU 判断，候选修正留在设备。B2、T16、K16，贪心草稿 30/30 个位置与 CPU FP32 参考一致。预热 3 次后回放 20 次，桥接、打分与路径选择合计 0.915 ms/步，未含目标模型验证。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/60888",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/60888",
+          "date": "2026-12-25",
+          "stage": "open",
+          "by": "leedongkun30-arch"
+        }
+      ],
+      "strategies": []
     }
   ]
 }

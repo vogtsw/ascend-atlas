@@ -13071,6 +13071,107 @@ window.ATLAS = {
       "scene": "训练",
       "guide": "https://gitcode.com/cann/torchtitan-npu/blob/f2a326c13fa1b22211c32885e7eafc4d9bc8c2d1/examples/glm5_5/README.md",
       "topic": "训练优化"
+    },
+    {
+      "id": "gh49-pypto-lib2337",
+      "project": "pypto-lib",
+      "name": "Qwen3.8-27B",
+      "route": "GDN 三角求解：按分块和 V 头分配任务，分长度复测（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B2",
+        "950PR"
+      ],
+      "url": "https://github.com/hw-native-sys/pypto-lib/pull/2337",
+      "note": "预热 5 次后取 100 次设备计时中位数。2048 tokens 的 GDN 六阶段耗时在 910B2 下降 13.74%，950PR 下降 21.87%；8192 tokens 分别下降 1.39% 和 13.05%。两卡 CANN 版本不同，仅作各自前后对照。910B2 四层组合另做有限值检查后复测降幅 2.37%，不外推整模。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "gh49-pypto-lib2344",
+      "project": "pypto-lib",
+      "name": "Qwen3.8-27B",
+      "route": "GDN 的 WY 步骤：拆分 48 个 V 头，重置输入状态后再测（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950PR"
+      ],
+      "url": "https://github.com/hw-native-sys/pypto-lib/pull/2344",
+      "note": "单卡 957b、CANN 9.3.0-beta.1，2048 tokens 按 16 块×48 头拆成 768 个任务。合成输入，WY 中位数 180.3→136.4 μs，六阶段 GDN 1776.1→1736.2 μs；每次重置状态后 GDN 降幅 2.06%。不含投影和 MLP，四层基线偶发非有限值，未计收益。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "gh49-pypto-lib1697",
+      "project": "pypto-lib",
+      "name": "GLM-5.3-Flash",
+      "route": "mHC、KDA 和路由投影：向量化行点积后用冻结输入复核",
+      "status": "社区实践",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/hw-native-sys/pypto-lib/pull/1697",
+      "note": "A2/A3 后端，PTOAS 0.67、TP8/EP8。将标量 K 循环换成带补偿的向量点积。冻结输入预热 5 轮后测 100 轮，KDA 前端中位数 79.531→8.413 ms；16 行仅 1 行活跃时路由含归一化与 Top-K 为 11.338→0.282 ms。八设备生成的 320 个 token ID 与留存基线一致，仅测一种提示长度。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "gh49-pypto-lib1693",
+      "project": "pypto-lib",
+      "name": "GLM-5.3-Flash",
+      "route": "按头并行吸收查询：小 TP 算子加速未延伸至 TP8 服务",
+      "status": "社区实践",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://github.com/hw-native-sys/pypto-lib/pull/1693",
+      "note": "保留补偿 FP32 累加与 BF16 输出；只有 Top-K 中无效位置全为后缀时才跳过整块填充。A2/A3 后端，17 行查询，预热 5 轮后测 100 轮，TP1 中位数 77.8978→17.8008 ms，TP2 为 38.9932→9.4154 ms，输出与基线逐位一致。TP8/EP8 服务形状生成的代码未变，未测到收益。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "gh49-vllm-ascend21738",
+      "project": "vllm",
+      "name": "Qwen3.8-27B",
+      "route": "DSpine-b16：先检查输出头布局，再对照自适应验证下的吞吐与精度",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/21738",
+      "note": "MRV2 用 dflash 加载腾讯 DSpine 草稿，15 个候选，输出头与细化投影需保持未量化 ND。A3 TP2、完整解码图、自适应验证，GSM8K 100 题、输出上限 512；并发 2→8，总吞吐 206.52→503.93 tok/s，平均 TPOT 8.5→13.7 ms。另测 GPQA 同 100 题，关闭推测解码答对 90，启用后 89。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh49-sglang1323",
+      "project": "sglang",
+      "name": "MiniCPM-V-2_6",
+      "route": "图片推理重复输出感叹号：检查视觉注意力回填后的空行",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/Ascend/sglang/pull/1323",
+      "note": "FIA 前压紧有效图块，写回时先将填充区清零。复现样本 3108 行中有效 3086 行，首次视觉注意力的填充区出现 49 个非有限值并传入重采样器。A3、CANN 9.1.0 B083 应用修复后，6 组端到端用例通过，原单图用例在 42 个 token 后自然停止。未给出吞吐对照。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh49-sglang60888",
+      "project": "sglang",
+      "name": "Qwen3-8B",
+      "route": "DSpine 草稿图回放：避免误选 CUDA 路径和主机同步（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/60888",
+      "note": "单卡 BF16、TP1、CANN 9.0.0，腾讯 DSpine-b16 配原模型输出头。设备类型按 NPU 判断，候选修正留在设备。B2、T16、K16，贪心草稿 30/30 个位置与 CPU FP32 参考一致。预热 3 次后回放 20 次，桥接、打分与路径选择合计 0.915 ms/步，未含目标模型验证。",
+      "scene": "推理",
+      "topic": "算子优化"
     }
   ],
   "pulls": [
