@@ -2475,6 +2475,149 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-cann-q38-ascendc-sft",
+      "generatedBy": "atlas-models-v1",
+      "config": "cann-q38-ascendc-sft",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3.8-27B",
+      "framework": "CANN Recipes · Train",
+      "project": "cann-recipes-train",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "64K 算子生成 SFT：W4A8 混合精度的步时与权重体积（在审）",
+      "solution": "64K 算子生成 SFT：W4A8 混合精度的步时与权重体积（在审）",
+      "environment": "950DT",
+      "recipe": {
+        "task": "SFT",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "TorchTitan-NPU，8 卡、CP4、FSDP2 分片 2、GBS2，冻结视觉模块，2298 步。BF16 → W4A8-MIX，稳态步时 19.58 → 16.23 秒，权重 50.9 → 19.5 GiB，但平均显存 71.31 → 71.17 GiB。MXFP4 权重计算前转回 Block FP8。16 个算子的小样本评分不能证明能力提升。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-docs/blob/40c31dc5a1835e3e6e623917cf482c1be159d96c/train/npu_opgen/qwen38_fp8fp4_ascendc/zh/Low-Precision-SFT_on_Qwen3.8_for_AscendC_Op_generation.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "算子与编图",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-cann-q35-9b-rlvr",
+      "generatedBy": "atlas-models-v1",
+      "config": "cann-q35-9b-rlvr",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3.5-9B-Base",
+      "framework": "CANN Recipes · Train",
+      "project": "cann-recipes-train",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "异步 GRPO：训练奖励上升但 Terminal-Bench 评测回落",
+      "solution": "异步 GRPO：训练奖励上升但 Terminal-Bench 评测回落",
+      "environment": "950DT",
+      "recipe": {
+        "task": "GRPO",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "8 卡，Vime + TorchTitan 训练 4 卡、vLLM 采样 4 卡。Terminal-Bench 2.0 的 48 题子集，未加 KL-Cov 时奖励继续上涨，但 pass@8 从第 75 步 0.4583 降至 120 步 0.3958。回滚到第 75 步加 KL-Cov 续训，120 步为 0.50，熵约 0.29。限该子集。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-docs/blob/1f2bd9ef9d6fc33819210ce1c21216842c6083e2/train/llm_rl/qwen35/zh/qwen35_9b_rlvr_train_practice.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-cann-pangu-15b-mxfp8",
+      "generatedBy": "atlas-models-v1",
+      "config": "cann-pangu-15b-mxfp8",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "openPangu-15B-A2B",
+      "framework": "CANN Recipes · Train",
+      "project": "cann-recipes-train",
+      "chips": [
+        "950"
+      ],
+      "problem": "MXFP8 预训练：按模块保留高精度并核对长期收敛",
+      "solution": "MXFP8 预训练：按模块保留高精度并核对长期收敛",
+      "environment": "950",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "15B MoE、激活 2B。Q/KV 与注意力输出投影、路由及共享专家和 FFN 矩阵乘采用 MXFP8，LM Head 保留 BF16。与全 BF16 同配置训练 30000 步、约 1T tokens，报告 loss 全程相对偏差约 0.16%。文中 51% MFU 属于另一组 505B 性能实验。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-docs/blob/1f2bd9ef9d6fc33819210ce1c21216842c6083e2/train/llm_pretrain/openPangu/zh/openpangu_ascend950_low_precision_training.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-cann-pangu20-505-mfu",
+      "generatedBy": "atlas-models-v1",
+      "config": "cann-pangu20-505-mfu",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "openPangu-2.0-Pro",
+      "framework": "CANN Recipes · Train",
+      "project": "cann-recipes-train",
+      "chips": [
+        "950"
+      ],
+      "problem": "505B 低精度训练：分别配置稠密和专家参数的分片",
+      "solution": "505B 低精度训练：分别配置稠密和专家参数的分片",
+      "environment": "950",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "1024 ranks，EP64、TP / PP / CP 均为 1，稠密参数 16 路分片，专家参数 2 路分片。序列 4096、GBS8192、MBS1。报告 FP8 相比 BF16 性能提升 24%，多项优化综合 MFU 51%。这是 2.0 Pro 的性能测试，非 2.1 或 15B 收敛实验。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-docs/blob/1f2bd9ef9d6fc33819210ce1c21216842c6083e2/train/llm_pretrain/openPangu/zh/openpangu_ascend950_low_precision_training.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
     }
   ]
 }

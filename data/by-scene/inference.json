@@ -3399,6 +3399,111 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-cann-dsv41-dspark5-128k",
+      "generatedBy": "atlas-models-v1",
+      "config": "cann-dsv41-dspark5-128k",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "128K 解码：对照三个全局批量的单卡吞吐与 TPOT",
+      "solution": "128K 解码：对照三个全局批量的单卡吞吐与 TPOT",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "回放相同请求，分开记录首字延迟、输出吞吐和准确率。"
+      },
+      "result": "按报告 Decode 实测表：32 卡 FP8 / FP4，注意力 DP、MoE EP，序列 131072，DSpark5、强制 EPLB。GBS 384 / 1536 / 2560 分别为每卡 2727 / 5102 / 5800 tok/s，TPOT 4.40 / 9.41 / 13.79 ms。平均接受 4.1 tokens，实际负载需按接受率复测。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-docs/blob/1f2bd9ef9d6fc33819210ce1c21216842c6083e2/infer/llm/deepseek_v4_1/zh/deepseek_v4.1_flash_cann_tech_report.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。回放相同请求，分开记录首字延迟、输出吞吐和准确率。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-cann-wan22-taylorseer",
+      "generatedBy": "atlas-models-v1",
+      "config": "cann-wan22-taylorseer",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Wan2.2-I2V-A14B",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "A3"
+      ],
+      "problem": "图生视频：缓存卸载后用预取减少等待",
+      "solution": "图生视频：缓存卸载后用预取减少等待",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "单卡 BF16、B1、61 帧、40 步，开启模型卸载与显存复用。五个场景各测三次，平均时延：无缓存 226.391 秒、TaylorSeer 103.867 秒、再卸载缓存 118.679 秒、再加预取 112.504 秒。缓存卸载使分配峰值从 33.093 降至 32.019 GiB，预取追回部分时间，未验证等画质。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-docs/blob/1f2bd9ef9d6fc33819210ce1c21216842c6083e2/infer/multimodal/wan2_2_i2v/zh/wan2.2-i2v_optimization.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-mindiesd-h3-950pr",
+      "generatedBy": "atlas-models-v1",
+      "config": "mindiesd-h3-950pr",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-H3",
+      "framework": "MindIE-SD",
+      "project": "mindie-sd",
+      "chips": [
+        "950PR"
+      ],
+      "problem": "文生音视频：混合精度稀疏注意力的时延与显存（在审）",
+      "solution": "文生音视频：混合精度稀疏注意力的时延与显存（在审）",
+      "environment": "950PR",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "MindIE SD 3.2.0，单机 8 卡 USP8、Ring1，关闭 Cache-DiT 和 LoRA。1344×768、124 帧、50 步。BF16 稠密 → W8A8F8 与 80% 稀疏组合，端到端 69.019 → 49.900 秒，峰值显存 79.674 → 49.811 GB。原文标为有损，未给出等画质结论。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindIE-SD/blob/ef817cd59bc531b985c8a9c59816ccb27f30944f/examples/minimax-h3/infer.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
     }
   ]
 }

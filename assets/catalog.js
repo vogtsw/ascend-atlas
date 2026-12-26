@@ -8446,6 +8446,118 @@ window.ATLAS = {
       "url": "https://gitcode.com/Ascend/msmodelslim/blob/e146a22e88b2118c0369d29ad751eb091a6ce24b/example/multimodal_vlm/Mistral-Large-4/README.md",
       "note": "面向 vLLM-Ascend，W4A4C8 将路由专家设为 MXFP4，W8A8C8 则用 MXFP8。两套方案注意力、稠密层和共享专家用 MXFP8，DSA 索引 Q/K 与 MLA 缓存用逐 token FP8。视觉塔、投影器和草稿部分保留浮点。YAML 的 score 是配置排序分，不是精度实测。",
       "scene": "推理"
+    },
+    {
+      "id": "cann-dsv41-dspark5-128k",
+      "project": "cann-recipes-infer",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "128K 解码：对照三个全局批量的单卡吞吐与 TPOT",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-docs/blob/1f2bd9ef9d6fc33819210ce1c21216842c6083e2/infer/llm/deepseek_v4_1/zh/deepseek_v4.1_flash_cann_tech_report.md",
+      "note": "按报告 Decode 实测表：32 卡 FP8 / FP4，注意力 DP、MoE EP，序列 131072，DSpark5、强制 EPLB。GBS 384 / 1536 / 2560 分别为每卡 2727 / 5102 / 5800 tok/s，TPOT 4.40 / 9.41 / 13.79 ms。平均接受 4.1 tokens，实际负载需按接受率复测。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "cann-dsv41-afd-choice",
+      "project": "cann-recipes-infer",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "AFD 分离：按 Engram 和跨层组批需求选择切分点",
+      "status": "有配方",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-docs/blob/1f2bd9ef9d6fc33819210ce1c21216842c6083e2/infer/llm/deepseek_v4_1/zh/deepseek_v4.1_afd_guide.md",
+      "note": "vLLM 0.30 ModelRunner V2。同步 P2P 在 Gate/Top-K 前切分，由 FFN 执行完整 MoE，支持 Engram。异步 Window 在路由后切分，支持跨实例、跨层 FFN 组批，当前不含 Engram。两者均支持 DSpark 和 FULL_DECODE_ONLY，文档未给出同条件性能对照。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/cann/cann-recipes-infer/blob/master/integration/vllm/deepseek-afd/deepseek_v41_afd_deployment_guide.md"
+    },
+    {
+      "id": "cann-wan22-taylorseer",
+      "project": "cann-recipes-infer",
+      "name": "Wan2.2-I2V-A14B",
+      "route": "图生视频：缓存卸载后用预取减少等待",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-docs/blob/1f2bd9ef9d6fc33819210ce1c21216842c6083e2/infer/multimodal/wan2_2_i2v/zh/wan2.2-i2v_optimization.md",
+      "note": "单卡 BF16、B1、61 帧、40 步，开启模型卸载与显存复用。五个场景各测三次，平均时延：无缓存 226.391 秒、TaylorSeer 103.867 秒、再卸载缓存 118.679 秒、再加预取 112.504 秒。缓存卸载使分配峰值从 33.093 降至 32.019 GiB，预取追回部分时间，未验证等画质。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "mindiesd-h3-950pr",
+      "project": "mindie-sd",
+      "name": "MiniMax-H3",
+      "route": "文生音视频：混合精度稀疏注意力的时延与显存（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950PR"
+      ],
+      "url": "https://gitcode.com/Ascend/MindIE-SD/blob/ef817cd59bc531b985c8a9c59816ccb27f30944f/examples/minimax-h3/infer.md",
+      "note": "MindIE SD 3.2.0，单机 8 卡 USP8、Ring1，关闭 Cache-DiT 和 LoRA。1344×768、124 帧、50 步。BF16 稠密 → W8A8F8 与 80% 稀疏组合，端到端 69.019 → 49.900 秒，峰值显存 79.674 → 49.811 GB。原文标为有损，未给出等画质结论。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "cann-q38-ascendc-sft",
+      "project": "cann-recipes-train",
+      "name": "Qwen3.8-27B",
+      "route": "64K 算子生成 SFT：W4A8 混合精度的步时与权重体积（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-docs/blob/40c31dc5a1835e3e6e623917cf482c1be159d96c/train/npu_opgen/qwen38_fp8fp4_ascendc/zh/Low-Precision-SFT_on_Qwen3.8_for_AscendC_Op_generation.md",
+      "note": "TorchTitan-NPU，8 卡、CP4、FSDP2 分片 2、GBS2，冻结视觉模块，2298 步。BF16 → W4A8-MIX，稳态步时 19.58 → 16.23 秒，权重 50.9 → 19.5 GiB，但平均显存 71.31 → 71.17 GiB。MXFP4 权重计算前转回 Block FP8。16 个算子的小样本评分不能证明能力提升。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "cann-q35-9b-rlvr",
+      "project": "cann-recipes-train",
+      "name": "Qwen3.5-9B-Base",
+      "route": "异步 GRPO：训练奖励上升但 Terminal-Bench 评测回落",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-docs/blob/1f2bd9ef9d6fc33819210ce1c21216842c6083e2/train/llm_rl/qwen35/zh/qwen35_9b_rlvr_train_practice.md",
+      "note": "8 卡，Vime + TorchTitan 训练 4 卡、vLLM 采样 4 卡。Terminal-Bench 2.0 的 48 题子集，未加 KL-Cov 时奖励继续上涨，但 pass@8 从第 75 步 0.4583 降至 120 步 0.3958。回滚到第 75 步加 KL-Cov 续训，120 步为 0.50，熵约 0.29。限该子集。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "cann-pangu-15b-mxfp8",
+      "project": "cann-recipes-train",
+      "name": "openPangu-15B-A2B",
+      "route": "MXFP8 预训练：按模块保留高精度并核对长期收敛",
+      "status": "社区实践",
+      "chips": [
+        "950"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-docs/blob/1f2bd9ef9d6fc33819210ce1c21216842c6083e2/train/llm_pretrain/openPangu/zh/openpangu_ascend950_low_precision_training.md",
+      "note": "15B MoE、激活 2B。Q/KV 与注意力输出投影、路由及共享专家和 FFN 矩阵乘采用 MXFP8，LM Head 保留 BF16。与全 BF16 同配置训练 30000 步、约 1T tokens，报告 loss 全程相对偏差约 0.16%。文中 51% MFU 属于另一组 505B 性能实验。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "cann-pangu20-505-mfu",
+      "project": "cann-recipes-train",
+      "name": "openPangu-2.0-Pro",
+      "route": "505B 低精度训练：分别配置稠密和专家参数的分片",
+      "status": "社区实践",
+      "chips": [
+        "950"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-docs/blob/1f2bd9ef9d6fc33819210ce1c21216842c6083e2/train/llm_pretrain/openPangu/zh/openpangu_ascend950_low_precision_training.md",
+      "note": "1024 ranks，EP64、TP / PP / CP 均为 1，稠密参数 16 路分片，专家参数 2 路分片。序列 4096、GBS8192、MBS1。报告 FP8 相比 BF16 性能提升 24%，多项优化综合 MFU 51%。这是 2.0 Pro 的性能测试，非 2.1 或 15B 收敛实验。",
+      "scene": "训练",
+      "topic": "训练优化"
     }
   ],
   "pulls": [
