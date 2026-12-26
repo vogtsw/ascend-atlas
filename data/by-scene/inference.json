@@ -8861,6 +8861,180 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-gc40-sd1221",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc40-sd1221",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-H3",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "A3"
+      ],
+      "problem": "三阶段 Ref2VA：解码汇总 OOM 时在 DiT 结束前释放缓存（在审）",
+      "solution": "三阶段 Ref2VA：解码汇总 OOM 时在 DiT 结束前释放缓存（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "A3 Lite 映射全部 16 个 die，检查 #12735 的 SHM 端点，Stage 0 预算 0.375。15 秒 2 步复现中，Stage 1 显式打开 additional_config.empty_cache_before_stage_end 后，8–15 号 die 交接后采样峰值从 32750 降至 19744 MiB，HTTP 500 变为连续三次 200。另有两次 50 步通过。采样可能漏峰；未测并发。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1221",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-gc40-sd1232",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc40-sd1232",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-H3",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "八卡文生音视频：先对齐两种请求格式，再分卡采集去噪步（在审）",
+      "solution": "八卡文生音视频：先对齐两种请求格式，再分卡采集去噪步（在审）",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "SGLang 6c552cc0，BF16，TP1、SP8、Ulysses8、Ring1。5 秒 50 步、seed 1101，展开表单 extra_params 并转换类型后，与 JSON 请求的 MP4 哈希相同。另一次采集每卡预热 1 步、跟踪 2 步，rank 0 两步约 1.917 和 1.924 秒，各调用 50 次 FusedInferAttentionScore。不能据此推算端到端耗时。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1232",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-gc40-sd1233",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc40-sd1233",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-H3",
+      "framework": "MindIE-SD",
+      "project": "mindie-sd",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "RainFusion：按设备和计算流缓存参考图索引，保留动态 Top-K（在审）",
+      "solution": "RainFusion：按设备和计算流缓存参考图索引，保留动态 Top-K（在审）",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "4 卡 MXFP8，视频和参考图稀疏率 0.8、0.9。只缓存行列索引，按设备、流和索引值设 256 项 LRU。Turbo 八步与 Pika 六步各测两组 8 图输入，预热后每组取 3 次中位数：DiT 耗时下降 5.27%–6.45%，端到端下降 4.25%–5.68%，12 对正式输出哈希一致。采样步每卡流同步次数 6308→8。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1233",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-gc40-sd1291",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc40-sd1291",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-H3",
+      "framework": "MindIE-SD",
+      "project": "mindie-sd",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "INT8 MLP：融合首层投影、SwiGLU 和逐行量化（在审）",
+      "solution": "INT8 MLP：融合首层投影、SwiGLU 和逐行量化（在审）",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "可选 Ascend C 算子输出 INT8 激活与 FP32 行缩放因子，FC2 留给调用端。910B3 上五种行数的 BF16 检查相对 L2 误差均小于 1.5%。早期八卡原型在 6 张参考图、8 步去噪下仅启用融合，服务耗时 78.477→77.437 秒；仅一次计时，不能叠加另测的 FC2 布局收益，也不代表拆包后性能。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1291",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-gc40-cb159",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc40-cb159",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "openPangu-Pro",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "A3"
+      ],
+      "problem": "长上下文：分组压缩 KV，分开选单流混部与高并发分离部署（在审）",
+      "solution": "长上下文：分组压缩 KV，分开选单流混部与高并发分离部署（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "将 512 维 NoPE 分为 4 组动态 INT8 量化，64 维 RoPE Key 保留 BF16。单机混部 W4A8C8，128K 输入、1K 输出、单并发 TPOT 4.80 ms；2P8-1D8 分离部署，128K 输入、8K 输出、单卡并发 24，TPOT 12.5 ms，解码 1920 tok/s/卡。版本与部署条件同时变化，不能归为单项收益，原文未标 Pro 代次。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-docs/merge_requests/159",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "并行与通信",
+        "推理调度"
+      ]
     }
   ]
 }

@@ -12257,6 +12257,91 @@ window.ATLAS = {
       "note": "310B1、CANN 8.5.0。CPU 映射预归一化词表，仅把 22 层主干和分类头放在 NPU。按最大值缩放以避免计算方差时溢出。设备占用约 0.80 GiB，单个 512 token 窗口 156.6–158.1 ms，不含加载。6 组样本共 698 token 的预测与 PyTorch FP32 一致，不是标注集准确率。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "gc40-sd1221",
+      "project": "vllm-omni",
+      "name": "MiniMax-H3",
+      "route": "三阶段 Ref2VA：解码汇总 OOM 时在 DiT 结束前释放缓存（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1221",
+      "note": "A3 Lite 映射全部 16 个 die，检查 #12735 的 SHM 端点，Stage 0 预算 0.375。15 秒 2 步复现中，Stage 1 显式打开 additional_config.empty_cache_before_stage_end 后，8–15 号 die 交接后采样峰值从 32750 降至 19744 MiB，HTTP 500 变为连续三次 200。另有两次 50 步通过。采样可能漏峰；未测并发。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc40-sd1232",
+      "project": "sglang",
+      "name": "MiniMax-H3",
+      "route": "八卡文生音视频：先对齐两种请求格式，再分卡采集去噪步（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1232",
+      "note": "SGLang 6c552cc0，BF16，TP1、SP8、Ulysses8、Ring1。5 秒 50 步、seed 1101，展开表单 extra_params 并转换类型后，与 JSON 请求的 MP4 哈希相同。另一次采集每卡预热 1 步、跟踪 2 步，rank 0 两步约 1.917 和 1.924 秒，各调用 50 次 FusedInferAttentionScore。不能据此推算端到端耗时。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc40-sd1233",
+      "project": "mindie-sd",
+      "name": "MiniMax-H3",
+      "route": "RainFusion：按设备和计算流缓存参考图索引，保留动态 Top-K（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1233",
+      "note": "4 卡 MXFP8，视频和参考图稀疏率 0.8、0.9。只缓存行列索引，按设备、流和索引值设 256 项 LRU。Turbo 八步与 Pika 六步各测两组 8 图输入，预热后每组取 3 次中位数：DiT 耗时下降 5.27%–6.45%，端到端下降 4.25%–5.68%，12 对正式输出哈希一致。采样步每卡流同步次数 6308→8。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc40-sd1291",
+      "project": "mindie-sd",
+      "name": "MiniMax-H3",
+      "route": "INT8 MLP：融合首层投影、SwiGLU 和逐行量化（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1291",
+      "note": "可选 Ascend C 算子输出 INT8 激活与 FP32 行缩放因子，FC2 留给调用端。910B3 上五种行数的 BF16 检查相对 L2 误差均小于 1.5%。早期八卡原型在 6 张参考图、8 步去噪下仅启用融合，服务耗时 78.477→77.437 秒；仅一次计时，不能叠加另测的 FC2 布局收益，也不代表拆包后性能。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc40-cb159",
+      "project": "cann-recipes-infer",
+      "name": "openPangu-Pro",
+      "route": "长上下文：分组压缩 KV，分开选单流混部与高并发分离部署（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-docs/merge_requests/159",
+      "note": "将 512 维 NoPE 分为 4 组动态 INT8 量化，64 维 RoPE Key 保留 BF16。单机混部 W4A8C8，128K 输入、1K 输出、单并发 TPOT 4.80 ms；2P8-1D8 分离部署，128K 输入、8K 输出、单卡并发 24，TPOT 12.5 ms，解码 1920 tok/s/卡。版本与部署条件同时变化，不能归为单项收益，原文未标 Pro 代次。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/lingdong0725/cann-recipes-docs/blob/93d97dc8f51e1e0bb821637613855d19ebfaae78/infer/llm/openPangu/zh/openpangu_a3_supernode_inference_practice.md",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc40-sd1266",
+      "project": "mindie-sd",
+      "name": "HiDream",
+      "route": "双卡 MoE：用奇偶 token 数和偏斜路由检查 TP、EP 通信（在审）",
+      "status": "仅功能支持",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1266",
+      "note": "历史 !723 在 CANN 9.1.0 双卡用合成数据交叉测试 EP、TP 与 16、17 tokens，四组通过，最大绝对误差不超过 0.00016684。修订版增加逐行核对 Top-K 分数、ID 唯一性和空通信分片的断言，只做 CPU 辅助检查。未测完整权重与性能。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/723"
     }
   ],
   "pulls": [
