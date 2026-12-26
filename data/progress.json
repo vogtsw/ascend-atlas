@@ -1,11 +1,33 @@
 {
-  "since": "2026-12-26T20:20:48Z",
+  "since": "2026-12-26T20:22:49Z",
   "failed": [],
   "records": [
     {
       "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
+      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
+      "by": "zhenwenqi2024",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/21053",
+          "title": "[RFC]: standardize KV cache allocation process"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28789",
       "title": "[Doc][Recipe] Standardize Qwen4-35B-A3B overlay labels, descriptions and runbooks",
+      "by": "johnyu2007428-cmyk",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28787",
+      "title": "[Doc][Recipe] Standardize Qwen3.6 overlay labels, descriptions and runbooks",
       "by": "johnyu2007428-cmyk",
       "stage": "open",
       "date": "2026-12-26"
@@ -22,14 +44,6 @@
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28788",
       "title": "[Doc][Recipe] Standardize Qwen3.8 overlay labels, descriptions and runbooks",
-      "by": "johnyu2007428-cmyk",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28787",
-      "title": "[Doc][Recipe] Standardize Qwen3.6 overlay labels, descriptions and runbooks",
       "by": "johnyu2007428-cmyk",
       "stage": "open",
       "date": "2026-12-26"
@@ -89,20 +103,6 @@
       "by": "submitter-dev",
       "stage": "open",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
-      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "by": "zhenwenqi2024",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/21053",
-          "title": "[RFC]: standardize KV cache allocation process"
-        }
-      ]
     },
     {
       "project": "vllm",
