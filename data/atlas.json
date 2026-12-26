@@ -11040,6 +11040,84 @@
       "note": "历史提交 d4d012316，MindIE-SD 3.1.0 另加载接口和算子。仅对新投影 token 在缓存写入前融合，确认 32 次注意力均命中 NormRopeConcat。每次请求前温度降到 67°C 以内，各组预热 2 次再测 5 次，文生图中位 12.942→12.906 秒，图生图 15.628→15.753 秒，频率仍波动，未证实整体提速。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "gc-npu-fs187",
+      "project": "fsdp",
+      "name": "DeepSeek-V4.1",
+      "route": "Host Engram 迁移到统一 VP：区分旧断点初始化和续训（在审）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/187",
+      "note": "Training 的 parallel.vp_plan 与 Turbo 的 distributed.vp_plan 配套设置。host_offload 要求词表并行度大于 1，梯度除数 1.0 保留求和语义，重复行在 CPU 合并。旧 Host DCP 仅用 no_load_optim=true 初始化权重。双机 16 卡确定性训练 2000 步 loss 和梯度范数逐步一致；另测固定路由步时 8649.44→8620.89 ms。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/592",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc-npu-fs163",
+      "project": "fsdp",
+      "name": "DeepSeek-V4.1",
+      "route": "DCP 恢复后查表仍用旧值：核对 VP 分片和 ElasticBuffer 刷新",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/163",
+      "note": "表沿 VP 切分，同分片的 VDP 副本合并稀疏梯度。旧 EP 分片不能直接续训。加载本地分片后刷新已经创建的 ElasticBuffer，host_offload 则直接用 CPU 权重。CPU/Gloo 双 rank 联测恢复后 Adam 步数和 FP32 矩量一致，缓存刷新使用模拟验证，未复测 NPU 查表。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc-npu-fs188",
+      "project": "fsdp",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "注意力 LoRA 首步前就改变路由：在加载前保留两类 Gate 偏置精度（在审）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/188",
+      "note": "检查 ffn.gate.bias 与 bias_vl 的目标 dtype。即使只训练注意力，基座转 BF16 或向 BF16 的 meta 目标写入也可能改变 Top-K；事后转回 FP32 无法恢复。在合成 384 选 6 的边界样本上检查 HF 加载、状态回填和导出。仅 CPU 与模拟测试，未验证真实数据集收益。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc-npu-ft697",
+      "project": "fsdpturbo",
+      "name": "DeepSeek-V4.1",
+      "route": "ChunkLoss：按词表行限制输出头梯度累加的临时张量",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/697",
+      "note": "在 Turbo 的 memory 下开启 chunk_loss 并指定 weight_grad_tile_mb，例如 32 MiB；省略预算则关闭该分块。配套 Training 接口仍在审。两层 CPU 用例每次累加从 32 行降至最多 3 行，损失和 50 个参数梯度对齐。未测 NPU，不能把切片预算当作显存峰值。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/232",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc-npu-ft548",
+      "project": "fsdpturbo",
+      "name": "Qwen3.5-35B-A3B",
+      "route": "16K 反向 OOM：切完 token 还要检查 lm_head 的词表行分块",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/548",
+      "note": "8 卡、MBS 4、chunk MBS 2，未分块第 3 步申请 1.91 GiB 时 OOM。开发分支 32 / 512 MiB 切片均完成 10 步，第 5–10 步均值 8.832 / 8.829 秒。另测单次 BF16 dW 更新，不分块→32 MiB 时 workspace 988→50 MiB，耗时 2.18→2.49 ms。配套旧版 Training 需显式开 enable_weight_grad_tiling。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/165",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc-npu-fs171",
+      "project": "fsdp",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "4K BF16 减参配置 · 40 层 48 专家 · FSDP32",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/171",
+      "note": "32 卡 PoC，EP16、专家 FSDP2，微批和累积步数均为 1。配合 config_40L_48E.json 和多模态 JSONL。仅核验配置和架构文件，未跑 32 卡端到端训练。",
+      "scene": "训练"
     }
   ],
   "pulls": [
