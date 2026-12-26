@@ -2107,6 +2107,299 @@
         "算子与编图",
         "训练与采样"
       ]
+    },
+    {
+      "id": "model-swift-internvl3-fa-1203",
+      "generatedBy": "atlas-models-v1",
+      "config": "swift-internvl3-fa-1203",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "InternVL3-8B",
+      "framework": "ms-swift",
+      "project": "swift",
+      "chips": [
+        "A2"
+      ],
+      "problem": "已开启 FlashAttention 仍慢：沿 BatchMatMulV2 回查调用栈",
+      "solution": "已开启 FlashAttention 仍慢：沿 BatchMatMulV2 回查调用栈",
+      "environment": "A2",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "Atlas 800T A2 微调。CUDA 条件判断让 NPU 落到普通注意力，需同时打开开关并适配 torch_npu 的 flash_attention_forward。作者报告 13.4 → 7.6 秒/步；ViT 部分仍未使用 FA。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/zh/developer/techArticles/20261203-1",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-swift-liger-10829",
+      "generatedBy": "atlas-models-v1",
+      "config": "swift-liger-10829",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3-VL-8B-Instruct",
+      "framework": "ms-swift",
+      "project": "swift",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "FSDP2 与 Liger：单图微调变慢先检查输出头精度",
+      "solution": "FSDP2 与 Liger：单图微调变慢先检查输出头精度",
+      "environment": "950DT",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "8 卡，CANN 9.2.0、ms-swift 4.6.1、liger-kernel 0.8.5。融合交叉熵还原 lm_head 分片后，将完整权重转回 hidden_states.dtype，避免矩阵乘使用 FP32。两组各跑 120 步，第 6–115 步中位数：单图 37.5 → 26.0 秒，31 张图 27.3 → 27.1 秒。作者临时补丁，问题关闭不代表正式版已修复。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/modelscope/ms-swift/issues/10829",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/modelscope/ms-swift/issues/10829"
+      ],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-ms-q35-grpo-64k",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms-q35-grpo-64k",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3.5-35B-A3B",
+      "framework": "MindSpeed",
+      "project": "mindspeed",
+      "chips": [],
+      "problem": "64K GRPO：分开排查上下文并行与序列打包的 logp 偏差",
+      "solution": "64K GRPO：分开排查上下文并行与序列打包的 logp 偏差",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": "GRPO",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "以 CP1、无 packing 作基准，逐项检查掩码、标签错位、RoPE 与 GDN 切分、卷积跨样本边界。按原文 §4.2 分组表，CP4 不打包 logp_diff 17.03 → 0.001；CP1 打包、bs16 为 0.016 → 0.001。概述对首组 packing 的标注不同。另附多模态 reward 不涨时核查 zigzag 与连续切分的案例。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/zh/developer/techArticles/20261127-16",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-vl-dsv4-grpo-hadamard",
+      "generatedBy": "atlas-models-v1",
+      "config": "vl-dsv4-grpo-hadamard",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "GRPO 在 2048 tokens 后 logp 偏差突增：核对 DSA 旋转矩阵",
+      "solution": "GRPO 在 2048 tokens 后 logp 偏差突增：核对 DSA 旋转矩阵",
+      "environment": "A3",
+      "recipe": {
+        "task": "GRPO",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "A3 超节点，CANN 9.0.0、BF16。四层代理模型对照 RL 侧解码与 Megatron 预填充，定位到 DSA 索引器外部传入的 Hadamard 矩阵全零。改为本地生成并缓存后，4096 tokens 单提示验证的 logp_diff 绝对均值 0.123410 → 0.004567。2048 是该配置的稀疏选择阈值；非 V4.1 实测。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/zh/developer/techArticles/20261127-14",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-veomni-muon-1532",
+      "generatedBy": "atlas-models-v1",
+      "config": "veomni-muon-1532",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3-30B-A3B",
+      "framework": "VeOmni",
+      "project": "veomni",
+      "chips": [
+        "910B"
+      ],
+      "problem": "Muon 状态卸载：按可用显存分批搬运动量",
+      "solution": "Muon 状态卸载：按可用显存分批搬运动量",
+      "environment": "910B",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "32 层实验、8 卡、4K 序列。用 state_offload_device_memory_fraction 确定每批大小，复用设备缓冲区。相对逐参数同步搬运，步时 4.66 → 3.72 秒，峰值均为 33.05 GB；全驻卡为 3.46 秒、42.92 GB。原帖简称 Qwen3-30B，未用完整 48 层。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ByteDance-Seed/VeOmni/pull/1532",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1532",
+          "date": "2026-12-26",
+          "stage": "merged",
+          "by": "Wangshiyu42"
+        }
+      ],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-swift-q3next-10514",
+      "generatedBy": "atlas-models-v1",
+      "config": "swift-q3next-10514",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3-Next-80B-A3B-Thinking",
+      "framework": "ms-swift",
+      "project": "swift",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "GRPO LoRA 存档报 pad_token_id 缺失：核对双库版本",
+      "solution": "GRPO LoRA 存档报 pad_token_id 缺失：核对双库版本",
+      "environment": "910B3",
+      "recipe": {
+        "task": "GRPO",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "先查 ms-swift #10503 与 mcore-bridge #255 是否都已包含。贡献者用当时的两个主分支，在完整模型上跑了 4 个训练步、3 次存档，原帖两项报错未再出现。只验证短跑存档，未验证恢复或长稳。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/modelscope/ms-swift/issues/10514#issuecomment-6685705372",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/modelscope/ms-swift/issues/10514"
+      ],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-veomni-adamw-1286",
+      "generatedBy": "atlas-models-v1",
+      "config": "veomni-adamw-1286",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3-30B-A3B",
+      "framework": "VeOmni",
+      "project": "veomni",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "AdamW 卸载到 CPU：按长度与批量估计额外步时",
+      "solution": "AdamW 卸载到 CPU：按长度与批量估计额外步时",
+      "environment": "910B3",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "32 层、8 卡、EP8，排除预热。状态驻卡 → CPU 卸载：4K / GBS32 为 6.92 → 8.61 秒，8K / GBS32 为 11.77 → 13.95 秒，16K / GBS40 为 30.41 → 32.46 秒。每步增加约 1.69–2.18 秒，16K 档同时改变了批量。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ByteDance-Seed/VeOmni/pull/1286",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1286",
+          "date": "2026-12-26",
+          "stage": "merged",
+          "by": "Wangshiyu42"
+        }
+      ],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-trl-openpangu-prefix",
+      "generatedBy": "atlas-models-v1",
+      "config": "trl-openpangu-prefix",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "openPangu-7B",
+      "framework": "Hugging Face TRL",
+      "project": "trl",
+      "chips": [
+        "910"
+      ],
+      "problem": "共享超长指令的 SFT：按前缀组织动态 packing",
+      "solution": "共享超长指令的 SFT：按前缀组织动态 packing",
+      "environment": "910",
+      "recipe": {
+        "task": "SFT",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "8 卡 TRL SFTTrainer，8192 条样本，每条约 10340 tokens，其中约 10300 相同。按前缀组批，GBS128 不变，每卡 batch 1 → 16，梯度累积 16 → 1。train_runtime 11937.69 → 569.18 秒，不含加载和预处理。极高共享比例与批量策略共同影响结果，不宜外推到混合指令。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/zh/developer/techArticles/20261130-1",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
     }
   ]
 }

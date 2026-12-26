@@ -8010,6 +8010,159 @@
       "scene": "推理",
       "guide": "https://gitcode.com/Ascend/msmodelslim/issues/827",
       "topic": "推理优化"
+    },
+    {
+      "id": "swift-internvl3-fa-1203",
+      "project": "swift",
+      "name": "InternVL3-8B",
+      "route": "已开启 FlashAttention 仍慢：沿 BatchMatMulV2 回查调用栈",
+      "status": "社区实践",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://www.hiascend.com/zh/developer/techArticles/20261203-1",
+      "note": "Atlas 800T A2 微调。CUDA 条件判断让 NPU 落到普通注意力，需同时打开开关并适配 torch_npu 的 flash_attention_forward。作者报告 13.4 → 7.6 秒/步；ViT 部分仍未使用 FA。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "swift-liger-10829",
+      "project": "swift",
+      "name": "Qwen3-VL-8B-Instruct",
+      "route": "FSDP2 与 Liger：单图微调变慢先检查输出头精度",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/issues/10829",
+      "note": "8 卡，CANN 9.2.0、ms-swift 4.6.1、liger-kernel 0.8.5。融合交叉熵还原 lm_head 分片后，将完整权重转回 hidden_states.dtype，避免矩阵乘使用 FP32。两组各跑 120 步，第 6–115 步中位数：单图 37.5 → 26.0 秒，31 张图 27.3 → 27.1 秒。作者临时补丁，问题关闭不代表正式版已修复。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "ms-q35-grpo-64k",
+      "project": "mindspeed",
+      "name": "Qwen3.5-35B-A3B",
+      "route": "64K GRPO：分开排查上下文并行与序列打包的 logp 偏差",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://www.hiascend.com/zh/developer/techArticles/20261127-16",
+      "note": "以 CP1、无 packing 作基准，逐项检查掩码、标签错位、RoPE 与 GDN 切分、卷积跨样本边界。按原文 §4.2 分组表，CP4 不打包 logp_diff 17.03 → 0.001；CP1 打包、bs16 为 0.016 → 0.001。概述对首组 packing 的标注不同。另附多模态 reward 不涨时核查 zigzag 与连续切分的案例。",
+      "scene": "训练",
+      "guide": "https://www.hiascend.com/zh/developer/techArticles/20261127-17",
+      "topic": "训练优化"
+    },
+    {
+      "id": "vl-dsv4-grpo-hadamard",
+      "project": "vllm",
+      "name": "DeepSeek-V4-Flash",
+      "route": "GRPO 在 2048 tokens 后 logp 偏差突增：核对 DSA 旋转矩阵",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://www.hiascend.com/zh/developer/techArticles/20261127-14",
+      "note": "A3 超节点，CANN 9.0.0、BF16。四层代理模型对照 RL 侧解码与 Megatron 预填充，定位到 DSA 索引器外部传入的 Hadamard 矩阵全零。改为本地生成并缓存后，4096 tokens 单提示验证的 logp_diff 绝对均值 0.123410 → 0.004567。2048 是该配置的稀疏选择阈值；非 V4.1 实测。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "veomni-muon-1532",
+      "project": "veomni",
+      "name": "Qwen3-30B-A3B",
+      "route": "Muon 状态卸载：按可用显存分批搬运动量",
+      "status": "社区实践",
+      "chips": [
+        "910B"
+      ],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1532",
+      "note": "32 层实验、8 卡、4K 序列。用 state_offload_device_memory_fraction 确定每批大小，复用设备缓冲区。相对逐参数同步搬运，步时 4.66 → 3.72 秒，峰值均为 33.05 GB；全驻卡为 3.46 秒、42.92 GB。原帖简称 Qwen3-30B，未用完整 48 层。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "swift-q3next-10514",
+      "project": "swift",
+      "name": "Qwen3-Next-80B-A3B-Thinking",
+      "route": "GRPO LoRA 存档报 pad_token_id 缺失：核对双库版本",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/issues/10514#issuecomment-6685705372",
+      "note": "先查 ms-swift #10503 与 mcore-bridge #255 是否都已包含。贡献者用当时的两个主分支，在完整模型上跑了 4 个训练步、3 次存档，原帖两项报错未再出现。只验证短跑存档，未验证恢复或长稳。",
+      "scene": "训练",
+      "guide": "https://github.com/modelscope/mcore-bridge/pull/255",
+      "topic": "训练优化"
+    },
+    {
+      "id": "veomni-adamw-1286",
+      "project": "veomni",
+      "name": "Qwen3-30B-A3B",
+      "route": "AdamW 卸载到 CPU：按长度与批量估计额外步时",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1286",
+      "note": "32 层、8 卡、EP8，排除预热。状态驻卡 → CPU 卸载：4K / GBS32 为 6.92 → 8.61 秒，8K / GBS32 为 11.77 → 13.95 秒，16K / GBS40 为 30.41 → 32.46 秒。每步增加约 1.69–2.18 秒，16K 档同时改变了批量。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "ms-mxfp8-35b-nan",
+      "project": "msmodelslim",
+      "name": "Qwen3.6-35B-A3B",
+      "route": "A5 上 MXFP8 量化后乱码：检查 NaN 和极小分母",
+      "status": "社区实践",
+      "chips": [
+        "950PR"
+      ],
+      "url": "https://www.hiascend.com/zh/developer/techArticles/20261126-11",
+      "note": "单卡，CANN 9.0.0、msModelSlim 26.0.0a1。先检查权重 NaN，再单测 2 的 −127 次方与极小分母除法。原帖记录改用乘法，或在 A3 上量化后交给 A5 推理。Qwen3.5 与 3.6 的 35B 均报告恢复正常输出，其他软件版本需复测。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "trl-openpangu-prefix",
+      "project": "trl",
+      "name": "openPangu-7B",
+      "route": "共享超长指令的 SFT：按前缀组织动态 packing",
+      "status": "社区实践",
+      "chips": [
+        "910"
+      ],
+      "url": "https://www.hiascend.com/zh/developer/techArticles/20261130-1",
+      "note": "8 卡 TRL SFTTrainer，8192 条样本，每条约 10340 tokens，其中约 10300 相同。按前缀组批，GBS128 不变，每卡 batch 1 → 16，梯度累积 16 → 1。train_runtime 11937.69 → 569.18 秒，不含加载和预处理。极高共享比例与批量策略共同影响结果，不宜外推到混合指令。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "mindie-flux2-1201",
+      "project": "mindie-sd",
+      "name": "FLUX.2-dev",
+      "route": "DiT 推理：组合并行、融合算子与缓存的时延和代价",
+      "status": "社区实践",
+      "chips": [
+        "910B"
+      ],
+      "url": "https://www.hiascend.com/zh/developer/techArticles/20261201-2",
+      "note": "MindIE SD 2.3.0，torch / torch_npu 2.8.0。先替换 RMSNorm 等融合算子，结合流水线与 Ulysses 序列并行，再评估量化、DiTCache 和 AttCache。作者报告单卡起始 315.14 秒，三卡组合约 16.34 秒。卡数改变且包含有损策略，缺少等画质对照。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "swift-lingshu-7b-a3",
+      "project": "swift",
+      "name": "Lingshu-7B",
+      "route": "图文指令微调：从训练检查点到评估输入的排查顺序",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://www.hiascend.com/zh/developer/techArticles/20261223-3",
+      "note": "昇腾 A3 超节点，ms-swift 与 DeepSpeed。先检查分片权重、图像路径和训练日志，再验证导出目录可加载。批量评估失败时从 failed_samples.log 回查 sample_id、images、ground_truth；多卡不稳定时先用单卡验证样本。文章提供训练与评估流程，未给出同条件性能对照。",
+      "scene": "训练"
     }
   ],
   "pulls": [
