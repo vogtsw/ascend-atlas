@@ -12701,6 +12701,72 @@
         "显存与缓存",
         "量化与精度"
       ]
+    },
+    {
+      "id": "model-gc63-jointfix",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc63-jointfix",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "openPangu-2.0-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "JointFix W8A8：复现量化权重时固定逻辑设备数",
+      "solution": "JointFix W8A8：复现量化权重时固定逻辑设备数",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "openPangu 2.0 的 vLLM 加载流程。多设备为每个路由专家独立搜索平滑参数，单设备退化为各专家中位数，产物可能不同。A3 示例 8 卡填 16 个 die，32 条校准样本、长度 1024，跳过共享专家。Agent 轨迹建议使用同分布校准集；工具不支持从旧目录续跑。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/ascend-tribe/openPangu-2.0-Infer/blob/2c16b67fb408ddd1ddfd8da855e2bedd5fc23e15/tools/quant/jointfix/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-gh63-hy-view",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh63-hy-view",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "HunyuanVideo",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [],
+      "problem": "去噪首步报 view 与步长不兼容：检查 SDPA 输出是否连续",
+      "solution": "去噪首步报 view 与步长不兼容：检查 SDPA 输出是否连续",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "Torch SDPA 在 NPU 上可能返回非连续张量。图像注意力进入输出投影前，将按批量和图像序列长度恢复形状的 view 改为 reshape。原帖单设备重跑 50 步并生成像素数据，属于运行故障修复，不代表加速。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/25592",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
     }
   ]
 }

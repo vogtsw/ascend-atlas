@@ -14769,6 +14769,77 @@
       "note": "沿用 vLLM-Ascend 的离线量化，加载时按模型映射统一量化描述键名。TP2，BF16→MXFP8，平均 16.62→13.59 秒，报告峰值下降 34.68%，平均 LPIPS 0.0185。权重占用下降但激活占用上升。原文表格混用 GB 和 GiB，未按卡型外推。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "gc63-jointfix",
+      "project": "vllm",
+      "name": "openPangu-2.0-Flash",
+      "route": "JointFix W8A8：复现量化权重时固定逻辑设备数",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/ascend-tribe/openPangu-2.0-Infer/blob/2c16b67fb408ddd1ddfd8da855e2bedd5fc23e15/tools/quant/jointfix/README.md",
+      "note": "openPangu 2.0 的 vLLM 加载流程。多设备为每个路由专家独立搜索平滑参数，单设备退化为各专家中位数，产物可能不同。A3 示例 8 卡填 16 个 die，32 条校准样本、长度 1024，跳过共享专家。Agent 轨迹建议使用同分布校准集；工具不支持从旧目录续跑。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/ascend-tribe/openPangu-2.0-Infer/blob/2c16b67fb408ddd1ddfd8da855e2bedd5fc23e15/README_INT8.md",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gc63-flash92",
+      "project": "vllm",
+      "name": "openPangu-2.0-Flash",
+      "route": "92B INT8：区分基础 1P1D 和启用 OmniCache 后的 3P1D",
+      "status": "有配方",
+      "chips": [
+        "A2",
+        "A3"
+      ],
+      "url": "https://gitcode.com/ascend-tribe/openPangu-2.0-Infer/blob/2c16b67fb408ddd1ddfd8da855e2bedd5fc23e15/README_INT8.md",
+      "note": "Hugging Face 官方模型卡指向的 Omni-Infer 配方。A2 或 A3 各用两机做 1P1D，代理放在 P 节点，预填充按 TP、解码按 DP。A3 的 OmniCache 模板是四机 3P1D，不能直接沿用两机的节点清单。未提供吞吐对照。",
+      "scene": "推理",
+      "guide": "https://huggingface.co/openpangu/openPangu-2.0-Flash-Int8/blob/e0626450c7591f6556443bcd6fa2ee9bc4c5aae1/README.md"
+    },
+    {
+      "id": "gc63-pro505",
+      "project": "vllm",
+      "name": "openPangu-2.0-Pro",
+      "route": "505B INT8：按实例而非机器数解释 4P81D16，切换服务前核对大页",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/ascend-tribe/openPangu-2.0-Infer/blob/2c16b67fb408ddd1ddfd8da855e2bedd5fc23e15/README_INT8.md",
+      "note": "Omni-Infer 的 2P1D 示例用 8 机；OmniCache 配置 4P81D16 是 4 个单机预填充实例和 1 个双机解码实例，共 6 机。同容器更换服务前检查并释放旧服务占用及预留的大页，避免新配置启动时可用内存不足。两者不是等吞吐对照。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/ascend-tribe/openPangu-2.0-Infer/blob/2c16b67fb408ddd1ddfd8da855e2bedd5fc23e15/README.md"
+    },
+    {
+      "id": "gh63-hy41-store",
+      "project": "vllm",
+      "name": "Hy4.1-Flash",
+      "route": "950DT 三种服务配置：区分同置、直接传 KV 和附加共享池",
+      "status": "有配方",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28294",
+      "note": "同置单机 W4A8、DP8；双机分离时预填充 W4A4、DP4，解码 W4A8、DP8。可选在预填充机建 32 GiB 池，只有预填充端逐层查写。950DT 将 DFly 从 7 改为 5，预填充禁用。已做配置和命令校验，1M 为长度上限，未验证整机性能。",
+      "scene": "推理",
+      "guide": "https://github.com/LostFox11/vllm-ascend/blob/341f70dd2523ddeaf6cddcb19149278cd6e9c192/recipes/overlays/tencent/Hy4.1-flash.yaml"
+    },
+    {
+      "id": "gh63-hy-view",
+      "project": "sglang",
+      "name": "HunyuanVideo",
+      "route": "去噪首步报 view 与步长不兼容：检查 SDPA 输出是否连续",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://github.com/sgl-project/sglang/pull/25592",
+      "note": "Torch SDPA 在 NPU 上可能返回非连续张量。图像注意力进入输出投影前，将按批量和图像序列长度恢复形状的 view 改为 reshape。原帖单设备重跑 50 步并生成像素数据，属于运行故障修复，不代表加速。",
+      "scene": "推理",
+      "guide": "https://github.com/sgl-project/sglang/blob/c0b9f285395da5c93d74a8649ea7f19726a78037/python%2Fsglang%2Fmultimodal_gen%2Fruntime%2Fmodels%2Fdits%2Fhunyuanvideo.py",
+      "topic": "推理优化"
     }
   ],
   "pulls": [
