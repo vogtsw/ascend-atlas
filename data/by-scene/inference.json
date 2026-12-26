@@ -12837,6 +12837,42 @@
       "strategies": [
         "量化与精度"
       ]
+    },
+    {
+      "id": "model-ha67-qwen38-fit",
+      "generatedBy": "atlas-models-v1",
+      "config": "ha67-qwen38-fit",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.8-27B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B4"
+      ],
+      "problem": "910B4 多模态选型：单卡 W8A8 放下时优先 16 个 TP1 副本",
+      "solution": "910B4 多模态选型：单卡 W8A8 放下时优先 16 个 TP1 副本",
+      "environment": "910B4",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "文章按 16 张 32GB 910B4 评估：Qwen3.8-27B W8A8 约 30GB，单卡可留 KV 与并发余量；DeepSeek-V4.1-Flash W8A8 约 728GB，不适合这组卡。对短中上下文请求建议 TP1 多副本并配网关，只有单请求 KV 超过单卡预算时才考虑 TP2。无统一压测数据，属于容量和部署拓扑判断。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02201228366656265927",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "并行与通信"
+      ]
     }
   ]
 }

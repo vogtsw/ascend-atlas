@@ -15031,6 +15031,20 @@
       "note": "当前指南只支持受限训练场景，A5/A3 使用不同 FSDP 分片和 EP 默认值；单机资源不足时可先缩小层数、路由专家数和词表比例验证链路。需按 CANN/TorchNPU/Triton 配套版本安装，未提供完整模型性能。",
       "scene": "训练",
       "topic": "训练优化"
+    },
+    {
+      "id": "ha67-qwen38-fit",
+      "project": "vllm",
+      "name": "Qwen3.8-27B",
+      "route": "910B4 多模态选型：单卡 W8A8 放下时优先 16 个 TP1 副本",
+      "status": "社区实践",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02201228366656265927",
+      "note": "文章按 16 张 32GB 910B4 评估：Qwen3.8-27B W8A8 约 30GB，单卡可留 KV 与并发余量；DeepSeek-V4.1-Flash W8A8 约 728GB，不适合这组卡。对短中上下文请求建议 TP1 多副本并配网关，只有单请求 KV 超过单卡预算时才考虑 TP2。无统一压测数据，属于容量和部署拓扑判断。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [
