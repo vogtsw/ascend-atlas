@@ -13915,6 +13915,150 @@
       "scene": "推理",
       "guide": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/longcat_flash/longcat_flash_optimization.md",
       "topic": "推理优化"
+    },
+    {
+      "id": "gh56-q4-veomni",
+      "project": "verl",
+      "name": "Qwen4-35B-A3B",
+      "route": "单机 VeOmni GRPO：先核对 128 张冻结的 PLE 表和 FP32 输出头",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/verl-project/verl/pull/9520",
+      "note": "合入的启动脚本 run_qwen4_35b_veomni.sh 使用 16 个逻辑设备、R3、冻结 BF16 PLE、4 个 TP4 采样副本，每步 16 个提示各采样 5 条。先用 --cfg job 展开配置。新版本对齐了 1000 项配置并做 meta 初始化，未重新跑分布式训练；训练结果来自先前 VeOmni #1616。",
+      "scene": "训练",
+      "guide": "https://github.com/ByteDance-Seed/VeOmni/pull/1616"
+    },
+    {
+      "id": "gh56-q4-native",
+      "project": "vllm",
+      "name": "Qwen4-35B-A3B",
+      "route": "单卡原生 FLA：确认 GDN 与 QSA 自定义算子先于内置定义加载",
+      "status": "社区实践",
+      "chips": [
+        "910B2"
+      ],
+      "url": "https://github.com/JoeHF/nebius-ps-services/pull/8",
+      "note": "第三方 TP1 基线。CANN 9.3 环境在 Python 启动前配置 ASCEND_CUSTOM_OPP_PATH 及对应 op_api/lib 搜索路径，覆盖 custom_transformer 与 FLA 两套算子。先用非空状态校验 CausalConv1d。关闭思考、开启前缀缓存，重复同一提示串行生成 64 token，6 次 TTFT 中位数 629.736 ms，输出约 2.98 token/s。不能代表多用户负载。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh56-q4-recover",
+      "project": "vllm",
+      "name": "Qwen4-35B-A3B",
+      "route": "PD 分离恢复 GDN 状态：区分预填充外部命中与 Mooncake 传输",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26461",
+      "note": "双卡 1P1D、每端 TP1、MTP2、BF16 GDN。MultiConnector 仅一个 Mooncake 传输子项，可配一个 AscendStore，子项角色与父项一致，Replay 保留在本地。16384 token 请求中，W4A8C8 自然驱逐后从 DRAM 命中 15360，W4A4C4 重启后从磁盘命中 16128。仅计预填充池命中；两种场景不可直接比较吞吐。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh56-ds-verify",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "DSpark 自适应验证：分别测试 eager 和图模式，收益方向可能相反",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/21137",
+      "note": "A3 同置、TP4/DP4、EP、Sonnet 并发 10，固定基线 5 个草稿 token。相同版本切换自适应验证，三轮输出吞吐：eager 约 252–254→275–279 token/s，图模式约 259–260→246–249 token/s。两种 eager 路径 GSM8K 均为 91.41%。旧版启动报 ALWAYS 时先检查 MRV2 与 #21137。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/issues/22854",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh56-ds-mc2",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "A3 分离解码出现空回复：检查 MegaMoE 的 DP 元数据同步",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28059",
+      "note": "W4A8、TP1/DP16/EP16、DSpark 5、并发 320。跳过同步会使 MC2 路径丢失 x_active_mask。问题报告中 TPOT 从 19.03 恶化到 44.88 ms，恢复同步后空回复由 620/1280 降至 0/1280。修复针对 A2/A3，A5 不适用。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/issues/28685",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh56-ds-swa",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "图像跨预填充分块：检查双向滑窗是否引用尚未写入的 KV 槽位",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26857",
+      "note": "W8A8 图文问题。将图像可见区间末端限制到当前请求 seq_lens[req_idx]−1。A3 单芯对照索引构造函数，三种部分块中未写入却可见的槽位数从 56、36、152 降至 0；完整预填充保持 0。仅验证索引构造，不代表整网回归结果。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/issues/26822",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh56-ds-ucm",
+      "project": "ucm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "64K 以上前缀缓存：先按外部命中率拆分首字延迟",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/ModelEngine-Group/unified-cache-management/issues/1984",
+      "note": "双机 1P1D，预填充 PCP8、解码 DP8。输入 131072、输出 512、并发 32，16 个请求外部命中为 0 时，HBM→UCM 首字延迟 1958.1→2376.6 ms；160 个请求外部命中 89.94% 时为 47658.9→5863.3 ms。两组请求数不同。维护者建议对混合注意力使用异步落盘并保护待写块，原帖未复测修复收益。",
+      "scene": "推理",
+      "guide": "https://github.com/ModelEngine-Group/unified-cache-management/pull/1911",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh56-ds-cp",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "旧版 enable_dsa_cp 启动失败：检查模型执行器与 PCP 配置",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/20867",
+      "note": "原脚本强制 VLLM_USE_V2_MODEL_RUNNER=0 并打开已退役的 enable_dsa_cp。维护者建议移除两项覆盖，选用匹配版本的 MRV2 和 PCP，参考 A3 预填充 DP4/PCP4/TP1 配置。讨论关闭时未给出原用户复测数据。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/issues/20867#issuecomment-7983924184"
+    },
+    {
+      "id": "gh56-ucm-q38",
+      "project": "ucm",
+      "name": "Qwen3.8-27B",
+      "route": "解码满块异步落盘：将上轮回答纳入外部前缀复用",
+      "status": "社区实践",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/ModelEngine-Group/unified-cache-management/pull/1911",
+      "note": "UCM 的 use_decode_offload 默认关闭。开启后按完整块增量落盘，在写完前持有块引用。HLA、TP2、48 并发、5 轮，配合异步调度和直接 I/O，平均首字延迟下降 20.1%，输出吞吐提高 2.2%。同时检查 pinned 和 unpinned 计数相等。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh56-ucm-q35",
+      "project": "ucm",
+      "name": "Qwen3.5-0.8B",
+      "route": "混合线性注意力：清空 HBM 后验证多轮回答缓存和冷重启",
+      "status": "社区实践",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://github.com/ModelEngine-Group/unified-cache-management/pull/1911",
+      "note": "HLA 测试涵盖单卡 Direct、LayerWise 与 PP2。启用 use_decode_offload，让解码凑满的 KV 块也持久化。第二轮命中率 41.8%→83.7%，第三轮 59.6%→89.3%，冷重启后重载，贪心解码逐轮完全匹配。属缓存命中对照，不是吞吐增幅。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [

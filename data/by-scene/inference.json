@@ -11402,6 +11402,299 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-gh56-q4-native",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh56-q4-native",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "单卡原生 FLA：确认 GDN 与 QSA 自定义算子先于内置定义加载",
+      "solution": "单卡原生 FLA：确认 GDN 与 QSA 自定义算子先于内置定义加载",
+      "environment": "910B2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "第三方 TP1 基线。CANN 9.3 环境在 Python 启动前配置 ASCEND_CUSTOM_OPP_PATH 及对应 op_api/lib 搜索路径，覆盖 custom_transformer 与 FLA 两套算子。先用非空状态校验 CausalConv1d。关闭思考、开启前缀缓存，重复同一提示串行生成 64 token，6 次 TTFT 中位数 629.736 ms，输出约 2.98 token/s。不能代表多用户负载。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/JoeHF/nebius-ps-services/pull/8",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-gh56-q4-recover",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh56-q4-recover",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "PD 分离恢复 GDN 状态：区分预填充外部命中与 Mooncake 传输",
+      "solution": "PD 分离恢复 GDN 状态：区分预填充外部命中与 Mooncake 传输",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "双卡 1P1D、每端 TP1、MTP2、BF16 GDN。MultiConnector 仅一个 Mooncake 传输子项，可配一个 AscendStore，子项角色与父项一致，Replay 保留在本地。16384 token 请求中，W4A8C8 自然驱逐后从 DRAM 命中 15360，W4A4C4 重启后从磁盘命中 16128。仅计预填充池命中；两种场景不可直接比较吞吐。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/26461",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26461",
+          "date": "2026-12-26",
+          "stage": "merged",
+          "by": "zsponly"
+        }
+      ],
+      "strategies": [
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-gh56-ds-verify",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh56-ds-verify",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "DSpark 自适应验证：分别测试 eager 和图模式，收益方向可能相反",
+      "solution": "DSpark 自适应验证：分别测试 eager 和图模式，收益方向可能相反",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "A3 同置、TP4/DP4、EP、Sonnet 并发 10，固定基线 5 个草稿 token。相同版本切换自适应验证，三轮输出吞吐：eager 约 252–254→275–279 token/s，图模式约 259–260→246–249 token/s。两种 eager 路径 GSM8K 均为 91.41%。旧版启动报 ALWAYS 时先检查 MRV2 与 #21137。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/21137",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-gh56-ds-mc2",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh56-ds-mc2",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "A3 分离解码出现空回复：检查 MegaMoE 的 DP 元数据同步",
+      "solution": "A3 分离解码出现空回复：检查 MegaMoE 的 DP 元数据同步",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "W4A8、TP1/DP16/EP16、DSpark 5、并发 320。跳过同步会使 MC2 路径丢失 x_active_mask。问题报告中 TPOT 从 19.03 恶化到 44.88 ms，恢复同步后空回复由 620/1280 降至 0/1280。修复针对 A2/A3，A5 不适用。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28059",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28059",
+          "date": "2026-12-26",
+          "stage": "merged",
+          "by": "GDzhu01"
+        }
+      ],
+      "strategies": [
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-gh56-ds-swa",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh56-ds-swa",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "图像跨预填充分块：检查双向滑窗是否引用尚未写入的 KV 槽位",
+      "solution": "图像跨预填充分块：检查双向滑窗是否引用尚未写入的 KV 槽位",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "W8A8 图文问题。将图像可见区间末端限制到当前请求 seq_lens[req_idx]−1。A3 单芯对照索引构造函数，三种部分块中未写入却可见的槽位数从 56、36、152 降至 0；完整预填充保持 0。仅验证索引构造，不代表整网回归结果。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/26857",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-gh56-ds-ucm",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh56-ds-ucm",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "UCM",
+      "project": "ucm",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "64K 以上前缀缓存：先按外部命中率拆分首字延迟",
+      "solution": "64K 以上前缀缓存：先按外部命中率拆分首字延迟",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "回放相同请求，分开记录首字延迟、输出吞吐和准确率。"
+      },
+      "result": "双机 1P1D，预填充 PCP8、解码 DP8。输入 131072、输出 512、并发 32，16 个请求外部命中为 0 时，HBM→UCM 首字延迟 1958.1→2376.6 ms；160 个请求外部命中 89.94% 时为 47658.9→5863.3 ms。两组请求数不同。维护者建议对混合注意力使用异步落盘并保护待写块，原帖未复测修复收益。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ModelEngine-Group/unified-cache-management/issues/1984",
+      "reproduce": "先查看来源，核对版本、数据与设备。回放相同请求，分开记录首字延迟、输出吞吐和准确率。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/ModelEngine-Group/unified-cache-management/issues/1984"
+      ],
+      "prs": [],
+      "strategies": [
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-gh56-ucm-q38",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh56-ucm-q38",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.8-27B",
+      "framework": "UCM",
+      "project": "ucm",
+      "chips": [
+        "A2"
+      ],
+      "problem": "解码满块异步落盘：将上轮回答纳入外部前缀复用",
+      "solution": "解码满块异步落盘：将上轮回答纳入外部前缀复用",
+      "environment": "A2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "UCM 的 use_decode_offload 默认关闭。开启后按完整块增量落盘，在写完前持有块引用。HLA、TP2、48 并发、5 轮，配合异步调度和直接 I/O，平均首字延迟下降 20.1%，输出吞吐提高 2.2%。同时检查 pinned 和 unpinned 计数相等。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ModelEngine-Group/unified-cache-management/pull/1911",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-gh56-ucm-q35",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh56-ucm-q35",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.5-0.8B",
+      "framework": "UCM",
+      "project": "ucm",
+      "chips": [
+        "A2"
+      ],
+      "problem": "混合线性注意力：清空 HBM 后验证多轮回答缓存和冷重启",
+      "solution": "混合线性注意力：清空 HBM 后验证多轮回答缓存和冷重启",
+      "environment": "A2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "HLA 测试涵盖单卡 Direct、LayerWise 与 PP2。启用 use_decode_offload，让解码凑满的 KV 块也持久化。第二轮命中率 41.8%→83.7%，第三轮 59.6%→89.3%，冷重启后重载，贪心解码逐轮完全匹配。属缓存命中对照，不是吞吐增幅。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ModelEngine-Group/unified-cache-management/pull/1911",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
     }
   ]
 }
