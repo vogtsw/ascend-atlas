@@ -97,11 +97,13 @@ function save(){history.replaceState(null,'',route(page,state))}
 function readRoute() {
  const [key,query]=location.hash.slice(1).split('?');
  if(window.atlasWelcome){
-   window.atlasWelcome(!key);
-   if(!key){
+   const home=!key||key==='contact';
+   window.atlasWelcome(home);
+   if(home){
      state.id='';closePanel();
      document.body.dataset.page='home';
-     window.scrollTo(0,0);
+     if(key==='contact')$('#contact')?.scrollIntoView();
+     else window.scrollTo(0,0);
      return;
    }
    if(document.body.dataset.page==='home')window.scrollTo(0,0);

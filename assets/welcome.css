@@ -62,6 +62,21 @@
 #connectCopy:disabled{opacity:.6;cursor:default}
 #connectCopy svg{width:15px;height:15px}
 .skyFoot{justify-content:center;gap:11px;font-size:13px;color:#9eb0ce;padding:18px 0}
+.skyFoot a,#contact a{display:inline-flex;align-items:center;gap:5px;color:#acd7ff}
+.skyFoot svg{width:14px;height:14px}
+#contact{
+ width:min(100%,820px);margin:auto;padding:44px clamp(12px,4vw,56px);border-top:1px solid #cde3ff26;
+ display:flex;align-items:center;justify-content:space-between;gap:32px;
+}
+#contact h2{font-size:26px;font-weight:600;margin-bottom:14px}
+#contact p{font-size:16px;color:#dae7fc;text-wrap:balance}
+#contact .contactNote{margin-top:6px;font-size:13px;color:var(--muted)}
+#contact a{font-size:17px;gap:9px;margin-top:20px}
+#contact a:hover{text-decoration:underline;text-underline-offset:4px}
+#contact img{width:224px;height:auto;max-width:100%;border-radius:16px}
+.skyRelated{width:min(100%,820px);margin:auto;padding:24px 0 34px;border-top:1px solid #cde3ff26;color:var(--muted);text-align:center;line-height:1.9;text-wrap:balance}
+.skyRelated a{display:inline-flex;align-items:center;gap:4px;color:#acd7ff}
+.skyRelated svg{width:15px;height:15px}
 @media(min-width:721px) and (max-height:930px){
  .connect{margin-top:max(50px,calc(23svh - 111px))}
  .connectBody{padding-block:16px 20px}
@@ -102,6 +117,11 @@
  #connectText{width:100%;flex:none;font-size:12px;line-height:1.7}
  #connectCopy{align-self:stretch}
  .skyFoot{font-size:12px}
+ #contact{flex-direction:column;gap:20px;text-align:center;padding:28px 6px}
+ .skyRelated{font-size:13px;padding:18px 0 26px}
+ #contact h2{font-size:22px;margin-bottom:8px}
+ #contact p{font-size:14px}
+ #contact a{margin-top:12px}
 }
 @media(max-width:380px){
  .publicOnly{max-width:88px;line-height:1.35}
