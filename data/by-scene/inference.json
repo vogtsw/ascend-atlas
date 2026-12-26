@@ -4504,6 +4504,312 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-sglang-omni-speech-2323-graph",
+      "generatedBy": "atlas-models-v1",
+      "config": "sglang-omni-speech-2323-graph",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3-TTS-12Hz-1.7B-Base",
+      "framework": "SGLang-Omni",
+      "project": "sglang-omni",
+      "chips": [
+        "A3"
+      ],
+      "problem": "流式首包与播放连续性：联合回放 Talker、Predictor 和增量声码器",
+      "solution": "流式首包与播放连续性：联合回放 Talker、Predictor 和增量声码器",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "历史 SGLang 0.5.19 环境先完成图输入更新再回放，分块按 [1,2,2,2,4,4] 递增。单逻辑设备 BF16，中文 Seed-TTS 各 1088 条。并发 8→16，平均首包 214.1→276.1 ms，每秒产出音频 16.684→23.918 秒；最大欠载不超过 100 ms 的多段请求占比 100%→94.76%。换版本需复核图更新时序。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang-omni/pull/2323",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-vllm-omni-speech-12586-mtp",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-omni-speech-12586-mtp",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3-TTS-12Hz-1.7B-Base",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "910B4"
+      ],
+      "problem": "Talker MTP 索引融合：先用 msprof 区分发射开销与计算耗时",
+      "solution": "Talker MTP 索引融合：先用 msprof 区分发射开销与计算耗时",
+      "environment": "910B4",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "通过 Triton-Ascend 复用四个 gather/scatter 内核，减少零碎索引操作。固定提示词、4 秒参考音频，两边各跟踪一次 99 步解码，发射 10131→7168 次。各计时 10 次，平均生成时间 2.226→2.095 秒；注意力发射仍占用主机时间，不能用内核数降幅估算端到端提速。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-omni/pull/12586",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-vllm-omni-speech-12996-predictor",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-omni-speech-12996-predictor",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3-TTS-12Hz-1.7B-Base",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "A3"
+      ],
+      "problem": "两阶段联合优化：融合 CodePredictor 的短 KV 注意力和采样（在审）",
+      "solution": "两阶段联合优化：融合 CodePredictor 的短 KV 注意力和采样（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "Triton 融合 Q/K 归一化、RoPE、KV 写入和 GQA，再配合 NZ 权重与采样融合。单逻辑 Die、BF16，英文 Seed-TTS 并发 16 测 384 条，另测并发 1 的 32 条。两阶段组合吞吐 7.71→13.37 请求/秒，无请求失败，384 条 Whisper 词错率 1.90%。不能归因于单个内核，独立算子测试仍待完成。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-omni/pull/12996",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-vllm-omni-speech-7045-cache",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-omni-speech-7045-cache",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MOSS-TTS",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [],
+      "problem": "流式编解码：单活跃槽位直接切片，减少缓存整行搬运（在审）",
+      "solution": "流式编解码：单活跃槽位直接切片，减少缓存整行搬运（在审）",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "在批大小为 1 的编解码步骤，用已知槽位的连续视图代替 gather 和回写。丢弃冷轮后平均 5 轮，并发 1/8 时平均实时率分别降低 12.0%/8.1%，并发 16 起接近持平。两组各 20 条平均词错率均为 1.38%。上游未注明卡型，可用 MOSS_CODEC_SLICE=0 关闭。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-omni/pull/7045",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-sglang-omni-speech-3802-stream",
+      "generatedBy": "atlas-models-v1",
+      "config": "sglang-omni-speech-3802-stream",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Fun-CosyVoice3-0.5B-2512",
+      "framework": "SGLang-Omni",
+      "project": "sglang-omni",
+      "chips": [
+        "910"
+      ],
+      "problem": "流式播报：并发上升时同时检查实时率和卡顿",
+      "solution": "流式播报：并发上升时同时检查实时率和卡顿",
+      "environment": "910",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "回放相同请求，分开记录首字延迟、输出吞吐和准确率。"
+      },
+      "result": "单个 Ascend910_9362 同置三阶段，HiFT 的 FP64 基频分支放到 CPU。英文流式请求单并发取前 256 条，实时率 0.6534，C100 连续播放达标率 98.44%；并发 16 的 1088 条实时率 2.00，C100 仅 0.74%，其中 1072 条排过队。两组样本量不同，识别错误率低也不能保证实时播放。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang-omni/pull/3802",
+      "reproduce": "先查看来源，核对版本、数据与设备。回放相同请求，分开记录首字延迟、输出吞吐和准确率。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-sglang-omni-speech-4743-tiny",
+      "generatedBy": "atlas-models-v1",
+      "config": "sglang-omni-speech-4743-tiny",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Ming-3.0-tts-tiny",
+      "framework": "SGLang-Omni",
+      "project": "sglang-omni",
+      "chips": [
+        "910"
+      ],
+      "problem": "MoE 语音合成：保持采样缓冲区精度并融合流匹配头（在审）",
+      "solution": "MoE 语音合成：保持采样缓冲区精度并融合流匹配头（在审）",
+      "environment": "910",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "保持 native_fp32 历史和噪声缓冲区，保证 KDA 门控输入连续并补齐路由缩放。在解码图开启下，将求解步骤放在同一循环并融合归一化、注意力和旋转位置运算。英文 Seed-TTS 1088 条、并发 16，吞吐 1.479→2.903 请求/秒，实时率 1.62→0.812，融合后词错率 1.37%。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang-omni/pull/4743",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-sglang-omni-speech-4743-dense",
+      "generatedBy": "atlas-models-v1",
+      "config": "sglang-omni-speech-4743-dense",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Ming-3.0-tts-0.5B",
+      "framework": "SGLang-Omni",
+      "project": "sglang-omni",
+      "chips": [
+        "910"
+      ],
+      "problem": "稠密语音合成：只复用流匹配头和融合算子（在审）",
+      "solution": "稠密语音合成：只复用流匹配头和融合算子（在审）",
+      "environment": "910",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "Qwen2.5 稠密骨干不需要 tiny 的 MoE 路由缩放、KDA 修复或 FP32 采样约束。英文 Seed-TTS 1088 条、并发 16，对照关闭与开启融合流匹配头及昇腾算子，吞吐 5.451→10.907 请求/秒，实时率 0.812→0.407，语料词错率 1.30%→1.33%。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang-omni/pull/4743",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-sglang-omni-speech-4743-asr",
+      "generatedBy": "atlas-models-v1",
+      "config": "sglang-omni-speech-4743-asr",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Ming-3.0-asr-tiny",
+      "framework": "SGLang-Omni",
+      "project": "sglang-omni",
+      "chips": [
+        "910"
+      ],
+      "problem": "识别词错率偏高：避免在 Python 中提前舍入路由权重（在审）",
+      "solution": "识别词错率偏高：避免在 Python 中提前舍入路由权重（在审）",
+      "environment": "910",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "先使用含 SGLang #54559 的版本保证 KDA 门控输入连续。将路由缩放交给昇腾 TopK 算子，在专家求和前保留 FP32。LibriSpeech 固定 92 条、非流式、温度 0，相对 Python BF16 加权，词错率从 2.54% 降至 1.37%。完整 test-clean 测得 1.5273%。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang-omni/pull/4743",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-sglang-omni-speech-4743-flash",
+      "generatedBy": "atlas-models-v1",
+      "config": "sglang-omni-speech-4743-flash",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Ming-3.0-audio-flash",
+      "framework": "SGLang-Omni",
+      "project": "sglang-omni",
+      "chips": [
+        "910"
+      ],
+      "problem": "八卡语音转写：按语言分开验收词错率与字错率（在审）",
+      "solution": "八卡语音转写：按语言分开验收词错率与字错率（在审）",
+      "environment": "910",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "复用 Ling V3 的路由与 KDA 修复，使用 ming3_audio_npu.yaml 将 Thinker 按 TP8 分片。基于该分支的 8 卡结果：混合 SeedTTS 并发 16 时每秒转写 8.83 条；英语 1088 条词错率 1.203%，中文 2020 条字错率 0.758%。这是语音识别测试，不是合成速度。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang-omni/pull/4743",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
     }
   ]
 }

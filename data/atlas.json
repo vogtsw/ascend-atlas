@@ -1605,11 +1605,28 @@
       "chips": [
         "910B3",
         "A3",
-        "310P"
+        "310P",
+        "910B4"
       ],
       "links": [
         "https://github.com/vllm-project/vllm-omni",
         "https://github.com/vllm-project/vllm-omni/pull/11262"
+      ]
+    },
+    {
+      "id": "sglang-omni",
+      "name": "SGLang-Omni",
+      "group": "推理服务",
+      "status": "社区方案",
+      "summary": "语音合成、识别和交互式多模态推理",
+      "detail": "昇腾实例覆盖流式语音生成、语音识别和多阶段图回放。结合并发、首包延迟、实时率和语音错误率判断适用场景。",
+      "chips": [
+        "910",
+        "A3"
+      ],
+      "links": [
+        "https://github.com/sgl-project/sglang-omni",
+        "https://github.com/sgl-project/sglang-omni/pull/3802"
       ]
     }
   ],
@@ -9390,6 +9407,130 @@
       ],
       "url": "https://github.com/vllm-project/vllm-omni/pull/11134",
       "note": "Atlas 300I Duo 的实现只替换说话人嵌入所需的 STFT 和 Hann 窗，保留 CPU 回退。与原生 torch 的相对误差约 1.5e-7，mel 前处理从 CPU 25.8 ms 降至 NPU 17.2 ms，Base 冷启动返回 24 kHz 音频。该耗时不含后续语音生成。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "sglang-omni-speech-2323-graph",
+      "project": "sglang-omni",
+      "name": "Qwen3-TTS-12Hz-1.7B-Base",
+      "route": "流式首包与播放连续性：联合回放 Talker、Predictor 和增量声码器",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang-omni/pull/2323",
+      "note": "历史 SGLang 0.5.19 环境先完成图输入更新再回放，分块按 [1,2,2,2,4,4] 递增。单逻辑设备 BF16，中文 Seed-TTS 各 1088 条。并发 8→16，平均首包 214.1→276.1 ms，每秒产出音频 16.684→23.918 秒；最大欠载不超过 100 ms 的多段请求占比 100%→94.76%。换版本需复核图更新时序。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-omni-speech-12586-mtp",
+      "project": "vllm-omni",
+      "name": "Qwen3-TTS-12Hz-1.7B-Base",
+      "route": "Talker MTP 索引融合：先用 msprof 区分发射开销与计算耗时",
+      "status": "社区实践",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/12586",
+      "note": "通过 Triton-Ascend 复用四个 gather/scatter 内核，减少零碎索引操作。固定提示词、4 秒参考音频，两边各跟踪一次 99 步解码，发射 10131→7168 次。各计时 10 次，平均生成时间 2.226→2.095 秒；注意力发射仍占用主机时间，不能用内核数降幅估算端到端提速。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-omni-speech-12996-predictor",
+      "project": "vllm-omni",
+      "name": "Qwen3-TTS-12Hz-1.7B-Base",
+      "route": "两阶段联合优化：融合 CodePredictor 的短 KV 注意力和采样（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/12996",
+      "note": "Triton 融合 Q/K 归一化、RoPE、KV 写入和 GQA，再配合 NZ 权重与采样融合。单逻辑 Die、BF16，英文 Seed-TTS 并发 16 测 384 条，另测并发 1 的 32 条。两阶段组合吞吐 7.71→13.37 请求/秒，无请求失败，384 条 Whisper 词错率 1.90%。不能归因于单个内核，独立算子测试仍待完成。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-omni-speech-7045-cache",
+      "project": "vllm-omni",
+      "name": "MOSS-TTS",
+      "route": "流式编解码：单活跃槽位直接切片，减少缓存整行搬运（在审）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/7045",
+      "note": "在批大小为 1 的编解码步骤，用已知槽位的连续视图代替 gather 和回写。丢弃冷轮后平均 5 轮，并发 1/8 时平均实时率分别降低 12.0%/8.1%，并发 16 起接近持平。两组各 20 条平均词错率均为 1.38%。上游未注明卡型，可用 MOSS_CODEC_SLICE=0 关闭。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "sglang-omni-speech-3802-stream",
+      "project": "sglang-omni",
+      "name": "Fun-CosyVoice3-0.5B-2512",
+      "route": "流式播报：并发上升时同时检查实时率和卡顿",
+      "status": "社区实践",
+      "chips": [
+        "910"
+      ],
+      "url": "https://github.com/sgl-project/sglang-omni/pull/3802",
+      "note": "单个 Ascend910_9362 同置三阶段，HiFT 的 FP64 基频分支放到 CPU。英文流式请求单并发取前 256 条，实时率 0.6534，C100 连续播放达标率 98.44%；并发 16 的 1088 条实时率 2.00，C100 仅 0.74%，其中 1072 条排过队。两组样本量不同，识别错误率低也不能保证实时播放。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "sglang-omni-speech-4743-tiny",
+      "project": "sglang-omni",
+      "name": "Ming-3.0-tts-tiny",
+      "route": "MoE 语音合成：保持采样缓冲区精度并融合流匹配头（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910"
+      ],
+      "url": "https://github.com/sgl-project/sglang-omni/pull/4743",
+      "note": "保持 native_fp32 历史和噪声缓冲区，保证 KDA 门控输入连续并补齐路由缩放。在解码图开启下，将求解步骤放在同一循环并融合归一化、注意力和旋转位置运算。英文 Seed-TTS 1088 条、并发 16，吞吐 1.479→2.903 请求/秒，实时率 1.62→0.812，融合后词错率 1.37%。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "sglang-omni-speech-4743-dense",
+      "project": "sglang-omni",
+      "name": "Ming-3.0-tts-0.5B",
+      "route": "稠密语音合成：只复用流匹配头和融合算子（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910"
+      ],
+      "url": "https://github.com/sgl-project/sglang-omni/pull/4743",
+      "note": "Qwen2.5 稠密骨干不需要 tiny 的 MoE 路由缩放、KDA 修复或 FP32 采样约束。英文 Seed-TTS 1088 条、并发 16，对照关闭与开启融合流匹配头及昇腾算子，吞吐 5.451→10.907 请求/秒，实时率 0.812→0.407，语料词错率 1.30%→1.33%。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "sglang-omni-speech-4743-asr",
+      "project": "sglang-omni",
+      "name": "Ming-3.0-asr-tiny",
+      "route": "识别词错率偏高：避免在 Python 中提前舍入路由权重（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910"
+      ],
+      "url": "https://github.com/sgl-project/sglang-omni/pull/4743",
+      "note": "先使用含 SGLang #54559 的版本保证 KDA 门控输入连续。将路由缩放交给昇腾 TopK 算子，在专家求和前保留 FP32。LibriSpeech 固定 92 条、非流式、温度 0，相对 Python BF16 加权，词错率从 2.54% 降至 1.37%。完整 test-clean 测得 1.5273%。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "sglang-omni-speech-4743-flash",
+      "project": "sglang-omni",
+      "name": "Ming-3.0-audio-flash",
+      "route": "八卡语音转写：按语言分开验收词错率与字错率（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910"
+      ],
+      "url": "https://github.com/sgl-project/sglang-omni/pull/4743",
+      "note": "复用 Ling V3 的路由与 KDA 修复，使用 ming3_audio_npu.yaml 将 Thinker 按 TP8 分片。基于该分支的 8 卡结果：混合 SeedTTS 并发 16 时每秒转写 8.83 条；英语 1088 条词错率 1.203%，中文 2020 条字错率 0.758%。这是语音识别测试，不是合成速度。",
       "scene": "推理",
       "topic": "推理优化"
     }
