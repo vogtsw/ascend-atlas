@@ -17140,6 +17140,286 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-gc53-infer-0",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc53-infer-0",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "950"
+      ],
+      "problem": "单卡卸载：根据预填充热度重选每层 100 个驻留专家",
+      "solution": "单卡卸载：根据预填充热度重选每层 100 个驻留专家",
+      "environment": "950",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "将 Engram 表和未驻留的路由专家放在主机，稳态内存约 558 GiB。每层 384 个专家中保留 100 个在 NPU，按预填充热度重选后，长文解码时驻留专家覆盖约 58%。dynamic_resident 依赖 stream_prefill，联合开启后 TPOT 29.77→25.29 ms/token，不能单独归因于专家重排。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/deepseek_v4_1/dsv41-flash-950-single-card.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-gc53-infer-1",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc53-infer-1",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "950PR"
+      ],
+      "problem": "单卡 SSD Engram：先估算主机余量，再测 DSpark K5",
+      "solution": "单卡 SSD Engram：先估算主机余量，再测 DSpark K5",
+      "environment": "950PR",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "双路 EPYC 9575F。RAM 模式要求主机 ≥560 GiB、每个 NUMA 节点 ≥240 GiB；SSD 模式省约 188.83 GiB，但 CPU 专家仍需约 370 GiB，另留缓存。SSD、每层 100 个驻留专家、关闭思考、预填充门槛 512。并发 1，输入 1331、输出 128，预热后 3 次解码 TPOT 均值 16.70 ms，草稿接受率 64.52%。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/integration/vllm/dsv41-flash-single-npu-moe-offload/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-gc53-infer-3",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc53-infer-3",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "950"
+      ],
+      "problem": "MegaMoE 通算融合：按矩阵形状比较分发、专家计算和合并",
+      "solution": "MegaMoE 通算融合：按矩阵形状比较分发、专家计算和合并",
+      "environment": "950",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "CANN 的 V4.1 通信参考在 8 卡 EP、路由专家 A8W4、共享专家 A8W8、Top-6 下，将 Dispatch、两层 GMM、SwiGLU、量化和 Combine 排成设备侧流水。72 token、5120×4608、每卡 3 个路由专家，分离算子与融合实现的最小耗时 146.8→116.0 μs。是特定形状的 MoE 微基准，不是模型端到端加速。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/deepseek_v4_1/deepseek_v4.1_asc_comm_tech_report.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-gc53-infer-4",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc53-infer-4",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "950"
+      ],
+      "problem": "稀疏 MLA 跨层复用：只在源层打包 Top-K 压缩 KV",
+      "solution": "稀疏 MLA 跨层复用：只在源层打包 Top-K 压缩 KV",
+      "environment": "950",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "源层开启 return_gathered_cmp_kv，保留量化数据、scale 和有效长度。后续 mega_mla_continuous 复用连续布局，压缩 KV 或索引来源改变时重新收集。要求 CP1、滑窗页长 128、rms_norm_eps=1e-20，含填充的查询行数为正偶数，抓图前预热。文中 92.7% MFU 属于另一测试项 mixed_quant_sparse_flash_mla。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/deepseek_v4_1/deepseek_v4.1_cannbotdsl_operator_guide.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-gc53-infer-5",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc53-infer-5",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "GLM-5.3-Flash",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "910C"
+      ],
+      "problem": "单芯专家卸载：按提示长度选择流式预填充分块",
+      "solution": "单芯专家卸载：按提示长度选择流式预填充分块",
+      "environment": "910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "A3 单芯与鲲鹏 CPU 分担专家计算，设备 INT8、主机 MXFP4。流式预填充每块都要搬入整层专家。同一 13933 token 输入，块长 6144（3 块）与 16384（1 块）的首字延迟为 63.93 秒和 25.54 秒。630 token 短请求改用流式后反而从 11.4 秒增至 18.3 秒。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/integration/sglang/glm53-flash-single-npu-moe-offload/glm53_flash_single_card_design.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-gc53-infer-8",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc53-infer-8",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "GLM-5.3-Flash",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "混合量化：共享专家用 MXFP8、路由专家用 MXFP4，按批量看解码代价",
+      "solution": "混合量化：共享专家用 MXFP8、路由专家用 MXFP4，按批量看解码代价",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "CANN 9.2.0、8 卡 EP、8K 输入、npugraph_ex。DSA 部分投影与稠密 MLP 用 HiF8，索引器与稀疏注意力主体及缓存保留 BF16。每卡批量 1→128，每步 16.60→49.88 ms，单卡吞吐 60.24→2566.16 token/s。7 项精度较 BF16 平均低 0.1 个百分点。配套安装指南为 9.3.0，复现时注意版本。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/glm_5_3/glm_5_3_cann_tech_report.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-gc53-infer-11",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc53-infer-11",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Kimi-K3.1-Pro",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "950"
+      ],
+      "problem": "CP1 解码：多流准备索引输入，分别量化索引与潜变量 KV",
+      "solution": "CP1 解码：多流准备索引输入，分别量化索引与潜变量 KV",
+      "environment": "950",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "npugraph_ex 下用 enable_multi_streams 重叠 Q 投影与 K 归一化。索引 Q/K 用 MXFP8 每 32 元素一组，潜变量 KV 用 FP8 每 128 元素分块。32 卡、100K 输入、全局批量 32、CP1，主模型 36.44 ms 加 DSpark 3.44 ms，按固定接受长度 4 折算 9.97 ms/token。未计服务开销，不是 CP2 实测。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/kimi_k3/kimi_k31_inference_guide.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-gc53-infer-12",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc53-infer-12",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Kimi-K3",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "MegaKDA 配合 ReplaySSM：减少投机验证保存的完整状态快照",
+      "solution": "MegaKDA 配合 ReplaySSM：减少投机验证保存的完整状态快照",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "回放相同请求，分开记录首字延迟、输出吞吐和准确率。"
+      },
+      "result": "在 Prefill 与 Decode 的 KDA 算子内融合归一化和门控预处理，验证时以 ReplaySSM 减少快照。32 卡、KDA TP16、每卡批量 1、输入 100K 输出 256、草稿 7 个 token。量化、算子、多流与图模式累计将等效解码时延由 28 降至约 10.3 ms/token。按接受长度 4 折算，仅计大小模型耗时。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-infer/blob/555b32231391665eeca78dbc5e526cb5f6360baa/docs/models/kimi_k3/kimi_k3_inference_guide.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。回放相同请求，分开记录首字延迟、输出吞吐和准确率。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "推理调度"
+      ]
     }
   ]
 }
