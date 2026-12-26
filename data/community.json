@@ -1,6 +1,132 @@
 {
-  "updated": "2026-12-26T10:42:21.225Z",
+  "updated": "2026-12-26T10:51:48.660Z",
   "items": [
+    {
+      "number": 47,
+      "title": "[社区提问:vllm] vLLM-Ascend 有验证过双向 KV 传输的配置吗？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：昇腾（型号待补充）\n- 链接：\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集对应环境实测】论坛提问有方向性回复，未见昇腾两端各自发送和接收的实测。不能据此断言不支持。\n\n哪种 connector 和软件版本支持？能否给出双向命中、实际传输字节数和无缓存对照？\n\n论坛原帖：https://discuss.vllm.ai/t/3068"
+    },
+    {
+      "number": 46,
+      "title": "[社区提问:vllm] MiniMax-M3-MXFP8 在 950DT 解码图捕获时，HcclAllGather 为何导出 IPC 失败？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：950DT\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/28691\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集对应环境实测】原帖为三节点，每节点八卡。FULL_DECODE_ONLY 在捕获阶段报 rtsIpcMemGetExportKey，eager 能启动。UCM 原帖已关闭并转到 vLLM-Ascend。\n\n相同镜像下，哪些 HDK、HCCL 和图模式组合可以通过？能否提供首次失败前的通信日志？\n\n关联讨论：https://github.com/ModelEngine-Group/unified-cache-management/issues/2079"
+    },
+    {
+      "number": 45,
+      "title": "[社区提问:vllm] Qwen3.8-Flash-Next 的 A2 W4A8 分离部署，从 0.34 到 0.35.0rc 吞吐差多少？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：A2 × 16\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/28344\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集对应环境实测】两节点 1P1D，输入 131072、输出 1024、并发 32、前缀重复 90%。原帖多项调优后从 1040 到 1123 输出 tokens/s，但每个输出 token 耗时从 13.5 升至 14.3 ms。缺 0.34 实测值。\n\n能否补齐同硬件同负载的 0.34 基线，再逐项拆出补丁、批处理上限与并行方式的影响？"
+    },
+    {
+      "number": 44,
+      "title": "[社区提问:vllm] Qwen3.8-Flash-Next 在八卡 910B4 上，有哪些跑通的部署与压测配置？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B4 × 8\n- 链接：https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next/feedback/issueDetail/100746\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集对应环境实测】魔搭用户求部署和测试结果，未给具体错误，未见跟帖。与 Atlas #9 的 300I DUO 环境不同。\n\n请给出镜像版本、量化格式、并行方式、最小启动命令，以及相同输入输出长度与并发下的首字延迟和吞吐。"
+    },
+    {
+      "number": 43,
+      "title": "[社区提问:triton] Conformer 分块注意力中，autotune 为何比手工指定相同块更慢？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：Triton-Ascend\n- 卡型：昇腾（型号待补充）\n- 链接：https://gitcode.com/Ascend/triton-ascend/issues/476\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】Triton-Ascend 3.2.2、CANN 8.5.0。手动 128×128 约 655 μs，同一分块在 autotune 中约 1548 μs；原文又称最终选中 64×128。未见回复。\n\n候选计时和最终执行计时是否一致？固定输入后，调优缓存命中了哪组参数？"
+    },
+    {
+      "number": 42,
+      "title": "[社区提问:mindspeed-mm] MindSpeed-MM 开启 neat_packing 后，如何避免 attention_mask 分片类型冲突？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：MindSpeed-MM\n- 卡型：910B3\n- 链接：https://gitcode.com/Ascend/MindSpeed-MM/issues/843\n- 领域：后训练\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】26.2.0 训练环境，cutoff_len=65536，多进程预处理时不同分片推断出 int8 和 int64。作者已有最小复现和原因分析，维护方表示核查。\n\n哪个版本已统一分片类型？显式指定 features 后，超过 127 的样本编号能否完整保留？"
+    },
+    {
+      "number": 41,
+      "title": "[社区提问:vllm] Qwen3.6-27B 普通调用正常，Codex 请求 /v1/responses 为什么报错？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：Atlas 800T A2\n- 链接：\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】论坛原帖为 Atlas 800T A2、vLLM-Ascend v0.19。已有通用建议，未见楼主确认；缺 HTTP 状态和响应正文。\n\n最小纯文本请求是否成功？加入流式输出、工具调用后，第一次失败出在哪一步？请贴脱敏请求和错误响应。\n\n论坛原帖：https://discuss.vllm.ai/t/2666"
+    },
+    {
+      "number": 40,
+      "title": "[社区提问:vllm] Qwen3.8-27B + DFlash2 的 FA3 报错 0x2a，如何区分驱动版本与 TP 切分影响？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B2 / 910B3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/26759\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】910B2 原帖 TP1 通过、TP2 失败。另有 910B3 同类报告，回帖称另一套 A2 在 HDK 25.5.x 升至 26.1.x 后通过；尚缺同版扩展的对照。\n\n能否在相同 FA3 扩展版本下给出不同 HDK 的 TP2 结果，并标明首次 HCCL 通信前后是否均能调用 ComputeFAMetadataV3？\n\n关联讨论：https://github.com/vllm-project/vllm-ascend/issues/26514"
+    },
+    {
+      "number": 39,
+      "title": "[社区提问:vllm] Qwen4-35B-A3B BF16 在两张 64 GB 910B 上，实际可用上下文有多长？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B × 2\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/28641\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】原帖 TP2 配置请求 1048576 tokens，KV 需 23.73 GiB，可用 13.36 GiB。改到 262144 已能启动，571392 是引擎估算值。\n\n固定 MTP、并发和显存利用率后，可启动长度与能完成长输入生成的长度分别是多少？"
+    },
+    {
+      "number": 38,
+      "title": "[社区提问:vllm] 910B 上启动 Qwen3-TTS，为什么命令行不识别 --stage-configs-path？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/23559\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】Atlas 800I A2、vLLM-Omni 0.18.0、Qwen3-TTS-12Hz-1.7B-CustomVoice。命令行解析阶段即退出，示例命令和报错里的配置路径还不一致。未见回复。\n\n哪组 vLLM、vLLM-Omni 和 Ascend 插件版本能识别该参数？请贴入口程序路径、版本和可用的最小启动命令。"
+    },
+    {
+      "number": 37,
+      "title": "[社区提问:vllm] 910B3 部署 GLM-4.7-Flash 时，TND 布局的 256 维 Q/K/V 应走哪个算子？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B3\n- 链接：https://modelscope.cn/models/ZhipuAI/GLM-4.7-Flash/feedback/issueDetail/65857\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】魔搭原帖中 vLLM-Ascend 报 queryD、keyD、valueD 都为 256，不满足当时所选算子的维度约束。未见跟帖，缺软件版本和启动命令。\n\n请分享能跑通的 vLLM-Ascend、CANN 版本和启动参数，以及实际走到的 attention 后端。新版是否仍触发同一检查？"
+    },
+    {
+      "number": 36,
+      "title": "[社区提问:torchair] Qwen3.5 单步解码编译报 weakref，如何找到真正失败的节点？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：TorchAir\n- 卡型：910 A3\n- 链接：https://gitcode.com/Ascend/torchair/issues/1098\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】原帖为 910 A3、CANN 8.5.0、torch 与 torch_npu 2.11.0。torch.compile(backend=\"npu\") 报错指向 position_ids.expand(3,-1,-1)，但单测 expand 通过，StaticCache 预填充也与 eager 一致。未见回复。\n\n有没有人能给出触发 weakref 的最小解码图，或说明哪个 TorchAir 版本可正常编译？"
+    },
+    {
+      "number": 35,
+      "title": "[社区提问:triton] 910B3 上 RMSNorm 为什么小输入慢于 Torch，大输入却更快？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：Triton-Ascend\n- 卡型：910B3\n- 链接：https://gitcode.com/Ascend/triton-ascend/issues/471\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】Triton-Ascend 3.2.1、CANN 9.0.0。FP16 下，4096×1024 的 Triton/Torch 耗时为 0.324/0.141 ms，25384×4096 为 1.743/3.334 ms。原帖未见回复。\n\n排除首次编译和调优时间后，性能在哪些尺寸发生反转？哪些分块参数能改善小输入延迟，同时保持精度？\n\n关联讨论：https://github.com/vogtsw/ascend-atlas/issues/14"
+    },
+    {
+      "number": 34,
+      "title": "[社区提问:vllm] Qwen4 补齐到 64 行后，前 60 行的 GEMM 结果在 910B3 上也会变吗？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B2 / 910B3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/28681\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】原帖为 910B2 单卡，Qwen4-35B-A3B W4A8 中的 BF16 投影层。原作者固定输入和权重，补齐后前 60 行中 28/122880 个元素不同，最大绝对差 0.5；同尺寸重复运行一致。已有复现脚本和修复原型。\n\n想征集 910B3 跨版本对照：哪些 CANN 和 torch_npu 组合也出现差异？误差能否传到最终 token？\n\n关联讨论：https://github.com/vogtsw/ascend-atlas/issues/2"
+    },
     {
       "number": 29,
       "title": "[社区提问:vllm] A2 上的 Embedding 和 Rerank 服务，Prometheus 应该看哪些指标？",
