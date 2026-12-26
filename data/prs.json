@@ -1,25 +1,43 @@
 {
-  "since": "2026-12-26T20:08:09Z",
+  "since": "2026-12-26T20:11:04Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T20:08:09Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T20:08:09Z",
-    "verl-project/verl": "2026-12-26T20:08:09Z",
-    "sgl-project/sglang": "2026-12-26T20:08:09Z",
-    "kvcache-ai/Mooncake": "2026-12-26T20:08:09Z",
-    "Ascend/TransferQueue": "2026-12-26T20:08:09Z",
-    "Ascend/pytorch": "2026-12-26T20:08:09Z",
-    "modelscope/ms-swift": "2026-12-26T20:08:09Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T20:08:09Z",
-    "LMCache/LMCache": "2026-12-26T20:08:09Z",
-    "hw-native-sys/pto-isa": "2026-12-26T20:08:09Z",
-    "ggml-org/llama.cpp": "2026-12-26T20:08:09Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T20:08:09Z",
-    "Ascend/MindSpeed": "2026-12-26T20:08:09Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T20:08:09Z",
-    "Ascend/MindIE-LLM": "2026-12-26T20:08:09Z"
+    "vllm-project/vllm-ascend": "2026-12-26T20:11:04Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T20:11:04Z",
+    "verl-project/verl": "2026-12-26T20:11:04Z",
+    "sgl-project/sglang": "2026-12-26T20:11:04Z",
+    "kvcache-ai/Mooncake": "2026-12-26T20:11:04Z",
+    "Ascend/TransferQueue": "2026-12-26T20:11:04Z",
+    "Ascend/pytorch": "2026-12-26T20:11:04Z",
+    "modelscope/ms-swift": "2026-12-26T20:11:04Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T20:11:04Z",
+    "LMCache/LMCache": "2026-12-26T20:11:04Z",
+    "hw-native-sys/pto-isa": "2026-12-26T20:11:04Z",
+    "ggml-org/llama.cpp": "2026-12-26T20:11:04Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T20:11:04Z",
+    "Ascend/MindSpeed": "2026-12-26T20:11:04Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T20:11:04Z",
+    "Ascend/MindIE-LLM": "2026-12-26T20:11:04Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/sgl-project/sglang/pull/61934",
+      "framework": "SGLang",
+      "stage": "open",
+      "author": "nankingjing",
+      "title": "[Fix] diffusion/rotary: Broadcast one-row positions across batched queries",
+      "updated_at": "2026-12-26T20:09:09Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27215",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "liangkw16",
+      "title": "[BugFix][Triton] Bound Q RMSNorm tail stores to each core's row range",
+      "updated_at": "2026-12-26T20:08:34Z",
+      "references": []
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27000",
       "framework": "vLLM-Ascend",
@@ -59,15 +77,6 @@
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/28099"
       ]
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27215",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "liangkw16",
-      "title": "[BugFix][Triton] Bound Q RMSNorm tail stores to each core's row range",
-      "updated_at": "2026-12-26T19:55:58Z",
-      "references": []
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27819",
