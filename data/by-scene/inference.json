@@ -7382,6 +7382,282 @@
       "strategies": [
         "量化与精度"
       ]
+    },
+    {
+      "id": "model-gh31-27808-qwen4",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh31-27808-qwen4",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "DSpine2-b8：分开检查 C8 缓存读取和草稿接受率（在审）",
+      "solution": "DSpine2-b8：分开检查 C8 缓存读取和草稿接受率（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "搭配 vLLM #76908，W4A8C8、双卡 TP2、FULL_DECODE_ONLY、dflash 每步 7 个候选，关闭自适应验证。GSM8K 采样 136 题答对 133，平均接受率 59.89%，含目标 token 的平均接受长度 5.19。并发 1/8/32 的输出为 17.52/97.29/117.79 tok/s。无纯目标模型基线，未独立确认草稿图回放。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/27808",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27808",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "lcz479"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-gh31-61042-qwen4",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh31-61042-qwen4",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "DSpine2 草稿图：规避 GDN 状态块超出片上缓冲区（草稿）",
+      "solution": "DSpine2 草稿图：规避 GDN 状态块超出片上缓冲区（草稿）",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "单卡 BF16，CANN 9.3。原 128×128 状态块超过 192 KiB；改用 Cube 矩阵乘和 FP32 向量计算，在乘法前清零无效行。变基前使用合成权重测五层草稿，批量 1/2/4 的 NPUGraph 回放为 19.114/22.251/28.497 ms/步，输出与 eager 一致。未测真实主模型联跑或多卡。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/61042",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/61042",
+          "date": "2026-12-26",
+          "stage": "draft",
+          "by": "leedongkun30-arch"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-gh31-61834-minimax",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh31-61834-minimax",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-M3.1-Flash",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "单页稀疏预填充：跨层复用页表和因果长度（草稿）",
+      "solution": "单页稀疏预填充：跨层复用页表和因果长度（草稿）",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "M3.1，TP8/EP1，MXFP8、BF16 KV、DSpark 7+1。含前缀仅一页（128 token）时，每次前向首层准备 FIA 元数据；各层仍算自己的 Q/K/V。8 个短批、60 个稀疏层，每 rank 长度准备 480→8 次，rank 0 直接同步 960→16 次。联合分支 84128 个输出位置一致，另含页选择补丁，未测单项吞吐。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/61834",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/61834",
+          "date": "2026-12-26",
+          "stage": "draft",
+          "by": "JinyanYi"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-gh31-694-minimax",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh31-694-minimax",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-M3.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A5"
+      ],
+      "problem": "AFD 分离：先算每个 FFN 进程的专家权重下限（在审）",
+      "solution": "AFD 分离：先算每个 FFN 进程的专家权重下限（在审）",
+      "environment": "A5",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "vLLM 0.34.0 + afd-plugin，CAMP2P、TP1、W4A4。2A2F 下，57 个 MoE 层每层 64 个本地专家，仅路由权重就需 96.1875 GiB/卡，加载时 OOM，缩 KV 无法解决。改 4A4F、EP4、FP8 KV，图模式 GSM8K 94.39%。并发 128，8192 入、32 出，输出 978 tok/s；总 token 速率含输入。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/afd-plugin/pull/694",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-gh31-27832-kimi",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh31-27832-kimi",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Kimi-K3.1-Pro",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A5"
+      ],
+      "problem": "DSpark + DCP4：设备侧读取长度，复核接受数和逐字输出（在审）",
+      "solution": "DSpark + DCP4：设备侧读取长度，复核接受数和逐字输出（在审）",
+      "environment": "A5",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "早期五层缩模、3 个草稿 token，TP4，预填充 DCP1、解码 DCP4。非量化 FlashMLA 需支持本地 24 和汇总 96 个查询头。长度拷贝和对应等待在 eager 下 7→0、图模式 6→0。160 对合成请求接受数一致，输出仅 132 对完全一致，原同步路径重复运行也有波动。全模等价性与吞吐待验。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/27832",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27832",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "wzx0726"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-gh31-27832-glm",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh31-27832-glm",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "GLM-5.2",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A5"
+      ],
+      "problem": "MLA DSpark：在目标与草稿均能读取设备长度时取消主机快照（在审）",
+      "solution": "MLA DSpark：在目标与草稿均能读取设备长度时取消主机快照（在审）",
+      "environment": "A5",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "早期八层缩模，7 个草稿 token，TP4，预填充 DCP1、解码 DCP4。固定 DCP 并切换快照，eager 和解码图各 29/29 个贪心输出一致。127 入、21 出的跟踪中，每解码 rank 主线程等待 21→0 次，设备到主机拷贝 105→84 次。不代表 DCP1 与 DCP4 等价，未测全模提速。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/27832",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27832",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "wzx0726"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-gh31-28665-kimi",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh31-28665-kimi",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Kimi-K3.1-Pro",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3",
+        "A5"
+      ],
+      "problem": "HiSparse：打包两页 C8 索引前先估算可复用前缀（CPU 模拟，在审）",
+      "solution": "HiSparse：打包两页 C8 索引前先估算可复用前缀（CPU 模拟，在审）",
+      "environment": "A3 / A5",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "独立 HiSparseConnector、BLHNC、PP/PCP/DCP 均为 1。开启前缀缓存，131072 长度下，A5 TP8 FP8 每请求每 rank 预计从 1026.60 降至 671.86 MiB；A3 TP16 INT8 仍选单页。两页打包使恢复粒度变为 256 token，示例共享 384 只能复用 256。仅 CPU 规划，非 NPU 显存或吞吐实测。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/28665",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28665",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "wang6788"
+        }
+      ],
+      "strategies": []
     }
   ]
 }

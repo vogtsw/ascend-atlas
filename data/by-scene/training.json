@@ -4954,6 +4954,41 @@
       "strategies": [
         "训练与采样"
       ]
+    },
+    {
+      "id": "model-gh31-457-qwen4",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh31-457-qwen4",
+      "category": "算子优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "Twinkle",
+      "project": "twinkle",
+      "chips": [
+        "910B4"
+      ],
+      "problem": "Qwen4-MoE 训练：分组和门控 RMSNorm 要分别验梯度（在审）",
+      "solution": "Qwen4-MoE 训练：分组和门控 RMSNorm 要分别验梯度（在审）",
+      "environment": "910B4",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "910B4-1 单卡，CANN 9.2.1。PLE 与 GatedResidual 保留 group_size，门控归一化传入对应激活；零中心缩放用 1+weight，选择已注册反向的 npu_rms_norm。作者验证分组与门控算子的前反向对齐。需 Transformers 提供 qwen4_moe；文中两层整模和测速结果来自其他架构，未测 35B 全模训练。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/modelscope/twinkle/pull/457",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
     }
   ]
 }

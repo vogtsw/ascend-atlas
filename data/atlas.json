@@ -11370,6 +11370,121 @@
       "note": "回复者用当时的 SGLang main 镜像，在两张 910B4 上跑通 W8A8，配置 128K 上下文，报告略高于 40 tok/s。未给镜像提交号、实际输入长度及并发，不与原帖四卡配置直接比较。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "gh31-27808-qwen4",
+      "project": "vllm",
+      "name": "Qwen4-35B-A3B",
+      "route": "DSpine2-b8：分开检查 C8 缓存读取和草稿接受率（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27808",
+      "note": "搭配 vLLM #76908，W4A8C8、双卡 TP2、FULL_DECODE_ONLY、dflash 每步 7 个候选，关闭自适应验证。GSM8K 采样 136 题答对 133，平均接受率 59.89%，含目标 token 的平均接受长度 5.19。并发 1/8/32 的输出为 17.52/97.29/117.79 tok/s。无纯目标模型基线，未独立确认草稿图回放。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm/pull/76908",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh31-61042-qwen4",
+      "project": "sglang",
+      "name": "Qwen4-35B-A3B",
+      "route": "DSpine2 草稿图：规避 GDN 状态块超出片上缓冲区（草稿）",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/61042",
+      "note": "单卡 BF16，CANN 9.3。原 128×128 状态块超过 192 KiB；改用 Cube 矩阵乘和 FP32 向量计算，在乘法前清零无效行。变基前使用合成权重测五层草稿，批量 1/2/4 的 NPUGraph 回放为 19.114/22.251/28.497 ms/步，输出与 eager 一致。未测真实主模型联跑或多卡。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "gh31-457-qwen4",
+      "project": "twinkle",
+      "name": "Qwen4-35B-A3B",
+      "route": "Qwen4-MoE 训练：分组和门控 RMSNorm 要分别验梯度（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://github.com/modelscope/twinkle/pull/457",
+      "note": "910B4-1 单卡，CANN 9.2.1。PLE 与 GatedResidual 保留 group_size，门控归一化传入对应激活；零中心缩放用 1+weight，选择已注册反向的 npu_rms_norm。作者验证分组与门控算子的前反向对齐。需 Transformers 提供 qwen4_moe；文中两层整模和测速结果来自其他架构，未测 35B 全模训练。",
+      "scene": "训练",
+      "topic": "算子优化"
+    },
+    {
+      "id": "gh31-61834-minimax",
+      "project": "sglang",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "单页稀疏预填充：跨层复用页表和因果长度（草稿）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/61834",
+      "note": "M3.1，TP8/EP1，MXFP8、BF16 KV、DSpark 7+1。含前缀仅一页（128 token）时，每次前向首层准备 FIA 元数据；各层仍算自己的 Q/K/V。8 个短批、60 个稀疏层，每 rank 长度准备 480→8 次，rank 0 直接同步 960→16 次。联合分支 84128 个输出位置一致，另含页选择补丁，未测单项吞吐。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh31-694-minimax",
+      "project": "vllm",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "AFD 分离：先算每个 FFN 进程的专家权重下限（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://github.com/vllm-project/afd-plugin/pull/694",
+      "note": "vLLM 0.34.0 + afd-plugin，CAMP2P、TP1、W4A4。2A2F 下，57 个 MoE 层每层 64 个本地专家，仅路由权重就需 96.1875 GiB/卡，加载时 OOM，缩 KV 无法解决。改 4A4F、EP4、FP8 KV，图模式 GSM8K 94.39%。并发 128，8192 入、32 出，输出 978 tok/s；总 token 速率含输入。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/afd-plugin/blob/a6e862b8ccbfb666317d5d16e94b91fa2168602f/recipe/npu/CAMP2pAFDConnector/minimax_m3_flash/README.md",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh31-27832-kimi",
+      "project": "vllm",
+      "name": "Kimi-K3.1-Pro",
+      "route": "DSpark + DCP4：设备侧读取长度，复核接受数和逐字输出（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27832",
+      "note": "早期五层缩模、3 个草稿 token，TP4，预填充 DCP1、解码 DCP4。非量化 FlashMLA 需支持本地 24 和汇总 96 个查询头。长度拷贝和对应等待在 eager 下 7→0、图模式 6→0。160 对合成请求接受数一致，输出仅 132 对完全一致，原同步路径重复运行也有波动。全模等价性与吞吐待验。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh31-27832-glm",
+      "project": "vllm",
+      "name": "GLM-5.2",
+      "route": "MLA DSpark：在目标与草稿均能读取设备长度时取消主机快照（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27832",
+      "note": "早期八层缩模，7 个草稿 token，TP4，预填充 DCP1、解码 DCP4。固定 DCP 并切换快照，eager 和解码图各 29/29 个贪心输出一致。127 入、21 出的跟踪中，每解码 rank 主线程等待 21→0 次，设备到主机拷贝 105→84 次。不代表 DCP1 与 DCP4 等价，未测全模提速。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh31-28665-kimi",
+      "project": "vllm",
+      "name": "Kimi-K3.1-Pro",
+      "route": "HiSparse：打包两页 C8 索引前先估算可复用前缀（CPU 模拟，在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3",
+        "A5"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28665",
+      "note": "独立 HiSparseConnector、BLHNC、PP/PCP/DCP 均为 1。开启前缀缓存，131072 长度下，A5 TP8 FP8 每请求每 rank 预计从 1026.60 降至 671.86 MiB；A3 TP16 INT8 仍选单页。两页打包使恢复粒度变为 256 token，示例共享 384 只能复用 256。仅 CPU 规划，非 NPU 显存或吞吐实测。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [
