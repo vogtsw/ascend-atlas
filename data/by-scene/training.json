@@ -3377,6 +3377,41 @@
       "strategies": [
         "并行与通信"
       ]
+    },
+    {
+      "id": "model-swift-xm-10654",
+      "generatedBy": "atlas-models-v1",
+      "config": "swift-xm-10654",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Xing4.0-29B-A4B",
+      "framework": "ms-swift",
+      "project": "swift",
+      "chips": [
+        "A3"
+      ],
+      "problem": "8 卡 LoRA：用昇腾分组矩阵乘替代逐专家计算",
+      "solution": "8 卡 LoRA：用昇腾分组矩阵乘替代逐专家计算",
+      "environment": "A3",
+      "recipe": {
+        "task": "LoRA",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "FSDP2、BF16、FA2、打包，LoRA 秩 8、最大长度 2048。专家齐全时复用 GmmFunction，保留 FP32 路由语义，否则回退。相同数据各跑 120 步，预热 20 步，禁用保存。均时 26.785→21.425 秒，输入吞吐 2441.63→3052.46 tokens/s。原生组遇到间歇性外部负载，增幅仅供参考。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/modelscope/ms-swift/pull/10654",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
     }
   ]
 }

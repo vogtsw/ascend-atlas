@@ -4810,6 +4810,189 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-sglang-xm-176",
+      "generatedBy": "atlas-models-v1",
+      "config": "sglang-xm-176",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "Xing4.0-29B-A4B",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "910C"
+      ],
+      "problem": "mHC 的 Sinkhorn 零步幅编译报错：核对分母广播与算子回退（在审）",
+      "solution": "mHC 的 Sinkhorn 零步幅编译报错：核对分母广播与算子回退（在审）",
+      "environment": "910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "4 卡 TP4、CANN 8.5.0、SGLang 0.5.11 和 sglang-plugin-FL。对照实现显式展开归一化分母；通过真实调用入口确认 mhc_pre、mhc_post 各命中 12 次，未回退。仅验证分支 #37228 的模型实现；BF16 批量 1/2/8/32/65 对照中 mhc_post 输出最大绝对差不超过 0.031。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/flagos-ai/sglang-plugin-FL/pull/176",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-sglang-xm-60555-35b",
+      "generatedBy": "atlas-models-v1",
+      "config": "sglang-xm-60555-35b",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniCPM-V-4.7-35B-A3B",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A3"
+      ],
+      "problem": "A3 上启用 DSPARK：固定状态精度后比较单流速度（在审）",
+      "solution": "A3 上启用 DSPARK：固定状态精度后比较单流速度（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "CANN 9.2.0、BF16、TP2，设置 --mamba-ssm-dtype bfloat16 和 extra_buffer，草稿块大小 7。温度 0、并发 1、输出 512 token，关闭→开启 DSPARK，108.3→187.4 tokens/s，TPOT 9.2→5.3 ms。GSM8K 另以温度 1 测得 96.82→97.04，未测高并发总吞吐。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/60555",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-sglang-xm-60555-1b",
+      "generatedBy": "atlas-models-v1",
+      "config": "sglang-xm-60555-1b",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniCPM-V-4.7-1B",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A3"
+      ],
+      "problem": "首次预填充报状态类型不一致：按 GDN 初始状态分配缓存（在审）",
+      "solution": "首次预填充报状态类型不一致：按 GDN 初始状态分配缓存（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "模型声明 FP32 状态时，按 BF16 激活创建 chunk_state 会与 initial_state 冲突。修复按初始状态分配；单 Die 配方显式指定 --mamba-ssm-dtype bfloat16。CANN 9.2.0、开启思考、全量 GSM8K 三轮得分 82.79、82.34、83.70。1B 未验证 DSPARK。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/60555",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-vllm-xm-24790-1b",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-xm-24790-1b",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniCPM5-1B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B2",
+        "910B3"
+      ],
+      "problem": "A2 单卡精度复核：固定 GSM8K 提示模板与解析方式（实验）",
+      "solution": "A2 单卡精度复核：固定 GSM8K 提示模板与解析方式（实验）",
+      "environment": "910B2 / 910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "标准 LlamaForCausalLM 路径，vLLM 与插件 0.30.0，TP1、BF16、ACLGraph，权重 2.1 GiB。聊天模板可能省略 ####，导致严格匹配低估；用标准 Question/Answer 五样本模板关闭聊天包装后，严格匹配 0.3988，宽松提取 0.4011。未验证长上下文、多卡或量化。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/24790",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24790",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "hereisaway"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-vllm-xm-24790-2b",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-xm-24790-2b",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniCPM5-2B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B2",
+        "910B3"
+      ],
+      "problem": "A2 单卡精度复核：固定 GSM8K 提示模板与解析方式（实验）",
+      "solution": "A2 单卡精度复核：固定 GSM8K 提示模板与解析方式（实验）",
+      "environment": "910B2 / 910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "标准 LlamaForCausalLM 路径，vLLM 与插件 0.30.0，TP1、BF16、ACLGraph，权重 4.8 GiB。聊天模板可能省略 ####，导致严格匹配低估；用标准 Question/Answer 五样本模板关闭聊天包装后，严格匹配 0.7271，宽松提取 0.7210。未验证长上下文、多卡或量化。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/24790",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/24790",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "hereisaway"
+        }
+      ],
+      "strategies": []
     }
   ]
 }

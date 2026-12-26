@@ -9534,6 +9534,93 @@ window.ATLAS = {
       "note": "复用 Ling V3 的路由与 KDA 修复，使用 ming3_audio_npu.yaml 将 Thinker 按 TP8 分片。基于该分支的 8 卡结果：混合 SeedTTS 并发 16 时每秒转写 8.83 条；英语 1088 条词错率 1.203%，中文 2020 条字错率 0.758%。这是语音识别测试，不是合成速度。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "swift-xm-10654",
+      "project": "swift",
+      "name": "Xing4.0-29B-A4B",
+      "route": "8 卡 LoRA：用昇腾分组矩阵乘替代逐专家计算",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/modelscope/ms-swift/pull/10654",
+      "note": "FSDP2、BF16、FA2、打包，LoRA 秩 8、最大长度 2048。专家齐全时复用 GmmFunction，保留 FP32 路由语义，否则回退。相同数据各跑 120 步，预热 20 步，禁用保存。均时 26.785→21.425 秒，输入吞吐 2441.63→3052.46 tokens/s。原生组遇到间歇性外部负载，增幅仅供参考。",
+      "scene": "训练",
+      "guide": "https://github.com/modelscope/ms-swift/blob/bd4f3b6211a823ce4ef1f9556aba42d95e6a8b63/examples/ascend/train/xing4_0/README.md",
+      "topic": "训练优化"
+    },
+    {
+      "id": "sglang-xm-176",
+      "project": "sglang",
+      "name": "Xing4.0-29B-A4B",
+      "route": "mHC 的 Sinkhorn 零步幅编译报错：核对分母广播与算子回退（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://github.com/flagos-ai/sglang-plugin-FL/pull/176",
+      "note": "4 卡 TP4、CANN 8.5.0、SGLang 0.5.11 和 sglang-plugin-FL。对照实现显式展开归一化分母；通过真实调用入口确认 mhc_pre、mhc_post 各命中 12 次，未回退。仅验证分支 #37228 的模型实现；BF16 批量 1/2/8/32/65 对照中 mhc_post 输出最大绝对差不超过 0.031。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "sglang-xm-60555-35b",
+      "project": "sglang",
+      "name": "MiniCPM-V-4.7-35B-A3B",
+      "route": "A3 上启用 DSPARK：固定状态精度后比较单流速度（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/60555",
+      "note": "CANN 9.2.0、BF16、TP2，设置 --mamba-ssm-dtype bfloat16 和 extra_buffer，草稿块大小 7。温度 0、并发 1、输出 512 token，关闭→开启 DSPARK，108.3→187.4 tokens/s，TPOT 9.2→5.3 ms。GSM8K 另以温度 1 测得 96.82→97.04，未测高并发总吞吐。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "sglang-xm-60555-1b",
+      "project": "sglang",
+      "name": "MiniCPM-V-4.7-1B",
+      "route": "首次预填充报状态类型不一致：按 GDN 初始状态分配缓存（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/60555",
+      "note": "模型声明 FP32 状态时，按 BF16 激活创建 chunk_state 会与 initial_state 冲突。修复按初始状态分配；单 Die 配方显式指定 --mamba-ssm-dtype bfloat16。CANN 9.2.0、开启思考、全量 GSM8K 三轮得分 82.79、82.34、83.70。1B 未验证 DSPARK。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-xm-24790-1b",
+      "project": "vllm",
+      "name": "MiniCPM5-1B",
+      "route": "A2 单卡精度复核：固定 GSM8K 提示模板与解析方式（实验）",
+      "status": "社区实践",
+      "chips": [
+        "910B2",
+        "910B3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24790",
+      "note": "标准 LlamaForCausalLM 路径，vLLM 与插件 0.30.0，TP1、BF16、ACLGraph，权重 2.1 GiB。聊天模板可能省略 ####，导致严格匹配低估；用标准 Question/Answer 五样本模板关闭聊天包装后，严格匹配 0.3988，宽松提取 0.4011。未验证长上下文、多卡或量化。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-xm-24790-2b",
+      "project": "vllm",
+      "name": "MiniCPM5-2B",
+      "route": "A2 单卡精度复核：固定 GSM8K 提示模板与解析方式（实验）",
+      "status": "社区实践",
+      "chips": [
+        "910B2",
+        "910B3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/24790",
+      "note": "标准 LlamaForCausalLM 路径，vLLM 与插件 0.30.0，TP1、BF16、ACLGraph，权重 4.8 GiB。聊天模板可能省略 ####，导致严格匹配低估；用标准 Question/Answer 五样本模板关闭聊天包装后，严格匹配 0.7271，宽松提取 0.7210。未验证长上下文、多卡或量化。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [
