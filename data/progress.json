@@ -1,7 +1,29 @@
 {
-  "since": "2026-12-26T18:24:21Z",
+  "since": "2026-12-26T18:27:22Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28780",
+      "title": "[Performance][xlite] Slice the RoPE frequency cache to max_model_len",
+      "by": "SijieFu",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
+      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
+      "by": "zhenwenqi2024",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/21053",
+          "title": "[RFC]: standardize KV cache allocation process"
+        }
+      ]
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28774",
@@ -21,20 +43,6 @@
         {
           "url": "https://github.com/vllm-project/vllm-ascend/issues/27804",
           "title": "[Doc][Recipe] ascend_a3_memcache preset: --device /dev/loop0 breaks container creation on fresh A3 hosts"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
-      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "by": "zhenwenqi2024",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/21053",
-          "title": "[RFC]: standardize KV cache allocation process"
         }
       ]
     },
