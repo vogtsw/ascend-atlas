@@ -14841,6 +14841,126 @@ window.ATLAS = {
       "scene": "推理",
       "guide": "https://github.com/sgl-project/sglang/blob/c0b9f285395da5c93d74a8649ea7f19726a78037/python%2Fsglang%2Fmultimodal_gen%2Fruntime%2Fmodels%2Fdits%2Fhunyuanvideo.py",
       "topic": "推理优化"
+    },
+    {
+      "id": "gc64-kimi-chunk",
+      "project": "fsdpturbo",
+      "name": "Kimi-K3",
+      "route": "100K 至 1M 图文训练：分开处理注意力、词表投影和图文拼接的显存峰值",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/blob/64a857956aec27cb1d52e2316b2bfbe2a3ff086f/examples/kimi_k3/README.md",
+      "note": "Ulysses 或 KCP 下用 Flash 注意力，显式开启 chunk_loss，按 1024 token 分块；图文合并设 mm_merge_chunk_tokens=65536。保留 KDA 反向重算，KCP 要求批量 1，不支持 packed。Hybrid P2P 不支持分块损失。指南给的是 4 层调试方案，不是完整模型百万长度实测。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/FSDPTurbo/blob/64a857956aec27cb1d52e2316b2bfbe2a3ff086f/examples/kimi_k3/config.yaml",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc64-kimi-efsd",
+      "project": "mindspeed-mm",
+      "name": "Kimi-K3",
+      "route": "专家分片整除报错：扩卡后同时重算 EP、EFSDP 与 EDP",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/kimi_k3/README.md",
+      "note": "指南举例：128 扩至 384 卡且 EP64 不变，默认 EDP1 推得 EFSDP6，无法整除路由专家隐藏维度 3584。改 EDP3 得 EFSDP2；还要检查专家数能被 EP 整除、中间层维度能被 EFSDP 整除。EDP 增大会增加单卡显存。这是配置推导，并非 384 卡性能报告。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc64-kimi-kda",
+      "project": "mindspeed-mm",
+      "name": "Kimi-K3",
+      "route": "A5 缩模微调：跳过 KDA 或全注意力重算前先配好激活卸载",
+      "status": "社区实践",
+      "chips": [
+        "950PR",
+        "950DT"
+      ],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/kimi_k3/kimik3_config_A5.yaml",
+      "note": "单机 8 卡示例需先将模型改成 8 层、64 专家，EP8、微批 1。skip_kda_recompute 和 skip_flash_attn_recompute 依赖层重算与 enable_activation_offload 同时启用，不能只关卸载。文档所述 16K 上限仅适用于该缩模配置。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/kimi_k3/README.md",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc64-k31-indexer",
+      "project": "fsdpturbo",
+      "name": "Kimi-K3.1-Pro",
+      "route": "DSA 训练：区分索引器辅助损失缺失和稀疏注意力反向失败",
+      "status": "社区实践",
+      "chips": [
+        "950PR",
+        "950DT"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/blob/64a857956aec27cb1d52e2316b2bfbe2a3ff086f/examples/kimi_k31_pro/README-en.md",
+      "note": "本例 FSDP16、EP8、CP1、序列上限 8192。仅在 950PR/950DT 且启用梯度训练时计算 Indexer KL，其余情况只返回主损失。TorchNPU 稀疏反向要求候选槽位为 1024 的倍数且在 1024–8192 之间；示例 index_topk=2048。可用 eager 路径作数值参考。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/FSDPTurbo/blob/64a857956aec27cb1d52e2316b2bfbe2a3ff086f/examples/kimi_k31_pro/config.yaml",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc64-wan-i2v",
+      "project": "mindspeed-mm",
+      "name": "Wan2.2-I2V-A14B",
+      "route": "图生视频双专家预训练：核对 0.358 时间步分界与两份权重",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/wan2.2/A14B/i2v/pretrain_model_high.json",
+      "note": "高噪声脚本加载 transformer，训练配置边界 0–0.358；低噪声脚本加载 transformer_2，边界 0.358–1。两边均为 40 个头、encoder_offload_interval=8。数字是该训练配置的采样边界，勿照搬文生视频的 0.417 或推理时的切换比例。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/wan2.2/A14B/i2v/pretrain_model_low.json",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc64-wan-t2v",
+      "project": "mindspeed-mm",
+      "name": "Wan2.2-T2V-A14B",
+      "route": "文生视频双专家预训练：按 0.417 拆分采样并交替卸载编码器",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/wan2.2/A14B/t2v/pretrain_model_high.json",
+      "note": "高噪声配置为 0–0.417，低噪声为 0.417–1。使用在线特征，两个配置的 encoder_offload_interval 均为 8，先合并多步编码再卸载，调大间隔时同步观察数据等待。放大视频序列时可用 Ulysses，CP 度需整除 40 个头。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/wan2.2/A14B/t2v/pretrain_model_low.json",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc64-wan-lora",
+      "project": "mindspeed-mm",
+      "name": "Wan2.2-T2V-A14B",
+      "route": "FSDP2 LoRA：分开加载双专家基座和适配器，训练后再合并",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/wan2.2/A14B/t2v/finetune_lora_high.sh",
+      "note": "高低噪声脚本分别指向 transformer 和 transformer_2，LoRA 秩和 alpha 均为 32，覆盖 Q/K/V、输出及 FFN 两层。复用 DiffSynth 权重时先做 lora_hf_to_mm、mm_to_dcp，基座传 --load-base-model，适配器传 --load。训练后先转换 DCP 再合并。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/wan2.2/README.md"
+    },
+    {
+      "id": "gc64-wan-fsdp2",
+      "project": "mindspeed-mm",
+      "name": "Wan2.2-T2V-A14B",
+      "route": "低噪声专家单机预训练：把参数分片、块重算和激活卸载分开配",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/wan2.2/FSDP2/A14B/t2v/pretrain_model_low.yaml",
+      "note": "单机 8 进程 YAML，81 帧、微批 1，加载 transformer_2。FSDP2 包含文本编码器和预测器，排除 VAE；BF16 参数、FP32 归约，前向后重新分片。预测器块启用非重入重算与激活卸载，参数 CPU offload 关闭。未提供峰值或速度对照。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/wan2.2/FSDP2/A14B/t2v/pretrain_low.sh"
+    },
+    {
+      "id": "gc64-wan-resume",
+      "project": "mindspeed-mm",
+      "name": "Wan2.2-TI2V-5B",
+      "route": "断点续训：防止无效路径触发随机初始化，保留优化器和随机状态",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/wan2.2/5B/ti2v/pretrain.sh",
+      "note": "检查加载日志和转换后权重路径。单机 8 进程 FSDP2 样例默认不存取优化器与随机状态。要完整续训，首次保存前就应去掉 no-save-optim、no-save-rng，恢复时去掉 no-load-optim、no-load-rng 和 downcast-to-bf16。已缺失的状态无法由模型权重还原。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/wan2.2/README.md",
+      "topic": "训练优化"
     }
   ],
   "pulls": [
