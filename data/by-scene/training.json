@@ -4124,6 +4124,367 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-verl-field-9544",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-field-9544",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "VeOmni 单机 8 卡纯文本 GRPO：切换 950DT 后核对训推差异（在审）",
+      "solution": "VeOmni 单机 8 卡纯文本 GRPO：切换 950DT 后核对训推差异（在审）",
+      "environment": "950DT",
+      "recipe": {
+        "task": "GRPO",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "DAPO 文本数据，FSDP / EP / PLE 均为 8，TP4 采样两副本，启用 R3。设置 state_offload_pin_memory=False，纯文本跳过多模态预热。当前配置提前结束于 21 步，训推 logprob 差均值峰值 0.008969，旧策略不匹配计数为零。500 步验证对应历史版本。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/verl-project/verl/pull/9544",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/verl-project/verl/pull/9544",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "JeffDamon"
+        }
+      ],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-twinkle-field-480",
+      "generatedBy": "atlas-models-v1",
+      "config": "twinkle-field-480",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "Twinkle",
+      "project": "twinkle",
+      "chips": [
+        "910B4-1"
+      ],
+      "problem": "FSDP2 + EP LoRA：把冻结 PLE 固定在主机，验证三维专家权重反传（在审）",
+      "solution": "FSDP2 + EP LoRA：把冻结 PLE 固定在主机，验证三维专家权重反传（在审）",
+      "environment": "910B4-1",
+      "recipe": {
+        "task": "LoRA",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "Qwen4 MoE 架构单卡冒烟。torch_npu 2.10.0.post7，调用 HostEmbedding.pin_frozen_ple_embeddings 后检查权重仍在 CPU、NPU 能查表，PEFT ParamWrapper 能对三维专家参数执行 BF16 前反向。排除 PLE、门控和索引器等模块，不代表多卡完整权重收敛。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/modelscope/twinkle/pull/480",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-relax-field-1063",
+      "generatedBy": "atlas-models-v1",
+      "config": "relax-field-1063",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "Relax",
+      "project": "relax",
+      "chips": [
+        "910C"
+      ],
+      "problem": "1214 图文 SFT：对照 32K 全层训练的两套组批和算子配置（在审）",
+      "solution": "1214 图文 SFT：对照 32K 全层训练的两套组批和算子配置（在审）",
+      "environment": "910C",
+      "recipe": {
+        "task": "SFT",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "16 机、128 物理卡，40 层 384 专家，冻结视觉塔、路由与索引器等，关闭 MTP。GBS 512、KV CP4、EP32。第 2–8 步 CANN 9.2 默认与 9.3 预览组合每物理卡 407.23→724.05 tokens/s。后者同时改了稀疏 MLA、查询分块、共享专家重叠和长度组批。少选索引的两项上游测试出现 NaN，未验证长程收敛。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/redai-studio/Relax/pull/1063",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-veomni-field-1641",
+      "generatedBy": "atlas-models-v1",
+      "config": "veomni-field-1641",
+      "category": "算子优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1",
+      "framework": "VeOmni",
+      "project": "veomni",
+      "chips": [
+        "910C"
+      ],
+      "problem": "V4 / V4.1 共用部分 RoPE：按张量布局核对 CANN 前反向收益",
+      "solution": "V4 / V4.1 共用部分 RoPE：按张量布局核对 CANN 前反向收益",
+      "environment": "910C",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "BF16、序列 10240、64 头、头维 512、旋转维度 64。调用 inplace_partial_rotary_mul，先复制连续缓冲区。BSHD 前反向 11.09→3.36 ms，BHSD 11.05→5.72 ms，两组前后向最大差均为零。旋转系数可训练或形状不支持时回退 eager。仅为算子对照。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ByteDance-Seed/VeOmni/pull/1641",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-veomni-field-1291",
+      "generatedBy": "atlas-models-v1",
+      "config": "veomni-field-1291",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Kimi-K3",
+      "framework": "VeOmni",
+      "project": "veomni",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "续训对齐：用同一份 DCP 区分设备差异与融合算子差异",
+      "solution": "续训对齐：用同一份 DCP 区分设备差异与融合算子差异",
+      "environment": "910B3",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "从同一第 10 步检查点恢复，关闭 shuffle，seed 1234、GBS 8。第 11–210 步，GPU eager 对 NPU eager 的 loss 绝对差均值 / 最大值为 0.010 / 0.04，NPU 融合对本机 eager 为 0.015 / 0.21，日志保留两位小数。NPU eager 要开 offload，融合版可关闭。不能据此认定完整 93 层模型已验证。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ByteDance-Seed/VeOmni/pull/1291",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-relax-field-1080",
+      "generatedBy": "atlas-models-v1",
+      "config": "relax-field-1080",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "GLM-5.3-Flash",
+      "framework": "Relax",
+      "project": "relax",
+      "chips": [
+        "910C"
+      ],
+      "problem": "32K 图文 SFT：分片直读权重，只在监督位置投影并分块算损失",
+      "solution": "32K 图文 SFT：分片直读权重，只在监督位置投影并分块算损失",
+      "environment": "910C",
+      "recipe": {
+        "task": "SFT",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "8 机 64 卡、128 die，45 层、冻结视觉塔，FSDP128、EP16、GBS 128。先建 meta 模型并分片，各 rank 直接读取需要的连续切片。只对监督位置算 logits，FP32 交叉熵默认每块 4096 行。100 步无跳步，步时中位数 47.24 秒；对 H800 Megatron 基线 loss 平均绝对差 0.000418。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/redai-studio/Relax/pull/1080",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-relax-field-1239",
+      "generatedBy": "atlas-models-v1",
+      "config": "relax-field-1239",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "GLM-5.3-Flash",
+      "framework": "Relax",
+      "project": "relax",
+      "chips": [
+        "910C"
+      ],
+      "problem": "同置 GRPO：按对传输 MLA 权重并保留路由偏置精度（在审）",
+      "solution": "同置 GRPO：按对传输 MLA 权重并保留路由偏置精度（在审）",
+      "environment": "910C",
+      "recipe": {
+        "task": "GRPO",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "8 机 128 die，OpenR1MM、45 层、冻结视觉塔、GBS 512。向开启 fuse_qkv_a_proj 的 SGLang 同步时，把同层 q_a_proj 和 kv_a_proj_with_mqa 放在同一分块，路由修正偏置保留 FP32。多轮 2–10 步短测无 OOM，logprob 相关系数约 0.995，未验证长程奖励。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/redai-studio/Relax/pull/1239",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-verl-field-9324",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-field-9324",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "MiniMax-M3.1-Flash",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "Geo3K 全参 GRPO：R3 路由回放、SwapAdamW 卸载和全量同步",
+      "solution": "Geo3K 全参 GRPO：R3 路由回放、SwapAdamW 卸载和全量同步",
+      "environment": "950DT",
+      "recipe": {
+        "task": "GRPO",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "4×8 卡，128 专家 BF16，VeOmni FSDP32 / EP32，采样 TP8 / DP4。图像输入连续 79 步，首末各 5 步奖励均值 0.5372→0.7017，第 20–79 步约 243.8 秒/步，峰值预留 135.66 GiB，每机主存约 1.9 TiB。参考环境 Transformers 5.24.1 超出声明的依赖范围。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/verl-project/verl/pull/9324",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/verl-project/verl/pull/9324",
+          "date": "2026-12-25",
+          "stage": "merged",
+          "by": "yeyeyeping"
+        }
+      ],
+      "strategies": [
+        "显存与缓存",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-relax-field-992",
+      "generatedBy": "atlas-models-v1",
+      "config": "relax-field-992",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-Exp",
+      "framework": "Relax",
+      "project": "relax",
+      "chips": [
+        "A3"
+      ],
+      "problem": "32K SFT：按文档打包，保持标签移位和 MTP 监督不跨样本",
+      "solution": "32K SFT：按文档打包，保持标签移位和 MTP 监督不跨样本",
+      "environment": "A3",
+      "recipe": {
+        "task": "SFT",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "Qwen4 Exp 路径的缩模对照，单机 16 die、8 个文本层、32 专家、1 层 MTP、EP16、Ulysses CP2、GBS 32。仅切换 relax_performance.use_packing，4 份文档组成 3 个微批。第 3–6 步 actor 训练均值 7.699→5.386 秒，6 步主 loss 最大绝对差 0.002072。每组仅跑一次，不代表端到端 RL 加速。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/redai-studio/Relax/pull/992",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-relax-field-1161",
+      "generatedBy": "atlas-models-v1",
+      "config": "relax-field-1161",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3",
+      "framework": "Relax",
+      "project": "relax",
+      "chips": [],
+      "problem": "AdamWSwap 断点续训：同时保存主机动量和设备分片信息（在审）",
+      "solution": "AdamWSwap 断点续训：同时保存主机动量和设备分片信息（在审）",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "保存 DCP 前等待拷贝完成，向状态字典暴露主机分片，加载时写回既有缓冲区并恢复步数。两层 Qwen3、两个 NPU rank，确定性模式下第 3 步保存并重启，第 4–6 步参数、优化器一二阶矩和 loss 与连续运行一致。另用 CPU 导出 HF，25 份权重一致。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/redai-studio/Relax/pull/1161",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
     }
   ]
 }

@@ -10502,6 +10502,145 @@
       "scene": "推理",
       "guide": "https://github.com/sgl-project/sglang-omni/blob/f45d5dac76aa662f67d8d9b4d773f6e791ae5492/examples/configs/nemotron_voicechat_ascend910_session.yaml",
       "topic": "推理优化"
+    },
+    {
+      "id": "verl-field-9544",
+      "project": "verl",
+      "name": "Qwen4-35B-A3B",
+      "route": "VeOmni 单机 8 卡纯文本 GRPO：切换 950DT 后核对训推差异（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/verl-project/verl/pull/9544",
+      "note": "DAPO 文本数据，FSDP / EP / PLE 均为 8，TP4 采样两副本，启用 R3。设置 state_offload_pin_memory=False，纯文本跳过多模态预热。当前配置提前结束于 21 步，训推 logprob 差均值峰值 0.008969，旧策略不匹配计数为零。500 步验证对应历史版本。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "twinkle-field-480",
+      "project": "twinkle",
+      "name": "Qwen4-35B-A3B",
+      "route": "FSDP2 + EP LoRA：把冻结 PLE 固定在主机，验证三维专家权重反传（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B4-1"
+      ],
+      "url": "https://github.com/modelscope/twinkle/pull/480",
+      "note": "Qwen4 MoE 架构单卡冒烟。torch_npu 2.10.0.post7，调用 HostEmbedding.pin_frozen_ple_embeddings 后检查权重仍在 CPU、NPU 能查表，PEFT ParamWrapper 能对三维专家参数执行 BF16 前反向。排除 PLE、门控和索引器等模块，不代表多卡完整权重收敛。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "relax-field-1063",
+      "project": "relax",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1214 图文 SFT：对照 32K 全层训练的两套组批和算子配置（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://github.com/redai-studio/Relax/pull/1063",
+      "note": "16 机、128 物理卡，40 层 384 专家，冻结视觉塔、路由与索引器等，关闭 MTP。GBS 512、KV CP4、EP32。第 2–8 步 CANN 9.2 默认与 9.3 预览组合每物理卡 407.23→724.05 tokens/s。后者同时改了稀疏 MLA、查询分块、共享专家重叠和长度组批。少选索引的两项上游测试出现 NaN，未验证长程收敛。",
+      "scene": "训练",
+      "guide": "https://github.com/cattidea/Relax/blob/af2c0014dace03dd26e2330a7b021c5a90763ff4/configs/turbo_config/deepseek_v41_flash.md",
+      "topic": "训练优化"
+    },
+    {
+      "id": "veomni-field-1641",
+      "project": "veomni",
+      "name": "DeepSeek-V4.1",
+      "route": "V4 / V4.1 共用部分 RoPE：按张量布局核对 CANN 前反向收益",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1641",
+      "note": "BF16、序列 10240、64 头、头维 512、旋转维度 64。调用 inplace_partial_rotary_mul，先复制连续缓冲区。BSHD 前反向 11.09→3.36 ms，BHSD 11.05→5.72 ms，两组前后向最大差均为零。旋转系数可训练或形状不支持时回退 eager。仅为算子对照。",
+      "scene": "训练",
+      "topic": "算子优化"
+    },
+    {
+      "id": "veomni-field-1291",
+      "project": "veomni",
+      "name": "Kimi-K3",
+      "route": "续训对齐：用同一份 DCP 区分设备差异与融合算子差异",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1291",
+      "note": "从同一第 10 步检查点恢复，关闭 shuffle，seed 1234、GBS 8。第 11–210 步，GPU eager 对 NPU eager 的 loss 绝对差均值 / 最大值为 0.010 / 0.04，NPU 融合对本机 eager 为 0.015 / 0.21，日志保留两位小数。NPU eager 要开 offload，融合版可关闭。不能据此认定完整 93 层模型已验证。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "relax-field-1080",
+      "project": "relax",
+      "name": "GLM-5.3-Flash",
+      "route": "32K 图文 SFT：分片直读权重，只在监督位置投影并分块算损失",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://github.com/redai-studio/Relax/pull/1080",
+      "note": "8 机 64 卡、128 die，45 层、冻结视觉塔，FSDP128、EP16、GBS 128。先建 meta 模型并分片，各 rank 直接读取需要的连续切片。只对监督位置算 logits，FP32 交叉熵默认每块 4096 行。100 步无跳步，步时中位数 47.24 秒；对 H800 Megatron 基线 loss 平均绝对差 0.000418。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "relax-field-1239",
+      "project": "relax",
+      "name": "GLM-5.3-Flash",
+      "route": "同置 GRPO：按对传输 MLA 权重并保留路由偏置精度（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://github.com/redai-studio/Relax/pull/1239",
+      "note": "8 机 128 die，OpenR1MM、45 层、冻结视觉塔、GBS 512。向开启 fuse_qkv_a_proj 的 SGLang 同步时，把同层 q_a_proj 和 kv_a_proj_with_mqa 放在同一分块，路由修正偏置保留 FP32。多轮 2–10 步短测无 OOM，logprob 相关系数约 0.995，未验证长程奖励。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "verl-field-9324",
+      "project": "verl",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "Geo3K 全参 GRPO：R3 路由回放、SwapAdamW 卸载和全量同步",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/verl-project/verl/pull/9324",
+      "note": "4×8 卡，128 专家 BF16，VeOmni FSDP32 / EP32，采样 TP8 / DP4。图像输入连续 79 步，首末各 5 步奖励均值 0.5372→0.7017，第 20–79 步约 243.8 秒/步，峰值预留 135.66 GiB，每机主存约 1.9 TiB。参考环境 Transformers 5.24.1 超出声明的依赖范围。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "relax-field-992",
+      "project": "relax",
+      "name": "Qwen4-Exp",
+      "route": "32K SFT：按文档打包，保持标签移位和 MTP 监督不跨样本",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/redai-studio/Relax/pull/992",
+      "note": "Qwen4 Exp 路径的缩模对照，单机 16 die、8 个文本层、32 专家、1 层 MTP、EP16、Ulysses CP2、GBS 32。仅切换 relax_performance.use_packing，4 份文档组成 3 个微批。第 3–6 步 actor 训练均值 7.699→5.386 秒，6 步主 loss 最大绝对差 0.002072。每组仅跑一次，不代表端到端 RL 加速。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "relax-field-1161",
+      "project": "relax",
+      "name": "Qwen3",
+      "route": "AdamWSwap 断点续训：同时保存主机动量和设备分片信息（在审）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://github.com/redai-studio/Relax/pull/1161",
+      "note": "保存 DCP 前等待拷贝完成，向状态字典暴露主机分片，加载时写回既有缓冲区并恢复步数。两层 Qwen3、两个 NPU rank，确定性模式下第 3 步保存并重启，第 4–6 步参数、优化器一二阶矩和 loss 与连续运行一致。另用 CPU 导出 HF，25 份权重一致。",
+      "scene": "训练",
+      "topic": "训练优化"
     }
   ],
   "pulls": [
