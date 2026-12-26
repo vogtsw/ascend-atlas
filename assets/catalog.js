@@ -12753,6 +12753,67 @@ window.ATLAS = {
       "scene": "推理",
       "guide": "https://github.com/kennylbj/vllm-ascend-deepseek-v41-a3/blob/main/README.md",
       "topic": "推理优化"
+    },
+    {
+      "id": "ds45-wx45-102442",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1214 W4A8：单独测 DSpark 草稿图回放，再决定是否开自适应验证",
+      "status": "社区实践",
+      "chips": [
+        "A2",
+        "910B3"
+      ],
+      "url": "https://mp.weixin.qq.com/s/Y2Yy3NM16FfT-Edqi_SI1w",
+      "note": "单机 8×64 GB，v0.35.0rc1、异步调度、显存比例 0.93、K5。将草稿 enforce_eager 设为 false，128K 单流 59.2→103.5 tok/s，256 token 延迟 5.18→3.18 秒。再开自适应验证，128K 单流降至 74.6 tok/s，压力测试并发 64 吞吐从 1131.8 升至 1262.9 tok/s。标题的 84% 为 4K 跨版本组合收益。仅做能力冒烟。",
+      "scene": "推理",
+      "guide": "https://modelscope.cn/models/Eco-Tech/DeepSeek-V4.1-Flash-1214-w4a8/feedback/issueDetail/102442",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ds45-wx45-102062",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1214 双机自量化 W8A8：用同题配对区分平均分与单项回退",
+      "status": "社区实践",
+      "chips": [
+        "A2",
+        "910B3"
+      ],
+      "url": "https://mp.weixin.qq.com/s/v2fI4s-LcJei62XdhXk2dQ",
+      "note": "双机 16×64 GB、DP2/TP8/EP16。wq_b、路由和共享专家用动态 W8A8。与 1214 W4A8 同题同参数对照，两边各跑 6403 题，6167 道非长上下文题做配对。W4A8 相对 W8A8 宏平均低 0.51 个百分点，MBPP 低 2.72 个百分点，但多重校正后无显著退化；不等于精度等价，也不能比较不同拓扑的速度。",
+      "scene": "推理",
+      "guide": "https://modelscope.cn/models/qinxd10/DeepSeek-V4.1-Flash-1214-W8A8",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ds45-wx45-95016",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1017 W8A8 双机直连：同时验收通信路径、解码速度与 KV 容量",
+      "status": "社区实践",
+      "chips": [
+        "A2",
+        "910B3"
+      ],
+      "url": "https://mp.weixin.qq.com/s/pjKfbhkjg9s8L_zhBDhx3w",
+      "note": "双机 16×64 GB、DP2/TP8/EP16，200G RoCE 背靠背组网，该环境 MoE 改走 AllGather。对照旧 0.27.1/V1 和 v0.30.0rc2/V2 + 1017，256 token 单请求五次平均 3.54→3.11 秒，8 并发 251.9→约 288 tok/s；每卡 KV 容量 13.96→13.63 GiB。镜像、执行器等配置有差异，不能归因于通信补丁。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ds45-blog17-02206229877254637128",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "W8A8 共享专家多流：分别看 64 并发和长文单请求",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02206229877254637128",
+      "note": "单机 16 逻辑设备，v0.32.0rc1-a3、DP4×TP4、DSpark7，批次上限 8192。开启 multistream_overlap_shared_expert，20K 输入、并发 64 输出吞吐 1714.6→1844.7 tok/s，TPOT 中位数 24.8→21.7 ms；并发 8 吞吐反降。250K 输入、输出上限 64 的单请求 TTFT 20.9→48.7 秒。输入按字符构造，长文每组仅 1 条。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [
