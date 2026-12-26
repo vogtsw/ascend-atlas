@@ -15201,6 +15201,46 @@
       "note": "16 个逻辑 NPU、CP8/EP16、BF16 eager，冻结 MXFP4 专家；通过热点专家副本、FullAC、CPU 激活卸载和 NovaSwap FP32 AdamW，公开记录 Owner-only 263.759 秒/更新、五副本 173.594 秒、再加 NovaSwap 156.263 秒；峰值保留显存 59.15→50.46→50.38 GiB。原文说明数据来自不同开发阶段，当前公开配方均启用 NovaSwap，需按同版本同布局复测，不能外推完整模型。",
       "scene": "训练",
       "topic": "训练优化"
+    },
+    {
+      "id": "gc73-qwen36-agent",
+      "project": "mindspeed-mm",
+      "name": "Qwen3.6-35B-A3B",
+      "route": "Agent Trace/LoRA 微调：选择性重计算、异步激活卸载与 EP 调度",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/qwen3_6/README.md",
+      "note": "MindSpeed-MM 指南支持 OpenAI 格式 Agentical Trace 数据、LoRA 及 MTP 单层配置；EP dispatcher 可按 expert_parallel_size 与 top-k 关系选择 allgather/alltoall。开启选择性重计算时可跳过 GDN 或 Flash Attention 重算并异步卸载中间张量，需同时开启重计算和 async activation offload；LoRA 时可按可训练参数量降低 FSDP/EP 切分。文档是配置指南，未提供整模吞吐或收敛对照。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc73-kimik25-train",
+      "project": "mindspeed-mm",
+      "name": "Kimi-K2.5",
+      "route": "多机微调：Ulysses CP、FSDP 预取、激活卸载与 Chunk-MBS",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/kimik2_5/README.md",
+      "note": "Kimi-K2.5/K2.6/K2.7-Code 共用模型代码目录，需多机启动；配置提供 Ulysses CP、FSDP 前后向参数预取、数据预加载、Host 激活卸载和 Chunk-MBS。Chunk-MBS 通过微块顺序计算压缩激活峰值并可提升吞吐，但必须配套 chunkmbs_plan；指南未给端到端性能数据。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc73-glm53-train",
+      "project": "mindspeed-mm",
+      "name": "GLM-5.3-Flash",
+      "route": "受限训练：KDA/DSA 后端、Chunk Loss 与激活卸载组合",
+      "status": "社区实践",
+      "chips": [
+        "A2",
+        "A3",
+        "950"
+      ],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/glm5.3_flash/README.md",
+      "note": "MindSpeed-MM 当前只验证减层、减专家的受限训练：建议至少 4 层、288 专家，MBS=1 时序列低于 16K，专家数需被 EP 整除且大模型避免关闭 EP。可选择 AscendC/Triton/eager 的 KDA、dense/SFA/masked-Fa 的 DSA、Indexer 后端，并组合重计算、异步激活卸载和 Chunk Loss；依赖 Triton-Ascend 3.2.2 与 fla-npu。未提供完整模型吞吐或收敛结果。",
+      "scene": "训练",
+      "topic": "训练优化"
     }
   ],
   "pulls": [
