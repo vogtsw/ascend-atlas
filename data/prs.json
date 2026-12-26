@@ -1,25 +1,105 @@
 {
-  "since": "2026-12-26T14:40:39Z",
+  "since": "2026-12-26T14:47:43Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T14:40:39Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T14:40:39Z",
-    "verl-project/verl": "2026-12-26T14:40:39Z",
-    "sgl-project/sglang": "2026-12-26T14:40:39Z",
-    "kvcache-ai/Mooncake": "2026-12-26T14:40:39Z",
-    "Ascend/TransferQueue": "2026-12-26T14:40:39Z",
-    "Ascend/pytorch": "2026-12-26T14:40:39Z",
-    "modelscope/ms-swift": "2026-12-26T14:40:39Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T14:40:39Z",
-    "LMCache/LMCache": "2026-12-26T14:40:39Z",
-    "hw-native-sys/pto-isa": "2026-12-26T14:40:39Z",
-    "ggml-org/llama.cpp": "2026-12-26T14:40:39Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T14:40:39Z",
-    "Ascend/MindSpeed": "2026-12-26T14:40:39Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T14:40:39Z",
-    "Ascend/MindIE-LLM": "2026-12-26T14:40:39Z"
+    "vllm-project/vllm-ascend": "2026-12-26T14:47:43Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T14:47:43Z",
+    "verl-project/verl": "2026-12-26T14:47:43Z",
+    "sgl-project/sglang": "2026-12-26T14:47:43Z",
+    "kvcache-ai/Mooncake": "2026-12-26T14:47:43Z",
+    "Ascend/TransferQueue": "2026-12-26T14:47:43Z",
+    "Ascend/pytorch": "2026-12-26T14:47:43Z",
+    "modelscope/ms-swift": "2026-12-26T14:47:43Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T14:47:43Z",
+    "LMCache/LMCache": "2026-12-26T14:47:43Z",
+    "hw-native-sys/pto-isa": "2026-12-26T14:47:43Z",
+    "ggml-org/llama.cpp": "2026-12-26T14:47:43Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T14:47:43Z",
+    "Ascend/MindSpeed": "2026-12-26T14:47:43Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T14:47:43Z",
+    "Ascend/MindIE-LLM": "2026-12-26T14:47:43Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "zhenwenqi2024",
+      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
+      "updated_at": "2026-12-26T14:47:13Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/21053"
+      ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28443",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "lijiahang226",
+      "title": "[Feature][Model] Support multi-token prediction for GLM-5.4 on Ascend",
+      "updated_at": "2026-12-26T14:46:53Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/28085"
+      ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28757",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "haidiniao",
+      "title": "[BugFix][Recipe] Bind the A3 single-node preset to 0.0.0.0",
+      "updated_at": "2026-12-26T14:46:49Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/28657"
+      ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28758",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "haidiniao",
+      "title": "[BugFix][Recipe] Cap the Qwen4-35B-A3B BF16 variant max-model-len at 262144",
+      "updated_at": "2026-12-26T14:46:48Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/28641"
+      ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26556",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "jixuanlu",
+      "title": "[Misc] Main2Main v0.36.0",
+      "updated_at": "2026-12-26T14:45:59Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28433",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "Arno-Barry",
+      "title": "[BugFix][EPLB] Fence expert migration with stream events",
+      "updated_at": "2026-12-26T14:45:28Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/sgl-project/sglang/pull/60711",
+      "framework": "SGLang",
+      "stage": "open",
+      "author": "AkiYangDev",
+      "title": "[Perf] multimodal: Cache DeepSeek-V4.1 image patches without a BF16 round trip",
+      "updated_at": "2026-12-26T14:43:17Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "ghphotoframe",
+      "title": "[Feature][Model] Support Ling-3.x-flash on Ascend A2 and A3",
+      "updated_at": "2026-12-26T14:42:05Z",
+      "references": []
+    },
     {
       "url": "https://github.com/sgl-project/sglang/pull/53837",
       "framework": "SGLang",
@@ -27,26 +107,6 @@
       "author": "AkiYangDev",
       "title": "[Perf] [NPU] engram: Fuse the gate on Ascend 950",
       "updated_at": "2026-12-26T14:40:20Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "zhenwenqi2024",
-      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "updated_at": "2026-12-26T14:40:17Z",
-      "references": [
-        "https://github.com/vllm-project/vllm-ascend/issues/21053"
-      ]
-    },
-    {
-      "url": "https://github.com/sgl-project/sglang/pull/60711",
-      "framework": "SGLang",
-      "stage": "open",
-      "author": "AkiYangDev",
-      "title": "[Perf] multimodal: Cache DeepSeek-V4.1 PIL patches without a BF16 round trip",
-      "updated_at": "2026-12-26T14:40:13Z",
       "references": []
     },
     {
@@ -58,17 +118,6 @@
       "updated_at": "2026-12-26T14:40:07Z",
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/28667"
-      ]
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28758",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "haidiniao",
-      "title": "[BugFix][Recipe] Cap the Qwen4-35B-A3B BF16 variant max-model-len at 262144",
-      "updated_at": "2026-12-26T14:34:56Z",
-      "references": [
-        "https://github.com/vllm-project/vllm-ascend/issues/28641"
       ]
     },
     {
@@ -115,17 +164,6 @@
       "title": "[Feat] spec: support DSpark MLA, KDA verify trimming, and draft SWA window",
       "updated_at": "2026-12-26T14:29:36Z",
       "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28757",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "haidiniao",
-      "title": "[BugFix][Recipe] Bind the A3 single-node preset to 0.0.0.0",
-      "updated_at": "2026-12-26T14:29:16Z",
-      "references": [
-        "https://github.com/vllm-project/vllm-ascend/issues/28657"
-      ]
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/25587",
@@ -240,15 +278,6 @@
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/28085"
       ]
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26556",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "jixuanlu",
-      "title": "[Misc] Main2Main v0.36.0",
-      "updated_at": "2026-12-26T14:22:02Z",
-      "references": []
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/25579",
@@ -645,17 +674,6 @@
       "references": []
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28443",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "lijiahang226",
-      "title": "[Feature][Model] Support multi-token prediction for GLM-5.4 on Ascend",
-      "updated_at": "2026-12-26T13:12:50Z",
-      "references": [
-        "https://github.com/vllm-project/vllm-ascend/issues/28085"
-      ]
-    },
-    {
       "url": "https://github.com/sgl-project/sglang/pull/59292",
       "framework": "SGLang",
       "stage": "open",
@@ -866,15 +884,6 @@
       "author": "TallMessiWu",
       "title": "[Refactor] quantization: :recycle: Unify online quantization capabilities and config contract",
       "updated_at": "2026-12-26T12:25:05Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28433",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "Arno-Barry",
-      "title": "[BugFix][EPLB] Fence expert migration with stream events",
-      "updated_at": "2026-12-26T12:23:15Z",
       "references": []
     },
     {
@@ -14604,15 +14613,6 @@
       "author": "FORFuture37",
       "title": "fix 28456 to correctly display the kv cache",
       "updated_at": "2026-12-26T07:41:12Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "ghphotoframe",
-      "title": "[Feature][Model] Support Ling-3.x-flash on Ascend A2 and A3",
-      "updated_at": "2026-12-26T07:40:24Z",
       "references": []
     },
     {

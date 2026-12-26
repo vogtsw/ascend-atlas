@@ -1,15 +1,7 @@
 {
-  "since": "2026-12-26T14:40:39Z",
+  "since": "2026-12-26T14:47:43Z",
   "failed": [],
   "records": [
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/53837",
-      "title": "[Perf] [NPU] engram: Fuse the gate on Ascend 950",
-      "by": "AkiYangDev",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
@@ -25,9 +17,83 @@
       ]
     },
     {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28443",
+      "title": "[Feature][Model] Support multi-token prediction for GLM-5.4 on Ascend",
+      "by": "lijiahang226",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28085",
+          "title": "[RFC]: Support GLM-5.4 on vLLM Ascend"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28757",
+      "title": "[BugFix][Recipe] Bind the A3 single-node preset to 0.0.0.0",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28657",
+          "title": "[Bug][Recipe][Doc]: Qwen4-35B-A3B Ascend 910C W4A8C8 recipe binds --host 127.0.0.1, blocking external access"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28758",
+      "title": "[BugFix][Recipe] Cap the Qwen4-35B-A3B BF16 variant max-model-len at 262144",
+      "by": "haidiniao",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28641",
+          "title": "[Bug][Recipe][Doc]: Qwen4-35B-A3B Ascend 910B BF16 recipe sets --max-model-len 1048576 but available KV cache only supports ~262144 tokens"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26556",
+      "title": "[Misc] Main2Main v0.36.0",
+      "by": "jixuanlu",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28433",
+      "title": "[BugFix][EPLB] Fence expert migration with stream events",
+      "by": "Arno-Barry",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
       "project": "sglang",
       "url": "https://github.com/sgl-project/sglang/pull/60711",
-      "title": "[Perf] multimodal: Cache DeepSeek-V4.1 PIL patches without a BF16 round trip",
+      "title": "[Perf] multimodal: Cache DeepSeek-V4.1 image patches without a BF16 round trip",
+      "by": "AkiYangDev",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
+      "title": "[Feature][Model] Support Ling-3.x-flash on Ascend A2 and A3",
+      "by": "ghphotoframe",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/53837",
+      "title": "[Perf] [NPU] engram: Fuse the gate on Ascend 950",
       "by": "AkiYangDev",
       "stage": "open",
       "date": "2026-12-26"
@@ -43,20 +109,6 @@
         {
           "url": "https://github.com/vllm-project/vllm-ascend/issues/28667",
           "title": "[Doc]: Document the kernel/HDK requirements for A3 SDMA KV cache pooling"
-        }
-      ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28758",
-      "title": "[BugFix][Recipe] Cap the Qwen4-35B-A3B BF16 variant max-model-len at 262144",
-      "by": "haidiniao",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28641",
-          "title": "[Bug][Recipe][Doc]: Qwen4-35B-A3B Ascend 910B BF16 recipe sets --max-model-len 1048576 but available KV cache only supports ~262144 tokens"
         }
       ]
     },
@@ -99,20 +151,6 @@
       "by": "JustinTong0323",
       "stage": "open",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28757",
-      "title": "[BugFix][Recipe] Bind the A3 single-node preset to 0.0.0.0",
-      "by": "haidiniao",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28657",
-          "title": "[Bug][Recipe][Doc]: Qwen4-35B-A3B Ascend 910C W4A8C8 recipe binds --host 127.0.0.1, blocking external access"
-        }
-      ]
     },
     {
       "project": "vllm",
@@ -221,14 +259,6 @@
           "title": "[RFC]: Support GLM-5.4 on vLLM Ascend"
         }
       ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26556",
-      "title": "[Misc] Main2Main v0.36.0",
-      "by": "jixuanlu",
-      "stage": "open",
-      "date": "2026-12-26"
     },
     {
       "project": "vllm",
@@ -631,20 +661,6 @@
       "date": "2026-12-26"
     },
     {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28443",
-      "title": "[Feature][Model] Support multi-token prediction for GLM-5.4 on Ascend",
-      "by": "lijiahang226",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/28085",
-          "title": "[RFC]: Support GLM-5.4 on vLLM Ascend"
-        }
-      ]
-    },
-    {
       "project": "sglang",
       "url": "https://github.com/sgl-project/sglang/pull/59292",
       "title": "[Feat] [NPU] weight-cache: Add AscendCL VMM support to vmm_fd",
@@ -843,14 +859,6 @@
       "url": "https://github.com/sgl-project/sglang/pull/58327",
       "title": "[Refactor] quantization: :recycle: Unify online quantization capabilities and config contract",
       "by": "TallMessiWu",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28433",
-      "title": "[BugFix][EPLB] Fence expert migration with stream events",
-      "by": "Arno-Barry",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -14353,14 +14361,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28664",
       "title": "fix 28456 to correctly display the kv cache",
       "by": "FORFuture37",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
-      "title": "[Feature][Model] Support Ling-3.x-flash on Ascend A2 and A3",
-      "by": "ghphotoframe",
       "stage": "open",
       "date": "2026-12-26"
     },
