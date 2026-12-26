@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T13:31:19.474Z",
+  "updated": "2026-12-26T13:49:36.913Z",
   "items": [
     {
       "number": 43,
@@ -7,7 +7,7 @@
       "user": {
         "login": "vogtsw"
       },
-      "comments": 1,
+      "comments": 2,
       "body": "- 框架：Triton-Ascend\n- 卡型：昇腾（型号待补充）\n- 链接：https://gitcode.com/Ascend/triton-ascend/issues/476\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】Triton-Ascend 3.2.2、CANN 8.5.0。手动 128×128 约 655 μs，同一分块在 autotune 中约 1548 μs；原文又称最终选中 64×128。未见回复。\n\n候选计时和最终执行计时是否一致？固定输入后，调优缓存命中了哪组参数？"
     },
     {
