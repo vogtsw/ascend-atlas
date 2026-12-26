@@ -12,8 +12,6 @@ jobs:
       - run: python3 tools/atlas.py check
       - run: node --check assets/site.js
       - run: node --check assets/community.js
-      - run: node --check assets/publish.js
-      - run: node --check assets/oauth.js
       - run: node --test tools/*.test.js
       - run: python3 -m py_compile tools/sync_prs.py
       - run: node --check assets/catalog.js

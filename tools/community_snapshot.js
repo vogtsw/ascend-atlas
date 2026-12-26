@@ -3,6 +3,8 @@
 const fs = require('node:fs');
 const community = require('../assets/community.js');
 function compact(item) {
+  item=community.parsePost(item);
+  const {receipt}=item;
   const {number,title,comments,user} = item;
   if(item.pull_request || !/^[a-zA-Z0-9-]+$/.test(user?.login||'') || user.type==='Bot')return;
   const task=community.task(item), report=community.report(item), paper=community.paper(item);
@@ -16,8 +18,12 @@ function compact(item) {
     body=fields.join('\n')+'\n### 实测结果\n'+report.result;
   }else if(paper){
     body=['- 标题：'+paper.title,'- 首次公开：'+paper.date,'- 原文：'+paper.url,'- 方向：'+paper.tags.join(' / ')].join('\n');
-  }else if(!/^\[Atlas-[a-z0-9-]+\]\s*认领/.test(title))return;
-  return {number,title,user:{login:user.login},comments,body};
+  }else if(!/^\[Atlas-[a-z0-9-]+\]\s*认领/.test(title)){
+    if(receipt && /^\[(论文更正|适配线索|真机复现|性能优化|纠错或补充)\] /.test(title))
+      return {number,receipt,user:{login:user.login},body:'',title:''};
+    return;
+  }
+  return {number,title,user:{login:user.login},comments,body,...(receipt?{receipt}:{})};
 }
 async function main(){
   const response=await fetch('https://api.github.com/repos/vogtsw/ascend-atlas/issues?state=open&sort=updated&direction=desc&per_page=100',{

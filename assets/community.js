@@ -5,6 +5,21 @@ const community = (() => {
   const {projects,models,receipts,pulls}=catalog;
   const find=id=>projects.find(p=>p.id===id);
   const atlas = 'vogtsw/ascend-atlas';
+  // A public, random receipt distinguishes two posts with the same title.
+  // GitHub renders the rest of the Markdown without showing the marker.
+  function draftLink(title,body){
+    const receipt=crypto.randomUUID();
+    const text=body+'\n\n<!-- atlas-post:'+receipt+' -->';
+    const url='https://github.com/'+atlas+'/issues/new?';
+    const link=url+new URLSearchParams({title,body:text});
+    const long=link.length>7500;
+    return {receipt,text,long,link:long?url+new URLSearchParams({title}):link};
+  }
+  function parsePost(item){
+    const body=item.body||'';
+    const marker=/\r?\n\r?\n<!-- atlas-post:([a-f0-9-]{36}) -->\s*$/.exec(body);
+    return marker?{...item,receipt:marker[1],body:body.slice(0,marker.index)}:item;
+  }
   const sources = {'vllm-project/vllm-ascend':'vllm', 'verl-project/verl-ascend-recipe':'verl'};
   async function get(path) {
     const res = await fetch('https://api.github.com/' + path, {
@@ -152,13 +167,13 @@ const community = (() => {
   async function issues() {
     try{
       const items=await get('repos/'+atlas+'/issues?state=open&sort=updated&direction=desc&per_page=100');
-      return {items:items.filter(item=>!item.pull_request && valid(item))};
+      return {items:items.filter(item=>!item.pull_request && valid(item)).map(parsePost)};
     }catch{
       const response=await fetch('data/community.json',{cache:'no-cache',signal:AbortSignal.timeout(8000)});
       if(!response.ok)throw Error('snapshot unavailable');
       const {items,updated}=await response.json();
       if(!updated || !Array.isArray(items))throw Error('snapshot not ready');
-      return {items:items.filter(valid),updated};
+      return {items:items.filter(valid).map(parsePost),updated};
     }
   }
   function pull(item, slug, project) {
@@ -183,6 +198,6 @@ const community = (() => {
     if (!rows.length) throw Error('No updates');
     return {rows, partial:answers.some(a=>a.status==='rejected')};
   }
-  return {issues, report, repository, submission, task, paper, progress};
+  return {issues, report, repository, submission, task, paper, progress, draftLink, parsePost};
 })();
 if(typeof module!=='undefined')module.exports=community;

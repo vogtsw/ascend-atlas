@@ -300,12 +300,7 @@ function taskCard(p) {
 const feeds={issues:{},prs:{}};
 const feed=()=>page==='people'?feeds.prs:feeds.issues;
 let openClaims=[];
-const justPublished=new Map();
-function displayPosts(items){
- const f=feeds.issues;
- f.items=items;
- for(const item of items)justPublished.delete(item.number);
- const issues=[...justPublished.values(),...items];
+function displayPosts(issues){
  const indexed=new Map(window.ATLAS.papers.map(p=>[p.url,p]));
  for(const item of issues){
    const paper=community.paper(item);
@@ -549,11 +544,13 @@ function render(){
 }
 const dialog=$('#drawer');
 function openPanel(title,html){
+ pendingPost=null;
  $('#panel').innerHTML=`<div class="dhead"><h2 id="heading">${esc(title)}</h2><button aria-label="关闭" data-close>${icon('close')}</button></div><div class="dbody">${html}</div>`;
  if(!dialog.open)dialog.showModal();
  dialog.scrollTop=0; $('[data-close]').focus({preventScroll:true});
 }
 function closePanel(){
+ pendingPost=null;
  if(dialog.open)dialog.close();
  $('#panel').replaceChildren();
  if(state.id){state.id='';save()}
@@ -576,7 +573,7 @@ function details(p){
 }
 function decodeURL(u){try{return decodeURI(u.replace('https://',''))}catch{return u}}
 function guide(){
- if(page==='tasks')return openPanel('社区交流',`<p>有疑问，点「提问」；想请人协作，点「发布任务」。可附 GitHub 或 GitCode 链接。确认发布后刷新，点击卡片上的讨论链接回复或认领。</p>
+ if(page==='tasks')return openPanel('社区交流',`<p>有疑问，点「提问」；想请人协作，点「发布任务」。可附 GitHub 或 GitCode 链接。在 GitHub 确认发布后回到本站，点击卡片上的讨论链接回复或认领。</p>
  <p>「社区提问」和「社区任务」展示近期开放的帖子。「待适配」「待优化」「待验证」是本站建议任务。</p>
  <a class="goto" href="#people">查看开源仓库的 Issue 进展 →</a>`);
  if(issueView())return openPanel('Issue 收录范围',`<p>收录北京时间 2026 年 10 月 1 日起创建或更新的公开 GitHub Issue，包含已关闭记录。历史精选单独展示。</p>
@@ -617,7 +614,7 @@ function quickStart(mode){
  const steps=sharing?[
    ['找到对应方案','在「模型适配」展开模型，点对应方案的「分享实测」。没有合适的方案就点「补充模型」。'],
    ['写清复现条件','填公开代码链接、卡型和卡数、软件版本、命令和结果。没跑通也能写明失败位置。'],
-   ['确认后再公开','预览后按提示登录并确认发布。回到模型页刷新即可查看自报记录。']
+   ['确认后再公开','在 GitHub 确认发布。回到本页自动检查，点击原帖可继续讨论。']
  ]:[
    ['搜索模型','在「模型适配」输入模型名或版本，例如 Qwen4。选择训练、推理或「优化经验」。'],
    ['按设备筛选','选择框架和卡型，例如 A3。点模型行展开方案，点经验标题看原文。'],
@@ -639,57 +636,56 @@ function quickStart(mode){
    <button class="primary" data-agent-copy aria-live="polite">${icon('copy')}复制给 Agent</button>
  </section>`);
 }
+let pendingPost;
 function preview(title,body){
- const link=issue(title,body), long=link.length>7500, direct=publisher.ready;
+ const {receipt,text,long,link}=community.draftLink(title,body);
  const box=$('#preview'), form=$('#entry');
  box.innerHTML=`<h3>投稿预览</h3><pre>${esc(title+'\n\n'+body)}</pre>
- <p>公开发布到本站 GitHub Issues。${direct?'登录后请在本页确认。':'请前往 GitHub 确认发布。'}${long?'跳转发布时请先复制正文，再粘贴到 GitHub。':''}</p>
- <div class="dactions">${direct?'<button class="primary" data-login>用 GitHub 登录</button>':''}
- ${ext(long?issue(title,''):link,'前往 GitHub',direct?'outline':'primary')}<button class="outline" data-copy>复制正文</button></div>
- <p role="status"></p>`;
- box.querySelector('[data-copy]').onclick=e=>copy(e.currentTarget,body);
- box.scrollIntoView({block:'end'});
- if(!direct)return;
- const button=box.querySelector('[data-login]'), message=box.querySelector('[role=status]');
- let auth;
- button.onclick=async()=>{
-   if(button.disabled)return;
-   button.disabled=true;
-   const sending=!!auth;
-   try{
-     if(!sending){
-       message.innerHTML='请在新窗口登录。<button class="accent" data-cancel>取消登录</button>';
-       message.querySelector('button').onclick=()=>preview(title,body);
-       auth=await publisher.login(button);
-       button.textContent='确认公开发布';
-       message.textContent='已授权。确认后将用你的 GitHub 账号发布。';
-       return;
-     }
-     message.textContent='正在发布…';
-     form.inert=true;
-     box.querySelector('a').hidden=true;
-     const item=await publisher.publish(auth,title,body);
-     justPublished.set(item.number,item);
-     form.hidden=true;
-     form.style.display='none';
-     box.innerHTML=`<h3 role="status">已发布 · #${item.number}</h3>${ext(repo+'/issues/'+item.number,'查看原帖','primary')}`;
-     displayPosts(feeds.issues.items||[]);
-     render();
-     box.scrollIntoView({block:'end'});
-   }catch(error){
-     auth=null;
-     button.textContent='重新登录';
-     const fallback=box.querySelector('a');
-     if(fallback)fallback.hidden=false;
-     message.innerHTML=esc(error.message)+' '+ext(repo+'/issues','查看帖子','accent');
-   }finally{
-     form.inert=false;
-     button.disabled=false;
-   }
+ <p>${long?'正文较长，请先复制正文，再粘贴到 GitHub。':'标题和正文会自动填好。'}在 GitHub 新标签页确认发布，返回后自动检查。</p>
+ <div class="dactions">${ext(link,'去 GitHub 确认发布','primary')}
+ <button class="outline" data-copy>复制正文</button></div>
+ <p role="status"></p><button class="outline" data-check hidden>检查发布结果</button>`;
+ const message=box.querySelector('[role=status]'), check=box.querySelector('[data-check]');
+ box.querySelector('[data-copy]').onclick=e=>copy(e.currentTarget,text);
+ const post={receipt,box,form,message,check};
+ box.querySelector('a').onclick=()=>{
+   pendingPost=post;
+   check.hidden=false;
+   message.textContent='在 GitHub 点击「Create / 创建」后，回到这里查看结果。';
  };
+ check.onclick=()=>checkPost(post);
+ box.scrollIntoView({block:'end'});
 }
+async function checkPost(post){
+ if(!post||pendingPost!==post||post.check.disabled)return;
+ const {box,form,check,message,receipt}=post;
+ if(!check.isConnected){pendingPost=null;return}
+ check.disabled=true;
+ message.textContent='正在检查 GitHub…';
+ try{
+   const {items,updated}=await community.issues();
+   if(!check.isConnected||pendingPost!==post)return;
+   const item=items.find(i=>i.receipt===receipt);
+   if(!item){
+     message.textContent=updated?'社区快照可能有延迟，请稍后检查，避免重复发布。':'暂未找到对应帖子。若已创建，请稍后再检查。';
+     return;
+   }
+   pendingPost=null;
+   form.hidden=true;
+   box.innerHTML=`<h3 role="status">已发布 · #${item.number}</h3>${ext(repo+'/issues/'+item.number,'查看原帖','primary')}`;
+   feeds.issues.loaded=true;
+   feeds.issues.message=updated?'社区快照 · '+new Date(updated).toLocaleString('zh-CN'):'已同步 · '+new Date().toLocaleTimeString('zh-CN');
+   displayPosts(items);
+   render();
+   box.scrollIntoView({block:'end'});
+ }catch{
+   message.innerHTML='暂时无法核对，请先查看 '+ext(repo+'/issues','GitHub Issues','accent')+'，避免重复发布。';
+ }finally{check.disabled=false}
+}
+window.addEventListener('focus',()=>checkPost(pendingPost));
 function wireForm(base){
  const form=$('#entry');
+ form.addEventListener('input',()=>{pendingPost=null});
  form.oninput=()=>$('#preview').replaceChildren();
  form.onsubmit=e=>{
    e.preventDefault();
@@ -783,6 +779,7 @@ function submitForm(p){
  <small>请勿填写密钥、内网地址或未公开的日志。本站不保留表单数据。</small>
  <button class="primary">生成投稿预览 ${icon('arrow')}</button></form><div id="preview"></div>`);
  const form=$('#entry');
+ form.addEventListener('input',()=>{pendingPost=null});
  form.oninput=()=>{
    const needed=['真机复现','性能优化'].includes(form.elements.type.value);
    form.elements.env.required=needed;form.elements.run.required=needed;

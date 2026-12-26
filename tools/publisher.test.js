@@ -12,31 +12,18 @@ test('community fallback retains display fields but omits raw commands and unrel
  assert.equal(compact({...post,title:'plain'}),undefined);
  assert.equal(compact({...post,pull_request:{}}),undefined);
 });
-test('login and posting use only the configured repository and do not return tokens',async t=>{
- const worker=(await import('../worker/index.mjs')).default;
- const env={CLIENT_ID:'test',CLIENT_SECRET:'fixture-secret'};
- const origin='https://vogtsw.github.io';
- const payload={code:'sample-code',verifier:'A'.repeat(43),title:'[社区任务:other] Test',body:'- 框架：example',labels:['admin']};
- const send=(input,site=origin)=>{const body=JSON.stringify(input);return worker.fetch(new Request('https://example.com/publish',{
-  method:'POST',body,headers:{Origin:site,'Content-Length':Buffer.byteLength(body),'Content-Type':'application/json'}}),env)};
- const requests=[];
- t.mock.method(global,'fetch',async(url,init)=>{
-   requests.push(url);
-   if(url==='https://github.com/login/oauth/access_token'){
-     assert.equal(JSON.parse(init.body).code_verifier,payload.verifier);
-     return Response.json(requests.length===1?{access_token:'test-token'}:{error:'bad_verification_code'});
-   }
-   assert.equal(init.headers.Authorization,'Bearer test-token');
-   assert.deepEqual(JSON.parse(init.body),{title:payload.title,body:payload.body});
-   return Response.json({number:7,user:{login:'tester'}},{status:201});
- });
- assert.equal((await send(payload,'https://other.example')).status,403);
- assert.equal((await send({...payload,title:'incorrect'})).status,400);
- assert.equal((await send({...payload,verifier:''})).status,400);
- const response=await send(payload);
- assert.equal(response.status,201);
- assert.deepEqual(await response.json(),{number:7,login:'tester'});
- assert.deepEqual(requests,['https://github.com/login/oauth/access_token','https://api.github.com/repos/vogtsw/ascend-atlas/issues']);
- assert.equal((await send(payload)).status,401);
- assert.equal(requests.length,3);
+test('GitHub confirmation matches a specific post even when two drafts share a title',()=>{
+ const {title,body}=community.submission({type:'question',project:'sglang',title:'Test',description:'My question'});
+ const a=community.draftLink(title,body), b=community.draftLink(title,body);
+ const url=new URL(a.link);
+ assert.equal(url.origin+url.pathname,'https://github.com/vogtsw/ascend-atlas/issues/new');
+ assert.equal(url.searchParams.get('title'),title);
+ const item={title,body:url.searchParams.get('body').replaceAll('\n','\r\n'),user:{login:'sample'},number:41};
+ assert.notEqual(community.parsePost(item).receipt,b.receipt);
+ assert.equal(compact(item).receipt,a.receipt);
+ assert.equal(community.task(compact(item)).task.accept,'My question');
+ const long=community.draftLink(title,body+'文'.repeat(1000));
+ assert(long.long);
+ assert(!new URL(long.link).searchParams.has('body'));
+ assert.equal(community.parsePost({body:long.text}).receipt,long.receipt);
 });
