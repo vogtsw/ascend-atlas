@@ -1595,6 +1595,23 @@ window.ATLAS = {
         "https://gitcode.com/mindspore/hyper-parallel",
         "https://github.com/mindspore-ai/hyper-parallel"
       ]
+    },
+    {
+      "id": "vllm-omni",
+      "name": "vLLM-Omni",
+      "group": "推理服务",
+      "status": "社区方案",
+      "summary": "视频、图像和语音生成的多阶段推理框架",
+      "detail": "昇腾后端支持多种扩散模型和语音推理路径。查看模型条目时区分去噪、编解码、首包与完整请求耗时；部分优化需要特定版本的 MindIE-SD。",
+      "chips": [
+        "910B3",
+        "A3",
+        "310P"
+      ],
+      "links": [
+        "https://github.com/vllm-project/vllm-omni",
+        "https://github.com/vllm-project/vllm-omni/pull/11262"
+      ]
     }
   ],
   "models": [
@@ -9228,6 +9245,152 @@ window.ATLAS = {
       ],
       "url": "https://github.com/sgl-project/sglang/pull/61833",
       "note": "TP8/EP1、DSpark 7+1，沿用已融合索引 Q/K 的基线。连续 BF16 输入宽 6144 时复用 E4M3 与块缩放，权重缩放独立；LoRA 替换层后重查条件。短请求 BS64 含预填充输出 2014.29→2032.77 tokens/s，混合 BS64 为 1004.80→1004.19。局部验证步更快，混合请求吞吐基本持平。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "mindiesd-mr-699",
+      "project": "mindie-sd",
+      "name": "Wan2.2-TI2V-5B",
+      "route": "FFN 残差门控：用 Addcmul 减少内核发射",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/699",
+      "note": "单卡 BF16，128×128、9 帧、2 步。60 组 Mul + Add 改用 Addcmul，全链内核数 11730→11670，120 次 FFN 输出及最终视频张量一致。预热后两组各测 4 次，中位耗时 476.300→470.976 ms，区间重叠，不能确认稳定提速。旧原型数据，未覆盖常规分辨率或长视频。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1275",
+      "topic": "算子优化"
+    },
+    {
+      "id": "mindiesd-mr-626",
+      "project": "mindie-sd",
+      "name": "Wan2.2-T2V-A14B",
+      "route": "磁盘卸载下的文生视频基线：分开记录冷启动和 VBench 质量",
+      "status": "社区实践",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/626",
+      "note": "Diffusers BF16、256×256、17 帧、8 步。4 条视频冷启动各耗时 175.78–218.68 秒；组件卸载后峰值预留 2028–3266 MiB，不能据此推算全模型常驻需求。VBench 0.1.5 用 CPU 直接调用评测接口，10 维中仅 7 维可独立采信，4 条自定义输入不可与官方榜单比较。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1271",
+      "topic": "推理优化"
+    },
+    {
+      "id": "mindiesd-mr-616",
+      "project": "mindie-sd",
+      "name": "Wan2.1-T2V-1.3B",
+      "route": "CPU 卸载：降低常驻显存和缩短延迟要选不同粒度",
+      "status": "社区实践",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/616",
+      "note": "单卡 CANN 9.1，注册时缓存参数和缓冲区引用，释放事件仍每次新建。unit/12 的前向中位耗时 1914.5→1707.4 ms。unit/1 峰值分配 399.6 MiB，比 block/0 少 14.8%，却慢约 22%；本轮最快是 block/2 的 1303.4 ms。该原型依赖 NPU 流和锁页内存，不适用 torch.compile。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1259",
+      "topic": "推理优化"
+    },
+    {
+      "id": "mindiesd-mr-617",
+      "project": "mindie-sd",
+      "name": "HunyuanVideo-1.5",
+      "route": "融合未命中：先分辨 Q/K 的 RoPE 维度排列",
+      "status": "社区实践",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/617",
+      "note": "CANN 9.1.0、torch_npu 2.9.0。真实 hyvideo 模块的 Q/K RMSNorm 替换为 npu_rms_norm 后最大绝对差为 0。该环境 aclnnApplyRotaryPosEmb 的两种模式实测都按 rotated_half 计算，无法直接替代模型的 rotated_interleaved；应保留原路径。配对 RoPE 单测通过不代表模型命中，未测视频质量或整网提速。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1260",
+      "topic": "算子优化"
+    },
+    {
+      "id": "mindiesd-mr-709",
+      "project": "mindie-sd",
+      "name": "Qwen-Image-Edit-2509",
+      "route": "接入 Attention 后如何区分评分波动和图像变化",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/709",
+      "note": "GEdit-Bench 取 11 类中英文共 22 条，固定 40 步、seed 42、CFG 4.0 与 VAE 分块。候选每张调用 4800 次 Attention，22 对 PNG 均完全一致。先核对图片指纹，再复算 88 份打分；同图评分波动不计作质量改善。非全量评测，无稳定提速结论。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1265",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-omni-diff-11262",
+      "project": "vllm-omni",
+      "name": "Wan2.2-TI2V-5B",
+      "route": "121 帧视频：调节 Sol 稀疏注意力的稠密前缀（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/11262",
+      "note": "BF16、1280×704、50 步、seed 1024。SOL_ATTN 默认 tau=1.0，前 4 步和首层保留稠密注意力。旧版 8e2fe3970 同卡 Flash→Sol 的完整请求 437.83→267.31 秒，相对 Flash 原始帧 PSNR 21.37 dB、SSIM 0.8200。两版每配置仅一次预热后采样；全程稠密的扫描对照才逐帧相同。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "sglang-diff-60535",
+      "project": "sglang",
+      "name": "Wan2.2-I2V-A14B",
+      "route": "Ulysses 先量化再交换：按卡数决定是否复用 MXFP8 QKV（草稿）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/60535",
+      "note": "需支持复用的 MindIE-SD !1227，在 FA 的 precision=mxfp8 下加 comm_dtype=mxfp8。重构前 C1→C3，离线 MXFP8-G2，512×1024、81 帧：8 卡请求 20392→19012 ms，4 卡却从 33985 增至 34179 ms。原始 RGB 相同，每组仅一次请求。旧原生路径与 SDK 数据不能混用。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1227",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-omni-diff-8694",
+      "project": "vllm-omni",
+      "name": "Helios-Distilled",
+      "route": "Wan VAE 解码：把空间补零交给 Conv3D（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/8694",
+      "note": "保留时间轴和缓存拼接，把高宽填充交给卷积；首次按形状逐位对照，不一致则回退。真实权重在 8 个 Die 上各自单独测，每个预热一次取五次最小值再跨设备平均，VAE 解码 1506→1380 ms，峰值分配 5.83→5.92 GiB，输出逐位一致。不是视频生成全流程耗时。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-omni-diff-9197",
+      "project": "vllm-omni",
+      "name": "SenseNova-U1.5-8B-MoT",
+      "route": "2720×1536 文生图：八步蒸馏 LoRA 的 TP1/TP2 对照（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/9197",
+      "note": "启动时融合原始 LoRA，BF16、CFG 1、固定长提示词、seed 42、并发 1。各预热 3 次再测 20 次，关闭性能分析时端到端中位数 TP1 6.2193 秒、TP2 4.8795 秒。计时包含 HTTP 响应和 JSON 解析，不含启动、解码 PNG 和落盘；不代表跨 TP 图像逐位相同。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-omni-diff-11134",
+      "project": "vllm-omni",
+      "name": "Qwen3-TTS",
+      "route": "310P 缺少 STFT：在说话人编码器内实现基 2 蝶形计算（在审）",
+      "status": "社区实践",
+      "chips": [
+        "310P"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/11134",
+      "note": "Atlas 300I Duo 的实现只替换说话人嵌入所需的 STFT 和 Hann 窗，保留 CPU 回退。与原生 torch 的相对误差约 1.5e-7，mel 前处理从 CPU 25.8 ms 降至 NPU 17.2 ms，Base 冷启动返回 24 kHz 音频。该耗时不含后续语音生成。",
       "scene": "推理",
       "topic": "推理优化"
     }
