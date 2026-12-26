@@ -11196,6 +11196,94 @@
       "url": "https://huggingface.co/FlagRelease/Qwen3.8-27B-BF16-ascend-FlagOS/blob/8962bf776413dd39dd396eae37e9652d2df2a629/README.md",
       "note": "模型卡给出节点 0 示例：TP16、PP4、4 节点，关闭 Radix 缓存，max-prefill-tokens=32768、chunked-prefill-size=16384，静态内存比例 0.87。需按本机拓扑核对设备数和各节点 rank，未给具体卡型、吞吐或最小资源要求。",
       "scene": "推理"
+    },
+    {
+      "id": "ms29-100306",
+      "project": "vllm",
+      "name": "Qwen4-35B-A3B",
+      "route": "按并发选择 BF16 或 W4A8：短对话与峰值吞吐的取舍",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://mp.weixin.qq.com/s/B88ZyA0u8PSpLmBSYJkQlg",
+      "note": "老Q 实测，8×64 GB，TP8、DP1、EP、MTP3。256K 上限、192 槽、显存比 0.85，只换权重：短对话并发 32 输出 474.4→439.5 tok/s，并发 192 则从 1737.5 升到 1965–2000 tok/s，TPOT 96.3→82–85 ms。另在 W4A8 下联调槽位与图档、显存比和批量预算，并发 128 的 TTFT 从 26.1 降到 2.43 秒，不能归因于量化。",
+      "scene": "推理",
+      "guide": "https://modelscope.cn/models/Qwen/Qwen4-35B-A3B/feedback/issueDetail/100306",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ms29-95989",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1017 单机混合量化：保留 BF16 草稿层，逐题检查精度",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://mp.weixin.qq.com/s/pYA8VyGoCQyXhH6znSAshw",
+      "note": "老Q 实测，v0.30.0rc2，8×64 GB，DP1/TP8/EP8。路由专家 W4A8，注意力和共享专家 W8A8，MTP 用 BF16，约 203 GB Engram 表放主机。与双机 W8A8 配对比较 6167 题，微平均低 0.16、宏平均低 0.34 个百分点；10 项基准经 Holm 校正均未见显著下降。建议单验 MATH-500 和 IFEval 严格格式。",
+      "scene": "推理",
+      "guide": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017/feedback/issueDetail/95989",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ms29-101742",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1214 单机 W4A8：分别验收百万上下文召回和短请求吞吐",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://mp.weixin.qq.com/s/l7XIQ7n8scasaa8-IIdW0Q",
+      "note": "老Q 实测，v0.34.0rc1，8×64 GB，DP1/TP8/EP8。分四档做长文检索，单请求 1,031,227 个输入 token 正确召回，用时 116.6 秒；1,048,577 超限被拒。另测约 1K 输入、256 输出，并发 64 时 128/128 成功，聚合 1131.6–1145.5 tok/s。未测百万上下文并发或长短混跑。",
+      "scene": "推理",
+      "guide": "https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1214/feedback/issueDetail/101742",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ms29-88455",
+      "project": "vllm",
+      "name": "Qwen3.8-27B",
+      "route": "双卡 W8A8 实测：扫描 MTP 步数，并用代码题复核",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.8-27B/feedback/issueDetail/88455",
+      "note": "vLLM-Ascend 0.23.0，TP2。随机输入 2048、输出 1024，单并发 20 请求，温度 0；MTP 关、3 步、4 步的输出依次为 9.16、22.75、24.81 tok/s，TPOT 109、43.6、40 ms。LiveCodeBench 100 题并发 16，端到端中位加速 2.49 倍；跳过对话模板会使 56 题输出不超过 5 token，扭曲测速。",
+      "scene": "推理",
+      "guide": "https://modelscope.cn/datasets/kokooo/qwen38-mtp-bench",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ms29-84256",
+      "project": "vllm",
+      "name": "Qwen3.8-27B",
+      "route": "四卡 MTP3 吞吐偏低：检查草稿图编译与批量预算",
+      "status": "社区实践",
+      "chips": [
+        "910B"
+      ],
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.8-27B/feedback/issueDetail/84256",
+      "note": "v0.23.0rc1，TP4。原配置在 speculative-config 中强制 enforce_eager，max-num-batched-tokens 为 8192。按回复建议移除草稿 eager 并调大预算后，提问者反馈约 30→60–70 tok/s。未披露最终预算和输入长度，无法单独归因。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ms29-85052",
+      "project": "vllm",
+      "name": "Qwen3.8-27B",
+      "route": "四卡 MTP2：按块大小检查批量预算与解码图档",
+      "status": "社区实践",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.8-27B/feedback/issueDetail/85052",
+      "note": "v0.23.0rc1，4×64 GB，TP4。发帖者报告此配置下 block_size 为 3072，批量 token 预算需大于该值；示例取 16384、max_num_seqs=32，使用 FULL_DECODE_ONLY，图捕获按 3 的倍数列至 96。不强制 eager；未给固定负载下的吞吐对照。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [

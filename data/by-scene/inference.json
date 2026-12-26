@@ -6995,6 +6995,220 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-ms29-100306",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms29-100306",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "按并发选择 BF16 或 W4A8：短对话与峰值吞吐的取舍",
+      "solution": "按并发选择 BF16 或 W4A8：短对话与峰值吞吐的取舍",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "老Q 实测，8×64 GB，TP8、DP1、EP、MTP3。256K 上限、192 槽、显存比 0.85，只换权重：短对话并发 32 输出 474.4→439.5 tok/s，并发 192 则从 1737.5 升到 1965–2000 tok/s，TPOT 96.3→82–85 ms。另在 W4A8 下联调槽位与图档、显存比和批量预算，并发 128 的 TTFT 从 26.1 降到 2.43 秒，不能归因于量化。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://mp.weixin.qq.com/s/B88ZyA0u8PSpLmBSYJkQlg",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "量化与精度",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-ms29-95989",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms29-95989",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "1017 单机混合量化：保留 BF16 草稿层，逐题检查精度",
+      "solution": "1017 单机混合量化：保留 BF16 草稿层，逐题检查精度",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "老Q 实测，v0.30.0rc2，8×64 GB，DP1/TP8/EP8。路由专家 W4A8，注意力和共享专家 W8A8，MTP 用 BF16，约 203 GB Engram 表放主机。与双机 W8A8 配对比较 6167 题，微平均低 0.16、宏平均低 0.34 个百分点；10 项基准经 Holm 校正均未见显著下降。建议单验 MATH-500 和 IFEval 严格格式。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://mp.weixin.qq.com/s/pYA8VyGoCQyXhH6znSAshw",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-ms29-101742",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms29-101742",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "1214 单机 W4A8：分别验收百万上下文召回和短请求吞吐",
+      "solution": "1214 单机 W4A8：分别验收百万上下文召回和短请求吞吐",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "老Q 实测，v0.34.0rc1，8×64 GB，DP1/TP8/EP8。分四档做长文检索，单请求 1,031,227 个输入 token 正确召回，用时 116.6 秒；1,048,577 超限被拒。另测约 1K 输入、256 输出，并发 64 时 128/128 成功，聚合 1131.6–1145.5 tok/s。未测百万上下文并发或长短混跑。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://mp.weixin.qq.com/s/l7XIQ7n8scasaa8-IIdW0Q",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-ms29-88455",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms29-88455",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.8-27B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910C"
+      ],
+      "problem": "双卡 W8A8 实测：扫描 MTP 步数，并用代码题复核",
+      "solution": "双卡 W8A8 实测：扫描 MTP 步数，并用代码题复核",
+      "environment": "910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "vLLM-Ascend 0.23.0，TP2。随机输入 2048、输出 1024，单并发 20 请求，温度 0；MTP 关、3 步、4 步的输出依次为 9.16、22.75、24.81 tok/s，TPOT 109、43.6、40 ms。LiveCodeBench 100 题并发 16，端到端中位加速 2.49 倍；跳过对话模板会使 56 题输出不超过 5 token，扭曲测速。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/models/Qwen/Qwen3.8-27B/feedback/issueDetail/88455",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-ms29-84256",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms29-84256",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.8-27B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B"
+      ],
+      "problem": "四卡 MTP3 吞吐偏低：检查草稿图编译与批量预算",
+      "solution": "四卡 MTP3 吞吐偏低：检查草稿图编译与批量预算",
+      "environment": "910B",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "v0.23.0rc1，TP4。原配置在 speculative-config 中强制 enforce_eager，max-num-batched-tokens 为 8192。按回复建议移除草稿 eager 并调大预算后，提问者反馈约 30→60–70 tok/s。未披露最终预算和输入长度，无法单独归因。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/models/Qwen/Qwen3.8-27B/feedback/issueDetail/84256",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-ms29-85052",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms29-85052",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.8-27B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B4"
+      ],
+      "problem": "四卡 MTP2：按块大小检查批量预算与解码图档",
+      "solution": "四卡 MTP2：按块大小检查批量预算与解码图档",
+      "environment": "910B4",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "v0.23.0rc1，4×64 GB，TP4。发帖者报告此配置下 block_size 为 3072，批量 token 预算需大于该值；示例取 16384、max_num_seqs=32，使用 FULL_DECODE_ONLY，图捕获按 3 的倍数列至 96。不强制 eager；未给固定负载下的吞吐对照。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/models/Qwen/Qwen3.8-27B/feedback/issueDetail/85052",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信"
+      ]
     }
   ]
 }
