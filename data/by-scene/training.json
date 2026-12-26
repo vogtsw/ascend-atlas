@@ -7151,6 +7151,113 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-gc66-dsv4-tt",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc66-dsv4-tt",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4-Flash / Pro",
+      "framework": "TorchTitan",
+      "project": "torchtitan",
+      "chips": [
+        "A3"
+      ],
+      "problem": "TorchTitan-NPU：A3 多机训练的卡数、版本和 AutoFuse 依赖",
+      "solution": "TorchTitan-NPU：A3 多机训练的卡数、版本和 AutoFuse 依赖",
+      "environment": "A3",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "DeepSeek-V4-Flash 最低 8 机 64 卡 A3，Pro 最低 24 机 192 卡 A3；示例固定 v0.2.2-dev、CANN 9.0.0 和专用镜像。训练 BF16、FP32 主权重，需先做权重转换。原文是部署指南，未给收敛或吞吐实测。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/torchtitan-npu/blob/main/docs/zh/models/deepseek_v4/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-gc66-glm54-train",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc66-glm54-train",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "GLM-5.4",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [
+        "A5"
+      ],
+      "problem": "16K 图文全参预训练：MoonEP、Packed-TND 与跨 CP 图像切分",
+      "solution": "16K 图文全参预训练：MoonEP、Packed-TND 与跨 CP 图像切分",
+      "environment": "A5",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "默认 16 机 128 卡、16K 序列。依赖带 glm_loop 的 Transformers 分支和 flashinfer-ascend-a5；配置支持 kv_allgather 上下文并行、Packed-TND、多文档 3D MRoPE 与 image-free rank 保活。先按版本分支准备权重命名，未把配置当作性能结果。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/blob/main/examples/glm54/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-gc66-longcat-train",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc66-longcat-train",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "LongCat-2.5",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [
+        "A5",
+        "A3"
+      ],
+      "problem": "受限场景训练：区分 A5 与 A3 的 EP、FSDP 和稀疏注意力配置",
+      "solution": "受限场景训练：区分 A5 与 A3 的 EP、FSDP 和稀疏注意力配置",
+      "environment": "A5 / A3",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "当前指南只支持受限训练场景，A5/A3 使用不同 FSDP 分片和 EP 默认值；单机资源不足时可先缩小层数、路由专家数和词表比例验证链路。需按 CANN/TorchNPU/Triton 配套版本安装，未提供完整模型性能。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/blob/main/examples/longcat25/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
     }
   ]
 }

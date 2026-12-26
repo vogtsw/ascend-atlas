@@ -14988,6 +14988,49 @@
       "note": "单机 8×910B4、TP8+EP8、W4A8。对照 MAX_PREFILL=1/8：prompt 吞吐约 4176/4190 tok/s 基本不变，但 doc_qa 首字 P90 3787→6505 ms，long_doc P50 12953→16804 ms，rag_huge P50 34823→48196 ms。长文场景应按 TTFT 和请求优先级评估，不能只看 prompt 吞吐。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "gc66-dsv4-tt",
+      "project": "torchtitan",
+      "name": "DeepSeek-V4-Flash / Pro",
+      "route": "TorchTitan-NPU：A3 多机训练的卡数、版本和 AutoFuse 依赖",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/cann/torchtitan-npu/blob/main/docs/zh/models/deepseek_v4/README.md",
+      "note": "DeepSeek-V4-Flash 最低 8 机 64 卡 A3，Pro 最低 24 机 192 卡 A3；示例固定 v0.2.2-dev、CANN 9.0.0 和专用镜像。训练 BF16、FP32 主权重，需先做权重转换。原文是部署指南，未给收敛或吞吐实测。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc66-glm54-train",
+      "project": "fsdpturbo",
+      "name": "GLM-5.4",
+      "route": "16K 图文全参预训练：MoonEP、Packed-TND 与跨 CP 图像切分",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/blob/main/examples/glm54/README.md",
+      "note": "默认 16 机 128 卡、16K 序列。依赖带 glm_loop 的 Transformers 分支和 flashinfer-ascend-a5；配置支持 kv_allgather 上下文并行、Packed-TND、多文档 3D MRoPE 与 image-free rank 保活。先按版本分支准备权重命名，未把配置当作性能结果。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc66-longcat-train",
+      "project": "fsdpturbo",
+      "name": "LongCat-2.5",
+      "route": "受限场景训练：区分 A5 与 A3 的 EP、FSDP 和稀疏注意力配置",
+      "status": "社区实践",
+      "chips": [
+        "A5",
+        "A3"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/blob/main/examples/longcat25/README.md",
+      "note": "当前指南只支持受限训练场景，A5/A3 使用不同 FSDP 分片和 EP 默认值；单机资源不足时可先缩小层数、路由专家数和词表比例验证链路。需按 CANN/TorchNPU/Triton 配套版本安装，未提供完整模型性能。",
+      "scene": "训练",
+      "topic": "训练优化"
     }
   ],
   "pulls": [
