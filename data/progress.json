@@ -1,12 +1,12 @@
 {
-  "since": "2026-12-26T17:23:22Z",
+  "since": "2026-12-26T17:28:51Z",
   "failed": [],
   "records": [
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
-      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
-      "by": "tgrhn",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28777",
+      "title": "[Misc] Main2main 1227",
+      "by": "zhao-stack",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -15,6 +15,14 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28776",
       "title": "[Doc][Recipe] Align PaddleOCR-VL Ascend label and description with the naming spec",
       "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
+      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
+      "by": "tgrhn",
       "stage": "open",
       "date": "2026-12-26"
     },

@@ -1,32 +1,32 @@
 {
-  "since": "2026-12-26T17:23:22Z",
+  "since": "2026-12-26T17:28:51Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T17:23:22Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T17:23:22Z",
-    "verl-project/verl": "2026-12-26T17:23:22Z",
-    "sgl-project/sglang": "2026-12-26T17:23:22Z",
-    "kvcache-ai/Mooncake": "2026-12-26T17:23:22Z",
-    "Ascend/TransferQueue": "2026-12-26T17:23:22Z",
-    "Ascend/pytorch": "2026-12-26T17:23:22Z",
-    "modelscope/ms-swift": "2026-12-26T17:23:22Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T17:23:22Z",
-    "LMCache/LMCache": "2026-12-26T17:23:22Z",
-    "hw-native-sys/pto-isa": "2026-12-26T17:23:22Z",
-    "ggml-org/llama.cpp": "2026-12-26T17:23:22Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T17:23:22Z",
-    "Ascend/MindSpeed": "2026-12-26T17:23:22Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T17:23:22Z",
-    "Ascend/MindIE-LLM": "2026-12-26T17:23:22Z"
+    "vllm-project/vllm-ascend": "2026-12-26T17:28:51Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T17:28:51Z",
+    "verl-project/verl": "2026-12-26T17:28:51Z",
+    "sgl-project/sglang": "2026-12-26T17:28:51Z",
+    "kvcache-ai/Mooncake": "2026-12-26T17:28:51Z",
+    "Ascend/TransferQueue": "2026-12-26T17:28:51Z",
+    "Ascend/pytorch": "2026-12-26T17:28:51Z",
+    "modelscope/ms-swift": "2026-12-26T17:28:51Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T17:28:51Z",
+    "LMCache/LMCache": "2026-12-26T17:28:51Z",
+    "hw-native-sys/pto-isa": "2026-12-26T17:28:51Z",
+    "ggml-org/llama.cpp": "2026-12-26T17:28:51Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T17:28:51Z",
+    "Ascend/MindSpeed": "2026-12-26T17:28:51Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T17:28:51Z",
+    "Ascend/MindIE-LLM": "2026-12-26T17:28:51Z"
   },
   "failed": [],
   "records": [
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28777",
       "framework": "vLLM-Ascend",
       "stage": "open",
-      "author": "tgrhn",
-      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
-      "updated_at": "2026-12-26T17:19:12Z",
+      "author": "zhao-stack",
+      "title": "[Misc] Main2main 1227",
+      "updated_at": "2026-12-26T17:25:17Z",
       "references": []
     },
     {
@@ -35,7 +35,16 @@
       "stage": "open",
       "author": "JosephYouNew",
       "title": "[Doc][Recipe] Align PaddleOCR-VL Ascend label and description with the naming spec",
-      "updated_at": "2026-12-26T17:19:09Z",
+      "updated_at": "2026-12-26T17:24:59Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "tgrhn",
+      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
+      "updated_at": "2026-12-26T17:19:12Z",
       "references": []
     },
     {
