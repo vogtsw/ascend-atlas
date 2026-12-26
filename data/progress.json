@@ -1,7 +1,85 @@
 {
-  "since": "2026-12-26T15:56:05Z",
+  "since": "2026-12-26T16:01:50Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
+      "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27574",
+      "title": "[Misc]feat: adapt to vLLM main (628f5ce8)",
+      "by": "submitter-dev",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26162",
+      "title": "[Feature][MoE] Serve absent decode experts with resident substitutes",
+      "by": "shuaiqi361",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
+      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
+      "by": "zhenwenqi2024",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/21053",
+          "title": "[RFC]: standardize KV cache allocation process"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25289",
+      "title": "[Test] Add a mooncake SSD tier-3 case to the GLM-5.3-Flash PD pool watch",
+      "by": "xiapeih628-bit",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28240",
+      "title": "[Doc][Recipe] Align GLM-5.4 Ascend PD preset labels, descriptions and runbooks",
+      "by": "JosephYouNew",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
+      "title": "[Feature][Model] Support Ling-3.x-flash on Ascend A2 and A3",
+      "by": "ghphotoframe",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27584",
+      "title": "[Doc] Document experimental Mistral Large 4 support on 950DT products",
+      "by": "zhangwenTao140",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "transferqueue",
+      "url": "https://github.com/Ascend/TransferQueue/pull/273",
+      "title": "[feat] Add an optional NIXL/UCX payload transfer backend for SimpleStorage",
+      "by": "shun001",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28325",
@@ -23,14 +101,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/25397",
       "title": "[Feature][StateTier] Support StateTier elastic recurrent-state prefix caching on Ascend",
       "by": "Liuchenbing-2026",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "transferqueue",
-      "url": "https://github.com/Ascend/TransferQueue/pull/273",
-      "title": "[feat] Add an optional NIXL/UCX payload transfer backend for SimpleStorage",
-      "by": "shun001",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -80,14 +150,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/25289",
-      "title": "[Test] Add a mooncake SSD tier-3 case to the GLM-5.3-Flash PD pool watch",
-      "by": "xiapeih628-bit",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26556",
       "title": "[Misc] Main2Main v0.36.0",
       "by": "jixuanlu",
@@ -109,20 +171,6 @@
       "by": "wanhaozhang",
       "stage": "open",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
-      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "by": "zhenwenqi2024",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/21053",
-          "title": "[RFC]: standardize KV cache allocation process"
-        }
-      ]
     },
     {
       "project": "vllm",
@@ -153,22 +201,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28324",
       "title": "[Doc][Recipe] Align GLM-5.3 Ascend labels, descriptions and runbooks with the naming spec",
       "by": "JosephYouNew",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
-      "title": "[Feature][Model] Support Ling-3.x-flash on Ascend A2 and A3",
-      "by": "ghphotoframe",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27574",
-      "title": "[Misc]feat: adapt to vLLM main (628f5ce8)",
-      "by": "submitter-dev",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -2035,14 +2067,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28722",
       "title": "[BugFix] Roll back partial buffer registrations on failure in GlobalMemfabricTE",
       "by": "tahffo68hk-hash",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27584",
-      "title": "[Doc] Document experimental Mistral Large 4 support on 950DT products",
-      "by": "zhangwenTao140",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -11283,14 +11307,6 @@
           "title": "[Perf][KVPool]: No fast-fail when the external KV store is unreachable; every request blocks 10+ s on RPC timeout"
         }
       ]
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26162",
-      "title": "[Feature][MoE] Serve absent decode experts with resident substitutes",
-      "by": "shuaiqi361",
-      "stage": "open",
-      "date": "2026-12-26"
     },
     {
       "project": "vllm",
