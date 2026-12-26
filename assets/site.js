@@ -96,6 +96,16 @@ function route(tab,filters={}) {
 function save(){history.replaceState(null,'',route(page,state))}
 function readRoute() {
  const [key,query]=location.hash.slice(1).split('?');
+ if(window.atlasWelcome){
+   window.atlasWelcome(!key);
+   if(!key){
+     state.id='';closePanel();
+     document.body.dataset.page='home';
+     window.scrollTo(0,0);
+     return;
+   }
+   if(document.body.dataset.page==='home')window.scrollTo(0,0);
+ }
  const previous=page;
  page=has(pages,key)?key:'projects';
  const values=new URLSearchParams(query);
@@ -115,7 +125,7 @@ function readRoute() {
  if(page==='projects'&&state.status){state.tab=state.status;state.status=''}
  $('#shortcuts').hidden=page!=='models';
  if(page!=='models'||!has(familyNames,state.family))state.family='';
- $('h1').textContent=pages[page][0]; $('#subtitle').textContent=pages[page][1];
+ $('#directory h1').textContent=pages[page][0]; $('#subtitle').textContent=pages[page][1];
  document.title=pages[page][0]+' · Ascend Atlas';
  all('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+page));
  $('#q').value=state.q;
@@ -862,6 +872,7 @@ $('#top').onclick=()=>window.scrollTo(0,0);
 dialog.oncancel=e=>{e.preventDefault();closePanel()};
 dialog.onclick=e=>{if(e.target===dialog&&e.clientX<dialog.getBoundingClientRect().left)closePanel()};
 document.addEventListener('keydown',e=>{
+ if(document.body.dataset.page==='home')return;
  if(!dialog.open&&e.key==='/'&&!e.ctrlKey&&!e.metaKey&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}
 });
 window.addEventListener('hashchange',readRoute);

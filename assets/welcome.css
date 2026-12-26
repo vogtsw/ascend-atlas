@@ -1,0 +1,112 @@
+#welcome{
+ --muted:#b9cbe6;
+ min-height:100svh;position:relative;isolation:isolate;
+ background:#050c19;color:white;padding:0 4vw;
+}
+#welcome::before{
+ content:"";position:absolute;inset:0 0 auto;z-index:-1;
+ height:max(740px,100svh);
+ background:linear-gradient(transparent 86%,#050c19),url(summit.webp) center top/100% 100% no-repeat;
+}
+#welcome ::selection{background:#3969b1;color:white}
+#welcome :focus-visible{outline-color:#89cbff}
+#welcome :is(a,button):hover{color:#fff}
+.skyTop,.skyBrand,.skyOptions,.skyRepo,.skyLang,.skyKicker,.skyEnter,.connectTop,.connectModes,.publicOnly,
+.connectModes button,.connectCaption,.connectCaption a,#connectChoices,#connectCopy,.skyFoot{
+ display:flex;align-items:center;gap:8px
+}
+.skyTop,.connectTop,.connectCaption{justify-content:space-between}
+.skyTop{height:clamp(66px,9svh,86px);max-width:1750px;margin:auto}
+.skyBrand{font-size:21px;letter-spacing:-.7px;font-weight:650}
+.skyBrand img{filter:brightness(0) invert(1);width:28px;height:auto}
+.skyOptions{gap:25px}
+.skyRepo{font-weight:550}
+.skyRepo svg{width:20px;height:20px}
+.skyLang{border:1px solid #ffffff40;border-radius:99px;padding:3px;gap:0;background:#081d3b33}
+.skyLang button{color:#dceaff;font-size:13px;text-align:center;padding:4px 11px;border-radius:99px}
+.skyLang [aria-pressed=true]{background:#ffffff30;color:white}
+.skyHero{text-align:center;text-shadow:0 2px 16px #0d295659;padding-top:max(28px,calc(20svh - 116px))}
+.skyKicker{justify-content:center;font-size:11px;font-weight:650;letter-spacing:3px;color:#d6ebff}
+.skyHero h1{font:600 clamp(65px,min(7vw,10svh),110px)/1.14 "Segoe UI",Arial,sans-serif;letter-spacing:-.054em;margin:10px 0 15px}
+.skyTitle{font-size:clamp(21px,2vw,30px);font-weight:550;letter-spacing:.015em}
+.skyIntro{font-size:16px;color:#eff6ff;margin:6px auto 0;max-width:580px;text-wrap:balance}
+#welcome .skyEnter{background:#fff;justify-content:center;gap:14px;border-radius:50px;width:fit-content;margin:clamp(22px,3.6svh,46px) auto 0;padding:13px 30px;color:#122341;font-size:16px;font-weight:650;text-shadow:none;box-shadow:0 6px 22px #102f6238}
+.skyEnter svg{width:19px}
+#welcome .skyEnter:hover{transform:translateY(-2px);background:#eaf3ff;color:#0c3566;box-shadow:0 8px 28px #102f6255}
+.connect{
+ width:min(100%,820px);margin:max(56px,calc(23svh - 93px)) auto 0;
+ background:linear-gradient(110deg,#112442f5,#091627f5);backdrop-filter:blur(22px);
+ border:1px solid #b4d6ff54;border-radius:22px;overflow:hidden;
+ box-shadow:inset 0 1px 0 #ffffff14,0 25px 55px #02091740;
+}
+.connectTop,.connectBody{padding-inline:28px}
+.connectTop{border-bottom:1px solid #cde3ff26}
+.connectModes{gap:30px}
+.connectModes button{position:relative;color:var(--muted);font-size:16px;font-weight:600;padding:17px 1px}
+.connectModes [aria-pressed=true]{color:white}
+.connectModes [aria-pressed=true]::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:#9ad1ff;border-radius:4px}
+.publicOnly{font-size:13px;color:#cad9ee}
+.publicOnly b{width:6px;height:6px;border-radius:50%;background:#69e3bf;box-shadow:0 0 9px #4becb782}
+.connectBody{padding-block:20px 25px}
+.connectCaption h2{font-size:20px;font-weight:600}
+.connectCaption a{font-size:13px;color:#a6d4ff;gap:5px}
+#connectHelp{color:var(--muted);margin:4px 0 15px}
+#connectChoices{gap:8px;flex-wrap:wrap}
+#connectChoices button{color:#bdd1eb;font-size:13px;border-radius:7px;background:#b3d5ff0d;padding:5px 13px}
+#connectChoices button:hover{background:#b3d5ff1c}
+#connectChoices [aria-pressed=true]{color:#d9efff;background:#427dc05e;box-shadow:inset 0 0 0 1px #9fccff42}
+.connectCode{display:flex;gap:12px;align-items:start;background:#030b18a6;border:1px solid #c8ddff29;border-radius:12px;margin-top:13px;padding:14px 15px}
+#connectText{display:block;flex:1;min-width:0;resize:none;overflow:hidden;background:transparent;border:0;padding:0;color:#d9e7ff;font:13px/1.85 Consolas,monospace;overflow-wrap:anywhere}
+#connectCopy{align-self:center;justify-content:center;padding:9px 14px;border-radius:8px;color:#eff6ff;background:#253f65;font-size:13px;font-weight:550}
+#connectCopy:hover{background:#345785}
+#connectCopy:disabled{opacity:.6;cursor:default}
+#connectCopy svg{width:15px;height:15px}
+.skyFoot{justify-content:center;gap:11px;font-size:13px;color:#9eb0ce;padding:18px 0}
+@media(min-width:721px) and (max-height:930px){
+ .connect{margin-top:max(50px,calc(23svh - 111px))}
+ .connectBody{padding-block:16px 20px}
+ .connectModes button{padding-block:15px}
+}
+@media(min-width:721px) and (max-height:800px){
+ .skyHero{padding-top:18px}
+ .skyHero h1{margin:6px 0 8px}
+ .connectBody{padding-block:13px 16px}
+ .connectModes button{padding-block:12px}
+ .skyFoot{padding:12px 0}
+}
+@media(max-width:720px){
+ #welcome::before{height:700px;background-size:100% 100%,155% 100%}
+ .skyTop{height:64px}
+ .skyBrand{font-size:18px;gap:6px}
+ .skyBrand img{width:23px}
+ .skyOptions{gap:14px}
+ .skyRepo span{display:none}
+ .skyLang button{font-size:12px;padding:4px 8px}
+ .skyHero{padding-top:40px}
+ .skyHero h1{font-size:clamp(43px,12.5vw,68px);margin:14px 0}
+ .skyTitle{font-size:clamp(16px,4.7vw,22px);text-wrap:balance}
+ .skyIntro{font-size:13px;max-width:360px}
+ #welcome .skyEnter{font-size:15px;padding:11px 24px;margin-top:25px}
+ .connect{margin-top:85px;border-radius:16px}
+ .connectTop,.connectBody{padding-inline:16px}
+ .connectModes{gap:18px}
+ .connectModes button{font-size:14px;gap:5px;padding:14px 0}
+ .publicOnly{font-size:11px;gap:5px}
+ .connectBody{padding-block:16px}
+ .connectCaption h2{font-size:17px}
+ .connectCaption a{font-size:12px}
+ #connectHelp{font-size:13px;margin:7px 0 12px}
+ #connectChoices{gap:5px}
+ #connectChoices button{font-size:12px;padding:6px 9px}
+ .connectCode{flex-direction:column;padding:12px}
+ #connectText{width:100%;flex:none;font-size:12px;line-height:1.7}
+ #connectCopy{align-self:stretch}
+ .skyFoot{font-size:12px}
+}
+@media(max-width:380px){
+ .publicOnly{max-width:88px;line-height:1.35}
+ .publicOnly b{flex-shrink:0}
+ .connectModes{gap:12px}
+ .connectTop,.connectBody{padding-inline:12px}
+ #connectChoices button{padding-inline:6px}
+}

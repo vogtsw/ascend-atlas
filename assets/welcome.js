@@ -1,0 +1,95 @@
+'use strict';
+(()=>{
+ const root=document.querySelector('#welcome');
+ const el=selector=>root.querySelector(selector);
+ const all=selector=>[...root.querySelectorAll(selector)];
+ const skill='https://vogtsw.github.io/ascend-atlas/skills/ascend-atlas/SKILL.md';
+ const pkg='https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.0.0.tgz';
+ const args=['-y','--package='+pkg,'ascend-atlas-mcp'];
+ const config={command:'npx',args};
+ const cases=[
+  ['查找方案','Find recipes','帮我查找 DeepSeek-V4-Flash 在昇腾 A3 上的推理方案，列出配置、实测结果和来源。','Find DeepSeek-V4-Flash inference recipes for Ascend A3. Include settings, measurements and sources.'],
+  ['分析经验','Compare results','分析 Kimi Linear 在昇腾 910C 上的 KDA 算子优化经验，核对基线、精度和耗时，注明适用范围和来源。','Review Kimi Linear KDA optimization on Ascend 910C. Check baselines, accuracy and timings, and cite the evidence.'],
+  ['分享实测','Share a run','帮我把昇腾实测整理成社区投稿。先问我模型、框架、卡型、命令和结果，去除敏感信息，只生成预览。','Help me prepare a community post. Ask for model, framework, hardware, commands and results. Remove sensitive details and only draft a preview.']
+ ];
+ const formats=[
+  ['Claude Code','claude mcp add --transport stdio ascend-atlas -- npx '+args.join(' ')],
+  ['Codex','codex mcp add ascend-atlas -- npx '+args.join(' ')],
+  ['Cursor / JSON',JSON.stringify({mcpServers:{'ascend-atlas':config}},null,2)]
+ ];
+ const labels=all('[data-en]').map(node=>[node,node.textContent]);
+ const box=el('#connectText'), choices=el('#connectChoices'), copy=el('#connectCopy');
+ const selected={skill:0,mcp:0};
+ const drafts=new Map();
+ let lang='zh',mode='skill',timer;
+ try{if(localStorage.getItem('atlas-welcome-lang')==='en')lang='en'}catch{}
+ const l=(zh,en)=>lang==='zh'?zh:en;
+ const draftKey=()=>lang+selected.skill;
+ function fit(){
+   box.style.height='auto';
+   box.style.height=box.scrollHeight+'px';
+ }
+ function caption(){
+   clearTimeout(timer);
+   copy.querySelector('span').textContent=mode==='skill'?l('复制指令','Copy prompt'):selected.mcp===2?l('复制配置','Copy config'):l('复制命令','Copy command');
+   copy.disabled=!box.value.trim();
+ }
+ function choose(){
+   const index=selected[mode],prompt=mode==='skill';
+   all('#connectChoices button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+   el('#connectHelp').textContent=prompt?
+     l('修改示例，复制给 Codex、Claude Code 等可联网的 Agent。','Edit an example and send it to a web-enabled agent like Codex or Claude Code.'):
+     index===2?l('将配置合并到 Cursor 的 mcp.json，重启客户端。需安装 Node.js 18+。','Merge this into Cursor’s mcp.json and restart. Requires Node.js 18+.'):
+     l('在终端运行命令，为 '+formats[index][0]+' 添加 5 个本地只读工具。需安装 Node.js 18+。','Run this in a terminal to add five read-only tools to '+formats[index][0]+'. Requires Node.js 18+.');
+   box.readOnly=!prompt;
+   box.setAttribute('aria-label',prompt?l('Agent 指令','Agent prompt'):l('MCP 配置','MCP configuration'));
+   box.value=prompt?(drafts.get(draftKey())??(l('请读取 ','Read ')+skill+'\n'+cases[index][lang==='zh'?2:3])):formats[index][1];
+   caption();
+   fit();
+ }
+ function display(){
+   root.lang=lang==='zh'?'zh-CN':'en';
+   for(const [node,zh] of labels)node.textContent=l(zh,node.dataset.en);
+   if(!root.hidden)document.title=l('Ascend Atlas · 面向 Agent 的昇腾训练与推理社区','Ascend Atlas · Training and inference on Ascend');
+   all('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+   all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+   el('#skillFile').hidden=mode!=='skill';
+   el('#mcpDocs').hidden=mode!=='mcp';
+   choices.setAttribute('aria-label',mode==='skill'?l('示例','Examples'):l('客户端','Client'));
+   choices.replaceChildren(...(mode==='skill'?cases:formats).map((item,index)=>{
+     const button=document.createElement('button');
+     button.textContent=mode==='skill'?l(item[0],item[1]):item[0];
+     button.onclick=()=>{selected[mode]=index;choose()};
+     return button;
+   }));
+   choose();
+ }
+ all('[data-lang]').forEach(b=>b.onclick=()=>{
+   lang=b.dataset.lang;
+   try{localStorage.setItem('atlas-welcome-lang',lang)}catch{}
+   display();
+ });
+ all('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;display()});
+ box.oninput=()=>{drafts.set(draftKey(),box.value);caption();fit()};
+ copy.onclick=async()=>{
+   try{
+     await navigator.clipboard.writeText(box.value);
+     copy.querySelector('span').textContent=l('已复制','Copied');
+   }catch{
+     box.focus();box.select();
+     copy.querySelector('span').textContent=l('已选中，请复制','Copy selection');
+   }
+   clearTimeout(timer);timer=setTimeout(caption,2200);
+ };
+ window.addEventListener('resize',()=>{if(!root.hidden)fit()});
+ let visible;
+ window.atlasWelcome=show=>{
+   if(visible===show)return;
+   visible=show;
+   root.hidden=!show;
+   document.querySelector('#directory').hidden=show;
+   document.querySelector('meta[name=theme-color]').content=show?'#122442':'#fafaf9';
+   if(show)display();
+ };
+ window.atlasWelcome(location.hash.length<=1);
+})();

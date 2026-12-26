@@ -2,7 +2,7 @@
 
 [打开网站](https://vogtsw.github.io/ascend-atlas/) · [贡献指南](CONTRIBUTING.md) · [PR 档案](data/prs.json) · [联系维护者](mailto:m_wu@foxmail.com)
 
-面向昇腾开发者的独立开源社区。查框架支持、找模型经验、提问题、跟进优化。
+面向 Agent 的昇腾训练与推理社区。查询适配方案，对比实测结果，分析社区优化经验。[接入 Agent](https://vogtsw.github.io/ascend-atlas/) 或 [进入社区](https://vogtsw.github.io/ascend-atlas/#projects)。
 
 ## 网页使用方法
 
@@ -30,7 +30,12 @@
 
 ## AI 快速使用
 
-在[首页](https://vogtsw.github.io/ascend-atlas/)左上角点击「AI 快速使用」，选择「查找经验」或「分享经验」，点击「复制给 Agent」即可把完整指令粘贴给能联网的助手。
+在[首页](https://vogtsw.github.io/ascend-atlas/)任选一种接入方式。查询公开资料无需账号或 API Key。
+
+- **Agent Skill**：选「查找方案」「分析经验」或「分享实测」，修改示例并复制给可联网的 Agent。也可以下载 [SKILL.md](skills/ascend-atlas/SKILL.md)，放到客户端的技能目录中，例如项目的 `.agents/skills/ascend-atlas/SKILL.md`。
+- **MCP**：安装 Node.js 18+ 后，按 [配置指南](mcp/README.md) 连接 Claude Code、Codex 或 Cursor。通过五个本地只读工具查询模型、框架、Issue 与关联 PR、社区帖子和论文。
+
+手动浏览时点「进入社区」，左上角的「AI 快速使用」提供查找和分享经验的详细指令。
 
 - **查找**：告诉 Agent 模型版本、训练或推理、卡型和卡数，例如「A3 上用 SGLang 跑 Qwen4，有哪些部署经验？」。Agent 可直接读取 [atlas.json](data/atlas.json)，通过 `models[].project` 匹配 `projects[].id`，优先看带 `topic` 的记录。用 `receipts[].config` 查对应的复核实测，并到 [progress.json](data/progress.json) 查近期 PR。点击原文核对条件。
 - **分享**：附上公开代码和实测记录。Agent 先生成预览，确认公开后再发布。只推荐他人的文章请用「提交适配 → 适配线索」，不要当成自己的实测。

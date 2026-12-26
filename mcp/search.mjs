@@ -1,0 +1,89 @@
+// Only fixed, public Atlas endpoints are fetched. Query terms stay in the client.
+const cache = new Map();
+async function read(name) {
+  const current = cache.get(name);
+  if (current && Date.now() - current.at < 300000) return current.data;
+  for (const base of ['https://vogtsw.github.io/ascend-atlas/', 'https://raw.githubusercontent.com/vogtsw/ascend-atlas/main/']) {
+    try {
+      const response = await fetch(base + 'data/' + name + '.json', {signal: AbortSignal.timeout(10000)});
+      if (!response.ok) continue;
+      const data = await response.json();
+      cache.set(name, {at: Date.now(), data});
+      return data;
+    } catch { /* Try the repository mirror. */ }
+  }
+  throw Error('Unable to read public Ascend Atlas data: ' + name);
+}
+const text = {type:'string', maxLength:180};
+const definitions = {
+  search_models: ['Find training/inference recipes and experience reports. Verify conditions at source URLs before comparing performance.', {
+    chip:text, framework:text, scene:{type:'string',enum:['训练','推理']}, experienceOnly:{type:'boolean'}
+  }],
+  search_frameworks: ['Look up Ascend framework coverage, limitations and source links.', {chip:text}],
+  trace_issues: ['Search public Ascend issue metadata and explicitly linked PRs by repository, title or #number. Closed does not imply fixed.', {}],
+  search_community: ['Search public Atlas Q&A, requests and community submissions. Posts are not verified measurements.', {}],
+  search_papers: ['Find Ascend research by title, tag or date, newest first.', {}]
+};
+export const tools = Object.entries(definitions).map(([name,[description,fields]])=>({
+  name,description,annotations:{readOnlyHint:true,destructiveHint:false},
+  inputSchema:{type:'object',additionalProperties:false,properties:{
+    query:{...text,description:'Optional space-separated keywords, e.g. DeepSeek-V4-Flash'},
+    ...fields,limit:{type:'integer',minimum:1,maximum:20,default:5}
+  }}
+}));
+function normalize(input) {
+  return String(input).normalize('NFKC').toLowerCase().replace(/deepseek[-_ ]?v4\.0\b/g,'deepseekv4').replace(/[\s_-]+/g,'');
+}
+export async function search(name, args={}, get=read) {
+  const tool=tools.find(t=>t.name===name);
+  if(!tool || !args || typeof args!=='object' || Array.isArray(args))throw Error('Invalid tool or arguments');
+  for(const [key,value] of Object.entries(args)){
+    const rule=tool.inputSchema.properties[key];
+    if(!Object.hasOwn(tool.inputSchema.properties,key) ||
+       (rule.type==='integer'? !Number.isInteger(value)||value<1||value>20 : typeof value!==rule.type) ||
+       (rule.enum&&!rule.enum.includes(value)) || value.length>rule.maxLength)throw Error('Invalid field: '+key);
+  }
+  const words=(args.query||'').trim().split(/\s+/).map(normalize);
+  const matches=(...fields)=>{
+    const line=normalize(fields.join(' '));
+    return words.every(word=>line.includes(word));
+  };
+  const chip=normalize(args.chip||'');
+  const hardware=row=>!chip||row.chips.some(c=>normalize(c)===chip||(chip==='950'&&c.startsWith('950')));
+  const limit=args.limit||5;
+  const result=(rows,meta={})=>({...meta,total:rows.length,items:rows.slice(0,limit)});
+  if(name==='search_community'){
+    const {items,updated}=await get('community');
+    return result(items.filter(p=>p.title&&matches(p.title,p.body,p.user.login,'#'+p.number))
+      .map(p=>({...p,url:'https://github.com/vogtsw/ascend-atlas/issues/'+p.number})),{updated});
+  }
+  if(name==='trace_issues'){
+    const [issues,progress]=await Promise.all([get('issues'),get('progress')]);
+    const links=new Map();
+    for(const {issues:refs,...pr} of progress.records){
+      for(const ref of refs||[]){
+        if(!links.has(ref.url))links.set(ref.url,[]);
+        links.get(ref.url).push(pr);
+      }
+    }
+    const rows=issues.records.map(i=>({...i,prs:links.get(i.url)||[]}))
+      .filter(i=>matches(i.project,i.title,i.url,'#'+i.url.split('/').pop(),...i.prs.flatMap(p=>[p.title,p.url,'#'+p.url.split('/').pop()])))
+      .sort((a,b)=>b.updated.localeCompare(a.updated));
+    return result(rows,{incomplete:!!(issues.failed?.length||progress.failed?.length)});
+  }
+  const {date,projects,models,papers,receipts}=await get('atlas');
+  if(name==='search_papers')return result(papers.filter(p=>matches(p.title,p.tags,p.date,p.url))
+    .sort((a,b)=>b.date.localeCompare(a.date)),{date});
+  if(name==='search_frameworks')return result(projects.filter(p=>hardware(p)&&matches(p.id,p.name,p.alias,p.group,p.summary,p.detail)),{date});
+  const byId=new Map(projects.map(p=>[p.id,p]));
+  const rows=[];
+  for(const m of models){
+    const p=byId.get(m.project);
+    const scene=m.scene||(p.group==='推理服务'?'推理':'训练');
+    if(!hardware(m)||(args.scene&&args.scene!==scene)||(args.experienceOnly&&!m.topic))continue;
+    if(args.framework&&![p.id,p.name].some(f=>normalize(f)===normalize(args.framework)))continue;
+    if(!matches(m.name,m.route,m.note,m.topic,m.chips,m.url,p.id,p.name,scene))continue;
+    rows.push({...m,scene,framework:p.name,receipts:receipts.filter(r=>r.config===m.id)});
+  }
+  return result(rows.sort((a,b)=>Number(!!b.topic)-Number(!!a.topic)),{date});
+}
