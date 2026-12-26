@@ -1,6 +1,6 @@
 # Ascend Atlas
 
-[打开网站](https://vogtsw.github.io/ascend-atlas/) · [贡献指南](CONTRIBUTING.md) · [PR 档案](data/prs.json) · [联系维护者](mailto:947254956@qq.com)
+[打开网站](https://vogtsw.github.io/ascend-atlas/) · [贡献指南](CONTRIBUTING.md) · [PR 档案](data/prs.json) · [联系维护者](mailto:m_wu@foxmail.com)
 
 面向昇腾开发者的独立开源社区。查框架支持、找模型经验、提问题、跟进优化。
 

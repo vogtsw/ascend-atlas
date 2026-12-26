@@ -144,7 +144,7 @@ async function loadIssues(){
      return {link:r.url,number:parts[2],slug:parts[1],name:find(r.project).name,title:r.title,
        status:r.state==='open'?'开放中':'已关闭',created:localDate(r.created),updated:localDate(r.updated)};
    }).filter(Boolean);
-   issueArchive={rows,day:localDate(Object.values(data.synced).sort().pop()),failed:data.failed.length};
+   issueArchive={rows,day:localDate(Object.values(data.synced).sort().pop())};
  }catch{issueError=true}
  loadingIssues=false;
  if(page==='people'){renderFilters();render()}
@@ -376,14 +376,8 @@ async function loadFeed(){
 }
 function renderActivity(){
  const el=$('#activity');
- el.hidden=page==='projects';
- if(el.hidden)return;
- if(issueView()){
-   const message=loadingIssues?'读取中…':issueError?'归档暂不可用':issueArchive?.failed?'部分仓库数据不完整':'按更新时间倒序';
-   el.innerHTML=`<div>${ext(repo+'/blob/main/data/issues.json','Issue 归档')}<span class="muted">展开查看关联 PR 和合入状态。关闭不等于已解决。</span></div>
-   <small role="status">${message}</small>`;
-   return;
- }
+ el.hidden=page==='projects'||issueView();
+ if(el.hidden){el.innerHTML='';return}
  const f=feed();
  const actions={
    models:(practiceTab()?'<span class="muted">数据来自原作者，未独立复测</span> ':'')+ext(repo+'/issues?q=is%3Aissue+%22模型实测%22+in%3Atitle','全部实测')+' <button class="accent" data-run="new">＋ 补充模型</button>',
@@ -619,7 +613,7 @@ function guide(){
  <h3>优化经验</h3><p>只收录有明确模型与昇腾环境的公开实践。点击标题看原文，点击仓库名查代码。性能数据来自原作者，单算子结果不代表端到端收益。</p>
  <h3>真机复现标准</h3><p>需公开代码版本、芯片型号及数量、驱动与 CANN 版本、复现命令、输入规格和可核验结果。性能优化需同条件基线与正确性对照。模拟、预测与真机数据分开。</p>
  <h3>如何共建</h3><p>在模型适配页选择“分享实测”，填写公开仓库和结果，预览后确认发布。可在问题与任务中查看进度和发起认领。自报需独立复核后才计入真机复现。</p>
- <p>有问题或建议？请联系 <a class="accent" href="mailto:947254956@qq.com">947254956@qq.com</a></p>${ext(repo+'/blob/main/CONTRIBUTING.md','查看完整贡献指南','goto')}`);
+ <p>有问题或建议？请联系 <a class="accent" href="mailto:m_wu@foxmail.com">m_wu@foxmail.com</a></p>${ext(repo+'/blob/main/CONTRIBUTING.md','查看完整贡献指南','goto')}`);
 }
 const atlasHome='https://vogtsw.github.io/ascend-atlas/';
 const agentPrompts={
