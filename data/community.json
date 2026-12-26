@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-26T16:22:38.515Z",
+  "updated": "2026-12-26T17:29:22.099Z",
   "items": [
+    {
+      "number": 19,
+      "title": "[社区提问:vllm] Qwen4-35B-A3B 为什么读不全图表里的文字？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 1,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：A3 双卡\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/27921\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 征集对照 · 2026-12-26】原帖用 W4A8C8 权重和 v0.35.0rc1-a3 镜像，输入 750 × 340 PNG，模型未正确描述图表。模型自述的图片尺寸并不等于真实预处理尺寸。\n\n用四角带标记、文字已知的测试图复测。请记录请求格式、实际预处理尺寸或视觉 token 数，以及四角和文字识别结果。\n\n以上为原帖记录，本站未独立复测。"
+    },
     {
       "number": 30,
       "title": "[社区提问:other] Qwen4-35B-A3B 在 910B2 上反复循环、偶尔不调用工具，如何排查？",
@@ -234,15 +243,6 @@
       },
       "comments": 0,
       "body": "- 框架：FlagOS\n- 卡型：910C\n- 链接：https://huggingface.co/FlagRelease/GLM-5.3-Flash-BF16-ascend-FlagOS/discussions/1\n- 领域：其他\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 征集对照 · 2026-12-26】原帖按 BF16 模型卡部署，并发 1、输入 128、输出 1024 token。TPOT 为 639 ms，解码约 1.56 tokens/s，报告接受率 0.2%。12 月 19 日有人追问部署参数。\n\n同一台机器预热后只切换投机解码，补充镜像、卡数、TP、采样参数和接受率指标名。开关两组的 TPOT、首字延迟和吞吐分别是多少？\n\n以上为原帖记录，本站未独立复测。"
-    },
-    {
-      "number": 19,
-      "title": "[社区提问:vllm] Qwen4-35B-A3B 为什么读不全图表里的文字？",
-      "user": {
-        "login": "vogtsw"
-      },
-      "comments": 0,
-      "body": "- 框架：vLLM-Ascend\n- 卡型：A3 双卡\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/27921\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 征集对照 · 2026-12-26】原帖用 W4A8C8 权重和 v0.35.0rc1-a3 镜像，输入 750 × 340 PNG，模型未正确描述图表。模型自述的图片尺寸并不等于真实预处理尺寸。\n\n用四角带标记、文字已知的测试图复测。请记录请求格式、实际预处理尺寸或视觉 token 数，以及四角和文字识别结果。\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 18,
