@@ -2071,6 +2071,42 @@
       "strategies": [
         "算子与编图"
       ]
+    },
+    {
+      "id": "model-ft-h3-image-441",
+      "generatedBy": "atlas-models-v1",
+      "config": "ft-h3-image-441",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "MiniMax-H3-Image",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "128K 图像 DiT 训练：Ulysses CP8、算子回放与 SwiGLU 融合",
+      "solution": "128K 图像 DiT 训练：Ulysses CP8、算子回放与 SwiGLU 融合",
+      "environment": "950DT",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "8 卡，64K 与 128K 对应的最小可运行 CP 分别为 4 和 8。保持 128K / CP8，增加 op_replay 和 SwiGLU 融合，步时 50.107 → 41.201 秒（−17.8%），峰值保留显存 87.06 → 88.18 GB。配套 FSDPTraining 验收用随机输入跑 20 步；不能归因于单个算子。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/441",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图",
+        "训练与采样"
+      ]
     }
   ]
 }

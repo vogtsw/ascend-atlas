@@ -4701,6 +4701,282 @@
         }
       ],
       "strategies": []
+    },
+    {
+      "id": "model-gpuworks-hy41-1326",
+      "generatedBy": "atlas-models-v1",
+      "config": "gpuworks-hy41-1326",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Hy4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "910B2 W4A8：DFly 2.1 单流延迟与并发吞吐取舍",
+      "solution": "910B2 W4A8：DFly 2.1 单流延迟与并发吞吐取舍",
+      "environment": "910B2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "GPUWorks 8 × 64 GiB，CANN 9.3，INT8 Engram 常驻 HBM。TP8、DFly K5 的单流 JSON 输出 512 tokens 时为 112.5 tok/s，无 DFly 吞吐档为 36.3。32 路、每请求 256 tokens 时，稳态聚合输出分别为 345.1 和 481.0 tok/s。两套配方不同，不可单独归因于 DFly。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/models/gpuworks/Hy4.1-flash-w4a8-Ascend",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-hy41-dfly-fork-3",
+      "generatedBy": "atlas-models-v1",
+      "config": "hy41-dfly-fork-3",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Hy4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "长上下文解码：跨草稿步批量投影词表（分支实验）",
+      "solution": "长上下文解码：跨草稿步批量投影词表（分支实验）",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "社区分支单项测试，4 卡 DP4 / TP1 / EP4，W4A8、INT8 Engram，虚拟预填充，模拟平均接受 3.5 tokens，目标前缀复用 96%。并发 4、每次 40 请求、输出 1024 tokens。131072 输入时稳定段 ITL 两次均值 19.865 → 18.830 ms，307200 输入时 21.714 → 20.836 ms。未验证组合变更与真实 KV 等价性。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/qianlingfeng1/vllm-ascend/pull/3",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-sgl-ernie55-1330",
+      "generatedBy": "atlas-models-v1",
+      "config": "sgl-ernie55-1330",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "ERNIE-5.5-Flash",
+      "framework": "SGLang Kernel NPU",
+      "project": "sgl-kernel-npu",
+      "chips": [
+        "A3",
+        "950PR"
+      ],
+      "problem": "multimax：融合四段 logits 变换（在审）",
+      "solution": "multimax：融合四段 logits 变换（在审）",
+      "environment": "A3 / 950PR",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "四段都读取原始 logits，避免串行修改输入。CANN 9.2.0，T=1、BF16、测试词表 32768。torch_native → Triton 的 eager 接口 P50：A3 为 134.06 → 14.05 µs，950PR 为 110.82 → 30.10 µs。仅测该形状，非整词表或整模型速度。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sgl-kernel-npu/pull/1330",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-sgl-ernie55-1331",
+      "generatedBy": "atlas-models-v1",
+      "config": "sgl-ernie55-1331",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "ERNIE-5.5-Flash",
+      "framework": "SGLang Kernel NPU",
+      "project": "sgl-kernel-npu",
+      "chips": [
+        "A3",
+        "950PR"
+      ],
+      "problem": "mHC：合并输入 RMSNorm、Sinkhorn 与多流混合（在审）",
+      "solution": "mHC：合并输入 RMSNorm、Sinkhorn 与多流混合（在审）",
+      "environment": "A3 / 950PR",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "T=1、4 路、隐藏维 4096，BF16，Sinkhorn 20 次，eps_outside_sqrt=True。torch_native → Triton，A3 的 eager 接口 P50 为 2811.09 → 57.18 µs；仅设备任务为 388.68 → 50.75 µs。950PR 接口 P50 为 834.54 → 80.17 µs。接口计时含主机下发等待。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sgl-kernel-npu/pull/1331",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-sgl-ernie55-1332",
+      "generatedBy": "atlas-models-v1",
+      "config": "sgl-ernie55-1332",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "ERNIE-5.5-Flash",
+      "framework": "SGLang Kernel NPU",
+      "project": "sgl-kernel-npu",
+      "chips": [
+        "A3",
+        "950PR"
+      ],
+      "problem": "多路由 TopK：校正偏置只参与选专家（在审）",
+      "solution": "多路由 TopK：校正偏置只参与选专家（在审）",
+      "environment": "A3 / 950PR",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "两路 sigmoid 分数求和，按加偏置的分数选专家，用原分数归一化再缩放。T=1、512 专家、Top10、FP32。torch_native → Triton 接口 P50：A3 为 113.74 → 19.50 µs，950PR 为 93.07 → 44.73 µs。A3 纯设备时间 38.17 → 13.04 µs，但比旧 Triton 的 10.58 µs 慢，编译器版本也不同。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sgl-kernel-npu/pull/1332",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-sgl-ernie55-1333",
+      "generatedBy": "atlas-models-v1",
+      "config": "sgl-ernie55-1333",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "ERNIE-5.5-Flash",
+      "framework": "SGLang Kernel NPU",
+      "project": "sgl-kernel-npu",
+      "chips": [
+        "A3",
+        "950PR"
+      ],
+      "problem": "MLA-DSA：合并 TopK 前缀与尾部滑窗的槽位索引（在审）",
+      "solution": "MLA-DSA：合并 TopK 前缀与尾部滑窗的槽位索引（在审）",
+      "environment": "A3 / 950PR",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "append_window_to_topk 拼接稀疏前缀与滑窗槽位。T=1、TopK 2048、窗口 128、页长 64、对齐 128。torch_native → Triton 接口 P50：A3 为 330.32 → 14.01 µs，950PR 为 321.83 → 62.94 µs。Base 和 Preview 可对照该窗口与 TopK，仅为索引构造微基准。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sgl-kernel-npu/pull/1333",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-ft-h3-image-441",
+      "generatedBy": "atlas-models-v1",
+      "config": "ft-h3-image-441",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "MiniMax-H3-Image",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "128K 图像 DiT 训练：Ulysses CP8、算子回放与 SwiGLU 融合",
+      "solution": "128K 图像 DiT 训练：Ulysses CP8、算子回放与 SwiGLU 融合",
+      "environment": "950DT",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "8 卡，64K 与 128K 对应的最小可运行 CP 分别为 4 和 8。保持 128K / CP8，增加 op_replay 和 SwiGLU 融合，步时 50.107 → 41.201 秒（−17.8%），峰值保留显存 87.06 → 88.18 GB。配套 FSDPTraining 验收用随机输入跑 20 步；不能归因于单个算子。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/441",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-ms-h3-1363",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms-h3-1363",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-H3",
+      "framework": "msModelSlim",
+      "project": "msmodelslim",
+      "chips": [],
+      "problem": "单卡量化报 BLAS: bad memory unallocation：排查线程设置",
+      "solution": "单卡量化报 BLAS: bad memory unallocation：排查线程设置",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "在导入 H3 适配器依赖前核对 OPENBLAS_NUM_THREADS 和 OMP_NUM_THREADS。修复后的默认值均为 32，不覆盖显式设置；音视频依赖补齐 av 18.1.1、soundfile 0.13.1。作者自测 INT 和 MXFP 流程通过。原帖未说明卡型，非通用最优线程数。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/msmodelslim/merge_requests/1363",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
     }
   ]
 }

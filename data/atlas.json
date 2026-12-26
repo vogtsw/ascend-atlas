@@ -1531,6 +1531,36 @@
         "https://gitcode.com/Ascend/mind-cluster"
       ],
       "alias": "MindCluster"
+    },
+    {
+      "id": "vllm-plugin-fl",
+      "name": "vLLM Plugin FL",
+      "group": "推理服务",
+      "status": "社区方案",
+      "summary": "FlagOS 多芯片推理插件",
+      "detail": "通过 FlagOS 后端运行 vLLM。昇腾模型示例需核对插件分支、权重格式与执行模式。",
+      "chips": [
+        "910C"
+      ],
+      "links": [
+        "https://github.com/flagos-ai/vllm-plugin-FL",
+        "https://github.com/flagos-ai/vllm-plugin-FL/blob/0.5.0-dev/docs/usage/ascend.md"
+      ]
+    },
+    {
+      "id": "sgl-kernel-npu",
+      "name": "SGLang Kernel NPU",
+      "group": "算子开发",
+      "status": "社区方案",
+      "summary": "SGLang 昇腾推理算子库",
+      "detail": "包含注意力、路由和激活等算子及参考实现。单算子对照需区分接口调用时间与设备任务时间。",
+      "chips": [
+        "A3",
+        "950PR"
+      ],
+      "links": [
+        "https://github.com/sgl-project/sgl-kernel-npu"
+      ]
     }
   ],
   "models": [
@@ -7824,6 +7854,161 @@
       "url": "https://github.com/sgl-project/sglang/pull/60182",
       "note": "8 卡 CANN 9.2.0，TP8 / Attention DP8 / EP8，目标和草稿后端都将长度保留在设备。每个 DP rank 一个请求，预热后测 30 个解码步，聚合生成 884.07 → 1026.05 tok/s，1536 个对比 token 一致。仅一次配对实验，模拟轮转专家路由，不含预填充。",
       "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "fl-mimo26-950",
+      "project": "vllm-plugin-fl",
+      "name": "MiMo-V2.6-Flash-RL",
+      "route": "BF16 权重转换与 V2 解码图回放（在审）",
+      "status": "仅功能支持",
+      "chips": [],
+      "url": "https://github.com/flagos-ai/vllm-plugin-FL/pull/950",
+      "note": "FlagOS 插件配合 vLLM 0.32。原始 FP8/MXFP4 分片不能直接加载，先离线解码为 BF16，文本示例需独立 Q/K/V 投影并保留 AutoConfig 映射。作者验证 TP16 文本 eager 和解码图回放，另检查图像、录音数字与视频帧序。未披露卡型和吞吐。",
+      "scene": "推理",
+      "guide": "https://github.com/flagos-ai/vllm-plugin-FL/blob/34868d3ce8605dc00c1ea962441e93815ab1ff36/examples/mimo_v26_flash_rl_ascend.py"
+    },
+    {
+      "id": "vl-ling33-28524",
+      "project": "vllm",
+      "name": "Ling-3.3-flash",
+      "route": "W4A8 同置服务：异步调度下交错流式解码与长预填充（在审）",
+      "status": "仅功能支持",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28524",
+      "note": "单机 8 个可见设备，TP8，CANN 9.2.1，Model Runner V2。分块预填充，BF16 DSpark 草稿 eager 每步最多提议 5 个 token，目标模型用 FULL_DECODE_ONLY。流式请求输出 192 tokens，期间插入 11392 tokens 的长输入，均成功完成。仅功能验证。",
+      "scene": "推理"
+    },
+    {
+      "id": "vl-hy41-28375",
+      "project": "vllm",
+      "name": "Hy4.1-Flash",
+      "route": "加载时将分块 FP8 转为动态 W8A8（在审）",
+      "status": "仅功能支持",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28375",
+      "note": "8 个 64 GiB 设备，TP8、EP、eager，BF16 KV，Engram 卸载到 CPU。fp8_mode=w8a8 在加载时解码 E4M3 并逐通道转为 INT8。短文本、7472 tokens 长输入与单图对话均返回预期答案；非原生 FP8 运算，未给出全面精度或速度对照。",
+      "scene": "推理"
+    },
+    {
+      "id": "gpuworks-hy41-1326",
+      "project": "vllm",
+      "name": "Hy4.1-Flash",
+      "route": "910B2 W4A8：DFly 2.1 单流延迟与并发吞吐取舍",
+      "status": "社区实践",
+      "chips": [
+        "910B2"
+      ],
+      "url": "https://modelscope.cn/models/gpuworks/Hy4.1-flash-w4a8-Ascend",
+      "note": "GPUWorks 8 × 64 GiB，CANN 9.3，INT8 Engram 常驻 HBM。TP8、DFly K5 的单流 JSON 输出 512 tokens 时为 112.5 tok/s，无 DFly 吞吐档为 36.3。32 路、每请求 256 tokens 时，稳态聚合输出分别为 345.1 和 481.0 tok/s。两套配方不同，不可单独归因于 DFly。",
+      "scene": "推理",
+      "guide": "https://github.com/flitai-io/gpuworks/pull/1326",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hy41-dfly-fork-3",
+      "project": "vllm",
+      "name": "Hy4.1-Flash",
+      "route": "长上下文解码：跨草稿步批量投影词表（分支实验）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/qianlingfeng1/vllm-ascend/pull/3",
+      "note": "社区分支单项测试，4 卡 DP4 / TP1 / EP4，W4A8、INT8 Engram，虚拟预填充，模拟平均接受 3.5 tokens，目标前缀复用 96%。并发 4、每次 40 请求、输出 1024 tokens。131072 输入时稳定段 ITL 两次均值 19.865 → 18.830 ms，307200 输入时 21.714 → 20.836 ms。未验证组合变更与真实 KV 等价性。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "sgl-ernie55-1330",
+      "project": "sgl-kernel-npu",
+      "name": "ERNIE-5.5-Flash",
+      "route": "multimax：融合四段 logits 变换（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3",
+        "950PR"
+      ],
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/pull/1330",
+      "note": "四段都读取原始 logits，避免串行修改输入。CANN 9.2.0，T=1、BF16、测试词表 32768。torch_native → Triton 的 eager 接口 P50：A3 为 134.06 → 14.05 µs，950PR 为 110.82 → 30.10 µs。仅测该形状，非整词表或整模型速度。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "sgl-ernie55-1331",
+      "project": "sgl-kernel-npu",
+      "name": "ERNIE-5.5-Flash",
+      "route": "mHC：合并输入 RMSNorm、Sinkhorn 与多流混合（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3",
+        "950PR"
+      ],
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/pull/1331",
+      "note": "T=1、4 路、隐藏维 4096，BF16，Sinkhorn 20 次，eps_outside_sqrt=True。torch_native → Triton，A3 的 eager 接口 P50 为 2811.09 → 57.18 µs；仅设备任务为 388.68 → 50.75 µs。950PR 接口 P50 为 834.54 → 80.17 µs。接口计时含主机下发等待。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "sgl-ernie55-1332",
+      "project": "sgl-kernel-npu",
+      "name": "ERNIE-5.5-Flash",
+      "route": "多路由 TopK：校正偏置只参与选专家（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3",
+        "950PR"
+      ],
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/pull/1332",
+      "note": "两路 sigmoid 分数求和，按加偏置的分数选专家，用原分数归一化再缩放。T=1、512 专家、Top10、FP32。torch_native → Triton 接口 P50：A3 为 113.74 → 19.50 µs，950PR 为 93.07 → 44.73 µs。A3 纯设备时间 38.17 → 13.04 µs，但比旧 Triton 的 10.58 µs 慢，编译器版本也不同。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "sgl-ernie55-1333",
+      "project": "sgl-kernel-npu",
+      "name": "ERNIE-5.5-Flash",
+      "route": "MLA-DSA：合并 TopK 前缀与尾部滑窗的槽位索引（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3",
+        "950PR"
+      ],
+      "url": "https://github.com/sgl-project/sgl-kernel-npu/pull/1333",
+      "note": "append_window_to_topk 拼接稀疏前缀与滑窗槽位。T=1、TopK 2048、窗口 128、页长 64、对齐 128。torch_native → Triton 接口 P50：A3 为 330.32 → 14.01 µs，950PR 为 321.83 → 62.94 µs。Base 和 Preview 可对照该窗口与 TopK，仅为索引构造微基准。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "ft-h3-image-441",
+      "project": "fsdpturbo",
+      "name": "MiniMax-H3-Image",
+      "route": "128K 图像 DiT 训练：Ulysses CP8、算子回放与 SwiGLU 融合",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/441",
+      "note": "8 卡，64K 与 128K 对应的最小可运行 CP 分别为 4 和 8。保持 128K / CP8，增加 op_replay 和 SwiGLU 融合，步时 50.107 → 41.201 秒（−17.8%），峰值保留显存 87.06 → 88.18 GB。配套 FSDPTraining 验收用随机输入跑 20 步；不能归因于单个算子。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/81",
+      "topic": "训练优化"
+    },
+    {
+      "id": "ms-h3-1363",
+      "project": "msmodelslim",
+      "name": "MiniMax-H3",
+      "route": "单卡量化报 BLAS: bad memory unallocation：排查线程设置",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/msmodelslim/merge_requests/1363",
+      "note": "在导入 H3 适配器依赖前核对 OPENBLAS_NUM_THREADS 和 OMP_NUM_THREADS。修复后的默认值均为 32，不覆盖显式设置；音视频依赖补齐 av 18.1.1、soundfile 0.13.1。作者自测 INT 和 MXFP 流程通过。原帖未说明卡型，非通用最优线程数。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/msmodelslim/issues/827",
       "topic": "推理优化"
     }
   ],
