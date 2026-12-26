@@ -5187,6 +5187,42 @@
       "strategies": [
         "显存与缓存"
       ]
+    },
+    {
+      "id": "model-hablog-02235231146597570008",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02235231146597570008",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3-32B",
+      "framework": "MindSpeed",
+      "project": "mindspeed",
+      "chips": [
+        "910B"
+      ],
+      "problem": "全参 SFT 训练数百步后才 OOM：用最长样本重做显存预算",
+      "solution": "全参 SFT 训练数百步后才 OOM：用最长样本重做显存预算",
+      "environment": "910B",
+      "recipe": {
+        "task": "SFT",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "单机 8×64 GB、TP8。原配置每卡批量 2、最长 8192，遇长样本后 OOM。改为批量 1、最长 4096、累积 8，选择性重算注意力与 MLP 中间态并缩小规约桶，作者报告激活峰值约 11 GB/卡。该做法截断约 3% 数据；若损失平稳但梯度范数突增，核对重算时 dropout 随机状态。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02235231146597570008",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "训练与采样"
+      ]
     }
   ]
 }

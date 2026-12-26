@@ -12890,6 +12890,252 @@
       "strategies": [
         "显存与缓存"
       ]
+    },
+    {
+      "id": "model-hablog-02228230782466965028",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02228230782466965028",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910C"
+      ],
+      "problem": "QuaRot 后 DSpark 首位接受率异常：查草稿词表是否误用主模型权重",
+      "solution": "QuaRot 后 DSpark 首位接受率异常：查草稿词表是否误用主模型权重",
+      "environment": "910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "A3 单机 8 卡、16 die，W4A8。主模型旋转而草稿保留原始基时，检查索引和描述文件中的 mtp.0.embed.weight 与 mtp.2.head.weight。补齐独立 BF16 词表后，草稿加载参数计数 120→122，首位接受率从 4.06% 恢复至详表三个窗口的 64.8%–74.9%。无旋转的同基权重不必照搬。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02228230782466965028",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-hablog-02226230649341998014",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02226230649341998014",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.6-27B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "单卡量化对照：固定 TP 与执行模式再测解码吞吐",
+      "solution": "单卡量化对照：固定 TP 与执行模式再测解码吞吐",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "vLLM 0.33.0，nightly-main-a3、TP1、eager。相同 3 题、温度 0、每题输出 512 token，BF16→W8A8 流式解码 21.01→33.87 tok/s，TPOT 47.60→29.53 ms，首 token 延迟均约 18.34 秒。另测 MTP3 的 81.28 tok/s 是 600 token 非流式端到端结果，不能直接相除。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02226230649341998014",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-hablog-02233231489733128085",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02233231489733128085",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.6-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910C"
+      ],
+      "problem": "双卡 W8A8：复现验收轮前核对默认 MTP、加载策略与镜像",
+      "solution": "双卡 W8A8：复现验收轮前核对默认 MTP、加载策略与镜像",
+      "environment": "910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "v0.30.0-a3、TP2、BF16 计算、lazy 加载、上下文上限 135168。作者验收轮未开 MTP，关闭思考、温度 0，GSM8K 前 100 题答对 96。另测随机 1024 入、256 出，100 请求并发 16，2.24 req/s，平均 TPOT 24.01 ms。文中说明新版配方默认开 MTP，结果需重测。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02233231489733128085",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-hablog-02234231487868228087",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02234231487868228087",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3-Next-80B-A3B-Instruct",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910C"
+      ],
+      "problem": "BF16 TP4：固定镜像和解码图，分开核对编译与服务延迟",
+      "solution": "BF16 TP4：固定镜像和解码图，分开核对编译与服务延迟",
+      "environment": "910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "A3，v0.23.0.post1-a3，FULL_DECODE_ONLY。作者记录加载约 258 秒，含编译 49.9 秒；关闭思考、温度 0，GSM8K 前 100 题答对 99。另测 1024 入、256 出，100 请求并发 16，1.26 req/s，平均 TTFT 3424.99 ms、TPOT 34.18 ms。未测长上下文。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02234231487868228087",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-hablog-02235231490469189081",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02235231490469189081",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3-VL-Reranker-2B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910C",
+        "910B3"
+      ],
+      "problem": "重排服务启动：按分类模型覆盖架构，传入绝对模板路径",
+      "solution": "重排服务启动：按分类模型覆盖架构，传入绝对模板路径",
+      "environment": "910C / 910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "v0.23.0.post1 系列，单卡 BF16 pooling，使用 /rerank。hf_overrides 设 Qwen3VLForSequenceClassification，分类词依次为 no、yes，并启用 is_original_qwen3_reranker；模板为 qwen3_vl_reranker.jinja。SciFact 100 次查询各 10 候选，A3/A2 的 nDCG@10 分别为 0.9869/0.9856。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02235231490469189081",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-hablog-02232231489853530098",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02232231489853530098",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3-Embedding-0.6B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910C",
+        "910B3"
+      ],
+      "problem": "向量检索：固定 pooling 接口、镜像与输入长度复测吞吐",
+      "solution": "向量检索：固定 pooling 接口、镜像与输入长度复测吞吐",
+      "environment": "910C / 910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "回放相同请求，分开记录首字延迟、输出吞吐和准确率。"
+      },
+      "result": "单卡 BF16，用 --runner pooling 和 /v1/embeddings。SciFact 300 次查询，A3/A2 的 nDCG@10 为 0.6664/0.666。A3 v0.23.0.post1-a3 随机输入 200 token、100 请求并发 16，28.58 req/s，平均端到端 542.27 ms。另一次 nightly 的 219.13 req/s 来自不同镜像，不作为同配置对照。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02232231489853530098",
+      "reproduce": "先查看来源，核对版本、数据与设备。回放相同请求，分开记录首字延迟、输出吞吐和准确率。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-hablog-02235231146597570008",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02235231146597570008",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen3-32B",
+      "framework": "MindSpeed",
+      "project": "mindspeed",
+      "chips": [
+        "910B"
+      ],
+      "problem": "全参 SFT 训练数百步后才 OOM：用最长样本重做显存预算",
+      "solution": "全参 SFT 训练数百步后才 OOM：用最长样本重做显存预算",
+      "environment": "910B",
+      "recipe": {
+        "task": "SFT",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "单机 8×64 GB、TP8。原配置每卡批量 2、最长 8192，遇长样本后 OOM。改为批量 1、最长 4096、累积 8，选择性重算注意力与 MLP 中间态并缩小规约桶，作者报告激活峰值约 11 GB/卡。该做法截断约 3% 数据；若损失平稳但梯度范数突增，核对重算时 dropout 随机状态。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02235231146597570008",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "训练与采样"
+      ]
     }
   ]
 }
