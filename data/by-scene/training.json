@@ -4485,6 +4485,243 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-field-fs-mr62",
+      "generatedBy": "atlas-models-v1",
+      "config": "field-fs-mr62",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Kimi-K3.1-Pro",
+      "framework": "FSDPTraining",
+      "project": "fsdp",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "DCP 续训对齐：数据加载使用独立随机数状态，验证下一批输入",
+      "solution": "DCP 续训对齐：数据加载使用独立随机数状态，验证下一批输入",
+      "environment": "950DT",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "8 卡、8 层语言模型、64 专家、27 层视觉塔，eager DSA，FSDP8 / EP8。第 100 步恢复后对照连续训练，第 101 步 loss 均为 5.639774，参数、Adam 状态、Torch/NPU 随机数、下一批数据、调度器和梯度一致。另跑 10 步 LoRA，合并导出后严格加载并再训练 1 步。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/62",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-field-fs-mr158",
+      "generatedBy": "atlas-models-v1",
+      "config": "field-fs-mr158",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Kimi-K3",
+      "framework": "FSDPTraining",
+      "project": "fsdp",
+      "chips": [],
+      "problem": "MXFP8 预训练：只量化第 1–90 层路由专家的分组矩阵乘",
+      "solution": "MXFP8 预训练：只量化第 1–90 层路由专家的分组矩阵乘",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "单机 8 卡，93 层、16 路由专家，FSDP8 / EP4、GBS 8。层号从 0 开始，末两层、共享专家和路由打分保留 BF16。固定初始权重和 COCO 输入顺序，历史 3000 步相对 BF16 的 loss 平均绝对相对误差 0.5295%，最后 100 步 0.3230%。更新后的公开脚本未重跑。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/158",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-field-fs-mr243",
+      "generatedBy": "atlas-models-v1",
+      "config": "field-fs-mr243",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Kimi-K3",
+      "framework": "FSDPTraining",
+      "project": "fsdp",
+      "chips": [],
+      "problem": "检查微调数据是否误走预训练分支，切换 fused AdamW 时预留显存（在审）",
+      "solution": "检查微调数据是否误走预训练分支，切换 fused AdamW 时预留显存（在审）",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "核对 stage=sft、train_on_prompt=false。K3 MXFP8 示例拟从 AdamWSwap 换到设备端 fused AdamW。另用独立脚本，8 卡 93 层 16 专家、EP4、GBS 8，从同一 BF16 SFT 第 200 步恢复。第 201–3200 步末两层保留 BF16 的混合精度组相对基线平均绝对相对误差 0.8678%。未重跑本提交与 K3.1 Pro。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/243",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-field-mm-mr3620",
+      "generatedBy": "atlas-models-v1",
+      "config": "field-mm-mr3620",
+      "category": "算子优化",
+      "scene": "训练",
+      "model": "Kimi-K3",
+      "framework": "MindSpeed-MM",
+      "project": "mindspeed-mm",
+      "chips": [
+        "A5"
+      ],
+      "problem": "单机 BF16 MegaMoE：先核对 SiTU 与路由，再测专家并行（在审）",
+      "solution": "单机 BF16 MegaMoE：先核对 SiTU 与路由，再测专家并行（在审）",
+      "environment": "A5",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "匹配 DeepEP 的 K3 SiTU 实现后，检查 alltoall、融合开关、负载均衡状态和激活类型。EP2 固定路由与权重，前向相对 L2 误差 0.371%。另测 EP8、8 层 64 专家、Top-16、模拟 8K 数据，50 步中第 10–30 步均值 2495.01 ms，MFU 47.64%，无整模基线。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindSpeed-MM/merge_requests/3620",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-field-fs-mr167",
+      "generatedBy": "atlas-models-v1",
+      "config": "field-fs-mr167",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Hy4",
+      "framework": "FSDPTraining",
+      "project": "fsdp",
+      "chips": [],
+      "problem": "正式版图文微调：分开验证权重子集与随机初始化的训练效率",
+      "solution": "正式版图文微调：分开验证权重子集与随机初始化的训练效率",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "正式版权重子集用 3 层、16 路由专家和相同样本对照 Transformers，20 步 loss 在日志精度内一致。另测双机 16 卡、78 层 32 专家、4K、GBS 32 的缩模 PoC，默认随机初始化。20 步 loss 11.88→3.08，第 6–20 步估算 MFU 约 40%。不是完整预训练权重的质量结论。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/167",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-field-fs-mr179",
+      "generatedBy": "atlas-models-v1",
+      "config": "field-fs-mr179",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Hy4-Flash",
+      "framework": "FSDPTraining",
+      "project": "fsdp",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "固定路由回归：MXFP8 配置下比较三项补丁的组合效果（在审）",
+      "solution": "固定路由回归：MXFP8 配置下比较三项补丁的组合效果（在审）",
+      "environment": "950DT",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "8 卡 EP8，42 层文本、27 层视觉、64 专家，固定路由、ChunkMoE 两块，COCO 补齐至 4096。两边均启用 MXFP8、随机初始化。FSDPTurbo !580、!676 与 FSDPTraining !179 联合对照，第 11–20 步均值 29.296→27.001 秒，采样峰值均为 95989 MB。各跑一次，不能当作 MXFP8 单项收益。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/179",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-field-fs-mr211",
+      "generatedBy": "atlas-models-v1",
+      "config": "field-fs-mr211",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "MiniMax-M3.1-Flash",
+      "framework": "FSDPTraining",
+      "project": "fsdp",
+      "chips": [],
+      "problem": "混合 NVFP4 / FP8：核对样本与标签后同时检查平均和单步误差（在审）",
+      "solution": "混合 NVFP4 / FP8：核对样本与标签后同时检查平均和单步误差（在审）",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "8 卡 EP8、60 层 8 专家缩模，同随机初值、800 条 COCO 样本，逐步核对批次、长度、标签和学习率。独立入口跑 100 步，loss 相对 BF16 的平均误差 0.4288%，但 37 步超过 0.5%，最大 0.9861%。未满足默认的 2000 步逐步验收。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/211",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
     }
   ]
 }

@@ -10712,6 +10712,124 @@
       "note": "单机 8 卡 TP8 / EP8、W4A8、DSpark7，加载时预排布路由专家 W13 与 W2。旧实现 9d4e463f8 的单批观测：并发 512 输出 4825.69→5062.78 tokens/s，256 时反降 1.20%。并发 128 的大幅增长受基线慢请求影响。改用原生 CATLASS 后的算子回放不能替代整网复测，未验证任务精度。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "field-fs-mr62",
+      "project": "fsdp",
+      "name": "Kimi-K3.1-Pro",
+      "route": "DCP 续训对齐：数据加载使用独立随机数状态，验证下一批输入",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/62",
+      "note": "8 卡、8 层语言模型、64 专家、27 层视觉塔，eager DSA，FSDP8 / EP8。第 100 步恢复后对照连续训练，第 101 步 loss 均为 5.639774，参数、Adam 状态、Torch/NPU 随机数、下一批数据、调度器和梯度一致。另跑 10 步 LoRA，合并导出后严格加载并再训练 1 步。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "field-fs-mr158",
+      "project": "fsdp",
+      "name": "Kimi-K3",
+      "route": "MXFP8 预训练：只量化第 1–90 层路由专家的分组矩阵乘",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/158",
+      "note": "单机 8 卡，93 层、16 路由专家，FSDP8 / EP4、GBS 8。层号从 0 开始，末两层、共享专家和路由打分保留 BF16。固定初始权重和 COCO 输入顺序，历史 3000 步相对 BF16 的 loss 平均绝对相对误差 0.5295%，最后 100 步 0.3230%。更新后的公开脚本未重跑。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "field-fs-mr243",
+      "project": "fsdp",
+      "name": "Kimi-K3",
+      "route": "检查微调数据是否误走预训练分支，切换 fused AdamW 时预留显存（在审）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/243",
+      "note": "核对 stage=sft、train_on_prompt=false。K3 MXFP8 示例拟从 AdamWSwap 换到设备端 fused AdamW。另用独立脚本，8 卡 93 层 16 专家、EP4、GBS 8，从同一 BF16 SFT 第 200 步恢复。第 201–3200 步末两层保留 BF16 的混合精度组相对基线平均绝对相对误差 0.8678%。未重跑本提交与 K3.1 Pro。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "field-mm-mr3620",
+      "project": "mindspeed-mm",
+      "name": "Kimi-K3",
+      "route": "单机 BF16 MegaMoE：先核对 SiTU 与路由，再测专家并行（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/merge_requests/3620",
+      "note": "匹配 DeepEP 的 K3 SiTU 实现后，检查 alltoall、融合开关、负载均衡状态和激活类型。EP2 固定路由与权重，前向相对 L2 误差 0.371%。另测 EP8、8 层 64 专家、Top-16、模拟 8K 数据，50 步中第 10–30 步均值 2495.01 ms，MFU 47.64%，无整模基线。",
+      "scene": "训练",
+      "topic": "算子优化"
+    },
+    {
+      "id": "field-fs-mr167",
+      "project": "fsdp",
+      "name": "Hy4",
+      "route": "正式版图文微调：分开验证权重子集与随机初始化的训练效率",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/167",
+      "note": "正式版权重子集用 3 层、16 路由专家和相同样本对照 Transformers，20 步 loss 在日志精度内一致。另测双机 16 卡、78 层 32 专家、4K、GBS 32 的缩模 PoC，默认随机初始化。20 步 loss 11.88→3.08，第 6–20 步估算 MFU 约 40%。不是完整预训练权重的质量结论。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "field-fs-mr179",
+      "project": "fsdp",
+      "name": "Hy4-Flash",
+      "route": "固定路由回归：MXFP8 配置下比较三项补丁的组合效果（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/179",
+      "note": "8 卡 EP8，42 层文本、27 层视觉、64 专家，固定路由、ChunkMoE 两块，COCO 补齐至 4096。两边均启用 MXFP8、随机初始化。FSDPTurbo !580、!676 与 FSDPTraining !179 联合对照，第 11–20 步均值 29.296→27.001 秒，采样峰值均为 95989 MB。各跑一次，不能当作 MXFP8 单项收益。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "field-fs-mr211",
+      "project": "fsdp",
+      "name": "MiniMax-M3.1-Flash",
+      "route": "混合 NVFP4 / FP8：核对样本与标签后同时检查平均和单步误差（在审）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/211",
+      "note": "8 卡 EP8、60 层 8 专家缩模，同随机初值、800 条 COCO 样本，逐步核对批次、长度、标签和学习率。独立入口跑 100 步，loss 相对 BF16 的平均误差 0.4288%，但 37 步超过 0.5%，最大 0.9861%。未满足默认的 2000 步逐步验收。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "field-ms-mr1384",
+      "project": "msmodelslim",
+      "name": "GLM-5.4",
+      "route": "QuaRot 量化：残差旋转后同步旋转 Loop 门控权重（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://gitcode.com/Ascend/msmodelslim/merge_requests/1384",
+      "note": "8 卡导出 W8A8 / W4A8，保留视觉和门控浮点张量，导出时将 loop_region_gate 权重右乘 global_rotation。4 条序列、515 个目标 token 的教师强制模拟量化中，W4A8 同步旋转后 PPL 2.6341→2.2375，BF16 参考 2.1666。未测线上服务或完整任务精度。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "field-infer-mr1475",
+      "project": "cann-recipes-infer",
+      "name": "GLM-5.4 Loop 5B",
+      "route": "6 个物理层、8 次访问：双池分页 KV 与解码图（旧方案，未合并）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/cann/cann-recipes-infer/merge_requests/1475",
+      "note": "仅限 Loop 5B 实验模型。FullAttention 与 LoopDual 分池，预填充 eager，解码 npugraph_ex，结合批量 FP8 GEMM 和旋转融合。单卡 batch 1、输入 4096 输出 128，P90 TPOT 15.64–15.97 ms，峰值已分配 34.35 GiB。176 题中仅 31 题通过，四卡分片评测不是 TP4。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [

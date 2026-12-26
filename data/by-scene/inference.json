@@ -6580,6 +6580,76 @@
         "算子与编图",
         "推理调度"
       ]
+    },
+    {
+      "id": "model-field-ms-mr1384",
+      "generatedBy": "atlas-models-v1",
+      "config": "field-ms-mr1384",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "GLM-5.4",
+      "framework": "msModelSlim",
+      "project": "msmodelslim",
+      "chips": [
+        "910B4"
+      ],
+      "problem": "QuaRot 量化：残差旋转后同步旋转 Loop 门控权重（在审）",
+      "solution": "QuaRot 量化：残差旋转后同步旋转 Loop 门控权重（在审）",
+      "environment": "910B4",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "8 卡导出 W8A8 / W4A8，保留视觉和门控浮点张量，导出时将 loop_region_gate 权重右乘 global_rotation。4 条序列、515 个目标 token 的教师强制模拟量化中，W4A8 同步旋转后 PPL 2.6341→2.2375，BF16 参考 2.1666。未测线上服务或完整任务精度。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/msmodelslim/merge_requests/1384",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-field-infer-mr1475",
+      "generatedBy": "atlas-models-v1",
+      "config": "field-infer-mr1475",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "GLM-5.4 Loop 5B",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "6 个物理层、8 次访问：双池分页 KV 与解码图（旧方案，未合并）",
+      "solution": "6 个物理层、8 次访问：双池分页 KV 与解码图（旧方案，未合并）",
+      "environment": "950DT",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "仅限 Loop 5B 实验模型。FullAttention 与 LoopDual 分池，预填充 eager，解码 npugraph_ex，结合批量 FP8 GEMM 和旋转融合。单卡 batch 1、输入 4096 输出 128，P90 TPOT 15.64–15.97 ms，峰值已分配 34.35 GiB。176 题中仅 31 题通过，四卡分片评测不是 TP4。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/cann-recipes-infer/merge_requests/1475",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
     }
   ]
 }
