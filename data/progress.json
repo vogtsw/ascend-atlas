@@ -1,5 +1,5 @@
 {
-  "since": "2026-12-26T17:19:07Z",
+  "since": "2026-12-26T17:23:22Z",
   "failed": [],
   "records": [
     {
@@ -7,6 +7,14 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
       "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
       "by": "tgrhn",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28776",
+      "title": "[Doc][Recipe] Align PaddleOCR-VL Ascend label and description with the naming spec",
+      "by": "JosephYouNew",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -31,14 +39,6 @@
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
       "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
       "by": "q664171689",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28776",
-      "title": "[Doc][Recipe] Align PaddleOCR-VL Ascend label and description with the naming spec",
-      "by": "JosephYouNew",
       "stage": "open",
       "date": "2026-12-26"
     },
