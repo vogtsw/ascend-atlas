@@ -15073,6 +15073,21 @@
       "note": "使用 MiniMax-M3-VL 的融合 gate/up 专家权重格式，EP dispatcher 可选 alltoall、allgather 或 MC2。长序列打开 Chunk Loss 降低 LM Head 峰值，激活卸载把 checkpoint 激活异步转到 Host；8K 配置只对 npu_fusion_attention.default 做 256MB Op Replay，避免对整个 self_attn scope 盲目缓存。单卡调试时 EP 和进程数都设为 1，未提供吞吐结果。",
       "scene": "训练",
       "topic": "训练优化"
+    },
+    {
+      "id": "ha70-dsv4-indexcache",
+      "project": "vllm",
+      "name": "DeepSeek-V4-Flash",
+      "route": "IndexCache 跨层复用：PP 分区对齐 C4 reuse group 后再测长上下文",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02201227336820595821",
+      "note": "单机 8 卡 A3、TP8、PP1、FP8 KV Cache、prefill chunk 16384，输入 64K、输出 512。修复 PP 切分点和 C4 reuse group 边界错位后，IndexCache 让索引器占 decode 时间从约 18% 降到 4.5%，每 token 52→44 ms，总吞吐约提升 18%；PP4 对齐后约 45 ms。还需同步 VLLM_PREFIX_CACHE_RETENTION_INTERVAL=16384 与 VLLM_ASCEND_ENABLE_FLASHCOMM1=1，DSpark 旋转状态不能混用缓存索引。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/pull/17921",
+      "topic": "推理优化"
     }
   ],
   "pulls": [

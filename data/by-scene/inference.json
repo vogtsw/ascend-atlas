@@ -12873,6 +12873,39 @@
         "量化与精度",
         "并行与通信"
       ]
+    },
+    {
+      "id": "model-ha70-dsv4-indexcache",
+      "generatedBy": "atlas-models-v1",
+      "config": "ha70-dsv4-indexcache",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "IndexCache 跨层复用：PP 分区对齐 C4 reuse group 后再测长上下文",
+      "solution": "IndexCache 跨层复用：PP 分区对齐 C4 reuse group 后再测长上下文",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "单机 8 卡 A3、TP8、PP1、FP8 KV Cache、prefill chunk 16384，输入 64K、输出 512。修复 PP 切分点和 C4 reuse group 边界错位后，IndexCache 让索引器占 decode 时间从约 18% 降到 4.5%，每 token 52→44 ms，总吞吐约提升 18%；PP4 对齐后约 45 ms。还需同步 VLLM_PREFIX_CACHE_RETENTION_INTERVAL=16384 与 VLLM_ASCEND_ENABLE_FLASHCOMM1=1，DSpark 旋转状态不能混用缓存索引。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02201227336820595821",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
     }
   ]
 }
