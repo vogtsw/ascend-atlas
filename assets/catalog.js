@@ -1562,6 +1562,19 @@ window.ATLAS = {
       "links": [
         "https://github.com/sgl-project/sgl-kernel-npu"
       ]
+    },
+    {
+      "id": "twinkle",
+      "name": "Twinkle",
+      "group": "训练微调",
+      "status": "社区方案",
+      "summary": "ModelScope 分布式训练与微调工具",
+      "detail": "上游列出昇腾 NPU 支持。使用 DeepSpeed 时需分别核对初始化和实际训练阶段的权重分片及卸载策略。",
+      "chips": [],
+      "links": [
+        "https://github.com/modelscope/twinkle",
+        "https://github.com/modelscope/twinkle/pull/530"
+      ]
     }
   ],
   "models": [
@@ -7027,9 +7040,10 @@ window.ATLAS = {
       ],
       "status": "社区实践",
       "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1705",
-      "note": "PR 实验，8 机 × 8 个 950DT，verl + vLLM-Ascend，Geo3K 同步训练 50 步。第 10–50 步 Actor 峰值分配稳定在 33.21 GiB，预留 39.04 GiB。",
+      "note": "VeOmni #1705 和 verl #9513 为同次 Geo3K 同步多模态 RL。8 机共 64 个 950DT，RLOO、QAT、R3 回放，冻结量化 Engram。逐步导出权重，50 步验证 Acc@1 从 60.50% 波动至 63.49%，训推 k3_kl 均值 0.00658。第 10–50 步 Actor 已分配峰值 33.21 GiB，预留 39.04 GiB。",
       "topic": "训练优化",
-      "scene": "训练"
+      "scene": "训练",
+      "guide": "https://github.com/verl-project/verl/pull/9513"
     },
     {
       "id": "veomni-practice-1616",
@@ -8741,6 +8755,131 @@ window.ATLAS = {
       "scene": "推理",
       "guide": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1257",
       "topic": "推理优化"
+    },
+    {
+      "id": "twinkle-qwen4-530",
+      "project": "twinkle",
+      "name": "Qwen4-35B-A3B",
+      "route": "LoRA 启动失败：在 ZeRO-3 分片前处理 PLE 大表",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://github.com/modelscope/twinkle/pull/530",
+      "note": "38.15 GiB 的 PLE 表超过该环境观测到的约 32 GiB HCCL 单次广播上限。ACCELERATE_DEEPSPEED_ZERO3_INIT=false 让加载器先冻结并卸载大表，再初始化 ZeRO-3；主机需能容纳未分片权重。早期实现配合模型修复在 4 个 NPU 上两次各跑 5 步，最终重构仅做 CPU 检查。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "vl-qwen4-lora-25297",
+      "project": "vllm",
+      "name": "Qwen4-35B-A3B",
+      "route": "LoRA 热加载成功后，怎样确认 GDN 投影也被覆盖",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/25297",
+      "note": "双卡短训、TP2 纯语言服务。按 q/k/v/o_proj、gate/up/down_proj 等后缀匹配，320 个 LoRA 张量均位于全注意力和共享专家，linear_attn 下统计的 240 个模块命中 0 个。需另查 in_proj_qkv、in_proj_z/a/b 与 out_proj 等实际名称。适配器可列出和生成不等于 GDN 已覆盖。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/issues/25296",
+      "topic": "推理优化"
+    },
+    {
+      "id": "verl-qwen4-9281",
+      "project": "verl",
+      "name": "Qwen4-35B-A3B",
+      "route": "可训练 PLE：初始化和同步时按行传输（旧分支）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/verl-project/verl/pull/9281",
+      "note": "约 76 GiB 的 FP32 PLE 表按行流式传输，避免每卡聚齐全表。8 卡 DAPO Math，FSDP / EP / VP 均为 8，采样 TP4，R3 回放并重算路由权重。早期 Turbo d911e5bd 的 200 步训推平均绝对 LogP 差均小于 0.01，均值 0.006826；fa2310c4 仅测 10 步。PR 已关闭未合入。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "verl-qwen4-9361",
+      "project": "verl",
+      "name": "Qwen4-35B-A3B",
+      "route": "Geo3K：重启后检查路由回放与旧策略 LogP 差（旧分支）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/verl-project/verl/pull/9361",
+      "note": "8 卡，16 提示 × 5 回答，长度上限 1024 / 2048，FSDP / EP / VP 均为 8、采样 TP4。第 2 步保存，新进程恢复后完成第 3 步。三步平均绝对 LogP 差为 0.007982、0.008579、0.008875，Actor 两次前向不匹配数为 0。未评测奖励，PR 已关闭未合入。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "relax-q4exp-996",
+      "project": "relax",
+      "name": "Qwen4-Exp",
+      "route": "分组 QSA：在相同 CP 下逐项切换注意力后端",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/redai-studio/Relax/pull/996",
+      "note": "单机 16 Die，裁剪为 8 个文本层、32 专家和 1 个 MTP 层，TP1 / EP16、GBS32、开重算关打包。固定 AscendC 索引器和 QHC，仅从 npu 切到 ascendc_grouped。各测一次，第 3–10 步均值 CP1 为 8.271 → 7.395 秒，Ulysses CP2 为 8.582 → 7.651 秒。非正式版 35B 成绩。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "relax-kimi31-1053",
+      "project": "relax",
+      "name": "Kimi-K3.1-Pro",
+      "route": "93 层图文 SFT：专家分片、序列切分与优化器回写（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://github.com/redai-studio/Relax/pull/1053",
+      "note": "开发版 V19 用预训练权重与真实路由。64 机 512 张物理卡、1024 逻辑设备，EP64、专家 FSDP16、CP4、GBS256，专家权重不卸载，分 4 批回写。100 步无跳过，第 3–100 步每物理卡 55.18 tok/s，单逻辑设备已分配峰值 49.66 GiB。最终打包补丁与检查点导出未做同规模复测。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "relax-kimi31-1149",
+      "project": "relax",
+      "name": "Kimi-K3.1-Pro",
+      "route": "四层 GRPO：规则奖励为零时如何单独验证更新链路（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://github.com/redai-studio/Relax/pull/1149",
+      "note": "双机 16 张物理卡、32 逻辑 NPU，GBS32，两个 TP16 采样引擎。按专家分片传权重，卸载末两层 MoE。OpenR1MM 三步的 96 个回答都达到 256 tokens 上限，奖励和梯度范数均为 0。另以 64 tokens 上限和交替 0/1 奖励跑两步，梯度范数 4.0835、4.0016，仅证明更新链路可执行。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "verl-kimi31-9188",
+      "project": "verl",
+      "name": "Kimi-K3.1-Pro",
+      "route": "同置 GRPO 导出词表时 OOM：先转 BF16 再聚合（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/verl-project/verl/pull/9188",
+      "note": "FP32 词表全量聚合曾请求每 rank 4.38 GiB 并 OOM。保留 FP32 主权重和检查点，将输出给采样端的分片先转 BF16。8 rank FSDP2 探针额外峰值 2.46 GiB/rank。另测 93 层、缩减为 32 专家的 5 步训练，后四步奖励均为零，且验证环境有额外修改。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "veomni-ds41-1633",
+      "project": "veomni",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "DSA 索引器：区分只取索引和需要反传分数的路径",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1633",
+      "note": "非候选层仅取索引时走 CANN lightning_indexer；请求可微分数或依赖候选集合时回退 eager。CP16、BF16、压缩比 4、Top512，完整索引器前向 64K 为 244.78 → 10.01 ms，256K 为 1471.02 → 107.51 ms。只覆盖索引器，不是整步提速。",
+      "scene": "训练",
+      "topic": "算子优化"
     }
   ],
   "pulls": [

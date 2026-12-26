@@ -3781,6 +3781,43 @@
       "strategies": [
         "量化与精度"
       ]
+    },
+    {
+      "id": "model-vl-qwen4-lora-25297",
+      "generatedBy": "atlas-models-v1",
+      "config": "vl-qwen4-lora-25297",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "LoRA 热加载成功后，怎样确认 GDN 投影也被覆盖",
+      "solution": "LoRA 热加载成功后，怎样确认 GDN 投影也被覆盖",
+      "environment": "910B3",
+      "recipe": {
+        "task": "LoRA",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "双卡短训、TP2 纯语言服务。按 q/k/v/o_proj、gate/up/down_proj 等后缀匹配，320 个 LoRA 张量均位于全注意力和共享专家，linear_attn 下统计的 240 个模块命中 0 个。需另查 in_proj_qkv、in_proj_z/a/b 与 out_proj 等实际名称。适配器可列出和生成不等于 GDN 已覆盖。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/issues/25297",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/25297"
+      ],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
     }
   ]
 }

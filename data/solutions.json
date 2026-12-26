@@ -3085,7 +3085,7 @@
         "versions": {},
         "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
       },
-      "result": "PR 实验，8 机 × 8 个 950DT，verl + vLLM-Ascend，Geo3K 同步训练 50 步。第 10–50 步 Actor 峰值分配稳定在 33.21 GiB，预留 39.04 GiB。",
+      "result": "VeOmni #1705 和 verl #9513 为同次 Geo3K 同步多模态 RL。8 机共 64 个 950DT，RLOO、QAT、R3 回放，冻结量化 Engram。逐步导出权重，50 步验证 Acc@1 从 60.50% 波动至 63.49%，训推 k3_kl 均值 0.00658。第 10–50 步 Actor 已分配峰值 33.21 GiB，预留 39.04 GiB。",
       "evidence": "经验索引",
       "verification": "已有方案",
       "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
@@ -6444,6 +6444,330 @@
       "strategies": [
         "量化与精度"
       ]
+    },
+    {
+      "id": "model-twinkle-qwen4-530",
+      "generatedBy": "atlas-models-v1",
+      "config": "twinkle-qwen4-530",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "Twinkle",
+      "project": "twinkle",
+      "chips": [],
+      "problem": "LoRA 启动失败：在 ZeRO-3 分片前处理 PLE 大表",
+      "solution": "LoRA 启动失败：在 ZeRO-3 分片前处理 PLE 大表",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": "LoRA",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "38.15 GiB 的 PLE 表超过该环境观测到的约 32 GiB HCCL 单次广播上限。ACCELERATE_DEEPSPEED_ZERO3_INIT=false 让加载器先冻结并卸载大表，再初始化 ZeRO-3；主机需能容纳未分片权重。早期实现配合模型修复在 4 个 NPU 上两次各跑 5 步，最终重构仅做 CPU 检查。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/modelscope/twinkle/pull/530",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-vl-qwen4-lora-25297",
+      "generatedBy": "atlas-models-v1",
+      "config": "vl-qwen4-lora-25297",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "LoRA 热加载成功后，怎样确认 GDN 投影也被覆盖",
+      "solution": "LoRA 热加载成功后，怎样确认 GDN 投影也被覆盖",
+      "environment": "910B3",
+      "recipe": {
+        "task": "LoRA",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "双卡短训、TP2 纯语言服务。按 q/k/v/o_proj、gate/up/down_proj 等后缀匹配，320 个 LoRA 张量均位于全注意力和共享专家，linear_attn 下统计的 240 个模块命中 0 个。需另查 in_proj_qkv、in_proj_z/a/b 与 out_proj 等实际名称。适配器可列出和生成不等于 GDN 已覆盖。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/issues/25297",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/25297"
+      ],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-verl-qwen4-9281",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-qwen4-9281",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "可训练 PLE：初始化和同步时按行传输（旧分支）",
+      "solution": "可训练 PLE：初始化和同步时按行传输（旧分支）",
+      "environment": "950DT",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "约 76 GiB 的 FP32 PLE 表按行流式传输，避免每卡聚齐全表。8 卡 DAPO Math，FSDP / EP / VP 均为 8，采样 TP4，R3 回放并重算路由权重。早期 Turbo d911e5bd 的 200 步训推平均绝对 LogP 差均小于 0.01，均值 0.006826；fa2310c4 仅测 10 步。PR 已关闭未合入。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/verl-project/verl/pull/9281",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/verl-project/verl/pull/9281",
+          "date": "2026-12-25",
+          "stage": "closed",
+          "by": "xssty123"
+        }
+      ],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-verl-qwen4-9361",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-qwen4-9361",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-35B-A3B",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "Geo3K：重启后检查路由回放与旧策略 LogP 差（旧分支）",
+      "solution": "Geo3K：重启后检查路由回放与旧策略 LogP 差（旧分支）",
+      "environment": "950DT",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "8 卡，16 提示 × 5 回答，长度上限 1024 / 2048，FSDP / EP / VP 均为 8、采样 TP4。第 2 步保存，新进程恢复后完成第 3 步。三步平均绝对 LogP 差为 0.007982、0.008579、0.008875，Actor 两次前向不匹配数为 0。未评测奖励，PR 已关闭未合入。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/verl-project/verl/pull/9361",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/verl-project/verl/pull/9361",
+          "date": "2026-12-25",
+          "stage": "closed",
+          "by": "xssty123"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-relax-q4exp-996",
+      "generatedBy": "atlas-models-v1",
+      "config": "relax-q4exp-996",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Qwen4-Exp",
+      "framework": "Relax",
+      "project": "relax",
+      "chips": [
+        "A3"
+      ],
+      "problem": "分组 QSA：在相同 CP 下逐项切换注意力后端",
+      "solution": "分组 QSA：在相同 CP 下逐项切换注意力后端",
+      "environment": "A3",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "单机 16 Die，裁剪为 8 个文本层、32 专家和 1 个 MTP 层，TP1 / EP16、GBS32、开重算关打包。固定 AscendC 索引器和 QHC，仅从 npu 切到 ascendc_grouped。各测一次，第 3–10 步均值 CP1 为 8.271 → 7.395 秒，Ulysses CP2 为 8.582 → 7.651 秒。非正式版 35B 成绩。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/redai-studio/Relax/pull/996",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-relax-kimi31-1053",
+      "generatedBy": "atlas-models-v1",
+      "config": "relax-kimi31-1053",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Kimi-K3.1-Pro",
+      "framework": "Relax",
+      "project": "relax",
+      "chips": [
+        "910C"
+      ],
+      "problem": "93 层图文 SFT：专家分片、序列切分与优化器回写（在审）",
+      "solution": "93 层图文 SFT：专家分片、序列切分与优化器回写（在审）",
+      "environment": "910C",
+      "recipe": {
+        "task": "SFT",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "开发版 V19 用预训练权重与真实路由。64 机 512 张物理卡、1024 逻辑设备，EP64、专家 FSDP16、CP4、GBS256，专家权重不卸载，分 4 批回写。100 步无跳过，第 3–100 步每物理卡 55.18 tok/s，单逻辑设备已分配峰值 49.66 GiB。最终打包补丁与检查点导出未做同规模复测。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/redai-studio/Relax/pull/1053",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-relax-kimi31-1149",
+      "generatedBy": "atlas-models-v1",
+      "config": "relax-kimi31-1149",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Kimi-K3.1-Pro",
+      "framework": "Relax",
+      "project": "relax",
+      "chips": [
+        "910C"
+      ],
+      "problem": "四层 GRPO：规则奖励为零时如何单独验证更新链路（在审）",
+      "solution": "四层 GRPO：规则奖励为零时如何单独验证更新链路（在审）",
+      "environment": "910C",
+      "recipe": {
+        "task": "GRPO",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "双机 16 张物理卡、32 逻辑 NPU，GBS32，两个 TP16 采样引擎。按专家分片传权重，卸载末两层 MoE。OpenR1MM 三步的 96 个回答都达到 256 tokens 上限，奖励和梯度范数均为 0。另以 64 tokens 上限和交替 0/1 奖励跑两步，梯度范数 4.0835、4.0016，仅证明更新链路可执行。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/redai-studio/Relax/pull/1149",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-verl-kimi31-9188",
+      "generatedBy": "atlas-models-v1",
+      "config": "verl-kimi31-9188",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Kimi-K3.1-Pro",
+      "framework": "verl",
+      "project": "verl",
+      "chips": [
+        "950DT"
+      ],
+      "problem": "同置 GRPO 导出词表时 OOM：先转 BF16 再聚合（在审）",
+      "solution": "同置 GRPO 导出词表时 OOM：先转 BF16 再聚合（在审）",
+      "environment": "950DT",
+      "recipe": {
+        "task": "GRPO",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "FP32 词表全量聚合曾请求每 rank 4.38 GiB 并 OOM。保留 FP32 主权重和检查点，将输出给采样端的分片先转 BF16。8 rank FSDP2 探针额外峰值 2.46 GiB/rank。另测 93 层、缩减为 32 专家的 5 步训练，后四步奖励均为零，且验证环境有额外修改。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/verl-project/verl/pull/9188",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-veomni-ds41-1633",
+      "generatedBy": "atlas-models-v1",
+      "config": "veomni-ds41-1633",
+      "category": "算子优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "VeOmni",
+      "project": "veomni",
+      "chips": [
+        "910C"
+      ],
+      "problem": "DSA 索引器：区分只取索引和需要反传分数的路径",
+      "solution": "DSA 索引器：区分只取索引和需要反传分数的路径",
+      "environment": "910C",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "非候选层仅取索引时走 CANN lightning_indexer；请求可微分数或依赖候选集合时回退 eager。CP16、BF16、压缩比 4、Top512，完整索引器前向 64K 为 244.78 → 10.01 ms，256K 为 1471.02 → 107.51 ms。只覆盖索引器，不是整步提速。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/ByteDance-Seed/VeOmni/pull/1633",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
     }
   ]
 }
