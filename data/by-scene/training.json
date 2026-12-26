@@ -5910,6 +5910,180 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-glm55-fusion",
+      "generatedBy": "atlas-models-v1",
+      "config": "glm55-fusion",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "GLM-5.5",
+      "framework": "TorchTitan",
+      "project": "torchtitan",
+      "chips": [
+        "A5"
+      ],
+      "problem": "GLM-CSA 八卡缩模：按算子族切换融合实现，核对显存余量（在审）",
+      "solution": "GLM-CSA 八卡缩模：按算子族切换融合实现，核对显存余量（在审）",
+      "environment": "A5",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "0.3.0 分支提案，随机初始化 20 层、18 专家、8K，强制均衡。20 步取第 2–20 步，默认融合栈 11513 tok/s、每卡峰值预留 71.6 GiB；另装算子包并设 GLM55_OPS_ZAI=1，种子 42 时 11719 tok/s、75.7 GiB。可按族回退。两行种子不同，不作单项加速或官方权重结论。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/torchtitan-npu/merge_requests/1698",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-glm55-replay",
+      "generatedBy": "atlas-models-v1",
+      "config": "glm55-replay",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "GLM-5.5",
+      "framework": "TorchTitan",
+      "project": "torchtitan",
+      "chips": [
+        "A5"
+      ],
+      "problem": "重算复用：保留投影和专家合并结果，换取更短训练步时（在审）",
+      "solution": "重算复用：保留投影和专家合并结果，换取更短训练步时（在审）",
+      "environment": "A5",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "8 卡、8K、20 步缩模实验。GLM55_REPLAY_CHECKPOINT=1 让反向重算读取前向记录。相对文档中的 master，整步 7.398→6.165 秒，rank 0 峰值预留 69.9→71.96 GiB。记录放主机会增加内存和 PCIe 往返；另测 100 步预留未持续增长，未验证长期训练或真实路由。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/torchtitan-npu/blob/f2a326c13fa1b22211c32885e7eafc4d9bc8c2d1/docs/feature_guides/glm5_5.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-glm55-optim",
+      "generatedBy": "atlas-models-v1",
+      "config": "glm55-optim",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "GLM-5.5",
+      "framework": "TorchTitan",
+      "project": "torchtitan",
+      "chips": [
+        "A5"
+      ],
+      "problem": "路由专家从 AdamW 换到 Muon：先对齐更新幅度，再判断收敛（在审）",
+      "solution": "路由专家从 AdamW 换到 Muon：先对齐更新幅度，再判断收敛（在审）",
+      "environment": "A5",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "早期 8 卡缩模，20 层、36 专家、序列 1024，同种子同数据、学习率 1e−5。首步 loss 相同，201–300 步内 Muon 的 50 步均值最多高约 1.33，851–900 步差距缩到 0.018。无需跨卡传输的 8 专家对照也有差距。作者未单调 Muon 学习率，不能据此排序优化器。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/torchtitan-npu/blob/f2a326c13fa1b22211c32885e7eafc4d9bc8c2d1/examples/glm5_5/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-glm55-fp8",
+      "generatedBy": "atlas-models-v1",
+      "config": "glm55-fp8",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "GLM-5.5",
+      "framework": "TorchTitan",
+      "project": "torchtitan",
+      "chips": [
+        "A5"
+      ],
+      "problem": "Block-MX FP8 与 MXFP8 专家通信：按节点另测显存与吞吐（在审）",
+      "solution": "Block-MX FP8 与 MXFP8 专家通信：按节点另测显存与吞吐（在审）",
+      "environment": "A5",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "0.3.0 试验脚本，8 卡、20 层、18 专家、序列 8192、强制均衡。BF16 策略上启用 TorchAO-NPU 低精度，另需 cann_ops_transformer_glmli_pa。20 步 loss 13.39384→13.08573，稳定段总吞吐 11267 tok/s，单卡峰值预留 70.8 GiB。与默认融合栈不在同一节点，不推算低精度加速比。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/torchtitan-npu/blob/f2a326c13fa1b22211c32885e7eafc4d9bc8c2d1/examples/glm5_5/glm5_5_8p_cpt_a5_fp8.sh",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "量化与精度",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-glm55-shards",
+      "generatedBy": "atlas-models-v1",
+      "config": "glm55-shards",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "GLM-5.5",
+      "framework": "TorchTitan",
+      "project": "torchtitan",
+      "chips": [
+        "A5"
+      ],
+      "problem": "32 卡 78 层缩专家配置：按序列长度限制回放记录（在审）",
+      "solution": "32 卡 78 层缩专家配置：按序列长度限制回放记录（在审）",
+      "environment": "A5",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "早期功能分支 4×8 卡，18 专家，稠密 FSDP32、EP2×EFSDP16，沿矩阵维分片。8K 只记录末 30 个 MoE 层的 gate/up、末 10 块的线性层，最后 10 块记录留在设备，锁页池单次分配上限 4 GiB。每卡约需设备 81 GiB、主机 80 GiB。非本次合入版复测，1024 卡策略未上机。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/torchtitan-npu/blob/f2a326c13fa1b22211c32885e7eafc4d9bc8c2d1/examples/glm5_5/glm5_5_32p_cpt_a5.sh",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
     }
   ]
 }
