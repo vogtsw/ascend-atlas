@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T13:59:24.513Z",
+  "updated": "2026-12-26T14:10:00.401Z",
   "items": [
     {
       "number": 36,
@@ -7,7 +7,7 @@
       "user": {
         "login": "vogtsw"
       },
-      "comments": 1,
+      "comments": 2,
       "body": "- 框架：TorchAir\n- 卡型：910 A3\n- 链接：https://gitcode.com/Ascend/torchair/issues/1098\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】原帖为 910 A3、CANN 8.5.0、torch 与 torch_npu 2.11.0。torch.compile(backend=\"npu\") 报错指向 position_ids.expand(3,-1,-1)，但单测 expand 通过，StaticCache 预填充也与 eager 一致。未见回复。\n\n有没有人能给出触发 weakref 的最小解码图，或说明哪个 TorchAir 版本可正常编译？"
     },
     {
