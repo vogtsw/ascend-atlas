@@ -1,25 +1,45 @@
 {
-  "since": "2026-12-26T18:50:45Z",
+  "since": "2026-12-26T18:54:15Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T18:50:45Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T18:50:45Z",
-    "verl-project/verl": "2026-12-26T18:50:45Z",
-    "sgl-project/sglang": "2026-12-26T18:50:45Z",
-    "kvcache-ai/Mooncake": "2026-12-26T18:50:45Z",
-    "Ascend/TransferQueue": "2026-12-26T18:50:45Z",
-    "Ascend/pytorch": "2026-12-26T18:50:45Z",
-    "modelscope/ms-swift": "2026-12-26T18:50:45Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T18:50:45Z",
-    "LMCache/LMCache": "2026-12-26T18:50:45Z",
-    "hw-native-sys/pto-isa": "2026-12-26T18:50:45Z",
-    "ggml-org/llama.cpp": "2026-12-26T18:50:45Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T18:50:45Z",
-    "Ascend/MindSpeed": "2026-12-26T18:50:45Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T18:50:45Z",
-    "Ascend/MindIE-LLM": "2026-12-26T18:50:45Z"
+    "vllm-project/vllm-ascend": "2026-12-26T18:54:15Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T18:54:15Z",
+    "verl-project/verl": "2026-12-26T18:54:15Z",
+    "sgl-project/sglang": "2026-12-26T18:54:15Z",
+    "kvcache-ai/Mooncake": "2026-12-26T18:54:15Z",
+    "Ascend/TransferQueue": "2026-12-26T18:54:15Z",
+    "Ascend/pytorch": "2026-12-26T18:54:15Z",
+    "modelscope/ms-swift": "2026-12-26T18:54:15Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T18:54:15Z",
+    "LMCache/LMCache": "2026-12-26T18:54:15Z",
+    "hw-native-sys/pto-isa": "2026-12-26T18:54:15Z",
+    "ggml-org/llama.cpp": "2026-12-26T18:54:15Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T18:54:15Z",
+    "Ascend/MindSpeed": "2026-12-26T18:54:15Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T18:54:15Z",
+    "Ascend/MindIE-LLM": "2026-12-26T18:54:15Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28781",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "xudong006",
+      "title": "[BugFix][Recipe] Remove redundant /dev/loop0 from DeepSeek-V4.1-Flash A3 DRAM memcache preset",
+      "updated_at": "2026-12-26T18:52:02Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/27804"
+      ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "tgrhn",
+      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
+      "updated_at": "2026-12-26T18:51:52Z",
+      "references": []
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28774",
       "framework": "vLLM-Ascend",
@@ -139,15 +159,6 @@
       "author": "VitalyAnkh",
       "title": "[Perf] activation: Add JIT unary kernels for NewGELU and QuickGELU",
       "updated_at": "2026-12-26T17:31:43Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "tgrhn",
-      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
-      "updated_at": "2026-12-26T17:31:14Z",
       "references": []
     },
     {

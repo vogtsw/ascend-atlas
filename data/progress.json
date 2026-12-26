@@ -1,7 +1,29 @@
 {
-  "since": "2026-12-26T18:50:45Z",
+  "since": "2026-12-26T18:54:15Z",
   "failed": [],
   "records": [
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28781",
+      "title": "[BugFix][Recipe] Remove redundant /dev/loop0 from DeepSeek-V4.1-Flash A3 DRAM memcache preset",
+      "by": "xudong006",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/27804",
+          "title": "[Doc][Recipe] ascend_a3_memcache preset: --device /dev/loop0 breaks container creation on fresh A3 hosts"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
+      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
+      "by": "tgrhn",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28774",
@@ -115,14 +137,6 @@
       "url": "https://github.com/sgl-project/sglang/pull/60297",
       "title": "[Perf] activation: Add JIT unary kernels for NewGELU and QuickGELU",
       "by": "VitalyAnkh",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27306",
-      "title": "[Feature][Model] Add opt-in packed MXFP4 expert GMM for Ascend",
-      "by": "tgrhn",
       "stage": "open",
       "date": "2026-12-26"
     },
