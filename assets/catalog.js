@@ -1688,6 +1688,23 @@ window.ATLAS = {
         "https://github.com/pupa880/orangepi-ascend310b-asr",
         "https://github.com/pupa880/orangepi-ascend310b-asr/blob/f7643166e5d839721f3df17fb7c1007e6c8836ac/README.md"
       ]
+    },
+    {
+      "id": "pypto-lib",
+      "name": "PyPTO-Lib",
+      "group": "算子开发",
+      "status": "社区方案",
+      "chips": [
+        "A2",
+        "A3",
+        "A5"
+      ],
+      "summary": "昇腾模型算子、整网推理与 Torch 对照",
+      "detail": "从单算子到预填充和解码图，提供 PyPTO 实现、设备执行脚本和数值对照。覆盖 DeepSeek V4.1 Flash、GLM-5.3-Flash、Qwen3.8-27B 等，硬件和验证范围见各模型记录。",
+      "links": [
+        "https://github.com/hw-native-sys/pypto-lib",
+        "https://github.com/hw-native-sys/pypto-lib/blob/main/README.md"
+      ]
     }
   ],
   "models": [
@@ -12413,6 +12430,176 @@ window.ATLAS = {
       "note": "Kimi KDA 共用路径，单卡 CANN 9.2.0、BF16、头维 128、FP32 状态；beta 已处理时回退 chunk64。12 项算子验证通过。早期同接口版本 T=24576、12 头，预热 5 次后取 20 次中位数，适配层 chunk64→32 为 2693.592→1772.265 μs。两组均内置 Q/K 归一化，未加载模型权重，不代表整模提速。",
       "scene": "推理",
       "topic": "算子优化"
+    },
+    {
+      "id": "pto42-2359",
+      "project": "pypto-lib",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1017 预填充：合并 Q-B 与 Index-Q 投影，复用滑窗 KV 写入",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://github.com/hw-native-sys/pypto-lib/pull/2359",
+      "note": "CP1 时不超过 1152 行可一次完成重索引。单卡 2×140 行、128K 合成输入，重索引中位数 511.44→487.21 μs。早期版本用 8 卡 DP8/EP8、40 层真权重和 KV 回放，2K 开 DSpark 与 32K 关 DSpark 的耗时分别下降 0.120%、0.215%，末 token logits 完全一致。不能把局部收益外推到整网。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "pto42-2270",
+      "project": "pypto-lib",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "FP4 缓存：批量验证槽位，按活跃行数分配预填充投影",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/hw-native-sys/pypto-lib/pull/2270",
+      "note": "每 1024 个槽一批，跳过空批并合并连续读取。8 卡 DP8/EP8、CP1、128K 上下文，40 层每卡 2K 输入时，FP4 读取累计 225.17→143.53 μs，投影累计 390.98→212.82 μs。2K 和 32K 两档完整前向差异都在运行波动内。测于分块接口重构前。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "pto42-2385",
+      "project": "pypto-lib",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1M 上下文：双缓冲复用稠密打分的临时空间",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://github.com/hw-native-sys/pypto-lib/pull/2385",
+      "note": "为选区和池化显式设置完成依赖，复用两块 BF16 缓冲区。CP1、8K 分块、40 层 EP2/DP2、回放 128 行，图构建时堆空间规划由此前 10.91 降到 4.42 GiB，不是整机显存峰值。另测单卡 128K、512K 三组子路径，设备耗时变化在 −0.04% 到 +0.11% 之间。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "pto42-2341",
+      "project": "pypto-lib",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "Engram：把 FP8 数据和缩放因子合成一次远端读取",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://github.com/hw-native-sys/pypto-lib/pull/2341",
+      "note": "256 B 数据和 8 B 缩放因子打包为 264 B，读取宽度 288 B，有效宽度 264 B。双卡两层、预热 5 次后取 20 次中位数。表在主机时，4K 预填充 4698.50→4342.30 μs，M=256 解码 395.01→368.28 μs。表在设备时解码反而从 309.91 增至 311.10 μs。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "pto42-2367",
+      "project": "pypto-lib",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "独立路由 Gate：投影与专家选择重叠，按计划行数分配回放空间",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://github.com/hw-native-sys/pypto-lib/pull/2367",
+      "note": "拆分 K 维投影，与 Top-K 和归一化重叠。相对 Ascend C 6fa717f9，154 组中位延迟比的几何平均下降 15.96%，反转注册顺序后下降 15.76%。1024 个有效行、384 专家选 6、共享偏置时，解码 22.8585→19.0990 μs。只测独立 Gate，融合 MHC 路径仍为 Ascend C。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "pto42-2378",
+      "project": "pypto-lib",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "K5 解码：四个重索引层共享候选键，再融合反向 RoPE 和 MoE 输入准备",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/hw-native-sys/pypto-lib/pull/2378",
+      "note": "16 设备、DP16/TP1/EP16、随机权重、128K、每 rank 两个请求。24 核 FusedMoE 已含 SWA 优化，按最慢 rank 统计，依次加入索引、草稿、主模型改动后，流水线设备时长中位数 64.69→62.70→61.85→51.36 ms。另测 20 核 SWA 基线不同，不叠加。未测真权重质量。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "pto42-2313",
+      "project": "pypto-lib",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "128K 预填充：按专家并行组最大有效行调度，限制 KV 收集范围",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://github.com/hw-native-sys/pypto-lib/pull/2313",
+      "note": "8 卡 EP8/DP8、40 层 DSpark 目标模型，2K 容量、140 回放行。合成权重常规路由，五次预热后取 100 步最慢卡中位数：满 2K 时 73.960→70.585 ms，仅 512 有效行时 35.480→31.736 ms。输出与缓存哈希对齐主线，没有整网 Torch 对照；早期 8K 探针存在超差。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "pto42-2358",
+      "project": "pypto-lib",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "TP8 低时延解码：用细粒度同步替换全局屏障，合并主干与草稿提交（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/hw-native-sys/pypto-lib/pull/2358",
+      "note": "8 卡、16K、K7、40/3 组冷权重，门控、嵌入和输出头使用 1017 真权重。无采集器，预热 5 次、测 30 轮。相对 fec02a5d，图启动次数 276→63，设备解码中位耗时 4100.7→3192.4–3215.3 μs。多项融合共同作用，非完整在线请求时延。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "pto42-2274",
+      "project": "pypto-lib",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "MegaMHC：在片上衔接 HC Post 和 Pre，分输入规模检查门控回退（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950"
+      ],
+      "url": "https://github.com/hw-native-sys/pypto-lib/pull/2274",
+      "note": "CANN 9.3，FP32 NZ 数据由 UB 送入 L1，归一化后转 MXFP8。对比 Ascend C c987af5c，40 个解码用例通过检查，其中 38 个中位耗时降低；64 tokens 的注意力分支降低 11.65%，384 专家 Gate 在 128/256 tokens 时反增 0.12%/0.16%。数据为变基前测量，整图与 FFN 集成未重测。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "pto42-2368",
+      "project": "pypto-lib",
+      "name": "Kimi-K3.1",
+      "route": "块注意力残差：每块只计算一次历史分数，分开看单 token 与多 token 回放（草案）",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://github.com/hw-native-sys/pypto-lib/pull/2368",
+      "note": "Kimi K3.1 架构，CANN 9.3.0。93 层、D=7168、外部提供 186 个 BF16 增量，不含注意力和 FFN。双卡 Torch 回放，预热 10 轮后取 100 轮较慢卡中位数；相对 d06ce41f，T=64 时 1623.29→1489.99 μs，T=1 时 435.76→433.85 μs。T=4 和 8 对回放顺序敏感。未指定权重版本。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "pto42-exp-7863971126",
+      "project": "pypto-lib",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "128K 整网预填充：按每卡新增 token 数选择对照档位（实验分支）",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://github.com/lwDavid/pypto-lib/blob/2cf1c012508d8fab6680b02481c1be1b0dff75bc/report.md",
+      "note": "12 月 24–25 日，PyPTO-Lib 687bdc51，八卡 EP8、均衡路由、固定 Engram 表，五轮最慢卡时长取中位数。对比 DeepInfer 68f0edbe 固定基线，2K 开草稿时 80.38→70.37 ms，32K 关草稿时 985.74→989.85 ms。精度另用自然路由、真实 Engram 和同一条 4K 题目，仅核对八卡首 token。",
+      "scene": "推理",
+      "guide": "https://github.com/hw-native-sys/pypto-lib/pull/2198#issuecomment-7863971126",
+      "topic": "推理优化"
+    },
+    {
+      "id": "pto42-exp-7840233541",
+      "project": "pypto-lib",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "TP8 单请求回放：分开测设备解码和两步之间的等待（实验分支）",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://github.com/lwDavid/pypto-lib/blob/eb10d9b881af519ed07fad9ee9b89762472984d9/lowlat/report.md",
+      "note": "12 月 24 日，687bdc51，八卡真权重，K7 且强制每步提交 5 个 token。预热 10 步、计时 100 步。128K 时最慢 rank 每步设备时间均值 4.243 ms，折算 0.849 ms/token；另测相邻步最大同卡间隔中位数 7.398 ms。前者不含步间等待，不能当作在线 TPOT 或自然接受率。",
+      "scene": "推理",
+      "guide": "https://github.com/hw-native-sys/pypto-lib/pull/2198#issuecomment-7840233541",
+      "topic": "推理优化"
     }
   ],
   "pulls": [
