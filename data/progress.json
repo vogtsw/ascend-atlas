@@ -1,21 +1,35 @@
 {
-  "since": "2026-12-26T16:58:14Z",
+  "since": "2026-12-26T17:02:18Z",
   "failed": [],
   "records": [
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28774",
-      "title": "[Doc][Recipe] Align Tencent overlay labels, descriptions and runbooks with the Ascend tutorial",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
+      "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
       "by": "JosephYouNew",
       "stage": "open",
       "date": "2026-12-26"
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
-      "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/21473",
+      "title": "[Bugfix] Avoid out-of-bounds slice in _swiglu_quant_kernel tail block",
+      "by": "huangwei021230",
+      "stage": "open",
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/21472",
+          "title": "[Bug]: `_swiglu_quant_kernel` tail block slices past the end of `out` when `HALF_COLS % COL_BLOCK_SIZE != 0`"
+        }
+      ]
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28774",
+      "title": "[Doc][Recipe] Align Tencent overlay labels, descriptions and runbooks with the Ascend tutorial",
       "by": "JosephYouNew",
-      "stage": "closed",
+      "stage": "open",
       "date": "2026-12-26"
     },
     {
@@ -823,20 +837,6 @@
       "by": "yesyue-w",
       "stage": "open",
       "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/21473",
-      "title": "[Bugfix] Avoid out-of-bounds slice in _swiglu_quant_kernel tail block",
-      "by": "huangwei021230",
-      "stage": "open",
-      "date": "2026-12-26",
-      "issues": [
-        {
-          "url": "https://github.com/vllm-project/vllm-ascend/issues/21472",
-          "title": "[Bug]: `_swiglu_quant_kernel` tail block slices past the end of `out` when `HALF_COLS % COL_BLOCK_SIZE != 0`"
-        }
-      ]
     },
     {
       "project": "vllm",
