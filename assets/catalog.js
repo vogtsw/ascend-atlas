@@ -11285,6 +11285,92 @@ window.ATLAS = {
       "note": "v0.23.0rc1，4×64 GB，TP4。发帖者报告此配置下 block_size 为 3072，批量 token 预算需大于该值；示例取 16384、max_num_seqs=32，使用 FULL_DECODE_ONLY，图捕获按 3 的倍数列至 96。不强制 eager；未给固定负载下的吞吐对照。",
       "scene": "推理",
       "topic": "推理优化"
+    },
+    {
+      "id": "twinkle-ms30-74743",
+      "project": "twinkle",
+      "name": "DeepSeek-V4-Flash",
+      "route": "EP + FSDP2 LoRA：仅主进程读全量权重，分片后同步缓冲区",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://mp.weixin.qq.com/s/5AvzBlZe-BQ5hk_hdoXamw",
+      "note": "先将 FP4/FP8 权重转 BF16。rank 0 加载原权重，其余进程建空模型；切分后广播分片并同步非持久化缓冲区。HashRouter 透传 input_ids 查专家，再与 TopK 路由共用分发路径。作者称 16 卡可启动；所链版本多机示例默认 4 节点×16 进程，复现前须核对并行规模。",
+      "scene": "训练",
+      "guide": "https://github.com/modelscope/twinkle/blob/4634569b7ab7b6c3028fa1c2a90d28a91ecded74/cookbook/transformers/ep_fsdp2_lora_deepseek_v4_multinode.sh",
+      "topic": "训练优化"
+    },
+    {
+      "id": "h3-js30-92879",
+      "project": "vllm-omni",
+      "name": "MiniMax-H3",
+      "route": "单服务切换三种视频任务：合并权重分区并逐层卸载",
+      "status": "社区实践",
+      "chips": [
+        "910B2"
+      ],
+      "url": "https://www.jianshu.com/p/16e4a4d7e7ba",
+      "note": "Atlas 800I A2，8×64 GB，主机 2 TB，vLLM-Omni 0.28.0、MindIE-SD 3.1.0。用 --task-type combined 共用 VAE，权重驻主机、分布式逐层卸载。作者实测每卡常驻约 7 GB、峰值约 25 GB。5 秒视频、50 步，文生、首尾帧、参考生成依次耗时 181、133、409 秒。无需重启，三次请求串行执行。",
+      "scene": "推理",
+      "guide": "https://modelscope.cn/models/MiniMax/MiniMax-H3/feedback/issueDetail/92879",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ms30-67837",
+      "project": "vllm",
+      "name": "GLM-5.1",
+      "route": "四机 BF16：限制 KV 占用并配置工具调用",
+      "status": "社区实践",
+      "chips": [
+        "910B2"
+      ],
+      "url": "https://modelscope.cn/models/ZhipuAI/GLM-5.1/feedback/issueDetail/67837",
+      "note": "vLLM-Ascend 0.18.0rc1、Transformers 5.4.0，4 机各 8 卡，DP4、每机 DP1、TP8、EP。节点 0 示例限制 max_num_seqs=1，长度 42000、批量预算 2048，关闭前缀缓存，启用 FULL_DECODE_ONLY 及 glm47 工具解析。作者报告可调用工具，未给多并发吞吐。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ms30-69379",
+      "project": "vllm",
+      "name": "Qwen3.6-27B",
+      "route": "八卡 TP8：对照主模型解码图与 MTP3 草稿执行方式",
+      "status": "社区实践",
+      "chips": [
+        "910B"
+      ],
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.6-27B/feedback/issueDetail/69379",
+      "note": "魔搭讨论给出 qwen3_5_mtp、3 个候选，草稿 enforce_eager=true，主模型 FULL_DECODE_ONLY，配合异步调度、分块预填充、前缀缓存和 CPU 绑核。回复者报告约 120 tok/s，未列输入长度、并发及同机关闭 MTP 基线，不能按比例推算加速。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ms30-69037",
+      "project": "vllm",
+      "name": "Qwen3.6-35B-A3B",
+      "route": "从 3.5 部署参数迁移：先测双卡无 MTP 基线",
+      "status": "社区实践",
+      "chips": [
+        "910B"
+      ],
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.6-35B-A3B/feedback/issueDetail/69037",
+      "note": "回复者在 v0.18.0rc1、DP1/TP2 下沿用 Qwen3.5 指南，配置上下文上限 262144，未开 MTP 时自报 80–100 tok/s，开启后反而变慢。未列实际请求长度、并发和候选步数；上限不是测速输入长度，需在相同负载复核。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ms30-63324",
+      "project": "sglang",
+      "name": "Qwen3.5-35B-A3B",
+      "route": "双卡 W8A8：在 GPUStack 中接入自定义 SGLang 后端",
+      "status": "社区实践",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://modelscope.cn/models/Qwen/Qwen3.5-35B-A3B/feedback/issueDetail/63324",
+      "note": "回复者用当时的 SGLang main 镜像，在两张 910B4 上跑通 W8A8，配置 128K 上下文，报告略高于 40 tok/s。未给镜像提交号、实际输入长度及并发，不与原帖四卡配置直接比较。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [

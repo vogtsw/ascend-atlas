@@ -7209,6 +7209,179 @@
       "strategies": [
         "并行与通信"
       ]
+    },
+    {
+      "id": "model-h3-js30-92879",
+      "generatedBy": "atlas-models-v1",
+      "config": "h3-js30-92879",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "MiniMax-H3",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "单服务切换三种视频任务：合并权重分区并逐层卸载",
+      "solution": "单服务切换三种视频任务：合并权重分区并逐层卸载",
+      "environment": "910B2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "Atlas 800I A2，8×64 GB，主机 2 TB，vLLM-Omni 0.28.0、MindIE-SD 3.1.0。用 --task-type combined 共用 VAE，权重驻主机、分布式逐层卸载。作者实测每卡常驻约 7 GB、峰值约 25 GB。5 秒视频、50 步，文生、首尾帧、参考生成依次耗时 181、133、409 秒。无需重启，三次请求串行执行。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.jianshu.com/p/16e4a4d7e7ba",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-ms30-67837",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms30-67837",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "GLM-5.1",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "四机 BF16：限制 KV 占用并配置工具调用",
+      "solution": "四机 BF16：限制 KV 占用并配置工具调用",
+      "environment": "910B2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "vLLM-Ascend 0.18.0rc1、Transformers 5.4.0，4 机各 8 卡，DP4、每机 DP1、TP8、EP。节点 0 示例限制 max_num_seqs=1，长度 42000、批量预算 2048，关闭前缀缓存，启用 FULL_DECODE_ONLY 及 glm47 工具解析。作者报告可调用工具，未给多并发吞吐。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/models/ZhipuAI/GLM-5.1/feedback/issueDetail/67837",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-ms30-69379",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms30-69379",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.6-27B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B"
+      ],
+      "problem": "八卡 TP8：对照主模型解码图与 MTP3 草稿执行方式",
+      "solution": "八卡 TP8：对照主模型解码图与 MTP3 草稿执行方式",
+      "environment": "910B",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "魔搭讨论给出 qwen3_5_mtp、3 个候选，草稿 enforce_eager=true，主模型 FULL_DECODE_ONLY，配合异步调度、分块预填充、前缀缓存和 CPU 绑核。回复者报告约 120 tok/s，未列输入长度、并发及同机关闭 MTP 基线，不能按比例推算加速。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/models/Qwen/Qwen3.6-27B/feedback/issueDetail/69379",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-ms30-69037",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms30-69037",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.6-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B"
+      ],
+      "problem": "从 3.5 部署参数迁移：先测双卡无 MTP 基线",
+      "solution": "从 3.5 部署参数迁移：先测双卡无 MTP 基线",
+      "environment": "910B",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "回复者在 v0.18.0rc1、DP1/TP2 下沿用 Qwen3.5 指南，配置上下文上限 262144，未开 MTP 时自报 80–100 tok/s，开启后反而变慢。未列实际请求长度、并发和候选步数；上限不是测速输入长度，需在相同负载复核。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/models/Qwen/Qwen3.6-35B-A3B/feedback/issueDetail/69037",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-ms30-63324",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms30-63324",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.5-35B-A3B",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "910B4"
+      ],
+      "problem": "双卡 W8A8：在 GPUStack 中接入自定义 SGLang 后端",
+      "solution": "双卡 W8A8：在 GPUStack 中接入自定义 SGLang 后端",
+      "environment": "910B4",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "回复者用当时的 SGLang main 镜像，在两张 910B4 上跑通 W8A8，配置 128K 上下文，报告略高于 40 tok/s。未给镜像提交号、实际输入长度及并发，不与原帖四卡配置直接比较。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/models/Qwen/Qwen3.5-35B-A3B/feedback/issueDetail/63324",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
     }
   ]
 }

@@ -4919,6 +4919,41 @@
         "显存与缓存",
         "推理调度"
       ]
+    },
+    {
+      "id": "model-twinkle-ms30-74743",
+      "generatedBy": "atlas-models-v1",
+      "config": "twinkle-ms30-74743",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4-Flash",
+      "framework": "Twinkle",
+      "project": "twinkle",
+      "chips": [
+        "910C"
+      ],
+      "problem": "EP + FSDP2 LoRA：仅主进程读全量权重，分片后同步缓冲区",
+      "solution": "EP + FSDP2 LoRA：仅主进程读全量权重，分片后同步缓冲区",
+      "environment": "910C",
+      "recipe": {
+        "task": "LoRA",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "先将 FP4/FP8 权重转 BF16。rank 0 加载原权重，其余进程建空模型；切分后广播分片并同步非持久化缓冲区。HashRouter 透传 input_ids 查专家，再与 TopK 路由共用分发路径。作者称 16 卡可启动；所链版本多机示例默认 4 节点×16 进程，复现前须核对并行规模。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://mp.weixin.qq.com/s/5AvzBlZe-BQ5hk_hdoXamw",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
+      ]
     }
   ]
 }
