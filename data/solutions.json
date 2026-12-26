@@ -13136,6 +13136,143 @@
         "显存与缓存",
         "训练与采样"
       ]
+    },
+    {
+      "id": "model-gc34-ft561",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc34-ft561",
+      "category": "算子优化",
+      "scene": "训练",
+      "model": "LongCat-2.5",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [],
+      "problem": "8K 图文训练：逐项切换融合算子，比较索引选点和旋转位置编码",
+      "solution": "8K 图文训练：逐项切换融合算子，比较索引选点和旋转位置编码",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "固定 4K 文本和 4K 图像模拟数据，50 步取第 16–50 步均值。单换 ops_lightning_indexer，步时 5151.89→4576.27 ms，降低 11.17%；单换 ops_lm_rope 反而增至 5399.18 ms。另用 COCO 8K 打包测 100 步，索引选点的损失误差均值 0.3509%、单步最大 1.0753%。两仓记录同一组实验。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/561",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-gc34-ft556",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc34-ft556",
+      "category": "算子优化",
+      "scene": "训练",
+      "model": "Hy4",
+      "framework": "FSDPTurbo",
+      "project": "fsdpturbo",
+      "chips": [],
+      "problem": "正式版混元：启用稀疏注意力后逐步对照未融合路径",
+      "solution": "正式版混元：启用稀疏注意力后逐步对照未融合路径",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "需 Transformers ≥5.24.0。文本侧使用吸收式 MLA，打开 use_sparse_flash_attn，通过 ops 指定后端；同时支持视觉 Flash Attention、iHC 和路由融合。42 层、32 个路由专家、4K、固定路由的缩模对照，损失绝对相对误差首步 0.00034%，20 步平均 0.00538%。未给单项加速比。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/556",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-gc34-a186",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc34-a186",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "Hy4-Flash",
+      "framework": "FSDPTraining",
+      "project": "fsdp",
+      "chips": [
+        "A5"
+      ],
+      "problem": "双块 ChunkMoE：单独测共享专家重叠的步时和显存（在审）",
+      "solution": "双块 ChunkMoE：单独测共享专家重叠的步时和显存（在审）",
+      "environment": "A5",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "MindSpeed-Agent 归档的 FSDPTraining 历史同机对照。单机 8 卡 EP8、42 层文本、27 层视觉、64 个路由专家，固定路由，4K COCO，微批 2、累积 8。20 步取后 10 步均值，重叠后 26.32255→25.65253 秒/步，最高 HBM 增加 439 MB。不是最新提交组合的复测，不能与 MXFP8 联合收益相加。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindSpeed-Agent/merge_requests/186",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-gc34-mm3619",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc34-mm3619",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "InternVL3.5-1B",
+      "framework": "MindSpeed-MM",
+      "project": "mindspeed-mm",
+      "chips": [
+        "950PR"
+      ],
+      "problem": "图文 FSDP2：按每卡吞吐检查从 8 卡扩到双机 32 卡的效率（在审）",
+      "solution": "图文 FSDP2：按每卡吞吐检查从 8 卡扩到双机 32 卡的效率（在审）",
+      "environment": "950PR",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "回放相同请求，分开记录首字延迟、输出吞吐和准确率。"
+      },
+      "result": "双机各 16 卡、400G RoCEv2，微批 16 时 32 卡达到 140.52 样本/秒；作者报告 8→16、16→32、8→32 卡扩展效率分别为 99.0%、92.5%、91.6%。对齐迭代步检查损失、NaN 和跳步。语言侧融合注意力遇非零 dropout 或不兼容掩码需回退，脚本依赖配套模型与数据配置。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/Ascend/MindSpeed-MM/merge_requests/3619",
+      "reproduce": "先查看来源，核对版本、数据与设备。回放相同请求，分开记录首字延迟、输出吞吐和准确率。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "推理调度"
+      ]
     }
   ]
 }

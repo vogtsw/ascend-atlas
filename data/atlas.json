@@ -11663,6 +11663,85 @@
       "note": "单机 8×64 GB、TP8。原配置每卡批量 2、最长 8192，遇长样本后 OOM。改为批量 1、最长 4096、累积 8，选择性重算注意力与 MLP 中间态并缩小规约桶，作者报告激活峰值约 11 GB/卡。该做法截断约 3% 数据；若损失平稳但梯度范数突增，核对重算时 dropout 随机状态。",
       "scene": "训练",
       "topic": "训练优化"
+    },
+    {
+      "id": "gc34-ft561",
+      "project": "fsdpturbo",
+      "name": "LongCat-2.5",
+      "route": "8K 图文训练：逐项切换融合算子，比较索引选点和旋转位置编码",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/561",
+      "note": "固定 4K 文本和 4K 图像模拟数据，50 步取第 16–50 步均值。单换 ops_lightning_indexer，步时 5151.89→4576.27 ms，降低 11.17%；单换 ops_lm_rope 反而增至 5399.18 ms。另用 COCO 8K 打包测 100 步，索引选点的损失误差均值 0.3509%、单步最大 1.0753%。两仓记录同一组实验。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/Ascend/FSDPTraining/merge_requests/169",
+      "topic": "算子优化"
+    },
+    {
+      "id": "gc34-ft556",
+      "project": "fsdpturbo",
+      "name": "Hy4",
+      "route": "正式版混元：启用稀疏注意力后逐步对照未融合路径",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/556",
+      "note": "需 Transformers ≥5.24.0。文本侧使用吸收式 MLA，打开 use_sparse_flash_attn，通过 ops 指定后端；同时支持视觉 Flash Attention、iHC 和路由融合。42 层、32 个路由专家、4K、固定路由的缩模对照，损失绝对相对误差首步 0.00034%，20 步平均 0.00538%。未给单项加速比。",
+      "scene": "训练",
+      "topic": "算子优化"
+    },
+    {
+      "id": "gc34-a186",
+      "project": "fsdp",
+      "name": "Hy4-Flash",
+      "route": "双块 ChunkMoE：单独测共享专家重叠的步时和显存（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A5"
+      ],
+      "url": "https://gitcode.com/Ascend/MindSpeed-Agent/merge_requests/186",
+      "note": "MindSpeed-Agent 归档的 FSDPTraining 历史同机对照。单机 8 卡 EP8、42 层文本、27 层视觉、64 个路由专家，固定路由，4K COCO，微批 2、累积 8。20 步取后 10 步均值，重叠后 26.32255→25.65253 秒/步，最高 HBM 增加 439 MB。不是最新提交组合的复测，不能与 MXFP8 联合收益相加。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc34-mm3619",
+      "project": "mindspeed-mm",
+      "name": "InternVL3.5-1B",
+      "route": "图文 FSDP2：按每卡吞吐检查从 8 卡扩到双机 32 卡的效率（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950PR"
+      ],
+      "url": "https://gitcode.com/Ascend/MindSpeed-MM/merge_requests/3619",
+      "note": "双机各 16 卡、400G RoCEv2，微批 16 时 32 卡达到 140.52 样本/秒；作者报告 8→16、16→32、8→32 卡扩展效率分别为 99.0%、92.5%、91.6%。对齐迭代步检查损失、NaN 和跳步。语言侧融合注意力遇非零 dropout 或不兼容掩码需回退，脚本依赖配套模型与数据配置。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc34-z7953",
+      "project": "pytorch",
+      "name": "InternVL3.5-14B",
+      "route": "单图 BF16：对照 CPU 视觉特征和单卡颜色问答（在审）",
+      "status": "仅功能支持",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://gitcode.com/Ascend/ModelZoo-PyTorch/merge_requests/7953",
+      "note": "910B4-1，CANN 8.5.0、torch-npu 2.6.0.post3、Transformers 4.57.3。单图单块、贪心解码，检查 7 个原始权重分片。灰阶渐变图的投影视觉特征与 CPU FP32 参考余弦相似度 0.999081，3 个颜色问题均答对。未测通用图文精度和加速。",
+      "scene": "推理"
+    },
+    {
+      "id": "gc34-z7955",
+      "project": "pytorch",
+      "name": "MiniCPM-V-4.5",
+      "route": "单卡图像问答：区分首次调用与后续调用（在审）",
+      "status": "仅功能支持",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://gitcode.com/Ascend/ModelZoo-PyTorch/merge_requests/7955",
+      "note": "910B4-1，CANN 8.5.0、Transformers 4.57.3。核对本地四个权重分片和模型维度，用 eager 注意力、BF16，关闭采样和思考。三次颜色问答均正确，分别耗时 8.420、0.750、0.763 秒。仅小样本功能检查，不能作为稳态性能基准。",
+      "scene": "推理"
     }
   ],
   "pulls": [
