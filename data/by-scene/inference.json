@@ -12450,6 +12450,257 @@
       "strategies": [
         "推理调度"
       ]
+    },
+    {
+      "id": "model-js62-qi-cast",
+      "generatedBy": "atlas-models-v1",
+      "config": "js62-qi-cast",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen-Image-2.1",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "镜像已加载却在首个 Cast 报 561103：先做同机算子对照",
+      "solution": "镜像已加载却在首个 Cast 报 561103：先做同机算子对照",
+      "environment": "910B2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "魔搭用户分享：同驱动和 CANN 下换容器，用 64×64 的 FP32 转 BF16 与矩阵乘检查基础算子。若分配成功但转换失败，核对镜像和 ascend910b 算子目录。改用 vLLM 0.29.0 和 Omni 开发分支，1024²、50 步，首次 40.0 秒、稳态 20.1 秒。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.jianshu.com/p/69c13fdb9dfe",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-gh62-qi-cache",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh62-qi-cache",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen-Image-2.1",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "Cache-DiT 阈值对照：按相同 CFG 比耗时和图像差异（在审）",
+      "solution": "Cache-DiT 阈值对照：按相同 CFG 比耗时和图像差异（在审）",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "单卡 Base 文生图，BF16 eager，1024²、50 步、CFG 1.0，单提示预热后测 3 次。关闭缓存、rdt=0.12、0.24 的 HTTP 中位分别 19.80、7.37、6.63 秒。后两者相对基线 SSIM 为 0.9649、0.9370；更快的配置保真度较低，未验证 Turbo。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-omni/pull/12981",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-gh62-qi-block",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh62-qi-block",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen-Image-2.1",
+      "framework": "SGLang",
+      "project": "sglang",
+      "chips": [
+        "A3"
+      ],
+      "problem": "Base 文生图：分开测 Q/K 归一化与前馈 SiLU 融合",
+      "solution": "Base 文生图：分开测 Q/K 归一化与前馈 SiLU 融合",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "单芯片、1024²、40 步、种子 42，请求预热后各 3 次取中位。全 eager、仅 Q/K RMSNorm、仅前馈 SiLU、两项同时融合的请求耗时为 19.39、18.51、19.08、18.40 秒。两项叠加使去噪单步缩短 10.3%，整个请求只缩短 5.1%。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/sgl-project/sglang/pull/44056",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/sgl-project/sglang/issues/43519"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/44056",
+          "date": "2026-12-25",
+          "stage": "merged",
+          "by": "chaijiacheng888"
+        }
+      ],
+      "strategies": [
+        "算子与编图"
+      ]
+    },
+    {
+      "id": "model-gh62-xllm-i2v",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh62-xllm-i2v",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Wan2.2-I2V-A14B",
+      "framework": "xLLM",
+      "project": "xllm",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "双去噪器：固定 TP2/SP2 和 VAE4，对照 Python 与 libtorch",
+      "solution": "双去噪器：固定 TP2/SP2 和 VAE4，对照 Python 与 libtorch",
+      "environment": "910B2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "4 卡 BF16、CFG1，关闭稀疏注意力、图捕获和 Cache-DiT，仅切换 model_impl。832×480、81 帧、50 步，预热后串行各 3 次。含本机 HTTP 和响应解码，libtorch→Python 平均 440.041→357.732 秒。后两次 libtorch 同期有独立 CPU 编译负载，未证实等画质。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/xLLM-AI/xllm/pull/3161",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-gh62-hy-mask",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh62-hy-mask",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "HunyuanVideo-1.5",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "910B",
+        "910B4"
+      ],
+      "problem": "FlashAttention 报形状不匹配：把二维掩码展开到查询和键维度",
+      "solution": "FlashAttention 报形状不匹配：把二维掩码展开到查询和键维度",
+      "environment": "910B / 910B4",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "NPU 路径复用 full_qk 掩码转换，将 [B,S] 整理为 [B,1,Sq,Skv]。四卡、832×480、61 帧、50 步，固定 CFG2、USP2、VAE4，文生视频耗时 155.104→145.545 秒，图生视频 158.689→150.071 秒。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-omni/pull/3178",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-gh62-hy-vae",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh62-hy-vae",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "HunyuanVideo-1.5",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "50 步去噪后仍然 OOM：在在线和离线 VAE 解码都开启分块",
+      "solution": "50 步去噪后仍然 OOM：在在线和离线 VAE 解码都开启分块",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "单卡 64 GiB，整帧解码还需 6.54 GiB、仅剩 5.30 GiB。启用 VAE tiling 后，832×480、33 帧、50 步，文生视频和图生视频的在线/离线 SSIM 分别为 0.9655、0.9648。这是 A2 同设备一致性检查，后续 A3 任务不算作者复测。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-omni/pull/9174",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-gh62-hy-image",
+      "generatedBy": "atlas-models-v1",
+      "config": "gh62-hy-image",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "HunyuanImage-3.0",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [],
+      "problem": "离线 MXFP8：核对打包 QKV 映射，区分权重和激活占用",
+      "solution": "离线 MXFP8：核对打包 QKV 映射，区分权重和激活占用",
+      "environment": "未注明卡型",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "沿用 vLLM-Ascend 的离线量化，加载时按模型映射统一量化描述键名。TP2，BF16→MXFP8，平均 16.62→13.59 秒，报告峰值下降 34.68%，平均 LPIPS 0.0185。权重占用下降但激活占用上升。原文表格混用 GB 和 GiB，未按卡型外推。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-omni/pull/2979",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "量化与精度"
+      ]
     }
   ]
 }

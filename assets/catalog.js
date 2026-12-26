@@ -14671,6 +14671,105 @@ window.ATLAS = {
       "note": "共享内核微基准，不是完整 Flash 权重推理。单卡 BF16、CANN 9.3，B4/H32/D256/K128，预热 10 次后回放 NPUGraph 50 次。split=1→4，3373.4→1237.1 微秒，较 FP32 参考最大误差 0.00021→0.00018。依赖上游改动，整网尚未验证。",
       "scene": "推理",
       "topic": "算子优化"
+    },
+    {
+      "id": "js62-qi-cast",
+      "project": "vllm-omni",
+      "name": "Qwen-Image-2.1",
+      "route": "镜像已加载却在首个 Cast 报 561103：先做同机算子对照",
+      "status": "社区实践",
+      "chips": [
+        "910B2"
+      ],
+      "url": "https://www.jianshu.com/p/69c13fdb9dfe",
+      "note": "魔搭用户分享：同驱动和 CANN 下换容器，用 64×64 的 FP32 转 BF16 与矩阵乘检查基础算子。若分配成功但转换失败，核对镜像和 ascend910b 算子目录。改用 vLLM 0.29.0 和 Omni 开发分支，1024²、50 步，首次 40.0 秒、稳态 20.1 秒。",
+      "scene": "推理",
+      "guide": "https://modelscope.cn/models/Qwen/Qwen-Image-2.1/feedback/issueDetail/92877",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh62-qi-cache",
+      "project": "vllm-omni",
+      "name": "Qwen-Image-2.1",
+      "route": "Cache-DiT 阈值对照：按相同 CFG 比耗时和图像差异（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/12981",
+      "note": "单卡 Base 文生图，BF16 eager，1024²、50 步、CFG 1.0，单提示预热后测 3 次。关闭缓存、rdt=0.12、0.24 的 HTTP 中位分别 19.80、7.37、6.63 秒。后两者相对基线 SSIM 为 0.9649、0.9370；更快的配置保真度较低，未验证 Turbo。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh62-qi-block",
+      "project": "sglang",
+      "name": "Qwen-Image-2.1",
+      "route": "Base 文生图：分开测 Q/K 归一化与前馈 SiLU 融合",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/sgl-project/sglang/pull/44056",
+      "note": "单芯片、1024²、40 步、种子 42，请求预热后各 3 次取中位。全 eager、仅 Q/K RMSNorm、仅前馈 SiLU、两项同时融合的请求耗时为 19.39、18.51、19.08、18.40 秒。两项叠加使去噪单步缩短 10.3%，整个请求只缩短 5.1%。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh62-xllm-i2v",
+      "project": "xllm",
+      "name": "Wan2.2-I2V-A14B",
+      "route": "双去噪器：固定 TP2/SP2 和 VAE4，对照 Python 与 libtorch",
+      "status": "社区实践",
+      "chips": [
+        "910B2"
+      ],
+      "url": "https://github.com/xLLM-AI/xllm/pull/3161",
+      "note": "4 卡 BF16、CFG1，关闭稀疏注意力、图捕获和 Cache-DiT，仅切换 model_impl。832×480、81 帧、50 步，预热后串行各 3 次。含本机 HTTP 和响应解码，libtorch→Python 平均 440.041→357.732 秒。后两次 libtorch 同期有独立 CPU 编译负载，未证实等画质。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh62-hy-mask",
+      "project": "vllm-omni",
+      "name": "HunyuanVideo-1.5",
+      "route": "FlashAttention 报形状不匹配：把二维掩码展开到查询和键维度",
+      "status": "社区实践",
+      "chips": [
+        "910B",
+        "910B4"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/3178",
+      "note": "NPU 路径复用 full_qk 掩码转换，将 [B,S] 整理为 [B,1,Sq,Skv]。四卡、832×480、61 帧、50 步，固定 CFG2、USP2、VAE4，文生视频耗时 155.104→145.545 秒，图生视频 158.689→150.071 秒。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-omni/blob/2dbd9b19caada0f3fd76492f95720ade0fc6f877/vllm_omni%2Fdiffusion%2Fattention%2Fbackends%2Fflash_attn.py",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh62-hy-vae",
+      "project": "vllm-omni",
+      "name": "HunyuanVideo-1.5",
+      "route": "50 步去噪后仍然 OOM：在在线和离线 VAE 解码都开启分块",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/9174",
+      "note": "单卡 64 GiB，整帧解码还需 6.54 GiB、仅剩 5.30 GiB。启用 VAE tiling 后，832×480、33 帧、50 步，文生视频和图生视频的在线/离线 SSIM 分别为 0.9655、0.9648。这是 A2 同设备一致性检查，后续 A3 任务不算作者复测。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "gh62-hy-image",
+      "project": "vllm-omni",
+      "name": "HunyuanImage-3.0",
+      "route": "离线 MXFP8：核对打包 QKV 映射，区分权重和激活占用",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://github.com/vllm-project/vllm-omni/pull/2979",
+      "note": "沿用 vLLM-Ascend 的离线量化，加载时按模型映射统一量化描述键名。TP2，BF16→MXFP8，平均 16.62→13.59 秒，报告峰值下降 34.68%，平均 LPIPS 0.0185。权重占用下降但激活占用上升。原文表格混用 GB 和 GiB，未按卡型外推。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [
