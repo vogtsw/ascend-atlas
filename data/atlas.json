@@ -8557,6 +8557,189 @@
       "note": "1024 ranks，EP64、TP / PP / CP 均为 1，稠密参数 16 路分片，专家参数 2 路分片。序列 4096、GBS8192、MBS1。报告 FP8 相比 BF16 性能提升 24%，多项优化综合 MFU 51%。这是 2.0 Pro 的性能测试，非 2.1 或 15B 收敛实验。",
       "scene": "训练",
       "topic": "训练优化"
+    },
+    {
+      "id": "eco-q4-w4a8c8",
+      "project": "msmodelslim",
+      "name": "Qwen4-35B-A3B",
+      "route": "W4A8C8：复用 Flash-Next 配置时保留原模型元数据",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://modelscope.cn/models/Eco-Tech/Qwen4-35B-A3B-w4a8c8",
+      "note": "Eco-Tech 使用 msModelSlim 26.1.0（bae82161）和 8 个 NPU。仅在临时输入目录把 Qwen4Moe / qwen4_moe 映射为 Qwen4Exp / qwen4_exp，复用 Qwen3.8-Flash-Next 配置，导出后带回原配置与分词文件。GPQA 86.9%，与卡片所列官方分相同；未给出多次试验或具体卡型。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "eco-dsv41-w4a8",
+      "project": "msmodelslim",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "实验性 W4A8：EP8 导出后核对 MTP 冗余权重与分片索引",
+      "status": "社区实践",
+      "chips": [
+        "A2"
+      ],
+      "url": "https://modelscope.cn/models/Eco-Tech/DeepSeek-V4.1-Flash-w4a8",
+      "note": "Eco-Tech 单机 Atlas 800T A2、vLLM-Ascend 0.30.0rc1。特定分支 e01e6fdc 的 EP8 导出含冗余 mtp.0.head.weight、mtp.1.embed.weight，处理副本时同步更新权重索引与量化描述。最大长度 131072；GPQA 89.9%，卡片浮点参考 90.9%。未标明权重日期，其他导出器需先确认是否重复。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "eco-glm53flash-int8",
+      "project": "msmodelslim",
+      "name": "GLM-5.3-Flash",
+      "route": "W8A8 v1：显式选择量化配置，保留 KDA 高精度投影",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://modelscope.cn/models/Eco-Tech/GLM-5.3-Flash-w8a8",
+      "note": "Eco-Tech 提示经典版与 v1 的匹配标签相同，应显式选 glm_5_next_w8a8_v1.yaml。除 MLP 外量化部分 DSA 和 MTP 的输出投影，保留 gate、KDA 投影、kv_b_proj、indexer 等敏感部分。卡片未提供精度或吞吐结果。",
+      "scene": "推理"
+    },
+    {
+      "id": "hf-xing40-flagos",
+      "project": "sglang",
+      "name": "Xing4.0-29B-A4B",
+      "route": "星辰 BF16：四卡推理与精度对照",
+      "status": "有配方",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://huggingface.co/FlagRelease/Xing4.0-29B-A4B-BF16-ascend-FlagOS/blob/2bfb0626b00e0b61855e240531b13a280bca3bbb/README.md",
+      "note": "FlagOS 的 SGLang 0.5.11 配方，4 × 910C、CANN 8.5.0、TP4。启用 sglang_fl 和 HCCL，关闭分段图与共享专家融合。模型卡报告 Math_500 为 95、MMLU 为 85.47，原始参考为 97.4、85.72。仅适用于 4.0。",
+      "scene": "推理"
+    },
+    {
+      "id": "hf-seedoss-flagos",
+      "project": "vllm-plugin-fl",
+      "name": "Seed-OSS-36B-Instruct",
+      "route": "FlagOS：双路张量并行与 FlagGems 算子选择",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://huggingface.co/FlagRelease/Seed-OSS-36B-Instruct-ascend-FlagOS/blob/10f2ef260e878c164df1c85e05f5f79183b1dc97/README.md",
+      "note": "模型卡以 vLLM Plugin FL 运行，TP2、eager、最大长度 26000。开启 FlagGems，通过白名单限定算子。GPQA generative CoT 与 MUSR generative 分别为 0.6414、0.3902，卡片原始参考为 0.6149、0.4167。未确认卡型。",
+      "scene": "推理"
+    },
+    {
+      "id": "hf-minicpmv47-1b",
+      "project": "sglang",
+      "name": "MiniCPM-V-4.7-1B",
+      "route": "多模态 BF16：TP1 与多流执行",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://huggingface.co/FlagRelease/MiniCPM-V-4.7-1B-BF16-ascend-FlagOS/blob/577accf5d864317ed2d099503917c42ff5eed200/README.md",
+      "note": "FlagOS 模型卡启用 SGLANG_NPU_USE_MULTI_STREAM 和多模态，算子默认优先厂商实现，silu_and_mul 指向 FlagOS。关闭 radix cache 与分段图。Math_500 为 69.20，MMLU_Pro 为 47.71。未给出多流开关的速度对照。",
+      "scene": "推理"
+    },
+    {
+      "id": "hf-minicpmocr10",
+      "project": "sglang",
+      "name": "MiniCPM-OCR-1.0",
+      "route": "OCR：单路张量并行与长输入预填充",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://huggingface.co/FlagRelease/MiniCPM-OCR-1.0-BF16-ascend-FlagOS/blob/b66e3fdf54d66057ac9e3a428dd37231e1f4f252/README.md",
+      "note": "FlagOS 模型卡使用 BF16、TP1、Ascend 注意力后端，静态显存比例 0.80，最多 2 请求。上下文上限、预填充分块与预填充上限均为 40960。OcrBench 80.6，omni_doc_bench_v1_6 为 96.4263。",
+      "scene": "推理"
+    },
+    {
+      "id": "hf-qwenimage21-flaggems",
+      "project": "flaggems",
+      "name": "Qwen-Image-2.1",
+      "route": "FlagGems 与昇腾注意力后端分开选择",
+      "status": "有配方",
+      "chips": [],
+      "url": "https://huggingface.co/FlagRelease/Qwen-Image-2.1-BF16-ascend-FlagOS/blob/42176ccb7be8f749e06a55eee1fbfe0d489445c1/README.md",
+      "note": "FlagOS 的 BF16 配方将高效注意力指向 Ascend，关闭全局强制使用单一算子后端。示例为 batch 1、1024 × 1024、40 步。模型卡 CLIPScore：T2I-100 为 33.31、COCO-Image 为 25.76。未给出同条件耗时。",
+      "scene": "推理"
+    },
+    {
+      "id": "mindiesd-mr-1281",
+      "project": "mindie-sd",
+      "name": "Qwen-Image",
+      "route": "RoPE 与图文 Q/K 拼接：先核对冷启动再测 MXFP8（在审）",
+      "status": "社区实践",
+      "chips": [
+        "950PR"
+      ],
+      "url": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1281",
+      "note": "原实验每组 30 次，从 RoPE 到注意力输出的中位延迟下降 9.29%–13.50%。CANN Toolkit 9.1.0 复验覆盖四种长度、两个种子和两种缓存条件，32 组逐位检查通过，链路降时 7.36%–14.38%。初始 9.2.0 环境未通过首次启动校验，跳过计时。非整图生成加速。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/627",
+      "topic": "算子优化"
+    },
+    {
+      "id": "mindiesd-mr-615",
+      "project": "mindie-sd",
+      "name": "Qwen-Image",
+      "route": "BF16 图融合命中为零：检查 RoPE 模板的类型转换节点",
+      "status": "社区实践",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/615",
+      "note": "旧实验中模板跟踪得到 aten._to_copy，真实图却是 npu._npu_dtype_cast。BF16 模板显式匹配 NPU 转换后，真实权重 1 层和 8 层分别命中 4、32 处 rotary_mul，编译与 eager 输出余弦均为 1。总替换数未变，需要按算子统计。旧 PR 已关闭，未验证完整 60 层。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1258",
+      "topic": "算子优化"
+    },
+    {
+      "id": "mindiesd-mr-1209",
+      "project": "mindie-sd",
+      "name": "MiniMax-H3",
+      "route": "部分 RoPE：将旋转、切片与尾部拼接融合（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1209",
+      "note": "Atlas 800T A3、CANN 9.2.1、BF16。仅对 head_dim 128、rotary_dim 96 走融合路径，保留后 32 维。形状 [1,8192,56,128] 下旧编译图 0.941 ms，新图 0.624 ms，尾部逐位一致。11 组形状的算子阶段加速 1.10–1.81 倍，未测整模型收益。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "mindiesd-mr-708",
+      "project": "mindie-sd",
+      "name": "FLUX.2-klein-4B",
+      "route": "融合图调用减少但输出有差异：分开检查 latent 和捕获错误",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/708",
+      "note": "单卡，CANN 9.1.0、Diffusers 0.37.0。默认融合每图 111 处替换，采样内核调用 1958 → 1544，但两种尺寸的四步 latent 和最终 RGB 都与 eager 有差异，未作为无损优化。ACLGraph-only 首次捕获报 107025 / EVENT_WAIT，无热态数据。旧 PR 已关闭。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1253",
+      "topic": "推理优化"
+    },
+    {
+      "id": "mindiesd-mr-618",
+      "project": "mindie-sd",
+      "name": "HunyuanImage-3.0",
+      "route": "全维 rotated_half RoPE：先按余弦张量精度转换",
+      "status": "社区实践",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/618",
+      "note": "先将输入转换到 cos 的 dtype，再替换为 rotated_half 融合路径，避免 FP32 路径提前降精度。2.50B 参数的 BF16 实际首层命中两处 rotary_mul，eager 与编译输出余弦 1.0、显存峰值 9.77 GiB。旧 PR 已关闭，仅验证首层，不代表完整 32 层画质。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1261",
+      "topic": "算子优化"
+    },
+    {
+      "id": "mindiesd-mr-610",
+      "project": "mindie-sd",
+      "name": "Wan2.2",
+      "route": "在线 W8A8：用运行时量化矩阵乘次数核对实际执行",
+      "status": "社区实践",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/610",
+      "note": "CANN 9.1.0、torch_npu 2.9.0。约 404 个 Linear 量化，4 步调用 npu_quant_matmul 1616 次，与 BF16 输出对照 MSE 0.000139960、PSNR 38.540 dB。32 GiB 容器内存不足，需要磁盘或 CPU 卸载，计时含搬运与回退，不作稳态基准。旧 PR 已关闭，未注明具体变体。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/MindIE-SD/merge_requests/1257",
+      "topic": "推理优化"
     }
   ],
   "pulls": [
