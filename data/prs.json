@@ -1,32 +1,79 @@
 {
-  "since": "2026-12-26T15:29:10Z",
+  "since": "2026-12-26T15:38:32Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T15:29:10Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T15:29:10Z",
-    "verl-project/verl": "2026-12-26T15:29:10Z",
-    "sgl-project/sglang": "2026-12-26T15:29:10Z",
-    "kvcache-ai/Mooncake": "2026-12-26T15:29:10Z",
-    "Ascend/TransferQueue": "2026-12-26T15:29:10Z",
-    "Ascend/pytorch": "2026-12-26T15:29:10Z",
-    "modelscope/ms-swift": "2026-12-26T15:29:10Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T15:29:10Z",
-    "LMCache/LMCache": "2026-12-26T15:29:10Z",
-    "hw-native-sys/pto-isa": "2026-12-26T15:29:10Z",
-    "ggml-org/llama.cpp": "2026-12-26T15:29:10Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T15:29:10Z",
-    "Ascend/MindSpeed": "2026-12-26T15:29:10Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T15:29:10Z",
-    "Ascend/MindIE-LLM": "2026-12-26T15:29:10Z"
+    "vllm-project/vllm-ascend": "2026-12-26T15:38:32Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T15:38:32Z",
+    "verl-project/verl": "2026-12-26T15:38:32Z",
+    "sgl-project/sglang": "2026-12-26T15:38:32Z",
+    "kvcache-ai/Mooncake": "2026-12-26T15:38:32Z",
+    "Ascend/TransferQueue": "2026-12-26T15:38:32Z",
+    "Ascend/pytorch": "2026-12-26T15:38:32Z",
+    "modelscope/ms-swift": "2026-12-26T15:38:32Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T15:38:32Z",
+    "LMCache/LMCache": "2026-12-26T15:38:32Z",
+    "hw-native-sys/pto-isa": "2026-12-26T15:38:32Z",
+    "ggml-org/llama.cpp": "2026-12-26T15:38:32Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T15:38:32Z",
+    "Ascend/MindSpeed": "2026-12-26T15:38:32Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T15:38:32Z",
+    "Ascend/MindIE-LLM": "2026-12-26T15:38:32Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/verl-project/verl/pull/9549",
+      "framework": "verl",
+      "stage": "draft",
+      "author": "Li-Jicheng",
+      "title": "[trainer, rollout] fix: raise when a rollout worker dies during streaming sample",
+      "updated_at": "2026-12-26T15:38:03Z",
+      "references": [
+        "https://github.com/verl-project/verl/issues/9547"
+      ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27574",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "submitter-dev",
+      "title": "[Misc]feat: adapt to vLLM main (628f5ce8)",
+      "updated_at": "2026-12-26T15:37:52Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26703",
+      "framework": "vLLM-Ascend",
+      "stage": "draft",
+      "author": "anysources",
+      "title": "[Feature][EPD] Support Mooncake Store transport in ECMooncakeConnector",
+      "updated_at": "2026-12-26T15:34:52Z",
+      "references": []
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
       "framework": "vLLM-Ascend",
       "stage": "open",
       "author": "q664171689",
       "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
-      "updated_at": "2026-12-26T15:28:26Z",
+      "updated_at": "2026-12-26T15:34:03Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/23937",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "FengkunYang1999",
+      "title": "[Platform][Refactor] Remove deprecated balance scheduling",
+      "updated_at": "2026-12-26T15:32:30Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28549",
+      "framework": "vLLM-Ascend",
+      "stage": "merged",
+      "author": "zhao-stack",
+      "title": "[Misc] Main2main 1226",
+      "updated_at": "2026-12-26T15:30:14Z",
       "references": []
     },
     {
@@ -58,15 +105,6 @@
       "author": "wanhaozhang",
       "title": "[vllm, perf] feat: preallocate SHM payload pages during weight sync",
       "updated_at": "2026-12-26T15:26:28Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28549",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "zhao-stack",
-      "title": "[Misc] Main2main 1226",
-      "updated_at": "2026-12-26T15:24:47Z",
       "references": []
     },
     {
@@ -2295,15 +2333,6 @@
       "author": "zhao-stack",
       "title": "[Misc] Main2Main: upgrade the vLLM release tag to v0.36.0",
       "updated_at": "2026-12-26T10:11:39Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/23937",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "FengkunYang1999",
-      "title": "[Platform][Refactor] Remove deprecated balance scheduling",
-      "updated_at": "2026-12-26T10:08:57Z",
       "references": []
     },
     {
@@ -12136,15 +12165,6 @@
       "references": []
     },
     {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26703",
-      "framework": "vLLM-Ascend",
-      "stage": "draft",
-      "author": "anysources",
-      "title": "[Feature][EPD] Support Mooncake Store transport in ECMooncakeConnector",
-      "updated_at": "2026-12-26T07:54:58Z",
-      "references": []
-    },
-    {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26684",
       "framework": "vLLM-Ascend",
       "stage": "open",
@@ -17807,15 +17827,6 @@
       "author": "dlal-sgl",
       "title": "[Refactor] profiling: Unify SRT profiling through platform hooks and remove v1",
       "updated_at": "2026-12-25T19:35:55Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27574",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "submitter-dev",
-      "title": "[Misc]feat: adapt to vLLM main (628f5ce8)",
-      "updated_at": "2026-12-25T19:20:52Z",
       "references": []
     },
     {

@@ -1,13 +1,53 @@
 {
-  "since": "2026-12-26T15:29:10Z",
+  "since": "2026-12-26T15:38:32Z",
   "failed": [],
   "records": [
+    {
+      "project": "verl",
+      "url": "https://github.com/verl-project/verl/pull/9549",
+      "title": "[trainer, rollout] fix: raise when a rollout worker dies during streaming sample",
+      "by": "Li-Jicheng",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/27574",
+      "title": "[Misc]feat: adapt to vLLM main (628f5ce8)",
+      "by": "submitter-dev",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26703",
+      "title": "[Feature][EPD] Support Mooncake Store transport in ECMooncakeConnector",
+      "by": "anysources",
+      "stage": "draft",
+      "date": "2026-12-26"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/27476",
       "title": "[Performance][Attention] Support device-side FA3 scheduling for DFlash",
       "by": "q664171689",
       "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/23937",
+      "title": "[Platform][Refactor] Remove deprecated balance scheduling",
+      "by": "FengkunYang1999",
+      "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28549",
+      "title": "[Misc] Main2main 1226",
+      "by": "zhao-stack",
+      "stage": "merged",
       "date": "2026-12-26"
     },
     {
@@ -43,14 +83,6 @@
       "url": "https://github.com/verl-project/verl/pull/8887",
       "title": "[vllm, perf] feat: preallocate SHM payload pages during weight sync",
       "by": "wanhaozhang",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28549",
-      "title": "[Misc] Main2main 1226",
-      "by": "zhao-stack",
       "stage": "open",
       "date": "2026-12-26"
     },
@@ -2194,14 +2226,6 @@
       "title": "[Misc] Main2Main: upgrade the vLLM release tag to v0.36.0",
       "by": "zhao-stack",
       "stage": "draft",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/23937",
-      "title": "[Platform][Refactor] Remove deprecated balance scheduling",
-      "by": "FengkunYang1999",
-      "stage": "open",
       "date": "2026-12-26"
     },
     {
@@ -11798,14 +11822,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/26703",
-      "title": "[Feature][EPD] Support Mooncake Store transport in ECMooncakeConnector",
-      "by": "anysources",
-      "stage": "draft",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26684",
       "title": "[Doc] Document the removed enable_dsa_cp additional-config key",
       "by": "lixuanjun-npu",
@@ -17381,14 +17397,6 @@
       "url": "https://github.com/sgl-project/sglang/pull/55916",
       "title": "[Refactor] profiling: Unify SRT profiling through platform hooks and remove v1",
       "by": "dlal-sgl",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/27574",
-      "title": "[Misc]feat: adapt to vLLM main (628f5ce8)",
-      "by": "submitter-dev",
       "stage": "open",
       "date": "2026-12-25"
     },
