@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-26T17:29:22.099Z",
+  "updated": "2026-12-26T18:03:16.474Z",
   "items": [
+    {
+      "number": 39,
+      "title": "[社区提问:vllm] Qwen4-35B-A3B BF16 在两张 64 GB 910B 上，实际可用上下文有多长？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 1,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B × 2\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/28641\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】原帖 TP2 配置请求 1048576 tokens，KV 需 23.73 GiB，可用 13.36 GiB。改到 262144 已能启动，571392 是引擎估算值。\n\n固定 MTP、并发和显存利用率后，可启动长度与能完成长输入生成的长度分别是多少？"
+    },
     {
       "number": 19,
       "title": "[社区提问:vllm] Qwen4-35B-A3B 为什么读不全图表里的文字？",
@@ -144,15 +153,6 @@
       },
       "comments": 0,
       "body": "- 框架：vLLM-Ascend\n- 卡型：910B2 / 910B3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/26759\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】910B2 原帖 TP1 通过、TP2 失败。另有 910B3 同类报告，回帖称另一套 A2 在 HDK 25.5.x 升至 26.1.x 后通过；尚缺同版扩展的对照。\n\n能否在相同 FA3 扩展版本下给出不同 HDK 的 TP2 结果，并标明首次 HCCL 通信前后是否均能调用 ComputeFAMetadataV3？\n\n关联讨论：https://github.com/vllm-project/vllm-ascend/issues/26514"
-    },
-    {
-      "number": 39,
-      "title": "[社区提问:vllm] Qwen4-35B-A3B BF16 在两张 64 GB 910B 上，实际可用上下文有多长？",
-      "user": {
-        "login": "vogtsw"
-      },
-      "comments": 0,
-      "body": "- 框架：vLLM-Ascend\n- 卡型：910B × 2\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/28641\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】原帖 TP2 配置请求 1048576 tokens，KV 需 23.73 GiB，可用 13.36 GiB。改到 262144 已能启动，571392 是引擎估算值。\n\n固定 MTP、并发和显存利用率后，可启动长度与能完成长输入生成的长度分别是多少？"
     },
     {
       "number": 37,
