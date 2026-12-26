@@ -32,10 +32,11 @@ const savedIssues=projects.flatMap(p=>p.links.filter(link=>/\/issues\/\d+$/.test
  return {link,number,slug:link.split('/').slice(3,5).join('/'),name:p.name,
    title:p.issueTitles?.[number]||p.summary,status:'历史精选'};
 }));
-const catalogTasks=projects.filter(p=>p.task);
+const catalogTasks=projects.filter(p=>p.task).map(p=>({...p,area:p.task.area,chips:p.task.chips||p.chips,
+ source:'Atlas 推荐',stage:'待认领',claims:[]}));
 let tasks=catalogTasks;
 const statusNames={merged:'已合入',draft:'草案',closed:'关闭未合入',open:'评审中'};
-const colors={'已适配':'green','上游支持':'green','已合入':'green','有配方':'blue','实验性':'amber','仅功能支持':'amber','部分适配':'amber','待适配':'red','待验证':'gray','社区实践':'purple','社区方案':'purple','草案':'gray','评审中':'amber','配套工具':'gray','Issue':'blue','开放中':'green','已关闭':'purple','待优化':'blue','已停维':'gray'};
+const colors={'社区提问':'blue','适配需求':'red','优化需求':'purple','复现需求':'amber','已适配':'green','上游支持':'green','已合入':'green','有配方':'blue','实验性':'amber','仅功能支持':'amber','部分适配':'amber','待适配':'red','待验证':'gray','社区实践':'purple','社区方案':'purple','草案':'gray','评审中':'amber','配套工具':'gray','Issue':'blue','开放中':'green','已关闭':'purple','待优化':'blue','已停维':'gray'};
 const badge = text => `<span class="badge ${colors[text]||'gray'}">${esc(text)}</span>`;
 const chipList = (chips,limit=10) => chips.length ? chips.slice(0,limit).map(c=>`<span class="tag">${esc(c)}</span>`).join('')+(chips.length>limit?`<span class="more" title="${esc(chips.slice(limit).join(' / '))}">+${chips.length-limit}</span>`:'') : '<small>型号未标注</small>';
 const marks = {
@@ -56,7 +57,7 @@ function mark(p) {
 const pages={
  projects:['框架适配','查昇腾支持情况，找待适配的框架。','全部框架'],
  models:['模型适配','查训练配方、推理教程和社区优化经验。','全部场景'],
- tasks:['问题与任务','向社区提问，发布任务，找人一起解决。','全部'],
+ tasks:['问题与任务','向社区提问，一起适配、优化和复现。','全部'],
  papers:['学术进展','按首次公开时间浏览昇腾相关论文。','全部方向'],
  people:['Issue 追踪','跟踪开源框架的昇腾问题、关联 PR 和合入进展。','全部 Issue']
 };
@@ -98,12 +99,15 @@ function readRoute() {
  const previous=page;
  page=has(pages,key)?key:'projects';
  const values=new URLSearchParams(query);
- state=Object.fromEntries(['q','tab','status','chip','id','framework','group','family','period','repository','issueState','p'].map(k=>[k,(values.get(k)||'').slice(0,180)]));
+ state=Object.fromEntries(['q','tab','status','chip','id','framework','group','family','period','repository','issueState','stage','p'].map(k=>[k,(values.get(k)||'').slice(0,180)]));
  if(page==='tasks'&&(state.tab==='Issue'||state.tab.endsWith(' Issue'))){
    page='people';state.tab='';save();
  }
  if(page==='people'&&state.tab==='Issue')state.tab='';
- if(page==='tasks'&&state.tab==='社区发布')state.tab='';
+ if(page==='tasks'){
+   const legacy=new Map([['社区发布',''],['社区任务',''],['待适配','适配需求'],['待优化','优化需求'],['待验证','复现需求']]);
+   if(legacy.has(state.tab)){state.tab=legacy.get(state.tab);save()}
+ }
  if(page==='people'&&['关联 Issue','有实测'].includes(state.tab))state.tab='关联 PR';
  document.body.dataset.page=page;
  if(page==='models'&&projects.some(p=>p.name===state.tab)){state.framework=state.tab;state.tab=''}
@@ -115,7 +119,7 @@ function readRoute() {
  document.title=pages[page][0]+' · Ascend Atlas';
  all('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+page));
  $('#q').value=state.q;
- $('#q').placeholder=({projects:'搜索框架、模型、技术关键词或贡献者…',models:'搜索模型、算子、仓库或作者…',tasks:'搜索框架、问题、任务或发布者…',papers:'搜索论文标题、方向或编号…',people:'搜索 Issue、PR 编号、仓库或作者…'})[page];
+ $('#q').placeholder=({projects:'搜索框架、模型、技术关键词或贡献者…',models:'搜索模型、算子、仓库或作者…',tasks:'搜索框架、问题、需求或发布者…',papers:'搜索论文标题、方向或编号…',people:'搜索 Issue、PR 编号、仓库或作者…'})[page];
  if(page==='people'&&!issueArchive&&!loadingIssues)loadIssues();
  renderFilters(); render();
  if(['models','people','tasks','papers'].includes(page)&&!feed().loaded)loadFeed();
@@ -210,7 +214,7 @@ function select(k,placeholder,values){
 const groups=uniq(projects.map(p=>p.group));
 const chips=uniq([...window.ATLAS.chips,...projects.flatMap(p=>p.chips),...models.flatMap(m=>m.chips)]);
 const scene=m=>m.scene||(find(m.project).group==='推理服务'?'推理':'训练');
-const coverage=p=>p.status==='待验证'&&p.task?.kind==='待适配'?'待适配':p.status;
+const coverage=p=>p.status==='待验证'&&p.task?.kind==='适配需求'?'待适配':p.status;
 const eligible=projects.filter(p=>['训练微调','Agent RL','推理服务'].includes(p.group)).sort((a,b)=>a.name.localeCompare(b.name,'en'));
 function renderFilters(){
  const hardware=uniq([...chips,...receipts.map(r=>r.chip),...pending.map(r=>r.chip),...tasks.flatMap(p=>p.chips)].filter(Boolean));
@@ -234,7 +238,11 @@ function renderFilters(){
    filters.push(select('framework','全部框架',projects.filter(p=>models.some(m=>m.project===p.id)||state.framework===p.name).map(p=>p.name).sort((a,b)=>a.localeCompare(b,'en'))),
      practiceTab()?select('status','全部方向',['训练优化','推理优化','算子优化']):select('status','全部状态',uniq(['有社区实测','社区自报',...models.map(m=>m.status)])));
  }else if(page==='projects')filters.push(select('group','全部领域',groups));
- else filters.push(select('status','全部领域',page==='tasks'?[...groups,'其他']:groups));
+ else if(page==='tasks'){
+   filters.push(select('status','全部领域',community.areas));
+   if(state.tab==='社区提问')state.stage='';
+   else filters.push(select('stage','需求状态',['待认领','进行中','已完成']));
+ }
  if(!issueView()&&!['people','papers'].includes(page)){
    if(state.chip&&state.chip.length<=40&&!hardware.includes(state.chip))hardware.push(state.chip);
    filters.push(select('chip','全部卡型',hardware));
@@ -263,7 +271,8 @@ function results(){
    const terms=modelQuery(state.q);
    return models.filter(m=>(!state.family||modelFamily(m)===state.family)&&(!state.framework||find(m.project).name===state.framework)&&matchChip(m)&&(state.status==='有社区实测'?records(m).length:checkStatus(practiceTab()?m.topic:m.status))&&matches(terms,...modelWords(m)));
  }
- if(page==='tasks')return tasks.filter(p=>checkStatus(p.group)&&matchChip(p)&&matches(w,...projectWords(p),p.by,p.link,p.issue?'#'+p.issue:'',p.number?'#'+p.number:''));
+ if(page==='tasks')return tasks.filter(p=>checkStatus(p.area)&&(!state.stage||p.stage===state.stage)&&matchChip(p)&&
+   matches(w,...projectWords(p),p.task.context,p.area,p.source,p.stage,p.by,p.link,p.issue?'#'+p.issue:''));
  return projects.filter(p=>(!state.group||p.group===state.group)&&matchChip(p)&&(
    matches(w,...projectWords(p))||
    models.some(m=>m.project===p.id&&matchChip(m)&&matches(modelQuery(state.q),...modelWords(m)))||
@@ -289,18 +298,40 @@ function projectCard(p){
  <span class="cfoot"><span class="category">${esc(p.group)}</span><span class="tags">${p.chips.length?chipList(projectChips(p.chips),2):n?`<small>${n} 条上游 PR</small>`:''}</span>${icon('arrow')}</span>
  </button>`;
 }
+function claimLinks(p){
+ const claims=p.claims||[];
+ const done=p.stage==='已完成';
+ const links=claims.length?claims.map(i=>ext(repo+'/issues/'+i.number,'@'+i.user.login+' #'+i.number)).join(' '):ext(taskQuery(p),'查看认领');
+ return `<span data-claims="${p.id}">${links}</span>${claims.length?ext(repo+'/issues/'+claims[0].number,done?'查看成果':'加入协作','accent'):ext(claim(p),'认领需求','accent')}`;
+}
 function taskCard(p) {
- if(p.issue)return `<article class="card task"><div class="ctop">${mark(p)}${p.id==='other'?`<strong>${esc(p.name)}</strong>`:`<button data-project="${p.id}">${esc(p.name)}</button>`}${badge(p.task.kind)}</div>
- <h3>${esc(p.task.title)}</h3><p>${esc(p.task.accept)}</p>
- <div class="cfoot"><span>@${esc(p.by)} ${chipList(p.chips.slice(0,1))}</span>${p.link?ext(p.link,community.taskSource(p.link)+(p.task.kind==='社区提问'?' 原帖':'')):''}${ext(repo+'/issues/'+p.issue,(p.task.kind==='社区提问'?'参与讨论':'讨论 / 认领')+' · '+p.comments+' 条回复','accent')}</div></article>`;
- return `<article class="card task"><div class="ctop">${mark(p)}<button data-project="${p.id}">${esc(p.name)}</button>${badge(p.task.kind)}</div>
- <h3>${esc(p.task.title)}</h3><p>${esc(p.task.accept)}</p>
- <div class="cfoot"><span data-claims="${p.id}">${ext(taskQuery(p),'查看认领')}</span>${ext(claim(p),'认领任务','accent')}</div></article>`;
+ const question=p.task.kind==='社区提问';
+ const project=p.id==='other'?`<strong>${esc(p.name)}</strong>`:`<button data-project="${p.id}">${esc(p.name)}</button>`;
+ const status=p.stage?`<span class="stage" data-stage="${esc(p.stage)}">${esc(p.stage)}</span>`:'';
+ const meta=`<div class="taskMeta">${status}<span>${esc(p.area)}</span><span>${esc(p.source)}</span>${p.by?'<span>@'+esc(p.by)+'</span>':''}${p.issue&&p.chips.length?chipList(p.chips,1):''}</div>`;
+ const header=`<div class="ctop">${mark(p)}<div class="taskProject">${project}${p.issue?'':'<small>'+esc(p.summary)+'</small>'}</div>${badge(p.task.kind)}</div>`;
+ let body,actions;
+ if(p.issue){
+   body=`<p>${esc(p.task.accept)}</p>`;
+   const source=p.link?ext(p.link,community.taskSource(p.link)+' 原帖'):'';
+   const action=question?'参与讨论':p.stage==='已完成'?'查看成果':p.stage==='进行中'?'加入协作':'讨论 / 认领';
+   actions=source+ext(repo+'/issues/'+p.issue,action+' · '+p.comments+' 条回复','accent');
+ }else{
+   body=`<p><b>现状</b>${esc(p.task.context)}</p><p><b>目标</b>${esc(p.task.accept)}</p>`;
+   actions=ext(p.links[0],'项目资料')+claimLinks(p);
+ }
+ return `<article class="card task">${header}<div class="taskBody"><h3>${esc(p.task.title)}</h3>${meta}${body}</div><div class="cfoot">${actions}</div></article>`;
 }
 const feeds={issues:{},prs:{}};
 const feed=()=>page==='people'?feeds.prs:feeds.issues;
-let openClaims=[];
+
 function displayPosts(issues){
+ for(const p of catalogTasks){
+   p.claims=issues.filter(i=>i.title.startsWith('[Atlas-'+p.id+']')&&/^\[Atlas-[a-z0-9-]+\]\s*认领/.test(i.title));
+   const done=p.claims.find(i=>community.stage(i)==='已完成');
+   if(done)p.claims=[done,...p.claims.filter(i=>i!==done)];
+   p.stage=done?'已完成':p.claims.length?'进行中':'待认领';
+ }
  const indexed=new Map(window.ATLAS.papers.map(p=>[p.url,p]));
  for(const item of issues){
    const paper=community.paper(item);
@@ -310,7 +341,6 @@ function displayPosts(issues){
  pending=issues.map(community.report).filter(Boolean);
  models=[...pending.map(r=>r.proposal).filter(Boolean),...window.ATLAS.models];
  tasks=[...issues.map(community.task).filter(Boolean),...catalogTasks];
- openClaims=issues.filter(i=>/^\[Atlas-[a-z0-9-]+\]\s*认领/.test(i.title));
  renderStats();
  renderFilters();
 }
@@ -359,15 +389,9 @@ function renderActivity(){
    models:(practiceTab()?'<span class="muted">数据来自原作者，未独立复测</span> ':'')+ext(repo+'/issues?q=is%3Aissue+%22模型实测%22+in%3Atitle','全部实测')+' <button class="accent" data-run="new">＋ 补充模型</button>',
    papers:'<button class="primary" data-paper>＋ 补充论文</button><button class="accent" data-correct>更正已有论文</button>',
    people:ext(repo+'/blob/main/data/progress.json','进展归档')+' <a class="accent" href="#people">查看全部 Issue</a> <span class="muted">点击标题查看原 PR</span>',
-   tasks:'<button class="primary" data-question>＋ 提问</button><button class="outline" data-task="">＋ 发布任务</button> '+ext(repo+'/issues?q=is%3Aissue','全部社区讨论')
+   tasks:'<button class="primary" data-question>＋ 提问</button><button class="outline" data-task="">＋ 发布需求</button> '+ext(repo+'/issues?q=is%3Aissue','全部社区讨论')
  };
  el.innerHTML=`<div>${actions[page]}</div>${f.message?`<small role="status">${esc(f.message)}</small>`: ''}`;
-}
-function displayClaims(){
- all('[data-claims]').forEach(el=>{
-   const list=openClaims.filter(i=>i.title.startsWith('[Atlas-'+el.dataset.claims+']'));
-   if(list.length)el.innerHTML=list.map(r=>ext(repo+'/issues/'+r.number,'@'+r.user.login+' #'+r.number)).join(' ');
- });
 }
 function recordRow(r){
  const host=new URL(r.repository).hostname;
@@ -500,14 +524,14 @@ function render(){
  const issues=page==='people'?issueMatches():[];
  const tabKey=p=>page==='projects'?coverage(p):page==='models'?scene(p):page==='tasks'?p.task.kind:statusNames[p.stage];
  const inTab=(p,t)=>!t||(page==='people'&&(t==='全部 PR'||(t==='关联 PR'&&p.issues?.length)))||(page==='models'&&t==='优化经验'?!!p.topic:(page==='papers'?p.tags.includes(t):tabKey(p)===t));
- const categories={papers:paperTags,projects:['已适配','部分适配','待适配','待验证','有配方','社区方案','配套工具'],models:['训练','推理','优化经验'],tasks:['社区提问','社区任务','待适配','待优化','待验证'],people:['关联 PR','全部 PR',...Object.values(statusNames)]}[page];
+ const categories={papers:paperTags,projects:['已适配','部分适配','待适配','待验证','有配方','社区方案','配套工具'],models:['训练','推理','优化经验'],tasks:['社区提问',...community.kinds],people:['关联 PR','全部 PR',...Object.values(statusNames)]}[page];
  if(!categories.includes(state.tab))state.tab='';
  const items=issueView()?issues:matchesAll.filter(p=>inTab(p,state.tab));
- const filtering=state.repository||state.q||state.status||state.chip||state.tab||state.framework||state.group||state.family;
+ const filtering=state.stage||state.repository||state.q||state.status||state.chip||state.tab||state.framework||state.group||state.family;
  const count=rows=>page==='models'?modelCount(rows):rows.length;
  const tabCount=t=>{
    if(page==='people'&&!t)return issueArchive||state.period==='历史精选'?issues.length:'…';
-   if(page==='tasks'&&t.startsWith('社区')&&!feeds.issues.loaded)return feeds.issues.busy?'…':'—';
+   if(page==='tasks'&&t==='社区提问'&&!feeds.issues.loaded)return feeds.issues.busy?'…':'—';
    return count(matchesAll.filter(p=>inTab(p,t)));
  };
  if(page==='models')familyFilters();
@@ -523,18 +547,18 @@ function render(){
    renderActivity();
    return;
  }
- const note={papers:items.length+' 篇论文 · 最新在前',projects:'待适配为建议任务，待验证表示证据不足',models:page==='models'?[count(items)+' 个模型',modelBreakdown(items)].filter(Boolean).join(' · '):'',tasks:'点击帖子参与讨论或认领任务',people:page==='people'?items.length+' 条 PR · '+uniq(items.map(slugOf)).length+' 个仓库 · '+uniq(items.map(r=>r.by)).length+' 位作者':''}[page];
+ const taskHint={'社区提问':'交流使用问题，分享解决办法','适配需求':'让框架或新功能在昇腾上跑通','优化需求':'改进已有方案的性能、显存或精度','复现需求':'用昇腾真机核对已有方案'}[state.tab];
+ const note={papers:items.length+' 篇论文 · 最新在前',projects:'待适配为建议任务，待验证表示证据不足',models:page==='models'?[count(items)+' 个模型',modelBreakdown(items)].filter(Boolean).join(' · '):'',tasks:taskHint||'点击帖子参与讨论，或认领一项需求',people:page==='people'?items.length+' 条 PR · '+uniq(items.map(slugOf)).length+' 个仓库 · '+uniq(items.map(r=>r.by)).length+' 位作者':''}[page];
  const mCount=page==='projects'&&state.q.trim()?models.filter(m=>matchChip(m)&&matches(modelQuery(state.q),...modelWords(m))).length:0;
- $('#summary').innerHTML=`<div>${filtering?`<span>${['models','people'].includes(page)?esc(note):'匹配 '+items.length+' 项'}</span><button class="accent" data-reset>清除筛选</button>`:esc(note)}${mCount?`<a class="accent" href="${esc(route('models',{q:state.q,chip:state.chip}))}">查看 ${mCount} 条模型记录 →</a>`:''}</div><span>${page==='people'?(feeds.prs.day?'归档 '+feeds.prs.day:''):'快照 '+date}</span>`;
+ $('#summary').innerHTML=`<div>${filtering?`<span>${['models','people'].includes(page)?esc(note):page==='tasks'&&taskHint?esc(taskHint)+' · '+items.length+' 项':'匹配 '+items.length+' 项'}</span><button class="accent" data-reset>清除筛选</button>`:esc(note)}${mCount?`<a class="accent" href="${esc(route('models',{q:state.q,chip:state.chip}))}">查看 ${mCount} 条模型记录 →</a>`:''}</div><span>${page==='people'?(feeds.prs.day?'归档 '+feeds.prs.day:''):page==='tasks'?'':'快照 '+date}</span>`;
  $('#content').className=items.length&&['projects','tasks'].includes(page)?view:'';
- $('#content').innerHTML=!items.length&&page==='tasks'?`<div class="empty"><h3>${state.tab.startsWith('社区')&&!feeds.issues.loaded?(feeds.issues.busy?'正在读取社区动态…':'社区动态暂不可用'):'暂无匹配的提问或任务'}</h3>
+ $('#content').innerHTML=!items.length&&page==='tasks'?`<div class="empty"><h3>${state.tab.startsWith('社区')&&!feeds.issues.loaded?(feeds.issues.busy?'正在读取社区动态…':'社区动态暂不可用'):'暂无匹配的提问或需求'}</h3>
  <p>可以发起讨论，或在 GitHub 查看历史帖子。</p>${ext(repo+'/issues?q=is%3Aissue','全部社区讨论','outline')}</div>`:
  !items.length&&page==='people'?`<div class="empty">没有匹配的 PR。 <button class="accent" data-reset>清除筛选</button></div>`:
  !items.length&&page==='papers'?`<div class="empty"><h3>暂无匹配论文</h3><button class="outline" data-reset>清除筛选</button></div>`:!items.length?`<div class="empty"><h3>没有找到匹配记录</h3><p>未收录不代表不支持。试试更少的关键词，或补充一条公开依据。</p><button data-reset class="outline">清除筛选</button> <button class="primary" data-submit="">提交适配</button></div>`:
  page==='papers'?timeline(items):page==='models'?modelRows(items):page==='people'?progressList(items):
  items.map(page==='tasks'?taskCard:projectCard).join('');
  renderActivity();
- if(page==='tasks')displayClaims();
 }
 const dialog=$('#drawer');
 function openPanel(title,html){
@@ -551,6 +575,7 @@ function closePanel(){
 }
 function details(p){
  state.id=p.id;save();
+ const request=catalogTasks.find(item=>item.id===p.id);
  const modelsFor=models.filter(m=>m.project===p.id);
  const pr=latest.filter(r=>r.project===p.id);
  const tests=receipts.filter(r=>r.project===p.id);
@@ -562,13 +587,15 @@ function details(p){
  ${modelsFor.length?`<a class="goto" href="${route('models',{framework:p.name})}">查看 ${modelsFor.length} 条模型记录 ${icon('arrow')}</a>`:''}
  ${pr.length?`<h3>相关贡献</h3>${pr.slice(0,10).map(prRow).join('')}${pr.length>10?`<a class="accent" href="${esc(route('people',{tab:'全部 PR',q:p.name}))}">查看全部相关 PR →</a>`:''}`:''}
  <h3>社区真机复现</h3>${tests.length?tests.map(r=>`<p>${ext(r.url,'@'+r.by)} · ${esc(r.hardware)} · ${esc(r.version)}</p><p>${esc(r.command)}<br>${esc(r.result)}</p>`).join(''):'<p class="muted">暂无本站审核的真机记录。欢迎提交环境、命令与结果。</p>'}
- ${p.task?`<div class="todo">${badge(p.task.kind)}<h3>${esc(p.task.title)}</h3><p>${esc(p.task.accept)}</p><div class="cfoot">${ext(taskQuery(p),'查看认领')}${ext(claim(p),'去 GitHub 认领','accent')}</div></div>`:''}
- <div class="dactions"><button class="primary" data-submit="${p.id}">${icon('plus')} 补充记录</button><button class="outline" data-task="${p.id}">发布任务</button><button class="outline" data-share>${icon('link')} 复制链接</button></div>`);
+ ${request?`<div class="todo">${badge(request.task.kind)}<h3>${esc(request.task.title)}</h3><p>${esc(request.task.context)}</p><p>${esc(request.task.accept)}</p><div class="cfoot">${claimLinks(request)}</div></div>`: ''}
+ <div class="dactions"><button class="primary" data-submit="${p.id}">${icon('plus')} 补充记录</button><button class="outline" data-task="${p.id}">发布需求</button><button class="outline" data-share>${icon('link')} 复制链接</button></div>`);
 }
 function decodeURL(u){try{return decodeURI(u.replace('https://',''))}catch{return u}}
 function guide(){
- if(page==='tasks')return openPanel('社区交流',`<p>有疑问，点「提问」；想请人协作，点「发布任务」。可附 GitHub、GitCode 或 Hugging Face 模型讨论链接。点「原帖」查看来源，点「参与讨论」在本站对应的 GitHub 帖子回复。</p>
- <p>「社区提问」和「社区任务」展示近期开放的帖子。「待适配」「待优化」「待验证」是本站建议任务。</p>
+ if(page==='tasks')return openPanel('提问与需求',`<p>遇到报错、配置疑问或使用困难，点「提问」。想邀请他人一起做一件具体的事，点「发布需求」。</p>
+ <h3>需求类型</h3><p>适配需求：让框架或某项功能在昇腾上跑通。<br>优化需求：改进已有方案的性能、显存或精度。<br>复现需求：用真机核对已有方案，记录成功条件或失败位置。</p>
+ <h3>来源与进度</h3><p>Atlas 推荐是本站整理的建议。社区发布来自用户投稿，开源项目需求附原始链接。认领前请先看已有讨论。</p>
+ <p>在原帖回复认领或提交计划。认领记录、负责人或「进行中」标签表示已开始；「已完成」需明确标记，关闭帖子不等于完成。</p>
  <a class="goto" href="#people">查看开源仓库的 Issue 进展 →</a>`);
  if(issueView())return openPanel('Issue 收录范围',`<p>收录北京时间 2026 年 10 月 1 日起创建或更新的公开 GitHub Issue，包含已关闭记录。历史精选单独展示。</p>
  <p>昇腾专用仓库全量收录，其他仓库按标题、正文和标签中的昇腾相关关键词筛选，可能有遗漏或误收。已关闭不一定代表问题已解决，请查看原帖。</p>
@@ -614,7 +641,7 @@ function quickStart(mode){
    ['按设备筛选','选择框架和卡型，例如 A3。点模型行展开方案，点经验标题看原文。'],
    ['核对测试条件','对照卡数、精度、并发和输入长度。「Issue 追踪」里还可以按 Issue 或 PR 编号追踪改动。']
  ];
- openPanel('快速使用',`<div class="quickTabs" role="group" aria-label="选择使用方式">
+ openPanel('AI 快速使用',`<div class="quickTabs" role="group" aria-label="选择使用方式">
    <button data-quick="find" aria-pressed="${!sharing}">${icon('search')}查找经验</button>
    <button data-quick="share" aria-pressed="${sharing}">${icon('plus')}分享经验</button>
  </div>
@@ -718,17 +745,31 @@ function paperForm(correct){
 }
 function taskForm(id,question=false){
  const options=[...projects].sort((a,b)=>a.name.localeCompare(b.name,'en'));
- openPanel(question?'向社区提问':'发布任务',`<form id="entry">
+ const kindHelp={'适配需求':'希望哪个框架或功能在昇腾上跑通？写明目标场景和验收方式。','优化需求':'写明当前性能、硬件和输入条件，说明希望改善的指标。','复现需求':'附已有方案，说明希望在哪种环境下核对哪些结果。'};
+ const area=page==='tasks'&&state.status?state.status:id?community.areaFor(id):'';
+ openPanel(question?'向社区提问':'发布需求',`<form id="entry">
+ ${question?'':`<label>需求类型<select name="kind" required><option value="">请选择需求类型</option>
+ ${community.kinds.map(k=>`<option value="${k}" ${state.tab===k?'selected':''}>${k} · ${{'适配需求':'跑通新功能','优化需求':'改进现有方案','复现需求':'真机核对结果'}[k]}</option>`).join('')}</select></label>
+ <label>需求来源<select name="source"><option>社区发布</option><option>开源项目需求</option></select></label>`}
  <label>框架<select required name="project"><option value="">选择框架</option><option value="other">其他框架</option>
  ${options.map(p=>`<option value="${p.id}" ${id===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>
  <label hidden>框架名称<input name="framework" maxlength="70"></label>
- <label>${question?'问题':'任务'}标题<input name="title" required maxlength="100" placeholder="如：A3 上多卡推理显存不足"></label>
+ <label>领域<select name="area"><option value="">按框架分类</option>${community.areas.map(a=>`<option ${a===area?'selected':''}>${a}</option>`).join('')}</select></label>
+ <label>${question?'问题':'需求'}标题<input name="title" required maxlength="100" placeholder="${question?'如：A3 上多卡推理显存不足':'如：降低 A3 上长上下文推理的首字时延'}"></label>
  <label>卡型（选填）<input name="chip" maxlength="40" list="chips" value="${esc(state.chip)}" placeholder="如 A3 或 910B"><datalist id="chips">${chips.map(c=>`<option>${esc(c)}</option>`).join('')}</datalist></label>
- <label>来源链接（选填）<input type="url" name="link" maxlength="350" placeholder="GitHub、GitCode 或 Hugging Face 模型讨论"></label>
- <label>${question?'问题描述':'任务要求'}<textarea name="description" required rows="5" maxlength="1200" placeholder="${question?'描述使用环境、报错和已尝试的方法。':'说明当前问题、期望结果和验收标准。'}"></textarea></label>
+ <label><span id="sourceLabel">来源链接（选填）</span><input type="url" name="link" maxlength="350" placeholder="GitHub、GitCode 或 Hugging Face 模型讨论"></label>
+ <label>${question?'问题描述':'需求说明'}<textarea name="description" required rows="5" maxlength="1200" placeholder="${question?'描述使用环境、报错和已尝试的方法。':'说明现状、目标和验收标准。'}"></textarea></label>
  <small>公开发布后，大家可在原帖${question?'回复和讨论':'认领和更新进度'}。</small>
- <button class="primary">预览${question?'问题':'任务'} ${icon('arrow')}</button></form><div id="preview"></div>`);
+ <button class="primary">预览${question?'问题':'需求'} ${icon('arrow')}</button></form><div id="preview"></div>`);
  const fields=$('#entry').elements;
+ if(!question){
+   fields.kind.onchange=()=>{fields.description.placeholder=kindHelp[fields.kind.value]||'说明现状、目标和验收标准。'};
+   fields.kind.onchange();
+   fields.source.onchange=()=>{
+     fields.link.required=fields.source.value==='开源项目需求';
+     $('#sourceLabel').textContent=fields.link.required?'原始需求链接（必填）':'来源链接（选填）';
+   };
+ }
  fields.project.onchange=()=>{
    fields.framework.required=fields.project.value==='other';
    fields.framework.parentElement.hidden=!fields.framework.required;

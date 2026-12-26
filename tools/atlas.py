@@ -53,8 +53,10 @@ def validate(d):
         for link in p["links"]:
             url(link)
         if "task" in p:
-            strings(p["task"], "kind title accept")
-            require(p["task"]["kind"] in {"待适配", "待验证", "待优化"}, p)
+            strings(p["task"], "kind area title context accept")
+            require(p["task"]["kind"] in {"适配需求", "复现需求", "优化需求"}, p)
+            require(p["task"]["area"] in {"预训练", "后训练", "推理", "算子", "Agent", "训练环境", "其他"}, p)
+            require(set(p["task"].get("chips", [])) <= set(d["chips"]), p)
     configurations = {}
     issues = set()
     for name in ("models", "pulls", "receipts"):

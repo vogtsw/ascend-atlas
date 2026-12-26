@@ -10,18 +10,24 @@
 
 维护者核对原文后更新 `data/atlas.json` 的 `papers`（title、date、url、tags），方向取自 `paperTags`。按原文链接去重，重新生成离线数据并合入，再关闭 Issue。
 
-## 社区提问与任务
+## 社区提问与需求
 
-在[问题与任务](https://vogtsw.github.io/ascend-atlas/#tasks)点击“提问”说明环境、现象和已尝试的方法，或点“发布任务”写清目标和验收标准。选择框架或填“其他框架”。可附 GitHub / GitCode 的仓库、Issue 或 PR 链接，或 Hugging Face 模型讨论链接（`https://huggingface.co/组织/模型/discussions/编号`）。整理外部求助时注明出处和核对日期，先按链接排重。保留标题前缀和正文字段，发布到 GitHub 后刷新网页，在“社区提问”或“社区任务”查看。点「原帖」查看上游来源，点「参与讨论」在 Atlas 回复。关闭帖子后可从“全部社区讨论”查看。跟踪其他开源仓库的问题请到 [Issue 追踪](https://vogtsw.github.io/ascend-atlas/#people)。
+在[问题与任务](https://vogtsw.github.io/ascend-atlas/#tasks)中，遇到问题点「提问」，说明环境、现象和已尝试的方法。希望有人协作点「发布需求」：
 
-Agent 可按 [README](README.md#agent-投稿) 生成相同的任务或实测投稿。
+- **适配需求**：注明框架、缺少的昇腾功能和跑通标准。缺少公开记录时先核对现有方案。
+- **优化需求**：列出当前基线、希望改善的指标和正确性对照。
+- **复现需求**：给出已有方案、目标环境和需要核实的结果。失败位置也是有效反馈。
+
+本站整理的建议标为「Atlas 推荐」。个人需求选「社区发布」；转自项目的需求选「开源项目需求」，附原始链接。支持 GitHub、GitCode 或 Hugging Face 模型讨论。先按链接排重，保留预览的标题前缀和正文字段。原有「社区任务」可编辑标题前缀为 `[适配需求:项目id]` 等，未分类的旧帖保留在全部列表。
+
+Agent 可按 [README](README.md#agent-投稿) 生成相同的需求或实测投稿。
 
 ## 认领与协作
 
 1. 在[问题与任务](https://vogtsw.github.io/ascend-atlas/#tasks)找到项目。先读上游 PR、当前分支与已有 Issue；已有认领请加入讨论，避免重复实现。
-2. 点击“认领任务”，保留标题前缀 `[Atlas-项目id] 认领`，填写计划、环境和预期时间。网站在首次进入模型、任务或学术页和点击刷新时读取公开 Issue。发起认领不等于已完成。
+2. Atlas 推荐点「认领需求」，保留标题前缀 `[Atlas-项目id] 认领`。其他需求在本站对应的 GitHub Issue 中回复认领。未认领的需求为「待认领」；开放的认领帖、已指派负责人或添加「进行中」标签的需求为「进行中」。
 3. 更新进度时给出可公开的最小复现、基线、结果和限制。硬件不可用或工作暂停也请在原 Issue 说明，其他人可以接力。
-4. 功能补丁优先提交上游。本站提交证据和索引，不复制整份下游分支。验收后把 PR 或记录链接回填 Issue，再关闭。
+4. 功能补丁优先提交上游。本站提交证据和索引，不复制整份下游分支。验收后把 PR 或记录链接回填本站需求或认领 Issue，添加「已完成」标签再关闭。仅关闭不会标为完成。
 
 ## 补充优化经验
 
@@ -56,7 +62,7 @@ Agent 可按 [README](README.md#agent-投稿) 生成相同的任务或实测投�
 
 | 数组 | 必备字段 | 约定 |
 | --- | --- | --- |
-| projects | id, name, group, status, summary, detail, chips, links | id 用小写英文、数字、连字符；没有明示的芯片写空数组。可选 task 含 kind、title、accept。 |
+| projects | id, name, group, status, summary, detail, chips, links | id 用小写英文、数字、连字符；没有明示的芯片写空数组。可选 task 含 kind、area、title、context（现状）、accept（目标），可选 chips 指定目标卡型。 |
 | models | id, project, name, route, status, chips, url | id 是稳定的配置编号，新增时使用未占用的小写字母、数字与连字符组合，不随排序或版本重编。project 为项目 id；同一模型沿用已有名称，每条配置独立编号，网页按名称合并展示。可选 guide（HTTPS 教程链接）、note（来源中的用卡、限制或实测说明）。上游只验证功能时标为“仅功能支持”。 |
 | pulls | project, by, title, stage, date, url | by 为公开 GitHub 用户名，stage 为 merged/open/draft/closed；date 为上游更新时间。 |
 | receipts | project, by, hardware, version, command, result, url | url 为独立复核报告，按 URL 去重。模型实测另填 config（对应 models.id）、chip（实际卡型，可与上游标注不同）、repository（公开仓库 HTTPS 地址）；来自投稿时填 issue（本站 Issue 编号，整数）避免重复展示。 |

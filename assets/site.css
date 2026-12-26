@@ -131,9 +131,16 @@ kbd{display:grid;place-items:center;min-width:24px;height:24px;background:#f9f9f
 .list{grid-template-columns:1fr;gap:9px}
 .list .project{display:grid;grid-template-columns:1fr 1fr 240px;align-items:center;gap:25px;padding:16px 20px}
 .list .project .cfoot{padding:0;margin:0}
-.list .task{display:grid;grid-template-columns:1fr 1fr 220px;align-items:center;column-gap:28px}
-.list .task p{grid-column:1/4;grid-row:2}
-.task p{color:#656971}
+.list .task{display:grid;grid-template-columns:minmax(190px,1fr) minmax(0,2fr) 218px;align-items:center;column-gap:24px}
+.taskBody{min-width:0;display:grid;gap:8px}
+.taskProject{flex:1;min-width:90px;overflow-wrap:anywhere}
+.taskProject small{display:block;color:var(--gray);font-size:12px}
+.taskMeta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;color:#666b76;font-size:12px;overflow-wrap:anywhere}
+.taskMeta .stage{color:#a34c11;font-weight:600}
+.taskMeta [data-stage="进行中"]{color:#245db6}
+.taskMeta [data-stage="已完成"]{color:#09754d}
+.task p{color:#656971;line-height:1.65}
+.task p b{margin-right:8px;color:#363b46;font-size:13px}
 .task h3{font-size:16px}
 .task .cfoot{border-top:1px solid var(--line);padding-top:13px}
 [data-claims]{overflow-wrap:anywhere}
@@ -306,6 +313,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  .intro{width:62%}
  #stats a+a:before{margin:0 10px 0 18px}
 }
+@media(max-width:1060px){
+ .github span,.github i:last-child{display:none}
+}
 @media(max-width:985px){
  .paper{grid-template-columns:108px 1fr;gap:8px}
  .paper .tags{grid-column:2;justify-content:flex-start}
@@ -322,10 +332,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  .head{gap:16px}
  nav{gap:12px}
  .actions{gap:16px}
- .github span,.github i:last-child{display:none}
  nav{font-size:14px}
  .list .project,.list .task{grid-template-columns:1fr;gap:9px}
- .list .task p{grid-row:auto;grid-column:auto}
+ [data-page="tasks"] .select select{min-width:114px;max-width:130px}
  .list .project .mark{width:30px;height:30px}
  .list .project .desc{margin-left:38px}
  .list .project .cfoot{padding-left:38px}
@@ -348,6 +357,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  nav{order:3;width:100%;height:44px;justify-content:space-between}
 }
 @media(max-width:780px){
+ [data-page="tasks"] #filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));min-width:0}
+ [data-page="tasks"] #filters .select select{min-width:0;max-width:none;padding-left:8px;padding-right:20px}
+ [data-page="tasks"] .select svg{right:4px}
  .issueRow{grid-template-columns:auto 1fr;gap:8px;padding:14px}
  .issueRow>div{grid-column:1/3;grid-row:2}
  .issueRow small{text-align:right;font-size:11px}
@@ -419,6 +431,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  .prtext{grid-row:2;grid-column:1/3}
 }
 @media(max-width:660px){
+ [data-page="tasks"] #tabs{justify-content:space-between;gap:0}
+ [data-page="tasks"] #tabs button{flex-direction:column;height:auto;gap:3px;padding:10px 0;font-size:clamp(12px,3.35vw,14px)}
+ [data-page="tasks"] #tabs span{font-size:11px}
  .grid{grid-template-columns:1fr;gap:11px}
  .card{gap:9px}
  .intro p{max-width:68%;font-size:13px}
@@ -439,6 +454,11 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  .list .project .cfoot,.list .project .desc{padding:0;margin:0}
 }
 @media(max-width:420px){
+ [data-page="tasks"] #filters{flex:1 1 100%;grid-template-columns:repeat(3,minmax(0,1fr))}
+ [data-page="tasks"] #filters:has(label:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ [data-page="tasks"] #layout{position:absolute;right:0;top:0}
+ [data-page="tasks"] .tools{position:relative}
+ [data-page="tasks"] .search{flex-basis:calc(100% - 75px)}
  #shortcuts button{padding-inline:6px}
  .modelGroup>summary{grid-template-columns:auto 1fr 16px;padding:13px 10px;gap:8px}
  .modelGroup .tag,.modelGroup .mode{padding-inline:5px;font-size:11px}
@@ -454,11 +474,17 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  .brand{font-size:16px}
  nav{gap:8px}
 }
-@media(max-width:355px){
+@media(max-width:385px){
  .quickStart{padding:6px 5px;font-size:12px}
  .actions .primary svg{display:none}
  .brand{gap:3px;font-size:15px}
  .brand img{width:24px}
+}
+@media(max-width:355px){
+ [data-page="tasks"] .search{flex-basis:100%}
+ .identity{gap:4px}
+ .brand img{display:none}
+ .actions .primary{padding:0 7px}
  nav{gap:3px;font-size:11px}
  #layout{display:none}
  .ctop{flex-wrap:wrap}

@@ -23,9 +23,14 @@
         "https://docs.vllm.ai/projects/ascend/en/latest/user_guide/support_matrix/supported_models.html"
       ],
       "task": {
-        "kind": "待优化",
-        "title": "复测 Qwen4 的 LoRA 图模式",
-        "accept": "在 A2 BF16 TP2 上对照默认和显式图模式，分别测试 LoRA 与 MTP。提交非有限值计数、首字时延和吞吐。"
+        "kind": "优化需求",
+        "area": "推理",
+        "title": "降低 Qwen4 LoRA 图模式的首字时延",
+        "context": "A2 双卡 BF16 推理需要兼顾图模式的速度和数值稳定性。",
+        "accept": "对比默认和显式图模式，分别测 LoRA、MTP，报告首字时延、吞吐和非有限值数量。",
+        "chips": [
+          "A2"
+        ]
       },
       "alias": "vLLM / vLLM-Ascend"
     },
@@ -48,9 +53,11 @@
         "https://github.com/verl-project/verl-ascend-recipe"
       ],
       "task": {
-        "kind": "待优化",
-        "title": "核对批量 QSA 的梯度与显存",
-        "accept": "用同一权重和轨迹对照逐行实现，报告索引一致性、logprob、梯度差、峰值显存和耗时。"
+        "kind": "优化需求",
+        "area": "后训练",
+        "title": "降低批量 QSA 的显存占用",
+        "context": "批量实现需要与逐行计算的梯度一致。",
+        "accept": "用相同权重和轨迹比较峰值显存、耗时、索引、对数概率和梯度误差。"
       },
       "alias": "verl / verl-ascend-recipe"
     },
@@ -73,9 +80,11 @@
         "https://docs.sglang.io/docs/advanced_features/sglang_for_rl"
       ],
       "task": {
-        "kind": "待优化",
-        "title": "比较长上下文的前缀缓存收益",
-        "accept": "固定模型和请求集，对照缓存开关，记录首字时延、命中率、吞吐、错误率与输出一致性。"
+        "kind": "优化需求",
+        "area": "推理",
+        "title": "提高长上下文的前缀缓存收益",
+        "context": "重复长前缀请求可能受益于缓存，实际收益取决于命中率。",
+        "accept": "固定模型与请求集，对比缓存开关下的命中率、首字时延和吞吐，核对输出与错误率。"
       }
     },
     {
@@ -90,9 +99,11 @@
         "https://github.com/Ascend/pytorch"
       ],
       "task": {
-        "kind": "待验证",
-        "title": "补充 torch_npu 版本搭配记录",
-        "accept": "列出芯片、驱动、CANN、PyTorch 和插件版本，提供最小前反向及精度对照。"
+        "kind": "复现需求",
+        "area": "训练环境",
+        "title": "验证 torch_npu 与 CANN 的版本搭配",
+        "context": "相同代码在不同驱动、CANN 和 PyTorch 组合下可能表现不同。",
+        "accept": "给出卡型和完整版本，运行最小前向、反向示例并对照参考精度。"
       },
       "alias": "PyTorch / torch_npu"
     },
@@ -110,9 +121,11 @@
         "https://github.com/NVIDIA/Megatron-LM"
       ],
       "task": {
-        "kind": "待优化",
-        "title": "复测 MoE 专家并行负载",
-        "accept": "固定模型、全局批量和序列长度，对比专家分布、通信时间、步耗时和训练损失。"
+        "kind": "优化需求",
+        "area": "预训练",
+        "title": "改善 MoE 专家并行的负载均衡",
+        "context": "专家负载不均可能拖慢多卡训练。",
+        "accept": "固定模型、批量和序列长度，对比优化前后的专家分布、通信耗时、单步耗时和损失。"
       },
       "alias": "Megatron-LM / MindSpeed"
     },
@@ -132,9 +145,11 @@
         "https://areal-project.github.io/AReaL/en/tutorial/installation_npu.html"
       ],
       "task": {
-        "kind": "待验证",
-        "title": "复现 Terminal-Bench 训练样例",
-        "accept": "固定版本、任务和种子，提交容器启动、命令执行、独立评分与参数更新的证据。"
+        "kind": "复现需求",
+        "area": "Agent",
+        "title": "在昇腾复现 Terminal-Bench 训练",
+        "context": "已有终端任务训练示例，需要确认采样到训练的完整过程。",
+        "accept": "固定版本、任务和随机种子，记录容器启动、命令执行、评分和参数更新。"
       }
     },
     {
@@ -149,9 +164,11 @@
         "https://github.com/skyrl-project/SkyRL"
       ],
       "task": {
-        "kind": "待适配",
-        "title": "把 Harbor 终端任务接入 NPU 训练",
-        "accept": "先检索已有实现。用公开任务记录终端交互、奖励、一次更新和新权重复采，标明环境与训练器的分工。"
+        "kind": "适配需求",
+        "area": "Agent",
+        "title": "在昇腾上训练 Harbor 终端 Agent",
+        "context": "SkyRL 有 Harbor 工作流，公开训练示例以 GPU 为主。",
+        "accept": "在 NPU 上跑通任务交互、奖励计算和一次参数更新，用新权重再采样。"
       }
     },
     {
@@ -167,9 +184,11 @@
         "https://triton-lang.org/main/programming-guide/chapter-3/debugging.html"
       ],
       "task": {
-        "kind": "待验证",
-        "title": "对齐解释器与昇腾真机的边界输入",
-        "accept": "为同一算子构造非对齐和空输入样例，比较 CPU、设备与参考结果，区分编译与数值错误。"
+        "kind": "复现需求",
+        "area": "算子",
+        "title": "对照解释器和真机的边界输入结果",
+        "context": "解释器通过不代表算子在 NPU 上也正确。",
+        "accept": "用非对齐输入和空输入比较解释器、真机与参考值，区分编译失败和数值偏差。"
       }
     },
     {
@@ -185,9 +204,11 @@
         "https://github.com/Ascend/ollama"
       ],
       "task": {
-        "kind": "待验证",
-        "title": "区分主线和派生仓的昇腾支持",
-        "accept": "记录具体构建版本和 NPU 利用率，排查静默 CPU 回退，附复现命令与日志。"
+        "kind": "复现需求",
+        "area": "推理",
+        "title": "确认推理是否实际使用了 NPU",
+        "context": "主仓和昇腾分支的支持范围可能不同。",
+        "accept": "在同一模型上记录构建版本、启动命令和 NPU 利用率，排查是否回退到 CPU。"
       }
     },
     {
@@ -235,9 +256,11 @@
         "https://github.com/agentscope-ai/Trinity-RFT"
       ],
       "task": {
-        "kind": "待验证",
-        "title": "独立复核 910B3 上的训练结果",
-        "accept": "对照上游 PR，给出 Ray 设备分配、采样、FSDP 更新及失败用例的复验记录。"
+        "kind": "复现需求",
+        "area": "后训练",
+        "title": "复核 910B3 上的一轮分布式训练",
+        "context": "已有 PR 给出训练方案，需要独立复测。",
+        "accept": "对照 PR 记录 Ray 设备分配、采样与 FSDP 更新，并附失败用例。"
       }
     },
     {
@@ -284,9 +307,11 @@
         "https://github.com/microsoft/agent-lightning"
       ],
       "task": {
-        "kind": "待验证",
-        "title": "复现 SQL Agent 的 NPU 路径",
-        "accept": "对照合入时和当前版本，分别报告样本采集、轨迹转换和训练更新的结果。"
+        "kind": "复现需求",
+        "area": "Agent",
+        "title": "复现 SQL Agent 的昇腾训练流程",
+        "context": "已有相关代码改动，当前版本能否完成训练还需核对。",
+        "accept": "分别用合入版本和当前版本测试样本采集、轨迹转换和参数更新。"
       },
       "issueTitles": {
         "108": "Does this project have plans to support Ascend NPU?"
@@ -306,9 +331,11 @@
         "https://github.com/jxliu1216/rllm_ascend/blob/HEAD/examples/fully_async/verl_fully_async_fsdp.sh"
       ],
       "task": {
-        "kind": "待验证",
-        "title": "核验异步多轮回放",
-        "accept": "固定 HCCL 和框架版本，记录多轮工具轨迹、掩码、换权与恢复行为。"
+        "kind": "复现需求",
+        "area": "Agent",
+        "title": "验证多轮工具调用的异步回放",
+        "context": "多轮回放依赖轨迹掩码和采样权重的一致性。",
+        "accept": "固定框架与 HCCL 版本，核对工具调用、掩码、权重更新和中断恢复。"
       },
       "issueTitles": {
         "294": "Does RLLM support Ascend?"
@@ -427,9 +454,11 @@
         "https://github.com/OpenRLHF/OpenRLHF/issues/914"
       ],
       "task": {
-        "kind": "待适配",
-        "title": "核实 Ray 与 vLLM 的 NPU 分配",
-        "accept": "先确认旧分支和当前实现，再给出最小训练组、设备隔离和权重同步证据。"
+        "kind": "复现需求",
+        "area": "后训练",
+        "title": "验证 Ray 和 vLLM 能否正确分配 NPU",
+        "context": "已有社区移植方案，PR #605 关闭未合入，当前版本支持范围待确认。",
+        "accept": "记录版本和各进程用卡，在一轮采样、训练与换权中检查设备隔离。"
       },
       "issueTitles": {
         "914": "[RFC] [sub roadmap] [25Q2] Add Ascend NPU support for OpenRLHF"
@@ -448,9 +477,11 @@
         "https://github.com/PrimeIntellect-ai/verifiers"
       ],
       "task": {
-        "kind": "待适配",
-        "title": "验证异步采样与换权",
-        "accept": "先确认上游设备路径。保留策略版本和采样概率，给出两轮不同策略的请求与更新记录。"
+        "kind": "复现需求",
+        "area": "后训练",
+        "title": "验证异步采样能否使用更新后的权重",
+        "context": "框架使用 FSDP2 和 vLLM，部分内核依赖 GPU。",
+        "accept": "在昇腾上记录两轮请求的策略版本和采样概率；如未跑通，给出首个阻塞点。"
       }
     },
     {
@@ -465,9 +496,11 @@
         "https://github.com/THUDM/AgentRL"
       ],
       "task": {
-        "kind": "待适配",
-        "title": "适配多任务的 Ray 资源申请",
-        "accept": "对照现有分支，实现可复现的 NPU 调度，验证任务结束后设备可释放。"
+        "kind": "适配需求",
+        "area": "Agent",
+        "title": "让 Ray 为多任务训练分配昇腾卡",
+        "context": "公开配置向 Ray 申请 GPU，多任务并发需要独立的 NPU 资源。",
+        "accept": "让两个任务分别申请和释放 NPU，记录设备分配，确认任务间不抢卡。"
       }
     },
     {
@@ -482,9 +515,11 @@
         "https://github.com/OpenPipe/ART"
       ],
       "task": {
-        "kind": "待验证",
-        "title": "确认本地 GRPO 后端能力",
-        "accept": "隔离托管 API 与本地路径。记录一轮本地采样、奖励与参数增量，或最小阻塞点。"
+        "kind": "复现需求",
+        "area": "Agent",
+        "title": "验证本地 NPU 能否完成 GRPO 更新",
+        "context": "调用托管 API 成功不能证明本地训练可用。",
+        "accept": "在本地完成一次采样与奖励计算，记录参数变化，或给出阻塞步骤。"
       }
     },
     {
@@ -511,9 +546,11 @@
         "https://github.com/sail-sg/oat"
       ],
       "task": {
-        "kind": "待适配",
-        "title": "打通采样与训练进程间的参数广播",
-        "accept": "验证不同进程设备不冲突，给出一次广播前后的策略版本与采样结果。"
+        "kind": "适配需求",
+        "area": "后训练",
+        "title": "在采样和训练进程间同步权重",
+        "context": "多 GPU 示例依赖跨进程广播，昇腾端的同步流程待补充。",
+        "accept": "在 NPU 上完成一次权重广播，对照更新前后的策略版本和采样结果。"
       }
     },
     {
@@ -528,9 +565,11 @@
         "https://github.com/RAGEN-AI/RAGEN"
       ],
       "task": {
-        "kind": "待适配",
-        "title": "迁移交互环境并核验轨迹掩码",
-        "accept": "锁定依赖，保留失败轨迹，对照动作与环境观察，报告一轮更新前后的数据。"
+        "kind": "适配需求",
+        "area": "Agent",
+        "title": "将多轮交互环境接入昇腾版 verl",
+        "context": "RAGEN 依赖特定版本的 verl，迁移时需要保留多轮轨迹。",
+        "accept": "跑通一轮交互和更新，核对动作、环境观察的掩码以及截断后的奖励。"
       }
     },
     {
@@ -545,9 +584,11 @@
         "https://github.com/TIGER-AI-Lab/verl-tool"
       ],
       "task": {
-        "kind": "待验证",
-        "title": "检查工具结果是否参与损失",
-        "accept": "固定一条多轮轨迹，打印动作和观察区间，核对掩码、采样概率与损失。"
+        "kind": "复现需求",
+        "area": "Agent",
+        "title": "检查工具返回内容是否参与损失计算",
+        "context": "工具返回内容和模型生成的动作需要分开核对。",
+        "accept": "固定多轮轨迹，比较动作和观察区间的掩码、采样概率和损失。"
       }
     },
     {
@@ -562,9 +603,11 @@
         "https://github.com/WooooDyy/AgentGym-RL"
       ],
       "task": {
-        "kind": "待适配",
-        "title": "验证超时任务的恢复和奖励回传",
-        "accept": "展示一条正常完成与一条超时轨迹，区分环境错误、模型失败、未决三种情况。"
+        "kind": "复现需求",
+        "area": "Agent",
+        "title": "验证长任务超时后的恢复与奖励回传",
+        "context": "交互环境扩展了 verl 的数据流，超时可能影响奖励归属。",
+        "accept": "各运行一条正常和超时轨迹，核对分段、恢复与奖励，区分环境错误和模型失败。"
       }
     },
     {
@@ -579,9 +622,11 @@
         "https://github.com/langfengQ/verl-agent"
       ],
       "task": {
-        "kind": "待验证",
-        "title": "核对 GiGPO 的分步优势",
-        "accept": "对固定样本比较 CPU 参考值和 NPU 结果，记录序列打包策略及误差。"
+        "kind": "复现需求",
+        "area": "后训练",
+        "title": "核对 GiGPO 的分步优势值",
+        "context": "多轮样本的打包方式可能影响每一步的计算结果。",
+        "accept": "在同一组输入上比较 NPU 和 CPU 参考值，附样本打包方式与误差。"
       }
     },
     {
@@ -596,9 +641,11 @@
         "https://github.com/hiyouga/EasyR1"
       ],
       "task": {
-        "kind": "待适配",
-        "title": "复现多模态强化学习最小训练组",
-        "accept": "先核查主线与派生仓。以小模型展示图像输入、采样、奖励和一次更新，或记录具体缺口。"
+        "kind": "复现需求",
+        "area": "后训练",
+        "title": "复现一次多模态强化学习训练",
+        "context": "示例中的设备数量不能证明已在昇腾完成训练。",
+        "accept": "用小模型跑通图文输入、采样、奖励和参数更新，附运行命令或失败位置。"
       }
     },
     {
@@ -920,9 +967,11 @@
         "https://github.com/huggingface/text-generation-inference"
       ],
       "task": {
-        "kind": "待验证",
-        "title": "检查当前版本的 NPU 推理路径",
-        "accept": "核对已关闭的提案及维护分支。附最小启动命令、硬件信息和实际输出或失败位置。"
+        "kind": "复现需求",
+        "area": "推理",
+        "title": "核实当前版本的 NPU 推理支持",
+        "context": "已有相关提案和维护分支，支持范围需要按版本确认。",
+        "accept": "分别记录版本、卡型与最小启动命令，提交实际生成结果或首次失败位置。"
       }
     },
     {
@@ -999,9 +1048,11 @@
         "https://github.com/laude-institute/harbor"
       ],
       "task": {
-        "kind": "待适配",
-        "title": "打通独立 NPU 算子裁判",
-        "accept": "将公开样例与独立终评分开，记录候选摘要、设备租约、超时回收和判分结果。"
+        "kind": "适配需求",
+        "area": "算子",
+        "title": "为 Harbor 接入昇腾真机算子评测",
+        "context": "容器内完成终端任务，不能说明算子已在 NPU 上正确执行。",
+        "accept": "接入独立的 NPU 评测服务，分别记录正确性、耗时和超时后的资源释放。"
       }
     },
     {
@@ -1105,9 +1156,11 @@
         "https://gitcode.com/cann/npu-simulator"
       ],
       "task": {
-        "kind": "待验证",
-        "title": "核验 950 仿真与实板差异",
-        "accept": "确保同一设备二进制、输入和随机种子，分别报告输出一致性和性能偏差。"
+        "kind": "复现需求",
+        "area": "算子",
+        "title": "对比昇腾 950 仿真与真机结果",
+        "context": "仿真给出的精度和耗时需要真机对照。",
+        "accept": "使用相同二进制、输入和随机种子，报告输出误差与耗时偏差。"
       }
     },
     {

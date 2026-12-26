@@ -5,6 +5,21 @@ const community = (() => {
   const {projects,models,receipts,pulls}=catalog;
   const find=id=>projects.find(p=>p.id===id);
   const atlas = 'vogtsw/ascend-atlas';
+  const kinds=['适配需求','优化需求','复现需求'];
+  const areas=['预训练','后训练','推理','算子','Agent','训练环境','其他'];
+  const areaByGroup={'Agent RL':'Agent','推理服务':'推理','训练微调':'训练环境','算子开发':'算子','环境与调度':'训练环境'};
+  const areaFor=id=>areaByGroup[find(id)?.group]||'其他';
+  function stage(item){
+    const labels=(item.labels||[]).map(l=>l.name||l);
+    if(labels.includes('已完成'))return '已完成';
+    if(item.assignees?.length||labels.includes('进行中')||/^\[Atlas-[a-z0-9-]+\]\s*认领/.test(item.title))return '进行中';
+    return '待认领';
+  }
+  function visible(item){
+    if(item.pull_request||!valid(item))return false;
+    return item.state!=='closed'||(stage(item)==='已完成'&&/^\[(?:适配需求|复现需求|优化需求|社区任务|Atlas-)/.test(item.title));
+  }
+  const feedPath='repos/'+atlas+'/issues?state=all&sort=updated&direction=desc&per_page=100';
   // A public, random receipt distinguishes two posts with the same title.
   // GitHub renders the rest of the Markdown without showing the marker.
   function draftLink(title,body){
@@ -50,15 +65,21 @@ const community = (() => {
     return body.split('\n').find(line=>line.startsWith('- '+key+'：'))?.slice(key.length+3).trim();
   }
   function task(item) {
-    if (item.pull_request || !valid(item)) return;
-    const match=/^\[(社区任务|社区提问):([a-z0-9-]+)\]\s*(.+)$/.exec(item.title);
+    if (!visible(item)) return;
+    const match=/^\[(社区任务|社区提问|适配需求|复现需求|优化需求):([a-z0-9-]+)\]\s*(.+)$/.exec(item.title);
     if (!match) return;
-    const [,kind,id,title]=match, body=(item.body||'').replace(/\r/g,'');
-    const project=find(id), name=project?.name||field(body,'框架');
-    const link=field(body,'链接'), chip=field(body,'卡型');
+    const [,prefix,id,title]=match, body=(item.body||'').replace(/\r/g,'');
+    const header=body.split('\n### 问题与目标\n')[0];
+    const kind=prefix==='社区任务'?'待分类需求':prefix;
+    const area=field(header,'领域');
+    const project=find(id), name=project?.name||field(header,'框架');
+    const link=field(header,'链接'), chip=field(header,'卡型');
     const description=body.split('\n### 问题与目标\n')[1]?.trim();
     if ((!project && id!=='other') || !name || !description || (link && !taskSource(link))) return;
+    const question=kind==='社区提问';
+    const source=!question&&link&&field(header,'来源')==='开源项目需求'?'开源项目需求':'社区发布';
     return {id,name:name.slice(0,70),group:project?.group||'其他',chips:chip?[chip.slice(0,40)]:[],
+      area:areas.includes(area)?area:areaFor(id),source,stage:question?'':stage(item),
       issue:item.number, by:item.user.login, link, comments:Number.isSafeInteger(item.comments)?item.comments:0, task:{kind,title:title.slice(0,120),accept:description.slice(0,350)}};
   }
   // Canonical IDs make an arXiv PDF and its versioned abstract one submission.
@@ -114,9 +135,15 @@ const community = (() => {
       const name=p?.name||text('framework',70);
       const link=text('link',350,false);
       if(link&&!taskSource(link))throw Error('请使用 GitHub、GitCode 或 Hugging Face 模型讨论的 HTTPS 链接');
-      const kind=input.type==='question'?'社区提问':'社区任务';
+      const question=input.type==='question',kind=question?'社区提问':input.kind;
+      if(!question&&!kinds.includes(kind))throw Error('请选择适配需求、优化需求或复现需求');
+      const area=input.area||areaFor(id);
+      if(!areas.includes(area))throw Error('请选择领域');
+      const source=question?'社区发布':input.source||'社区发布';
+      if(!['社区发布','开源项目需求'].includes(source))throw Error('请选择需求来源');
+      if(source==='开源项目需求'&&!link)throw Error('请附开源项目的原始需求链接');
       return {title:'['+kind+':'+id+'] '+text('title',100),
-        body:['- 框架：'+name,'- 卡型：'+text('chip',40,false),'- 链接：'+link,'','### 问题与目标',text('description',1200,true,true)].join('\n')};
+        body:['- 框架：'+name,'- 卡型：'+text('chip',40,false),'- 链接：'+link,'- 领域：'+area,'- 来源：'+source,'','### 问题与目标',text('description',1200,true,true)].join('\n')};
     }
     if (input.type!=='run') throw Error('type 应为 run、task、question 或 paper');
     let model=models.find(m=>m.id===input.config);
@@ -170,8 +197,8 @@ const community = (() => {
   }
   async function issues() {
     try{
-      const items=await get('repos/'+atlas+'/issues?state=open&sort=updated&direction=desc&per_page=100');
-      return {items:items.filter(item=>!item.pull_request && valid(item)).map(parsePost)};
+      const items=await get(feedPath);
+      return {items:items.filter(visible).map(parsePost)};
     }catch{
       const response=await fetch('data/community.json',{cache:'no-cache',signal:AbortSignal.timeout(8000)});
       if(!response.ok)throw Error('snapshot unavailable');
@@ -202,6 +229,7 @@ const community = (() => {
     if (!rows.length) throw Error('No updates');
     return {rows, partial:answers.some(a=>a.status==='rejected')};
   }
-  return {issues, report, repository, submission, task, taskSource, paper, progress, draftLink, parsePost};
+  return {issues, report, repository, submission, task, taskSource, paper, progress, draftLink, parsePost,
+    kinds,areas,areaFor,stage,visible,feedPath};
 })();
 if(typeof module!=='undefined')module.exports=community;

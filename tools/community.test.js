@@ -3,6 +3,24 @@ const assert=require('node:assert/strict');
 const {submission,report,task,paper}=require('../assets/community.js');
 const issue=input=>({...submission(input),number:987654321,user:{login:'test-user'}});
 
+test('request source, area and progress survive the public snapshot; closure alone is not completion',()=>{
+  const {compact}=require('./community_snapshot.js');
+  const input={type:'task',kind:'复现需求',project:'skyrl',title:'复核',description:'重跑',
+    source:'开源项目需求',area:'后训练',link:'https://github.com/example/demo/issues/7'};
+  const post=issue(input);
+  assert.throws(()=>issue({...input,link:''}));
+  assert.throws(()=>issue({...input,kind:'社区任务'}));
+  assert.equal(task(post).stage,'待认领');
+  assert.equal(task(compact({...post,assignees:[{login:'sample'}]})).stage,'进行中');
+  assert.equal(compact({...post,state:'closed'}),undefined);
+  const done=task(compact({...post,state:'closed',labels:[{name:'已完成'}]}));
+  assert.deepEqual([done.stage,done.area,done.source,done.task.kind],['已完成','后训练','开源项目需求','复现需求']);
+  assert.equal(task({...post,title:'[社区任务:skyrl] legacy'}).task.kind,'待分类需求');
+  const question=issue({...input,type:'question'});
+  assert.equal(task(compact(question)).stage,'');
+  assert.equal(compact({...question,state:'closed',labels:['已完成']}),undefined);
+});
+
 test('paper submissions normalize editions, validate dates and keep corrections separate',()=>{
   const input={type:'paper',title:'Example',date:'2025-04-01',tags:['推理','算子'],url:'https://arxiv.org/pdf/2504.99999v2.pdf'};
   const post=issue(input);
@@ -28,10 +46,10 @@ test('an Agent report on a different chip survives GitHub line endings',()=>{
 });
 
 test('community tasks support known and new frameworks and reject misleading links',()=>{
-  const input={type:'task',project:'sglang',title:'Report',description:'Details',link:'https://gitcode.com/example/bench/issues/1'};
+  const input={type:'task',kind:'优化需求',project:'sglang',title:'Report',description:'Details',link:'https://gitcode.com/example/bench/issues/1'};
   const post=issue(input);
   assert.equal(task(post).name,'SGLang');
-  assert.equal(task(post).task.kind,'社区任务');
+  assert.equal(task(post).task.kind,'优化需求');
   const question=task({...issue({...input,type:'question'}),comments:4});
   assert.equal(question.task.kind,'社区提问');
   assert.equal(question.comments,4);

@@ -21,7 +21,7 @@ test('navigation replaces task cards with PRs and papers even when no live feed 
   const progress=require('../data/progress.json');
   const fetch=async url=>({ok:true,json:async()=>url.endsWith('progress.json')?progress:archive});
   runInNewContext(readFileSync(require.resolve('../assets/site.js'),'utf8'),{
-    window,document,location,history,URLSearchParams,URL,fetch,community:{issues:pending,progress:pending}
+    window,document,location,history,URLSearchParams,URL,fetch,community:{...require('../assets/community.js'),issues:pending,progress:pending}
   });
   const content=()=>select('#content').innerHTML;
   const navigate=hash=>{location.hash=hash;listeners.hashchange()};

@@ -6,11 +6,11 @@ function compact(item) {
   item=community.parsePost(item);
   const {receipt}=item;
   const {number,title,comments,user} = item;
-  if(item.pull_request || !/^[a-zA-Z0-9-]+$/.test(user?.login||'') || user.type==='Bot')return;
+  if(!community.visible(item))return;
   const task=community.task(item), report=community.report(item), paper=community.paper(item);
   let body='';
   if(task){
-    body=['- 框架：'+task.name,'- 卡型：'+(task.chips[0]||''),'- 链接：'+(task.link||''),'','### 问题与目标',task.task.accept].join('\n');
+    body=['- 框架：'+task.name,'- 卡型：'+(task.chips[0]||''),'- 链接：'+(task.link||''),'- 领域：'+task.area,'- 来源：'+task.source,'','### 问题与目标',task.task.accept].join('\n');
   }else if(report){
     // Omit commands, logs and optimization notes from the fallback.
     const fields=['- 卡型：'+report.chip,'- 卡数：'+report.hardware.split(' × ').pop(),'- 版本：'+report.version,'- 代码仓库：'+report.repository];
@@ -23,10 +23,11 @@ function compact(item) {
       return {number,receipt,user:{login:user.login},body:'',title:''};
     return;
   }
-  return {number,title,user:{login:user.login},comments,body,...(receipt?{receipt}:{})};
+  const labels=(task?.stage||!body)?[community.stage(item)]:[];
+  return {number,title,user:{login:user.login},comments,body,...(labels.length?{labels}:{}),...(receipt?{receipt}:{})};
 }
 async function main(){
-  const response=await fetch('https://api.github.com/repos/vogtsw/ascend-atlas/issues?state=open&sort=updated&direction=desc&per_page=100',{
+  const response=await fetch('https://api.github.com/'+community.feedPath,{
     headers:{Authorization:'Bearer '+process.env.GITHUB_TOKEN}
   });
   if(!response.ok)throw Error('GitHub HTTP '+response.status);
