@@ -60,6 +60,15 @@ test('community tasks support known and new frameworks and reject misleading lin
   const link='https://huggingface.co/owner/model-3.5_Ascend/discussions/1';
   const hf=issue({...input,type:'question',link});
   assert.equal(task(hf).link,link);
+  const ms='https://modelscope.cn/models/Qwen/Qwen4-35B-A3B/feedback/issueDetail/102446';
+  for(const path of ['models','datasets','studios']){
+    const url=ms.replace('/models/','/'+path+'/');
+    assert.equal(task(issue({...input,type:'question',link:url})).link,url);
+  }
+  for(const bad of [ms.replace('.cn/','.cn.example/'),ms.replace('issueDetail','files'),ms.split('/issueDetail')[0]]){
+    assert.throws(()=>issue({...input,link:bad}));
+    assert.equal(task({...hf,body:hf.body.replace(link,bad)}),undefined);
+  }
   for(const bad of [link.replace('.co/','.co.example/'),link.replace('discussions','resolve'),link.replace('https:','http:')]){
     assert.throws(()=>issue({...input,link:bad}));
     assert.equal(task({...hf,body:hf.body.replace(link,bad)}),undefined);

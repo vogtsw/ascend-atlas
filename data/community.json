@@ -1,6 +1,51 @@
 {
-  "updated": "2026-12-26T06:49:39.270Z",
+  "updated": "2026-12-26T08:00:19.318Z",
   "items": [
+    {
+      "number": 30,
+      "title": "[社区提问:other] Qwen4-35B-A3B 在 910B2 上反复循环、偶尔不调用工具，如何排查？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：Qwen4\n- 卡型：910B2\n- 链接：https://modelscope.cn/models/Qwen/Qwen4-35B-A3B/feedback/issueDetail/102446\n- 领域：Agent\n- 来源：社区发布\n\n### 问题与目标\n【魔搭社区求助整理 · 2026-12-26】魔搭原帖反馈，Qwen4-35B-A3B 在 910B2 上部署后出现循环和偶发不调用工具的现象。原帖没有给出推理框架、权重精度和工具调用配置。\n\n请提供脱敏的最小工具定义、请求、模板和后端版本。固定输入与采样，对比直连模型的原始输出、解析后的 tool_calls 和 Agent 重试记录，确认首次出现差异的环节。\n\n以上为原帖记录，本站未独立复测。"
+    },
+    {
+      "number": 29,
+      "title": "[社区提问:vllm] A2 上的 Embedding 和 Rerank 服务，Prometheus 应该看哪些指标？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：A2\n- 链接：https://modelscope.cn/models/Qwen/Qwen3-Embedding-8B/feedback/issueDetail/98068\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【魔搭社区求助整理 · 2026-12-26】原帖在 A2 上使用 vLLM-Ascend，Prometheus 能监控 DeepSeek 的输入输出 token，但相同思路未获取到向量和重排服务的对应数据。\n\n请注明版本、服务任务类型和启动参数。分别发送一批向量与重排请求，比较前后 /metrics 的实际指标名及增量。如何统计输入 token、请求量、延迟和返回条数？\n\n以上为原帖记录，本站未独立复测。"
+    },
+    {
+      "number": 28,
+      "title": "[社区提问:other] Qwen3.5-35B-A3B 四卡长上下文并发推理，如何定位响应慢的环节？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM\n- 卡型：910B × 4\n- 链接：https://modelscope.cn/models/Qwen/Qwen3.5-35B-A3B/feedback/issueDetail/83932\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【魔搭社区求助整理 · 2026-12-26】原帖使用 vLLM 和 4 张 64 GB 的 910B，上下文约 60K–140K、并发 30 多，反馈响应慢，报告 300 多 token/s。尚不清楚这一数字是单请求还是服务总吞吐。\n\n固定输出长度，分别测短输入和长输入、低并发和原并发，给出版本、排队时间、首字延迟、逐 token 耗时和总吞吐。哪一段增长最快？\n\n以上为原帖记录，本站未独立复测。"
+    },
+    {
+      "number": 27,
+      "title": "[社区提问:other] GLM-5.3-Flash BF16 在 910B2 上需要几张卡，吞吐能达到多少？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：FlagOS\n- 卡型：910B2\n- 链接：https://modelscope.cn/models/FlagRelease/GLM-5.3-Flash-BF16-ascend-FlagOS/feedback/issueDetail/88745\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【魔搭社区求助整理 · 2026-12-26】原帖询问 FlagRelease 的 GLM-5.3-Flash BF16 在 910B2 上的部署卡数及吞吐。回复指出模型卡未列出这组实测。\n\n请提供成功运行时每卡显存、卡数、并行度、镜像、上下文长度和并发，区分权重加载与稳定服务，分别报告单请求解码速度和并发总吞吐。\n\n以上为原帖记录，本站未独立复测。"
+    },
+    {
+      "number": 26,
+      "title": "[社区提问:other] DeepSeek-OCR 在 910B 上启动时，aclnnFastGelu 为何返回 161002？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：DeepSeek-OCR\n- 卡型：910B\n- 链接：https://modelscope.cn/models/deepseek-ai/DeepSeek-OCR/feedback/issueDetail/62203\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【魔搭社区求助整理 · 2026-12-26】原帖在 910B 上用 vLLM 启动 DeepSeek-OCR，报 npu_fast_gelu 调用 aclnnFastGelu 失败，错误码 161002。原帖时间较早，尚缺完整版本信息。\n\n有没有当前版本的可用配置？请注明镜像、torch_npu、CANN、精度、启动参数和输入形状，说明是在启动还是首个请求时报错。\n\n以上为原帖记录，本站未独立复测。"
+    },
     {
       "number": 25,
       "title": "[社区提问:other] SimpleHC 是否计划适配昇腾 A3？代码和 kernels 何时发布？",

@@ -1,89 +1,849 @@
 {
   "start": "2026-09-30T16:00:00Z",
   "synced": {
-    "AsAgenticLab/OpenClaw-RL-Ascend": "2026-12-25T12:41:16Z",
-    "Ascend/MindIE-LLM": "2026-12-25T12:41:16Z",
-    "Ascend/MindIE-Motor": "2026-12-25T12:41:16Z",
-    "Ascend/MindSpeed": "2026-12-25T12:41:16Z",
-    "Ascend/MindSpeed-LLM": "2026-12-25T12:41:16Z",
-    "Ascend/MindSpeed-MM": "2026-12-25T12:41:16Z",
-    "Ascend/TransferQueue": "2026-12-25T12:41:16Z",
-    "Ascend/mskpp": "2026-12-25T12:41:16Z",
-    "Ascend/ollama": "2026-12-25T12:41:16Z",
-    "Ascend/pytorch": "2026-12-25T12:41:16Z",
-    "Ascend/ray-ascend": "2026-12-25T12:41:16Z",
-    "Birfy/openclaw-rl-ascend": "2026-12-25T12:41:16Z",
-    "ByteDance-Seed/VeOmni": "2026-12-25T12:41:16Z",
-    "GeeeekExplorer/nano-vllm": "2026-12-25T12:41:16Z",
-    "Gen-Verse/OpenClaw-RL": "2026-12-25T12:41:16Z",
-    "InternLM/lmdeploy": "2026-12-25T12:41:16Z",
-    "InternLM/xtuner": "2026-12-25T12:41:16Z",
-    "LMCache/LMCache": "2026-12-25T12:41:16Z",
-    "ModelTC/lightllm": "2026-12-25T12:41:16Z",
-    "NVIDIA-NeMo/RL": "2026-12-25T12:41:16Z",
-    "NVIDIA/Megatron-LM": "2026-12-25T12:41:16Z",
-    "NVIDIA/TensorRT-LLM": "2026-12-25T12:41:16Z",
-    "OpenPipe/ART": "2026-12-25T12:41:16Z",
-    "OpenRLHF/OpenRLHF": "2026-12-25T12:41:16Z",
-    "PKU-Alignment/align-anything": "2026-12-25T12:41:16Z",
-    "PaddlePaddle/FastDeploy": "2026-12-25T12:41:16Z",
-    "PaddlePaddle/PaddleCustomDevice": "2026-12-25T12:41:16Z",
-    "PaddlePaddle/PaddleFormers": "2026-12-25T12:41:16Z",
-    "PrimeIntellect-ai/prime-rl": "2026-12-25T12:41:16Z",
-    "PrimeIntellect-ai/verifiers": "2026-12-25T12:41:16Z",
-    "RAGEN-AI/RAGEN": "2026-12-25T12:41:16Z",
-    "RLinf/RLinf": "2026-12-25T12:41:16Z",
-    "Skyminers/NPUIR-Interpreter": "2026-12-25T12:41:16Z",
-    "THUDM/AgentRL": "2026-12-25T12:41:16Z",
-    "THUDM/slime": "2026-12-25T12:41:16Z",
-    "TIGER-AI-Lab/verl-tool": "2026-12-25T12:41:16Z",
-    "WooooDyy/AgentGym-RL": "2026-12-25T12:41:16Z",
-    "agentscope-ai/Trinity-RFT": "2026-12-25T12:41:16Z",
-    "ai-dynamo/dynamo": "2026-12-25T12:41:16Z",
-    "alibaba/ROLL": "2026-12-25T12:41:16Z",
-    "areal-project/AReaL": "2026-12-25T12:41:16Z",
-    "axolotl-ai-cloud/axolotl": "2026-12-25T12:41:16Z",
-    "bytedance/SandboxFusion": "2026-12-25T12:41:16Z",
-    "deepspeedai/DeepSpeed": "2026-12-25T12:41:16Z",
-    "ggml-org/llama.cpp": "2026-12-25T12:41:16Z",
-    "hiyouga/EasyR1": "2026-12-25T12:41:16Z",
-    "hiyouga/LLaMA-Factory": "2026-12-25T12:41:16Z",
-    "huggingface/text-generation-inference": "2026-12-25T12:41:16Z",
-    "huggingface/trl": "2026-12-25T12:41:16Z",
-    "hw-native-sys/pto-isa": "2026-12-25T12:41:16Z",
-    "inclusionAI/AReno": "2026-12-25T12:41:16Z",
-    "jxliu1216/rllm_ascend": "2026-12-25T12:41:16Z",
-    "kvcache-ai/Mooncake": "2026-12-25T12:41:16Z",
-    "kvcache-ai/ktransformers": "2026-12-25T12:41:16Z",
-    "langfengQ/verl-agent": "2026-12-25T12:41:16Z",
-    "laude-institute/harbor": "2026-12-25T12:41:16Z",
-    "linzm1007/nano-vllm-ascend": "2026-12-25T12:41:16Z",
-    "llm-d/llm-d": "2026-12-25T12:41:16Z",
-    "meta-pytorch/OpenEnv": "2026-12-25T12:41:16Z",
-    "meta-pytorch/torchtune": "2026-12-25T12:41:16Z",
-    "microsoft/agent-lightning": "2026-12-25T12:41:16Z",
-    "mindspore-ai/mindformers": "2026-12-25T12:41:16Z",
-    "modelscope/ms-swift": "2026-12-25T12:41:16Z",
-    "ollama/ollama": "2026-12-25T12:41:16Z",
-    "pytorch/torchtitan": "2026-12-25T12:41:16Z",
-    "radixark/miles": "2026-12-25T12:41:16Z",
-    "redai-studio/Relax": "2026-12-25T12:41:16Z",
-    "rllm-org/rllm": "2026-12-25T12:41:16Z",
-    "sail-sg/oat": "2026-12-25T12:41:16Z",
-    "sgl-project/sglang": "2026-12-25T12:41:16Z",
-    "skyrl-project/SkyRL": "2026-12-25T12:41:16Z",
-    "thinking-machines-lab/tinker-cookbook": "2026-12-25T12:41:16Z",
-    "unslothai/unsloth": "2026-12-25T12:41:16Z",
-    "verl-project/verl": "2026-12-25T12:41:16Z",
-    "verl-project/verl-ascend-recipe": "2026-12-25T12:41:16Z",
-    "verl-project/verl-recipe": "2026-12-25T12:41:16Z",
-    "vllm-project/vllm-ascend": "2026-12-25T12:41:16Z",
-    "xorbitsai/inference": "2026-12-25T12:41:16Z",
-    "zhaizhiqiangA/AscendAgentRL": "2026-12-25T12:41:16Z",
-    "zhuo97/OpenRLHF": "2026-12-25T12:41:16Z"
+    "AsAgenticLab/OpenClaw-RL-Ascend": "2026-12-26T07:52:14Z",
+    "Ascend/MindIE-LLM": "2026-12-26T07:52:14Z",
+    "Ascend/MindIE-Motor": "2026-12-26T07:52:14Z",
+    "Ascend/MindSpeed": "2026-12-26T07:52:14Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T07:52:14Z",
+    "Ascend/MindSpeed-MM": "2026-12-26T07:52:14Z",
+    "Ascend/TransferQueue": "2026-12-26T07:52:14Z",
+    "Ascend/mskpp": "2026-12-26T07:52:14Z",
+    "Ascend/ollama": "2026-12-26T07:52:14Z",
+    "Ascend/pytorch": "2026-12-26T07:52:14Z",
+    "Ascend/ray-ascend": "2026-12-26T07:52:14Z",
+    "Birfy/openclaw-rl-ascend": "2026-12-26T07:52:14Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T07:52:14Z",
+    "GeeeekExplorer/nano-vllm": "2026-12-26T07:52:14Z",
+    "Gen-Verse/OpenClaw-RL": "2026-12-26T07:52:14Z",
+    "InternLM/lmdeploy": "2026-12-26T07:52:14Z",
+    "InternLM/xtuner": "2026-12-26T07:52:14Z",
+    "LMCache/LMCache": "2026-12-26T07:52:14Z",
+    "ModelTC/lightllm": "2026-12-26T07:52:14Z",
+    "NVIDIA-NeMo/RL": "2026-12-26T07:52:14Z",
+    "NVIDIA/Megatron-LM": "2026-12-26T07:52:14Z",
+    "NVIDIA/TensorRT-LLM": "2026-12-26T07:52:14Z",
+    "OpenPipe/ART": "2026-12-26T07:52:14Z",
+    "OpenRLHF/OpenRLHF": "2026-12-26T07:52:14Z",
+    "PKU-Alignment/align-anything": "2026-12-26T07:52:14Z",
+    "PaddlePaddle/FastDeploy": "2026-12-26T07:52:14Z",
+    "PaddlePaddle/PaddleCustomDevice": "2026-12-26T07:52:14Z",
+    "PaddlePaddle/PaddleFormers": "2026-12-26T07:52:14Z",
+    "PrimeIntellect-ai/prime-rl": "2026-12-26T07:52:14Z",
+    "PrimeIntellect-ai/verifiers": "2026-12-26T07:52:14Z",
+    "RAGEN-AI/RAGEN": "2026-12-26T07:52:14Z",
+    "RLinf/RLinf": "2026-12-26T07:52:14Z",
+    "Skyminers/NPUIR-Interpreter": "2026-12-26T07:52:14Z",
+    "THUDM/AgentRL": "2026-12-26T07:52:14Z",
+    "THUDM/slime": "2026-12-26T07:52:14Z",
+    "TIGER-AI-Lab/verl-tool": "2026-12-26T07:52:14Z",
+    "WooooDyy/AgentGym-RL": "2026-12-26T07:52:14Z",
+    "agentscope-ai/Trinity-RFT": "2026-12-26T07:52:14Z",
+    "ai-dynamo/dynamo": "2026-12-26T07:52:14Z",
+    "alibaba/ROLL": "2026-12-26T07:52:14Z",
+    "areal-project/AReaL": "2026-12-26T07:52:14Z",
+    "axolotl-ai-cloud/axolotl": "2026-12-26T07:52:14Z",
+    "bytedance/SandboxFusion": "2026-12-26T07:52:14Z",
+    "deepspeedai/DeepSpeed": "2026-12-26T07:52:14Z",
+    "ggml-org/llama.cpp": "2026-12-26T07:52:14Z",
+    "hiyouga/EasyR1": "2026-12-26T07:52:14Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T07:52:14Z",
+    "huggingface/text-generation-inference": "2026-12-26T07:52:14Z",
+    "huggingface/trl": "2026-12-26T07:52:14Z",
+    "hw-native-sys/pto-isa": "2026-12-26T07:52:14Z",
+    "inclusionAI/AReno": "2026-12-26T07:52:14Z",
+    "jxliu1216/rllm_ascend": "2026-12-26T07:52:14Z",
+    "kvcache-ai/Mooncake": "2026-12-26T07:52:14Z",
+    "kvcache-ai/ktransformers": "2026-12-26T07:52:14Z",
+    "langfengQ/verl-agent": "2026-12-26T07:52:14Z",
+    "laude-institute/harbor": "2026-12-26T07:52:14Z",
+    "linzm1007/nano-vllm-ascend": "2026-12-26T07:52:14Z",
+    "llm-d/llm-d": "2026-12-26T07:52:14Z",
+    "meta-pytorch/OpenEnv": "2026-12-26T07:52:14Z",
+    "meta-pytorch/torchtune": "2026-12-26T07:52:14Z",
+    "microsoft/agent-lightning": "2026-12-26T07:52:14Z",
+    "mindspore-ai/mindformers": "2026-12-26T07:52:14Z",
+    "modelscope/ms-swift": "2026-12-26T07:52:14Z",
+    "ollama/ollama": "2026-12-26T07:52:14Z",
+    "pytorch/torchtitan": "2026-12-26T07:52:14Z",
+    "radixark/miles": "2026-12-26T07:52:14Z",
+    "redai-studio/Relax": "2026-12-26T07:52:14Z",
+    "rllm-org/rllm": "2026-12-26T07:52:14Z",
+    "sail-sg/oat": "2026-12-26T07:52:14Z",
+    "sgl-project/sglang": "2026-12-26T07:52:14Z",
+    "skyrl-project/SkyRL": "2026-12-26T07:52:14Z",
+    "thinking-machines-lab/tinker-cookbook": "2026-12-26T07:52:14Z",
+    "unslothai/unsloth": "2026-12-26T07:52:14Z",
+    "verl-project/verl": "2026-12-26T07:52:14Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T07:52:14Z",
+    "verl-project/verl-recipe": "2026-12-26T07:52:14Z",
+    "vllm-project/vllm-ascend": "2026-12-26T07:52:14Z",
+    "xorbitsai/inference": "2026-12-26T07:52:14Z",
+    "zhaizhiqiangA/AscendAgentRL": "2026-12-26T07:52:14Z",
+    "zhuo97/OpenRLHF": "2026-12-26T07:52:14Z",
+    "AQ-MedAI/Ascend-Training-Recipes": "2026-12-26T07:52:14Z",
+    "CJYLZS/vllm-ascend-deepseek-v41-a2": "2026-12-26T07:52:14Z",
+    "CosmosMind-ai/PyPTO-FlashKDA": "2026-12-26T07:52:14Z",
+    "GCC-HiFloat/HiF8-PTQ-Kimi-K2.6": "2026-12-26T07:52:14Z",
+    "GCC-HiFloat/HiF8-QAT-Qwen3.8-27B": "2026-12-26T07:52:14Z",
+    "IIIIQIIII/qwen3-ascend-autodl-tutorial": "2026-12-26T07:52:14Z",
+    "Ray-RP/mini-sglang-ascend": "2026-12-26T07:52:14Z",
+    "SLAI-AITP-Team/SLAI-T-Rex": "2026-12-26T07:52:14Z",
+    "ShabbyWhineYear/qwen4-ascend-dva-kv": "2026-12-26T07:52:14Z",
+    "Simuoss/minicpmv-ascend-orangepi": "2026-12-26T07:52:14Z",
+    "Wanch9/pi05-npu": "2026-12-26T07:52:14Z",
+    "WildPickledPepper/qwen27b-ascend-training": "2026-12-26T07:52:14Z",
+    "WillWu111/MiniMax-H3-on-Ascend-NPUs": "2026-12-26T07:52:14Z",
+    "angliubc/sglang-ascend-glm53-int8kv": "2026-12-26T07:52:14Z",
+    "angliubc/sglang-ascend-glm53-serving": "2026-12-26T07:52:14Z",
+    "autokernel-sz/autokernel-deepseek-v4.1-flash-4p4d": "2026-12-26T07:52:14Z",
+    "cassieliang6709/minimax-h3-ascend-a3": "2026-12-26T07:52:14Z",
+    "chiro2001/deepseek-v4.1-flash-ascend910B": "2026-12-26T07:52:14Z",
+    "ethan-z11/ascend-qwen-lora-infer-demo": "2026-12-26T07:52:14Z",
+    "liudun20150508/ascend-kimi-ops": "2026-12-26T07:52:14Z",
+    "ruifenggong/qwen4-ascend-decode": "2026-12-26T07:52:14Z",
+    "thjyy/ascend-qwen38-27b-field-guide": "2026-12-26T07:52:14Z",
+    "yanghaocsg/LeapQuant-NPU": "2026-12-26T07:52:14Z",
+    "yeyunu/FSDPTurbo": "2026-12-26T07:52:14Z"
   },
   "failed": [],
   "records": [
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/issues/17050",
+      "title": "[Tracking] CI Test Failures and Fixes",
+      "state": "open",
+      "created": "2026-01-14T01:49:31Z",
+      "updated": "2026-12-26T07:44:08Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28610",
+      "title": "[Bug][MRV2] draft_tensor_parallel_size=1 is silently ignored and draft runs with target TP",
+      "state": "open",
+      "created": "2026-12-26T05:28:03Z",
+      "updated": "2026-12-26T07:42:47Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28667",
+      "title": "[Doc]: Document the kernel/HDK requirements for A3 SDMA KV cache pooling",
+      "state": "open",
+      "created": "2026-12-26T07:40:22Z",
+      "updated": "2026-12-26T07:42:28Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28456",
+      "title": "[Bug][GLM-5.4] PD 分离 + MooncakeConnectorV2(layerwise) 下 usage.prompt_tokens_details 字段完全缺失，根因为 do_remote_prefill 被提前置 False",
+      "state": "open",
+      "created": "2026-12-25T07:13:48Z",
+      "updated": "2026-12-26T07:40:04Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28666",
+      "title": "[Bug]: Grouped top-k fallback can select the wrong MoE experts with correction bias",
+      "state": "open",
+      "created": "2026-12-26T07:39:31Z",
+      "updated": "2026-12-26T07:39:31Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/21208",
+      "title": "[Doc]: Feedback for `/zh-cn/latest/tutorials/models/DeepSeek-V4.1-Flash.html`",
+      "state": "closed",
+      "created": "2026-11-06T09:49:33Z",
+      "updated": "2026-12-26T07:28:01Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/27704",
+      "title": "[RFC]: KV Cache Management Roadmap Q1 2027",
+      "state": "open",
+      "created": "2026-12-22T08:12:38Z",
+      "updated": "2026-12-26T07:27:52Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28641",
+      "title": "[Bug][Recipe][Doc]: Qwen4-35B-A3B Ascend 910B BF16 recipe sets --max-model-len 1048576 but available KV cache only supports ~262144 tokens",
+      "state": "open",
+      "created": "2026-12-26T07:05:51Z",
+      "updated": "2026-12-26T07:27:39Z"
+    },
+    {
+      "project": "relax",
+      "url": "https://github.com/redai-studio/Relax/issues/1482",
+      "title": "[RFC] 在 Relax 公共层实现固定窗口均衡装包（Packing）",
+      "state": "open",
+      "created": "2026-12-26T07:18:45Z",
+      "updated": "2026-12-26T07:27:37Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28657",
+      "title": "[Bug][Recipe][Doc]: Qwen4-35B-A3B Ascend 910C W4A8C8 recipe binds --host 127.0.0.1, blocking external access",
+      "state": "open",
+      "created": "2026-12-26T07:25:46Z",
+      "updated": "2026-12-26T07:25:46Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28316",
+      "title": "[RFC]: Decouple KVCacheManager internals and retire custom manager patches for upstream Rust KVCacheManager (vLLM #72875)",
+      "state": "open",
+      "created": "2026-12-24T13:05:50Z",
+      "updated": "2026-12-26T07:25:20Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28656",
+      "title": "[Bug]: Step5 and Step5 MTP ignore fine-grained embedding TP when constructing embed_tokens",
+      "state": "open",
+      "created": "2026-12-26T07:22:28Z",
+      "updated": "2026-12-26T07:22:54Z"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/issues/23705",
+      "title": "[Roadmap] Adaptive Speculative Decoding Roadmap",
+      "state": "open",
+      "created": "2026-04-25T07:06:26Z",
+      "updated": "2026-12-26T07:16:37Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28550",
+      "title": "[Bug][CI] DeepSeek V4 MTP acceptance regressed from 0.709 to 0.452 on main (a3-4 dsv4_pcp2 pool case fails for every PR that selects it)",
+      "state": "closed",
+      "created": "2026-12-25T17:25:29Z",
+      "updated": "2026-12-26T07:16:05Z"
+    },
+    {
+      "project": "mooncake",
+      "url": "https://github.com/kvcache-ai/Mooncake/issues/6283",
+      "title": "E2E CI Status",
+      "state": "open",
+      "created": "2026-12-10T06:27:08Z",
+      "updated": "2026-12-26T07:15:30Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/26832",
+      "title": "[RFC]: AI Review Self-Closed-Loop",
+      "state": "open",
+      "created": "2026-12-17T14:01:37Z",
+      "updated": "2026-12-26T07:12:52Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28642",
+      "title": "[Test][KV Pool][A2] Complete MemCache A2 test coverage",
+      "state": "open",
+      "created": "2026-12-26T07:05:54Z",
+      "updated": "2026-12-26T07:12:51Z"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/issues/61790",
+      "title": "[Bug] [NPU] sampling: assert failure when a mask request uses plain temperature sampling",
+      "state": "open",
+      "created": "2026-12-26T06:58:47Z",
+      "updated": "2026-12-26T06:58:47Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/25581",
+      "title": "[Bug]: `enable_fused_mc2=2` crashes on any prefill batch with 256–16383 tokens (`aclnnMatmulReduceScatterV2`, 507018)",
+      "state": "closed",
+      "created": "2026-12-11T02:18:13Z",
+      "updated": "2026-12-26T06:54:13Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28231",
+      "title": "[Bug]: Startup crash in aclnnMatmulReduceScatterV2 when FlashComm SP is enabled on DeepSeek-V4.1 （image:vllm-ascend:v0.35.0rc1-openeuler）— the fused MMRS op cannot allocate AI CPU (KFC) comm resources",
+      "state": "open",
+      "created": "2026-12-24T07:58:03Z",
+      "updated": "2026-12-26T06:51:41Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28636",
+      "title": "[Doc][v0.34.0] A3 Prefill should use MultiConnector (MooncakeHybridConnector + AscendStoreConnector) in DeepSeek-V4.1-Flash guide",
+      "state": "open",
+      "created": "2026-12-26T06:49:36Z",
+      "updated": "2026-12-26T06:49:36Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28635",
+      "title": "[RFC]: Speculative Decoding Roadmap Q1 2027",
+      "state": "open",
+      "created": "2026-12-26T06:47:50Z",
+      "updated": "2026-12-26T06:48:11Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28634",
+      "title": "[Feature]: Ascend A3 support for Omni-Reason-1 (LTX-2.3-derived video generation)",
+      "state": "open",
+      "created": "2026-12-26T06:46:59Z",
+      "updated": "2026-12-26T06:46:59Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28632",
+      "title": "[Bug][Doc][Recipe]: Qwen4-35B-A3B Ascend 910B W4A8 deployment times out unless VLLM_ENGINE_READY_TIMEOUT_S is set",
+      "state": "open",
+      "created": "2026-12-26T06:44:00Z",
+      "updated": "2026-12-26T06:44:00Z"
+    },
+    {
+      "project": "veomni",
+      "url": "https://github.com/ByteDance-Seed/VeOmni/issues/1707",
+      "title": "[model] Lift head_dtype (FP32 lm_head projection) to shared config/model/loss layer",
+      "state": "open",
+      "created": "2026-12-25T08:54:23Z",
+      "updated": "2026-12-26T06:36:39Z"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/issues/39499",
+      "title": "[Roadmap] SGLang dLLM Serving",
+      "state": "open",
+      "created": "2026-09-15T01:21:47Z",
+      "updated": "2026-12-26T06:33:30Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/11751",
+      "title": "【众测任务】hjh2-Qwen3-VL-8B-Instruct 部署验证",
+      "state": "closed",
+      "created": "2026-07-09T12:07:59Z",
+      "updated": "2026-12-26T06:16:31Z"
+    },
+    {
+      "project": "relax",
+      "url": "https://github.com/redai-studio/Relax/issues/1147",
+      "title": "[Just Relax!] 一起为 Relax 引入更多 Ruff 规则吧！🧹",
+      "state": "open",
+      "created": "2026-12-22T12:06:58Z",
+      "updated": "2026-12-26T06:12:31Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28619",
+      "title": "[Test][AscendStore] Add unit coverage for MemCache config and session-placement helpers",
+      "state": "open",
+      "created": "2026-12-26T06:11:40Z",
+      "updated": "2026-12-26T06:11:40Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28617",
+      "title": "[Test][AscendStore] Add unit coverage for RequestTransferState metadata",
+      "state": "open",
+      "created": "2026-12-26T06:10:07Z",
+      "updated": "2026-12-26T06:10:07Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28615",
+      "title": "[Test][AscendStore] Add unit coverage for backend batch result helpers",
+      "state": "open",
+      "created": "2026-12-26T06:09:28Z",
+      "updated": "2026-12-26T06:09:28Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28613",
+      "title": "[Test][AscendStore] Add unit coverage for cache config topology and family inference",
+      "state": "open",
+      "created": "2026-12-26T06:03:10Z",
+      "updated": "2026-12-26T06:03:10Z"
+    },
+    {
+      "project": "relax",
+      "url": "https://github.com/redai-studio/Relax/issues/1148",
+      "title": "[Just Relax!] 一起给 Relax 的 CI 单测瘦身提速！🧪",
+      "state": "open",
+      "created": "2026-12-22T12:07:01Z",
+      "updated": "2026-12-26T05:11:49Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/18797",
+      "title": "[RFC]: Tree Speculative Decoding",
+      "state": "open",
+      "created": "2026-10-15T03:01:01Z",
+      "updated": "2026-12-26T04:54:06Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/26785",
+      "title": "[CI] Several E2E PR tests occupy 2/4-card runners but use fewer cards than allocated",
+      "state": "closed",
+      "created": "2026-12-17T11:25:21Z",
+      "updated": "2026-12-26T04:52:49Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/14989",
+      "title": "[Doc]: Feedback for `/zh-cn/latest/tutorials/models/Qwen3.5-27B-Qwen3.6-27B.html`",
+      "state": "closed",
+      "created": "2026-08-26T07:01:01Z",
+      "updated": "2026-12-26T04:47:21Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28448",
+      "title": "[Bug] MiniMax-M3.1-Flash A2 six-host PD (v0.35.0rc): large run-to-run performance variance, worst on decode-only",
+      "state": "open",
+      "created": "2026-12-25T06:37:30Z",
+      "updated": "2026-12-26T04:42:53Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28602",
+      "title": "[RFC] Behavioral tests in tests/e2e/vllm_interface: bump rehearsal for vLLM main",
+      "state": "open",
+      "created": "2026-12-26T04:10:47Z",
+      "updated": "2026-12-26T04:11:05Z"
+    },
+    {
+      "project": "relax",
+      "url": "https://github.com/redai-studio/Relax/issues/1377",
+      "title": "[RFC] fsdp_turbo 模型代码归属重构:机制回归 FSDPTurbo 与构建层模式净化",
+      "state": "open",
+      "created": "2026-12-24T11:47:31Z",
+      "updated": "2026-12-26T04:04:33Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/23621",
+      "title": "[Misc][CI]: Adding a new A5 e2e test forces the full CI suite via test_config.yaml (additive runner_mapping/curated_tests entries)",
+      "state": "closed",
+      "created": "2026-11-28T03:26:32Z",
+      "updated": "2026-12-26T04:02:37Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28599",
+      "title": "[Bug]: [AscendStore] MemCache reports ready after device_sdma buffer registration fails",
+      "state": "open",
+      "created": "2026-12-26T03:57:34Z",
+      "updated": "2026-12-26T03:57:34Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28592",
+      "title": "[HiSparse] Decode admission under Host KV pressure can leave too few writable blocks for in-flight requests",
+      "state": "open",
+      "created": "2026-12-26T03:37:46Z",
+      "updated": "2026-12-26T03:37:46Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28438",
+      "title": "[Bug]: vllm-ascend v0.35.0rc1 310P3 Qwen3.5-4B --additional-config gdn_internal_prefill_checkpoints=true 在fp16运行时下静默不生效",
+      "state": "open",
+      "created": "2026-12-25T05:56:13Z",
+      "updated": "2026-12-26T03:36:25Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28591",
+      "title": "[Feature]: Bound per-session MemFabric Host RDMA writes for Mooncake layerwise Push",
+      "state": "open",
+      "created": "2026-12-26T03:32:36Z",
+      "updated": "2026-12-26T03:32:36Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28590",
+      "title": "[Feature]: Support a TP-shared Host KV pool on Ascend 950PR for disaggregated HiSparse Decode",
+      "state": "open",
+      "created": "2026-12-26T03:32:30Z",
+      "updated": "2026-12-26T03:32:30Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/26386",
+      "title": "[Performance]: Investigate redundant index copies in Qwen4Exp Union GBSA prefill on Ascend A3",
+      "state": "open",
+      "created": "2026-12-15T17:44:41Z",
+      "updated": "2026-12-26T03:32:01Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/26499",
+      "title": "[Usage]: Deprecated parameters after the vllm-ascend update — request for documentation on removed/deprecated startup options",
+      "state": "open",
+      "created": "2026-12-16T08:04:45Z",
+      "updated": "2026-12-26T03:30:18Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/18388",
+      "title": "[Doc]: Feedback for `/zh-cn/latest/tutorials/models/DeepSeek-V4-Flash.html`",
+      "state": "closed",
+      "created": "2026-10-12T07:18:38Z",
+      "updated": "2026-12-26T03:28:16Z"
+    },
+    {
+      "project": "pto",
+      "url": "https://github.com/hw-native-sys/pto-isa/issues/500",
+      "title": "[Requirement|需求建议]: A2/A3 RDMA 支持由 AICPU 等外部轮询者独占消费 CQ",
+      "state": "open",
+      "created": "2026-12-25T01:06:34Z",
+      "updated": "2026-12-26T03:21:19Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/26724",
+      "title": "[Bug][Upstream]: 'AscendEagleDeepseekV2Model' object has no attribute 'use_residual_sequence_parallel' case failed: tests/models/deepseek_v32/test_shardq_sequence_parallel.py",
+      "state": "open",
+      "created": "2026-12-17T08:07:16Z",
+      "updated": "2026-12-26T03:21:12Z"
+    },
+    {
+      "project": "paddleformers",
+      "url": "https://github.com/PaddlePaddle/PaddleCustomDevice/issues/2665",
+      "title": "[Bug][NPU] `MeanGradKernel` / `MeanGradAclop` cast `reduce_numel` to FP16 before inversion (`1.0 / T(reduce_numel)`), silently zeroing all gradients for `reduce_numel >= 65520`",
+      "state": "open",
+      "created": "2026-12-22T04:18:44Z",
+      "updated": "2026-12-26T03:12:37Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/14826",
+      "title": "[Doc][Bug]: 使用Qwen3.5-Dense一节中【服务部署】小节中提供的启动命令启动服务时报错",
+      "state": "closed",
+      "created": "2026-08-24T09:03:30Z",
+      "updated": "2026-12-26T03:11:04Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28439",
+      "title": "[Bug]: vllm-ascend v0.35.0rc1 310P3 Qwen3.5-4B开启MTP投机解码drafter构造ValueError（Invalid model_type qwen3_5_mtp）",
+      "state": "open",
+      "created": "2026-12-25T05:56:54Z",
+      "updated": "2026-12-26T03:08:14Z"
+    },
+    {
+      "project": "pto",
+      "url": "https://github.com/hw-native-sys/pto-isa/issues/491",
+      "title": "[Bug][A5] SDMA 通道上限仍硬编码为 48，MIX 模式下 A5 物理 AIV 48..71 调用默认 session / TPREFETCH_ASYNC 直接越界失败",
+      "state": "open",
+      "created": "2026-12-17T07:54:04Z",
+      "updated": "2026-12-26T03:04:32Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28546",
+      "title": "[RFC]: Paged-verify backend for head_dim=512 MTP layers (Gemma4 on A2/A3)",
+      "state": "closed",
+      "created": "2026-12-25T16:23:08Z",
+      "updated": "2026-12-26T03:04:26Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/24789",
+      "title": "[RFC] Hybrid paged-verify backend for head_dim=512 MTP layers",
+      "state": "open",
+      "created": "2026-12-06T07:00:25Z",
+      "updated": "2026-12-26T03:04:07Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28577",
+      "title": "[Bug][GLM-5.4] _has_module() 对子模块调用 find_spec 会抛 ModuleNotFoundError，导致未安装 torchcodec 时启动打印 19 条带 Traceback 的 WARNING",
+      "state": "open",
+      "created": "2026-12-26T03:00:58Z",
+      "updated": "2026-12-26T03:01:44Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/26398",
+      "title": "[RFC]: Adapt vLLM PR #61452 natively and remove kv_cache_compat",
+      "state": "open",
+      "created": "2026-12-16T01:39:59Z",
+      "updated": "2026-12-26T03:01:25Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/27684",
+      "title": "[Bug][A2] Shared Engram HIXL connect fails with rc=503900 when owner and reader are on the same pod",
+      "state": "open",
+      "created": "2026-12-22T07:15:18Z",
+      "updated": "2026-12-26T02:58:14Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/12907",
+      "title": "[Doc]: Qwen3.6-27B-W8A8 example fails with float16 on Ascend 910B4-1",
+      "state": "closed",
+      "created": "2026-07-27T03:28:32Z",
+      "updated": "2026-12-26T02:48:16Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/14636",
+      "title": "[Doc]: 针对淬火行动文档: 文档流程补充：多模态模型测试与精度测试与压测问题",
+      "state": "closed",
+      "created": "2026-08-20T07:22:44Z",
+      "updated": "2026-12-26T02:46:54Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/14419",
+      "title": "[Doc]: Feedback for `/zh-cn/latest/tutorials/models/Qwen3.8-27B.html`",
+      "state": "closed",
+      "created": "2026-08-17T08:10:10Z",
+      "updated": "2026-12-26T02:44:50Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/18585",
+      "title": "[Doc]: Feedback for `/zh-cn/v0.30.0rc1/user_guide/release_notes.html`",
+      "state": "closed",
+      "created": "2026-10-13T09:54:00Z",
+      "updated": "2026-12-26T02:42:22Z"
+    },
+    {
+      "project": "verl",
+      "url": "https://github.com/verl-project/verl/issues/3147",
+      "title": "分布式 worker 端口异常占用（程序停止后，端口无占用），感觉是动态分配冲突了？",
+      "state": "open",
+      "created": "2025-08-20T07:14:08Z",
+      "updated": "2026-12-26T02:40:58Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/22572",
+      "title": "[Tracking]: Sleep/Wakeup Upstream Alignment",
+      "state": "open",
+      "created": "2026-11-20T02:56:21Z",
+      "updated": "2026-12-26T02:30:57Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28085",
+      "title": "[RFC]: Support GLM-5.4 on vLLM Ascend",
+      "state": "open",
+      "created": "2026-12-24T01:24:41Z",
+      "updated": "2026-12-26T02:15:47Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28565",
+      "title": "[Bug]: [A5][DeepSeek-V4.1-Flash] MegaMoE AICore exception on 950DT Prefill: VEC read GM out of bounds (error code 355)",
+      "state": "open",
+      "created": "2026-12-26T02:11:38Z",
+      "updated": "2026-12-26T02:11:58Z"
+    },
+    {
+      "project": "relax",
+      "url": "https://github.com/redai-studio/Relax/issues/1474",
+      "title": "[Just Relax] 昇腾 910C (A3) Qwen3.8-27B 上下文并行（CP）性能瓶颈排查与优化（GDN 512B 对齐 / 本地门控 / 状态复用 / TE-NPU 去同步）",
+      "state": "open",
+      "created": "2026-12-25T23:52:16Z",
+      "updated": "2026-12-26T02:05:31Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28523",
+      "title": "[Bug]: DeepSeek V4.1 first request times out after 107024 during PIECEWISE static kernel collection",
+      "state": "open",
+      "created": "2026-12-25T11:52:38Z",
+      "updated": "2026-12-26T01:47:03Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/24321",
+      "title": "[RFC]: Long-Context Feature Roadmap Q4 2026",
+      "state": "open",
+      "created": "2026-12-02T09:50:44Z",
+      "updated": "2026-12-26T01:36:06Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28479",
+      "title": "[Bug]: Intermittent HCCL EI0005 startup failure on TP > 1 multi-modality EC producer due to non-deterministic modality order in MultiModalBudget",
+      "state": "open",
+      "created": "2026-12-25T08:35:29Z",
+      "updated": "2026-12-26T01:10:22Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/22140",
+      "title": "[Tracking][RL] Weight update and sleep/wakeup failures on Ascend",
+      "state": "open",
+      "created": "2026-11-17T06:37:31Z",
+      "updated": "2026-12-26T01:05:58Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/27989",
+      "title": "[Misc]: cleanup if kv_cache_config is None",
+      "state": "closed",
+      "created": "2026-12-23T09:15:59Z",
+      "updated": "2026-12-26T01:04:50Z"
+    },
+    {
+      "project": "llamacpp",
+      "url": "https://github.com/ggml-org/llama.cpp/issues/31985",
+      "title": "Eval bug: Dspark not working with spark x2.6 architecture",
+      "state": "closed",
+      "created": "2026-11-09T23:57:43Z",
+      "updated": "2026-12-26T00:51:46Z"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/issues/46581",
+      "title": "[Bug]  [NPU] PP + NEXTN produces garbled output with NPU Graph enabled on GLM-5.2",
+      "state": "closed",
+      "created": "2026-10-26T11:02:44Z",
+      "updated": "2026-12-26T00:15:25Z"
+    },
+    {
+      "project": "swift",
+      "url": "https://github.com/modelscope/ms-swift/issues/10108",
+      "title": "优化 npu_swiglu_forward：拼接投影权重而不是拼接激活以降低内存并提升 NPU 性能",
+      "state": "closed",
+      "created": "2026-09-11T03:48:14Z",
+      "updated": "2026-12-26T00:08:08Z"
+    },
+    {
+      "project": "relax",
+      "url": "https://github.com/redai-studio/Relax/issues/772",
+      "title": "[Bug] A3上性能不达预期，单机16卡稳态qwen35-9b稳态mfu只有20%",
+      "state": "open",
+      "created": "2026-11-24T03:08:18Z",
+      "updated": "2026-12-25T23:52:41Z"
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/issues/61676",
+      "title": "[Bug] NGRAM with `--speculative-use-rejection-sampling` passes startup, then the first request with temperature > 0 kills the server",
+      "state": "open",
+      "created": "2026-12-25T23:40:41Z",
+      "updated": "2026-12-25T23:40:41Z"
+    },
+    {
+      "project": "lmdeploy",
+      "url": "https://github.com/InternLM/lmdeploy/issues/5502",
+      "title": "[Bug] Ascend _sample_recovered_tokens_kernel int32 pointer offset overflow for large vocab_size",
+      "state": "open",
+      "created": "2026-12-25T23:28:10Z",
+      "updated": "2026-12-25T23:28:10Z"
+    },
+    {
+      "project": "paddleformers",
+      "url": "https://github.com/PaddlePaddle/PaddleCustomDevice/issues/2666",
+      "title": "[NPU][Bug] fused_gemm_epilogue and fused_gemm_epilogue_grad kernels silently ignore activation ('relu'/'gelu') and reserve_space",
+      "state": "open",
+      "created": "2026-12-25T23:25:19Z",
+      "updated": "2026-12-25T23:25:19Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28553",
+      "title": "[Bug]: _gqa_sparse_fwd_kernel and _merge_topk_attn_out_kernel in msa_m3_index_topk.py output 100% NaN on empty or unsorted top-k blocks",
+      "state": "open",
+      "created": "2026-12-25T23:23:18Z",
+      "updated": "2026-12-25T23:23:18Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28547",
+      "title": "[RFC]: Support Periodic-Checkpoint ReplaySSM Standard Decode Operators for GDN on Ascend A2/A3",
+      "state": "open",
+      "created": "2026-12-25T16:38:08Z",
+      "updated": "2026-12-25T23:16:49Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/27798",
+      "title": "[Community Task #15] IQuest-Coder-V1-40B-Instruct 适配交付追踪（PR #19678 / task issue #10662）",
+      "state": "open",
+      "created": "2026-12-22T14:32:29Z",
+      "updated": "2026-12-25T19:31:16Z"
+    },
+    {
+      "project": "deepspeed",
+      "url": "https://github.com/deepspeedai/DeepSpeed/issues/9413",
+      "title": "[RFC] Kernel DSL integration convention for DeepSpeed",
+      "state": "open",
+      "created": "2026-12-25T06:05:41Z",
+      "updated": "2026-12-25T17:07:58Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/21097",
+      "title": "[RFC]: Support LeapQuant per-window recurrent-state quantization for linear attention",
+      "state": "open",
+      "created": "2026-11-05T12:08:56Z",
+      "updated": "2026-12-25T16:35:18Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28280",
+      "title": "[Tracking] Sampling Mask Replay on Ascend (RFC #27721 §2.4)",
+      "state": "open",
+      "created": "2026-12-24T10:40:12Z",
+      "updated": "2026-12-25T16:22:31Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/22525",
+      "title": "[Bug][Precision] Kimi-K2.6 W4A8: greedy decoding is not reproducible across identical requests, independent of speculative decoding",
+      "state": "open",
+      "created": "2026-11-19T15:29:42Z",
+      "updated": "2026-12-25T15:22:25Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28538",
+      "title": "[Bug][Recipe] ascend_pd_a2 preset cannot start: --enable-sleep-mode and PYTORCH_NPU_ALLOC_CONF=expandable_segments:True are mutually exclusive",
+      "state": "open",
+      "created": "2026-12-25T15:11:19Z",
+      "updated": "2026-12-25T15:11:19Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/24574",
+      "title": "[RFC]: Select MRV2 sampling kernels and align ordinary sampling and speculative verification on Ascend",
+      "state": "open",
+      "created": "2026-12-04T02:06:28Z",
+      "updated": "2026-12-25T14:30:25Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28414",
+      "title": "[Bug]: AscendStore scheduler calls len(None) for embedding-only prompts",
+      "state": "open",
+      "created": "2026-12-25T04:02:05Z",
+      "updated": "2026-12-25T13:46:04Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28532",
+      "title": "[Performance][Recipe] ascend_a2_w4a8_multinode_dep preset: max_num_seqs=16 caps throughput on long-context DeepSeek-V4-Pro workloads",
+      "state": "open",
+      "created": "2026-12-25T13:21:47Z",
+      "updated": "2026-12-25T13:21:47Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/28530",
+      "title": "[Bug][A3][Recipe] Qwen3.5-397B: clean up obsolete env vars and fix Router thread creation failure under default seccomp",
+      "state": "open",
+      "created": "2026-12-25T13:01:26Z",
+      "updated": "2026-12-25T13:01:26Z"
+    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/24053",
@@ -109,44 +869,12 @@
       "updated": "2026-12-25T12:42:12Z"
     },
     {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/28280",
-      "title": "[Tracking] Sampling Mask Replay on Ascend (RFC #27721 §2.4)",
-      "state": "open",
-      "created": "2026-12-24T10:40:12Z",
-      "updated": "2026-12-25T12:17:39Z"
-    },
-    {
-      "project": "relax",
-      "url": "https://github.com/redai-studio/Relax/issues/1147",
-      "title": "[Just Relax!] 一起为 Relax 引入更多 Ruff 规则吧！🧹",
-      "state": "open",
-      "created": "2026-12-22T12:06:58Z",
-      "updated": "2026-12-25T12:13:26Z"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/issues/17050",
-      "title": "[Tracking] CI Test Failures and Fixes",
-      "state": "open",
-      "created": "2026-01-14T01:49:31Z",
-      "updated": "2026-12-25T12:10:09Z"
-    },
-    {
       "project": "pytorch",
       "url": "https://github.com/Ascend/pytorch/issues/222",
       "title": "INDUCTOR_ASCEND_CHECK_ACCURACY=0 仍被判定为开启，Triton 后端误进入精度对比和 dump 流程",
       "state": "open",
       "created": "2026-12-25T12:02:33Z",
       "updated": "2026-12-25T12:02:37Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/28523",
-      "title": "[Bug]: DeepSeek V4.1 first request times out after 107024 during PIECEWISE static kernel collection",
-      "state": "open",
-      "created": "2026-12-25T11:52:38Z",
-      "updated": "2026-12-25T12:01:05Z"
     },
     {
       "project": "vllm",
@@ -165,36 +893,12 @@
       "updated": "2026-12-25T11:52:50Z"
     },
     {
-      "project": "mooncake",
-      "url": "https://github.com/kvcache-ai/Mooncake/issues/6283",
-      "title": "E2E CI Status",
-      "state": "open",
-      "created": "2026-12-10T06:27:08Z",
-      "updated": "2026-12-25T11:39:11Z"
-    },
-    {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/10662",
       "title": "[Contribution] 任务 #15：IQuest-Coder-V1-40B 代码大模型适配",
       "state": "open",
       "created": "2026-06-18T02:43:41Z",
       "updated": "2026-12-25T11:26:58Z"
-    },
-    {
-      "project": "relax",
-      "url": "https://github.com/redai-studio/Relax/issues/1148",
-      "title": "[Just Relax!] 一起给 Relax 的 CI 单测瘦身提速！🧪",
-      "state": "open",
-      "created": "2026-12-22T12:07:01Z",
-      "updated": "2026-12-25T11:19:01Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/18797",
-      "title": "[RFC]: Tree Speculative Decoding",
-      "state": "open",
-      "created": "2026-10-15T03:01:01Z",
-      "updated": "2026-12-25T11:06:26Z"
     },
     {
       "project": "pytorch",
@@ -246,14 +950,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/28439",
-      "title": "[Bug]: vllm-ascend v0.35.0rc1 310P3 Qwen3.5-4B开启MTP投机解码drafter构造ValueError（Invalid model_type qwen3_5_mtp）",
-      "state": "open",
-      "created": "2026-12-25T05:56:54Z",
-      "updated": "2026-12-25T09:42:09Z"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/28500",
       "title": "[Performance]: Reuse static block copy plans and batch KV cache CoW transfers",
       "state": "open",
@@ -293,14 +989,6 @@
       "updated": "2026-12-25T09:09:42Z"
     },
     {
-      "project": "veomni",
-      "url": "https://github.com/ByteDance-Seed/VeOmni/issues/1707",
-      "title": "[model] Lift head_dtype (FP32 lm_head projection) to shared config/model/loss layer",
-      "state": "open",
-      "created": "2026-12-25T08:54:23Z",
-      "updated": "2026-12-25T08:54:35Z"
-    },
-    {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/27809",
       "title": "[RFC]: Integrate TileLang operators for GLM-5.3-Flash on Ascend 950",
@@ -326,14 +1014,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/27684",
-      "title": "[Bug][A2] Shared Engram HIXL connect fails with rc=503900 when owner and reader are on the same pod",
-      "state": "open",
-      "created": "2026-12-22T07:15:18Z",
-      "updated": "2026-12-25T08:45:07Z"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/28481",
       "title": "[Bug]: Sparse Flash MLA can build a level-0 plan on the first call after setting deterministic level 3 on A3",
       "state": "open",
@@ -347,14 +1027,6 @@
       "state": "open",
       "created": "2026-12-25T08:37:28Z",
       "updated": "2026-12-25T08:39:57Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/28479",
-      "title": "[Bug]: Intermittent HCCL EI0005 startup failure on TP > 1 multi-modality EC producer due to non-deterministic modality order in MultiModalBudget",
-      "state": "open",
-      "created": "2026-12-25T08:35:29Z",
-      "updated": "2026-12-25T08:35:29Z"
     },
     {
       "project": "vllm",
@@ -379,14 +1051,6 @@
       "state": "open",
       "created": "2026-12-24T06:24:22Z",
       "updated": "2026-12-25T08:27:14Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/24574",
-      "title": "[RFC]: Select MRV2 sampling kernels and align ordinary sampling and speculative verification on Ascend",
-      "state": "open",
-      "created": "2026-12-04T02:06:28Z",
-      "updated": "2026-12-25T08:26:21Z"
     },
     {
       "project": "vllm",
@@ -427,14 +1091,6 @@
       "state": "open",
       "created": "2026-12-25T07:43:11Z",
       "updated": "2026-12-25T07:48:42Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/28085",
-      "title": "[RFC]: Support GLM-5.4 on vLLM Ascend",
-      "state": "open",
-      "created": "2026-12-24T01:24:41Z",
-      "updated": "2026-12-25T07:45:33Z"
     },
     {
       "project": "swift",
@@ -478,27 +1134,11 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/22572",
-      "title": "[Tracking]: Sleep/Wakeup Upstream Alignment",
-      "state": "open",
-      "created": "2026-11-20T02:56:21Z",
-      "updated": "2026-12-25T07:18:57Z"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/28406",
       "title": "Shared GVA region can be removed in the future (follow up #27202)",
       "state": "open",
       "created": "2026-12-25T03:37:51Z",
       "updated": "2026-12-25T07:18:05Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/28456",
-      "title": "[Bug][GLM-5.4] PD 分离 + MooncakeConnectorV2(layerwise) 下 usage.prompt_tokens_details 字段完全缺失，根因为 do_remote_prefill 被提前置 False",
-      "state": "open",
-      "created": "2026-12-25T07:13:48Z",
-      "updated": "2026-12-25T07:13:48Z"
     },
     {
       "project": "veomni",
@@ -563,14 +1203,6 @@
       "state": "open",
       "created": "2026-12-15T07:34:16Z",
       "updated": "2026-12-25T07:05:54Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/26398",
-      "title": "[RFC]: Adapt vLLM PR #61452 natively and remove kv_cache_compat",
-      "state": "open",
-      "created": "2026-12-16T01:39:59Z",
-      "updated": "2026-12-25T07:03:14Z"
     },
     {
       "project": "sglang",
@@ -638,43 +1270,11 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/28448",
-      "title": "[Bug] MiniMax-M3.1-Flash A2 six-host PD (v0.35.0rc): large run-to-run performance variance, worst on decode-only",
-      "state": "open",
-      "created": "2026-12-25T06:37:30Z",
-      "updated": "2026-12-25T06:37:30Z"
-    },
-    {
-      "project": "relax",
-      "url": "https://github.com/redai-studio/Relax/issues/1377",
-      "title": "[RFC] fsdp_turbo 模型代码归属重构:机制回归 FSDPTurbo 与构建层模式净化",
-      "state": "open",
-      "created": "2026-12-24T11:47:31Z",
-      "updated": "2026-12-25T06:26:35Z"
-    },
-    {
-      "project": "deepspeed",
-      "url": "https://github.com/deepspeedai/DeepSpeed/issues/9413",
-      "title": "[RFC] Kernel DSL integration convention for DeepSpeed",
-      "state": "open",
-      "created": "2026-12-25T06:05:41Z",
-      "updated": "2026-12-25T06:21:02Z"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/28444",
       "title": "[RFC]: Support the MOBIUS-1 decision model (vllm-sr/mobius-1) on vLLM-Ascend",
       "state": "open",
       "created": "2026-12-25T06:20:35Z",
       "updated": "2026-12-25T06:20:54Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/28438",
-      "title": "[Bug]: vllm-ascend v0.35.0rc1 310P3 Qwen3.5-4B --additional-config gdn_internal_prefill_checkpoints=true 在fp16运行时下静默不生效",
-      "state": "open",
-      "created": "2026-12-25T05:56:13Z",
-      "updated": "2026-12-25T06:16:11Z"
     },
     {
       "project": "vllm",
@@ -715,14 +1315,6 @@
       "state": "open",
       "created": "2026-12-25T04:05:31Z",
       "updated": "2026-12-25T04:05:54Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/28414",
-      "title": "[Bug]: AscendStore scheduler calls len(None) for embedding-only prompts",
-      "state": "open",
-      "created": "2026-12-25T04:02:05Z",
-      "updated": "2026-12-25T04:02:05Z"
     },
     {
       "project": "vllm",
@@ -795,14 +1387,6 @@
       "state": "open",
       "created": "2026-12-25T03:23:27Z",
       "updated": "2026-12-25T03:23:27Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/28231",
-      "title": "[Bug]: Startup crash in aclnnMatmulReduceScatterV2 when FlashComm SP is enabled on DeepSeek-V4.1 （image:vllm-ascend:v0.35.0rc1-openeuler）— the fused MMRS op cannot allocate AI CPU (KFC) comm resources",
-      "state": "open",
-      "created": "2026-12-24T07:58:03Z",
-      "updated": "2026-12-25T03:21:01Z"
     },
     {
       "project": "vllm",
@@ -1246,14 +1830,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/26724",
-      "title": "[Bug][Upstream]: 'AscendEagleDeepseekV2Model' object has no attribute 'use_residual_sequence_parallel' case failed: tests/models/deepseek_v32/test_shardq_sequence_parallel.py",
-      "state": "open",
-      "created": "2026-12-17T08:07:16Z",
-      "updated": "2026-12-25T03:19:56Z"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/26723",
       "title": "[Bug][Upstream]: RoutedExperts.__init__() got an unexpected keyword argument 'n_shared_experts' case failed: tests/kernels/moe/test_routed_scale_shared_experts.py",
       "state": "open",
@@ -1454,14 +2030,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/28316",
-      "title": "[RFC]: Decouple KVCacheManager internals and retire custom manager patches for upstream Rust KVCacheManager (vLLM #72875)",
-      "state": "open",
-      "created": "2026-12-24T13:05:50Z",
-      "updated": "2026-12-25T01:37:45Z"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/15931",
       "title": "[Doc] GLM-5.3-Flash functional-verification example: max_completion_tokens silently ignored on /v1/completions, non-reproducible output",
       "state": "closed",
@@ -1501,28 +2069,12 @@
       "updated": "2026-12-25T01:15:10Z"
     },
     {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/22140",
-      "title": "[Tracking][RL] Weight update and sleep/wakeup failures on Ascend",
-      "state": "open",
-      "created": "2026-11-17T06:37:31Z",
-      "updated": "2026-12-25T01:11:35Z"
-    },
-    {
       "project": "pto",
       "url": "https://github.com/hw-native-sys/pto-isa/issues/501",
       "title": "[Bug-Report|缺陷反馈]: DestroyWorkspace 无法向调用方报告 RDMA 和 SDMA 底层资源销毁失败",
       "state": "open",
       "created": "2026-12-25T01:06:43Z",
       "updated": "2026-12-25T01:06:43Z"
-    },
-    {
-      "project": "pto",
-      "url": "https://github.com/hw-native-sys/pto-isa/issues/500",
-      "title": "[Requirement|需求建议]: A2/A3 RDMA 支持由 AICPU 等外部轮询者独占消费 CQ",
-      "state": "open",
-      "created": "2026-12-25T01:06:34Z",
-      "updated": "2026-12-25T01:06:34Z"
     },
     {
       "project": "relax",
@@ -1595,14 +2147,6 @@
       "state": "open",
       "created": "2026-12-24T14:54:43Z",
       "updated": "2026-12-24T14:54:43Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/26386",
-      "title": "[Performance]: Investigate redundant index copies in Qwen4Exp Union GBSA prefill on Ascend A3",
-      "state": "open",
-      "created": "2026-12-15T17:44:41Z",
-      "updated": "2026-12-24T14:50:15Z"
     },
     {
       "project": "vllm",
@@ -1838,14 +2382,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/26832",
-      "title": "[RFC]: AI Review Self-Closed-Loop",
-      "state": "open",
-      "created": "2026-12-17T14:01:37Z",
-      "updated": "2026-12-24T09:26:43Z"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/23523",
       "title": "[Bug]: Kimi K3 thinking 模式下部分视觉请求退化为连续 `!`，耗尽输出 token 后无最终回答",
       "state": "closed",
@@ -1950,14 +2486,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/26785",
-      "title": "[CI] Several E2E PR tests occupy 2/4-card runners but use fewer cards than allocated",
-      "state": "open",
-      "created": "2026-12-17T11:25:21Z",
-      "updated": "2026-12-24T08:17:48Z"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/26429",
       "title": "[Feature]: Support explicit NPU device IDs in the external DP launcher",
       "state": "closed",
@@ -1995,14 +2523,6 @@
       "state": "open",
       "created": "2026-12-24T07:34:54Z",
       "updated": "2026-12-24T07:34:54Z"
-    },
-    {
-      "project": "pto",
-      "url": "https://github.com/hw-native-sys/pto-isa/issues/491",
-      "title": "[Bug][A5] SDMA 通道上限仍硬编码为 48，MIX 模式下 A5 物理 AIV 48..71 调用默认 session / TPREFETCH_ASYNC 直接越界失败",
-      "state": "open",
-      "created": "2026-12-17T07:54:04Z",
-      "updated": "2026-12-24T07:33:19Z"
     },
     {
       "project": "vllm",
@@ -2043,14 +2563,6 @@
       "state": "open",
       "created": "2026-12-24T06:49:08Z",
       "updated": "2026-12-24T06:49:08Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/24789",
-      "title": "[RFC] Hybrid paged-verify backend for head_dim=512 MTP layers",
-      "state": "open",
-      "created": "2026-12-06T07:00:25Z",
-      "updated": "2026-12-24T06:34:01Z"
     },
     {
       "project": "vllm",
@@ -2286,14 +2798,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/27798",
-      "title": "[Community Task #15] IQuest-Coder-V1-40B-Instruct 适配交付追踪（PR #19678 / task issue #10662）",
-      "state": "open",
-      "created": "2026-12-22T14:32:29Z",
-      "updated": "2026-12-23T19:05:35Z"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/25337",
       "title": "[Bug]: ModuleNotFoundError: No module named 'torchcodec', for qwen4-35b-a3b-openeuler docker image",
       "state": "open",
@@ -2459,14 +2963,6 @@
       "state": "open",
       "created": "2026-12-04T17:57:10Z",
       "updated": "2026-12-23T09:50:16Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/27989",
-      "title": "[Misc]: cleanup if kv_cache_config is None",
-      "state": "open",
-      "created": "2026-12-23T09:15:59Z",
-      "updated": "2026-12-23T09:46:40Z"
     },
     {
       "project": "vllm",
@@ -3438,14 +3934,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/21097",
-      "title": "[RFC]: Support LeapQuant per-window recurrent-state quantization for linear attention",
-      "state": "open",
-      "created": "2026-11-05T12:08:56Z",
-      "updated": "2026-12-23T03:44:03Z"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/27881",
       "title": "[Bug]: Ascend A2 W4A8-MTP PD separation recipe for Qwen3.5-397B-A17B has extra VLLM_SSM_CONV_STATE_LAYOUT and --data-parallel-rank in docker run scripts",
       "state": "open",
@@ -3611,14 +4099,6 @@
       "state": "open",
       "created": "2026-12-23T02:04:33Z",
       "updated": "2026-12-23T02:04:33Z"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/issues/23705",
-      "title": "[Roadmap] Adaptive Speculative Decoding Roadmap",
-      "state": "open",
-      "created": "2026-04-25T07:06:26Z",
-      "updated": "2026-12-23T01:55:37Z"
     },
     {
       "project": "vllm",
@@ -4374,14 +4854,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/27704",
-      "title": "[RFC]: KV Cache Management Roadmap Q1 2027",
-      "state": "open",
-      "created": "2026-12-22T08:12:38Z",
-      "updated": "2026-12-22T08:12:58Z"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/27699",
       "title": "[RFC]: Support Block-Outermost Layouts and First-Class Non-Contiguous KV Caches on Ascend NPU",
       "state": "open",
@@ -4579,14 +5051,6 @@
       "state": "open",
       "created": "2026-12-22T04:39:35Z",
       "updated": "2026-12-22T04:39:39Z"
-    },
-    {
-      "project": "paddleformers",
-      "url": "https://github.com/PaddlePaddle/PaddleCustomDevice/issues/2665",
-      "title": "[Bug][NPU] `MeanGradKernel` / `MeanGradAclop` cast `reduce_numel` to FP16 before inversion (`1.0 / T(reduce_numel)`), silently zeroing all gradients for `reduce_numel >= 65520`",
-      "state": "open",
-      "created": "2026-12-22T04:18:44Z",
-      "updated": "2026-12-22T04:18:44Z"
     },
     {
       "project": "vllm",
@@ -4870,11 +5334,27 @@
     },
     {
       "project": "vllm",
+      "url": "https://github.com/CJYLZS/vllm-ascend-deepseek-v41-a2/issues/7",
+      "title": "未挂载hugepages",
+      "state": "open",
+      "created": "2026-12-22T01:17:18Z",
+      "updated": "2026-12-22T01:34:20Z"
+    },
+    {
+      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/23421",
       "title": "[Doc]: Add block_size guidance to the performance tuning guide",
       "state": "closed",
       "created": "2026-11-26T11:48:49Z",
       "updated": "2026-12-22T01:32:36Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/CJYLZS/vllm-ascend-deepseek-v41-a2/issues/6",
+      "title": "关于本仓库补丁与脚本的使用许可（License clarification）",
+      "state": "open",
+      "created": "2026-12-21T01:03:52Z",
+      "updated": "2026-12-22T00:24:30Z"
     },
     {
       "project": "vllm",
@@ -4899,6 +5379,14 @@
       "state": "open",
       "created": "2026-12-19T10:14:14Z",
       "updated": "2026-12-21T19:16:46Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/CJYLZS/vllm-ascend-deepseek-v41-a2/issues/5",
+      "title": "请问有没有双机PD分离的910b优化部署方案",
+      "state": "open",
+      "created": "2026-12-20T07:53:53Z",
+      "updated": "2026-12-21T16:08:30Z"
     },
     {
       "project": "vllm",
@@ -5557,22 +6045,6 @@
       "updated": "2026-12-21T02:50:36Z"
     },
     {
-      "project": "verl",
-      "url": "https://github.com/verl-project/verl/issues/3147",
-      "title": "分布式 worker 端口异常占用（程序停止后，端口无占用），感觉是动态分配冲突了？",
-      "state": "open",
-      "created": "2025-08-20T07:14:08Z",
-      "updated": "2026-12-21T02:36:56Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/24321",
-      "title": "[RFC]: Long-Context Feature Roadmap Q4 2026",
-      "state": "open",
-      "created": "2026-12-02T09:50:44Z",
-      "updated": "2026-12-21T02:23:14Z"
-    },
-    {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/840",
       "title": "[Guide] Official Guide Index",
@@ -5957,14 +6429,6 @@
       "updated": "2026-12-19T12:19:29Z"
     },
     {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/issues/39499",
-      "title": "[Roadmap] SGLang dLLM Serving",
-      "state": "open",
-      "created": "2026-09-15T01:21:47Z",
-      "updated": "2026-12-19T11:45:57Z"
-    },
-    {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/25234",
       "title": "[Bug]: AscendTargetDependentARSpeculator.build_fia_params binds the first KV cache group's block table to all draft layers during FULL graph decode",
@@ -6003,14 +6467,6 @@
       "state": "open",
       "created": "2026-07-09T12:07:50Z",
       "updated": "2026-12-19T08:08:37Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/11751",
-      "title": "【众测任务】hjh2-Qwen3-VL-8B-Instruct 部署验证",
-      "state": "open",
-      "created": "2026-07-09T12:07:59Z",
-      "updated": "2026-12-19T08:08:34Z"
     },
     {
       "project": "vllm",
@@ -6267,14 +6723,6 @@
       "state": "open",
       "created": "2026-10-21T08:19:06Z",
       "updated": "2026-12-18T04:19:59Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/25581",
-      "title": "[Bug]: `enable_fused_mc2=2` crashes on any prefill batch with 256–16383 tokens (`aclnnMatmulReduceScatterV2`, 507018)",
-      "state": "closed",
-      "created": "2026-12-11T02:18:13Z",
-      "updated": "2026-12-18T04:04:50Z"
     },
     {
       "project": "sglang",
@@ -7230,6 +7678,14 @@
     },
     {
       "project": "vllm",
+      "url": "https://github.com/chiro2001/deepseek-v4.1-flash-ascend910B/issues/10",
+      "title": "A3的PD分离方案能用在2台A2上么？",
+      "state": "open",
+      "created": "2026-12-16T08:01:31Z",
+      "updated": "2026-12-16T08:14:18Z"
+    },
+    {
+      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/24289",
       "title": "[Bug]: v0.30.0 中 Kimi K3 开启 DSpark 生成结构化 JSON 时偶发 HTTP 500",
       "state": "closed",
@@ -7291,14 +7747,6 @@
       "state": "closed",
       "created": "2026-06-30T01:09:19Z",
       "updated": "2026-12-16T08:05:44Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/26499",
-      "title": "[Usage]: Deprecated parameters after the vllm-ascend update — request for documentation on removed/deprecated startup options",
-      "state": "open",
-      "created": "2026-12-16T08:04:45Z",
-      "updated": "2026-12-16T08:04:45Z"
     },
     {
       "project": "mooncake",
@@ -7917,20 +8365,20 @@
       "updated": "2026-12-15T00:20:27Z"
     },
     {
-      "project": "swift",
-      "url": "https://github.com/modelscope/ms-swift/issues/10108",
-      "title": "优化 npu_swiglu_forward：拼接投影权重而不是拼接激活以降低内存并提升 NPU 性能",
-      "state": "open",
-      "created": "2026-09-11T03:48:14Z",
-      "updated": "2026-12-15T00:10:36Z"
-    },
-    {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/26163",
       "title": "[Feature]: Local SSD offload for DeepSeek V4.1 Engram tables on Ascend 950",
       "state": "open",
       "created": "2026-12-14T21:31:58Z",
       "updated": "2026-12-14T21:33:11Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/chiro2001/deepseek-v4.1-flash-ascend910B/issues/9",
+      "title": "蹲新版1214模型的910B的量化和部署方案",
+      "state": "open",
+      "created": "2026-12-14T17:30:27Z",
+      "updated": "2026-12-14T18:05:36Z"
     },
     {
       "project": "vllm",
@@ -8851,14 +9299,6 @@
       "state": "open",
       "created": "2026-12-10T09:38:09Z",
       "updated": "2026-12-11T02:03:54Z"
-    },
-    {
-      "project": "llamacpp",
-      "url": "https://github.com/ggml-org/llama.cpp/issues/31985",
-      "title": "Eval bug: Dspark not working with spark x2.6 architecture",
-      "state": "open",
-      "created": "2026-11-09T23:57:43Z",
-      "updated": "2026-12-11T01:05:47Z"
     },
     {
       "project": "sglang",
@@ -12582,14 +13022,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/23621",
-      "title": "[Misc][CI]: Adding a new A5 e2e test forces the full CI suite via test_config.yaml (additive runner_mapping/curated_tests entries)",
-      "state": "open",
-      "created": "2026-11-28T03:26:32Z",
-      "updated": "2026-11-28T05:09:25Z"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/23632",
       "title": "[RFC]: Virtual inference health probes for PD Decode services",
       "state": "open",
@@ -13421,14 +13853,6 @@
       "updated": "2026-11-24T13:05:43Z"
     },
     {
-      "project": "relax",
-      "url": "https://github.com/redai-studio/Relax/issues/772",
-      "title": "[Bug] A3上性能不达预期，单机16卡稳态qwen35-9b稳态mfu只有20%",
-      "state": "open",
-      "created": "2026-11-24T03:08:18Z",
-      "updated": "2026-11-24T12:36:08Z"
-    },
-    {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/20342",
       "title": "[bug]:[v0.26.0][qwen3.8-flash-next] ASCEND_ENABLE_USE_FABRIC_MEM=1 with AscendStoreConnector hangs at graph capture (EI0002 under eager)",
@@ -13907,6 +14331,14 @@
       "state": "open",
       "created": "2026-11-23T04:37:55Z",
       "updated": "2026-11-23T04:38:07Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/CJYLZS/vllm-ascend-deepseek-v41-a2/issues/3",
+      "title": "大佬，求Qwen3.8-flash-next的a2优化版",
+      "state": "open",
+      "created": "2026-11-14T02:11:22Z",
+      "updated": "2026-11-23T03:27:32Z"
     },
     {
       "project": "vllm",
@@ -14403,14 +14835,6 @@
       "state": "open",
       "created": "2026-10-16T08:46:32Z",
       "updated": "2026-11-19T16:34:09Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/22525",
-      "title": "[Bug][Precision] Kimi-K2.6 W4A8: greedy decoding is not reproducible across identical requests, independent of speculative decoding",
-      "state": "open",
-      "created": "2026-11-19T15:29:42Z",
-      "updated": "2026-11-19T15:29:42Z"
     },
     {
       "project": "vllm",
@@ -17446,14 +17870,6 @@
     },
     {
       "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/21208",
-      "title": "[Doc]: Feedback for `/zh-cn/latest/tutorials/models/DeepSeek-V4.1-Flash.html`",
-      "state": "open",
-      "created": "2026-11-06T09:49:33Z",
-      "updated": "2026-11-09T01:59:12Z"
-    },
-    {
-      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/21192",
       "title": "[Doc]: Feedback for `/zh-cn/latest/tutorials/models/DeepSeek-V4.1-Flash.html`",
       "state": "open",
@@ -18637,6 +19053,30 @@
       "updated": "2026-11-02T00:35:59Z"
     },
     {
+      "project": "vllm",
+      "url": "https://github.com/CJYLZS/vllm-ascend-deepseek-v41-a2/issues/2",
+      "title": "A3 (910C) 要如何使用",
+      "state": "open",
+      "created": "2026-10-31T14:54:15Z",
+      "updated": "2026-11-02T00:33:35Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/chiro2001/deepseek-v4.1-flash-ascend910B/issues/7",
+      "title": "CED-PD 生产双机 73 秒内连续 MTE 崩溃（52k 位置 replay / prefill）：KV 池占满 2³² 的 99%，而 _pool_kernel/_cache_update_kernel 仍用 int32 做块偏移",
+      "state": "open",
+      "created": "2026-11-01T16:32:01Z",
+      "updated": "2026-11-01T18:20:12Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/chiro2001/deepseek-v4.1-flash-ascend910B/issues/6",
+      "title": "A2（8×910B4）实测：1017 W4A8 起服 + registered 主机 KV 池 + 绑核时 migratepages 卡死",
+      "state": "open",
+      "created": "2026-10-29T12:57:36Z",
+      "updated": "2026-11-01T16:39:37Z"
+    },
+    {
       "project": "deepspeed",
       "url": "https://github.com/deepspeedai/DeepSpeed/issues/8932",
       "title": "[REQUEST][Hybrid Engine] Enable graph capture for HybridEngine on non-CUDA accelerators",
@@ -19398,6 +19838,14 @@
     },
     {
       "project": "vllm",
+      "url": "https://github.com/CJYLZS/vllm-ascend-deepseek-v41-a2/issues/1",
+      "title": "能否做一版支持kvcache offload的start脚本，thanks",
+      "state": "closed",
+      "created": "2026-10-24T15:55:02Z",
+      "updated": "2026-10-27T08:58:12Z"
+    },
+    {
+      "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/issues/19943",
       "title": "[RFC][Feature]: Implement all_gatherv in NPUCommunicator",
       "state": "open",
@@ -19483,14 +19931,6 @@
       "state": "open",
       "created": "2026-09-03T09:08:51Z",
       "updated": "2026-10-26T12:28:17Z"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/issues/46581",
-      "title": "[Bug]  [NPU] PP + NEXTN produces garbled output with NPU Graph enabled on GLM-5.2",
-      "state": "open",
-      "created": "2026-10-26T11:02:44Z",
-      "updated": "2026-10-26T11:08:44Z"
     },
     {
       "project": "pto",
@@ -19883,6 +20323,14 @@
       "state": "closed",
       "created": "2026-10-16T15:08:20Z",
       "updated": "2026-10-24T08:38:19Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/chiro2001/deepseek-v4.1-flash-ascend910B/issues/4",
+      "title": "DP4/TP4（单容器16 device）负载下确定性崩溃：runtime dspark graph capture 期间 MTE 非法 GM 地址（3 次复现，跨芯片/跨 Engram 模式，aic error mask 完全一致）",
+      "state": "open",
+      "created": "2026-10-23T08:51:51Z",
+      "updated": "2026-10-24T05:09:11Z"
     },
     {
       "project": "sglang",
@@ -20675,6 +21123,14 @@
       "state": "closed",
       "created": "2026-10-10T10:23:36Z",
       "updated": "2026-10-19T13:30:09Z"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/chiro2001/deepseek-v4.1-flash-ascend910B/issues/3",
+      "title": "你是哪个部门的，我要给你磕个头",
+      "state": "open",
+      "created": "2026-10-14T09:55:40Z",
+      "updated": "2026-10-19T13:20:39Z"
     },
     {
       "project": "vllm",
@@ -21661,14 +22117,6 @@
       "updated": "2026-10-13T10:05:30Z"
     },
     {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/18585",
-      "title": "[Doc]: Feedback for `/zh-cn/v0.30.0rc1/user_guide/release_notes.html`",
-      "state": "open",
-      "created": "2026-10-13T09:54:00Z",
-      "updated": "2026-10-13T09:54:00Z"
-    },
-    {
       "project": "pto",
       "url": "https://github.com/hw-native-sys/pto-isa/issues/345",
       "title": "[Bug] A5 TFREE reuses the last pop index and duplicates credits for deferred frees",
@@ -21995,14 +22443,6 @@
       "state": "open",
       "created": "2026-10-12T02:20:58Z",
       "updated": "2026-10-12T07:31:00Z"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/issues/18388",
-      "title": "[Doc]: Feedback for `/zh-cn/latest/tutorials/models/DeepSeek-V4-Flash.html`",
-      "state": "open",
-      "created": "2026-10-12T07:18:38Z",
-      "updated": "2026-10-12T07:19:21Z"
     },
     {
       "project": "vllm",
