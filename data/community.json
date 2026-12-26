@@ -1,6 +1,69 @@
 {
-  "updated": "2026-12-26T04:09:36.237Z",
+  "updated": "2026-12-26T06:08:53.648Z",
   "items": [
+    {
+      "number": 11,
+      "title": "[社区提问:swift] Megatron-SWIFT 给 MoE 注入 LoRA 时能用哪些模块？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：ms-swift\n- 卡型：910B2\n- 链接：https://github.com/modelscope/ms-swift/issues/10585\n\n### 问题与目标\n【外部求助整理 · 待补信息 · 2026-12-26】加入 linear_fc1 和 linear_fc2 后提示不支持 TERowParallelLinear。原帖模型字段有占位提示；回复建议试 Megatron 0.18 与 mcore-bridge 1.7.0。\n\n确认真实模型和当前版本，再分别用基础投影、增加 fc1/fc2 的配置跑一个训练步，记录准确模块名。\n\n以上为原帖记录，本站未独立复测。"
+    },
+    {
+      "number": 10,
+      "title": "[社区提问:other] 能否从原始权重复现 Qwen 27B 的 W8A16 量化？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：adeepv\n- 卡型：310P\n- 链接：https://huggingface.co/adeepv/Qwen3.6-27B-W8A16-Ascend310P/discussions/5\n\n### 问题与目标\n【外部求助整理 · 待补信息 · 2026-12-26】仓库指向 Qwen3.6，求助命令混用了 3.8 与 3.5。评论建议另一套 W8A8SC 权重，没有给出所问 W8A16 量化步骤。\n\n先确认原始模型、版本、量化工具与目标格式，再索取可执行命令和最小加载验证结果。\n\n以上为原帖记录，本站未独立复测。"
+    },
+    {
+      "number": 9,
+      "title": "[社区提问:mindie] 300I DUO 上是否有可用的 Qwen3.8-Flash-Next 配置？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：MindIE-LLM\n- 卡型：300I DUO\n- 链接：https://gitcode.com/Ascend/MindIE-LLM/issues/727\n\n### 问题与目标\n【外部求助整理 · 待补信息 · 2026-12-26】原帖询问是否支持部署，仅列出 Kylin V10、CANN 9.0.2 和 master，没有实际启动参数或错误日志。\n\n请注明模型仓库、权重版本、量化方式、显存和卡数。欢迎提供支持矩阵链接或首个请求成功的部署记录。\n\n以上为原帖记录，本站未独立复测。"
+    },
+    {
+      "number": 8,
+      "title": "[社区提问:other] Qwen3-235B-A22B W8A8 为什么有时识别不到用户输入？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：MYTH-Lab\n- 卡型：\n- 链接：https://huggingface.co/MYTH-Lab/Qwen3-235B-A22B-Instruct-2507-W8A8-Ascend/discussions/1\n\n### 问题与目标\n【外部求助整理 · 待补信息 · 2026-12-26】原帖称在昇腾上部分请求报错或输入未被识别，另询问权重是否微调。没有证据可将现象直接归因于量化。\n\n先补两组脱敏输入、聊天模板、卡型、框架、权重版本和错误信息。权重来源由发布者说明。\n\n以上为原帖记录，本站未独立复测。"
+    },
+    {
+      "number": 7,
+      "title": "[社区提问:pytorch] Triton-EX 的 permute 编译修复何时进入可用版本？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：PyTorch · torch_npu\n- 卡型：950DT\n- 链接：https://gitcode.com/Ascend/pytorch/issues/7165\n\n### 问题与目标\n【外部求助整理 · 修复回访 · 2026-12-26】Kimi-K3 7B 在 A5 八卡上因 group_size 类型不一致编译失败。作者称应用 PR 后 8 个 rank 均完成 13 个图编译阶段。核对时 PR 开放。\n\n哪个分支或安装包已包含此修改？欢迎补充空缓存编译和首个训练步的复测结果。\n\n关联修改：https://gitcode.com/Ascend/pytorch/merge_requests/52449\n\n以上为原帖记录，本站未独立复测。"
+    },
+    {
+      "number": 6,
+      "title": "[社区提问:mindspeed] MindSpeed 0.18 与 TENPU 的 FP8 重算修复覆盖了哪些分支？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：MindSpeed\n- 卡型：\n- 链接：https://gitcode.com/Ascend/MindSpeed/issues/441\n\n### 问题与目标\n【外部求助整理 · 修复回访 · 2026-12-26】原帖称 GroupedLinear 接口不匹配导致训练失败，并报告修复后 5 个端到端用例通过。PR 4285 和 PR 4301 核对时均开放。\n\n请提供 core_r0.18.0 和 26.3 两条分支与 TENPU 的可用版本组合，以及首步或重算回归结果。\n\n关联修改：https://gitcode.com/Ascend/MindSpeed/merge_requests/4285 https://gitcode.com/Ascend/MindSpeed/merge_requests/4301\n\n以上为原帖记录，本站未独立复测。"
+    },
+    {
+      "number": 5,
+      "title": "[社区提问:other] Qwen3-1.7B 的 helpers_cpp 导入问题在哪个镜像已恢复？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：MindSpeed-LLM\n- 卡型：910B4-1\n- 链接：https://gitcode.com/Ascend/MindSpeed-LLM/issues/2041\n\n### 问题与目标\n【外部求助整理 · 修复回访 · 2026-12-26】原帖在 v26.1.0 镜像中使用 GSM8K 做预训练和 LoRA 微调时找不到 megatron.core.datasets.helpers_cpp。最新回复表示已修改并提示查看关联 PR。\n\n请补充含关联修改的镜像标签，以及预训练和 LoRA 微调能否通过首步。\n\n以上为原帖记录，本站未独立复测。"
+    },
     {
       "number": 4,
       "title": "[社区提问:other] Qwen3.8-27B 用 3 张 910B3 做 LoRA 训练，为什么 microbatch=1 仍会单卡 OOM？",
