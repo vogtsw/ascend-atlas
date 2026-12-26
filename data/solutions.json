@@ -697,6 +697,80 @@
       "reviewed": "2026-12-26"
     },
     {
+      "id": "model-gc72-dsv41-lora64k",
+      "config": "gc72-dsv41-lora64k",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "TorchTitan",
+      "project": "torchtitan",
+      "chips": [
+        "A3"
+      ],
+      "problem": "A3 64K Packed LoRA：专家副本、CPU 激活卸载与 NovaSwap",
+      "solution": "A3 64K Packed LoRA：专家副本、CPU 激活卸载与 NovaSwap",
+      "environment": "A3，16 个逻辑 NPU，BF16 eager，40 层 Flash 纯文本，64K packed，CP8、EP16、TP1、PP1；冻结 MXFP4 专家，LoRA rank 64 / alpha 128。",
+      "recipe": {
+        "task": "LoRA",
+        "cards": 16,
+        "precision": "BF16",
+        "batch": 8,
+        "sequence": 65536,
+        "parallel": "DP 分片 2 / 复制 1，CP8、EP16、TP1、PP1",
+        "versions": {
+          "TorchTitan": "0.4.0",
+          "CANN": "9.2.0",
+          "torch_npu": "2.15.0.dev20261105",
+          "Triton Ascend": "3.2.1"
+        },
+        "commands": [],
+        "signatures": [
+          "TORCHTITAN_NPU_MX_CPU_DEQUANT",
+          "TORCHTITAN_NPU_PACKED_EXPERT_DECODER"
+        ],
+        "next": "在同一提交和同一专家布局下重复三次，分离专家副本、激活卸载和 NovaSwap 的单项贡献，并核对 LoRA loss。"
+      },
+      "result": "原文公开三组 9 步更新均值：Owner-only 263.759 秒/更新；五个副本槽位 173.594 秒/更新；五个副本槽位 + NovaSwap 156.263 秒/更新。峰值保留显存分别为 59.15、50.46、50.38 GiB。",
+      "evidence": "公开基线",
+      "verification": "作者实测",
+      "limits": "数值来自不同开发阶段的 A3 实测，当前 owner 与 five_replicas 配方均启用 NovaSwap；不是本站复测，不能把阶段差异当作单一因素收益，也不能外推完整模型、其他序列长度或卡型。",
+      "source": "https://gitcode.com/cann/torchtitan-npu/blob/c8990d9ad56fbbc2353fb6057f5530dceba2d90f/docs/feature_guides/deepseek_v4_1_lora.md",
+      "reproduce": "按原文固定 HF 基座、数据顺序、专家布局与 checkpoint；预热 2 步后取 9 步最慢 rank 更新均值，记录所有 rank 峰值显存。分别对照 owner-only、five_replicas、five_replicas+NovaSwap。",
+      "metrics": [
+        {
+          "metric": "平均更新耗时（Owner-only）",
+          "before": 263.759,
+          "after": 263.759,
+          "unit": "s/update"
+        },
+        {
+          "metric": "平均更新耗时（五副本槽位）",
+          "before": 263.759,
+          "after": 173.594,
+          "unit": "s/update"
+        },
+        {
+          "metric": "平均更新耗时（五副本 + NovaSwap）",
+          "before": 263.759,
+          "after": 156.263,
+          "unit": "s/update"
+        },
+        {
+          "metric": "峰值保留显存（五副本 + NovaSwap）",
+          "before": 59.15,
+          "after": 50.38,
+          "unit": "GiB"
+        }
+      ],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存",
+        "训练与采样"
+      ],
+      "baselineOrigin": "public"
+    },
+    {
       "id": "model-verl-093",
       "generatedBy": "atlas-models-v1",
       "config": "verl-093",
@@ -20519,6 +20593,42 @@
         "算子与编图",
         "训练与采样",
         "推理调度"
+      ]
+    },
+    {
+      "id": "model-gc72-dsv41-graph",
+      "generatedBy": "atlas-models-v1",
+      "config": "gc72-dsv41-graph",
+      "category": "训练优化",
+      "scene": "训练",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "TorchTitan",
+      "project": "torchtitan",
+      "chips": [
+        "A3",
+        "A5"
+      ],
+      "problem": "GraphTrainer 训练：联合 FX 图、EP/Auto Overlap 与 Host Engram",
+      "solution": "GraphTrainer 训练：联合 FX 图、EP/Auto Overlap 与 Host Engram",
+      "environment": "A3 / A5",
+      "recipe": {
+        "task": null,
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。"
+      },
+      "result": "TorchTitan-NPU 的 GraphTrainer 将前向、loss、反向捕获为联合 FX 图，并提供基础 GraphTrainer、EP overlap 和 Auto Overlap 三种模式；默认 8 卡、4K、FSDP8/EP8，A3/A5 使用不同量化配置。文档记录 A3 八卡 CP1/CP2 的短步 loss/grad_norm 对照及 A3/A5 Host Engram 功能验证；多模态整网、A5 FP8 完整模型精度和长期稳定性仍未验证。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://gitcode.com/cann/torchtitan-npu/blob/c8990d9ad56fbbc2353fb6057f5530dceba2d90f/docs/feature_guides/deepseek_v4_1_graph_trainer.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定数据、随机种子和更新步数，对照损失或奖励、步时和峰值显存。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "训练与采样"
       ]
     }
   ]

@@ -15172,6 +15172,35 @@
       "note": "默认单机 8 卡 FSDP+EP，路由专家数 128 时 EP 必须整除 128；可选择 CANN minimax_sparse_attention_split_kv，要求 head_dim=128 且不支持含 padding 的 batch。index_chunk_size=2048 用于长序列分块，enable_msa_fast_opt 开启零同步 CSR/BNKQ 与索引重计算缓存；flash_attention_2 路径可跳过不消费的 Indexer。文档未报告端到端吞吐。",
       "scene": "训练",
       "topic": "训练优化"
+    },
+    {
+      "id": "gc72-dsv41-graph",
+      "project": "torchtitan",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "GraphTrainer 训练：联合 FX 图、EP/Auto Overlap 与 Host Engram",
+      "status": "社区实践",
+      "chips": [
+        "A3",
+        "A5"
+      ],
+      "url": "https://gitcode.com/cann/torchtitan-npu/blob/c8990d9ad56fbbc2353fb6057f5530dceba2d90f/docs/feature_guides/deepseek_v4_1_graph_trainer.md",
+      "note": "TorchTitan-NPU 的 GraphTrainer 将前向、loss、反向捕获为联合 FX 图，并提供基础 GraphTrainer、EP overlap 和 Auto Overlap 三种模式；默认 8 卡、4K、FSDP8/EP8，A3/A5 使用不同量化配置。文档记录 A3 八卡 CP1/CP2 的短步 loss/grad_norm 对照及 A3/A5 Host Engram 功能验证；多模态整网、A5 FP8 完整模型精度和长期稳定性仍未验证。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "gc72-dsv41-lora64k",
+      "project": "torchtitan",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "A3 64K Packed LoRA：专家副本、CPU 激活卸载与 NovaSwap",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/cann/torchtitan-npu/blob/c8990d9ad56fbbc2353fb6057f5530dceba2d90f/docs/feature_guides/deepseek_v4_1_lora.md",
+      "note": "16 个逻辑 NPU、CP8/EP16、BF16 eager，冻结 MXFP4 专家；通过热点专家副本、FullAC、CPU 激活卸载和 NovaSwap FP32 AdamW，公开记录 Owner-only 263.759 秒/更新、五副本 173.594 秒、再加 NovaSwap 156.263 秒；峰值保留显存 59.15→50.46→50.38 GiB。原文说明数据来自不同开发阶段，当前公开配方均启用 NovaSwap，需按同版本同布局复测，不能外推完整模型。",
+      "scene": "训练",
+      "topic": "训练优化"
     }
   ],
   "pulls": [
