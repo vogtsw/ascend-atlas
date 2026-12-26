@@ -59,6 +59,8 @@ const community = (() => {
     const {host,pathname}=new URL(link);
     if (host==='github.com') return 'GitHub';
     if (host==='gitcode.com') return 'GitCode';
+    if (['modelscope.cn','www.modelscope.cn'].includes(host) &&
+        /^\/(models|datasets|studios)\/[\w.-]+\/[\w.-]+\/feedback\/issueDetail\/[1-9]\d*\/?$/.test(pathname)) return '魔搭 ModelScope';
     if (host==='huggingface.co' && /^\/[\w.-]+\/[\w.-]+\/discussions\/[1-9]\d*\/?$/.test(pathname)) return 'Hugging Face';
   }
   function field(body,key) {
@@ -134,7 +136,7 @@ const community = (() => {
       if (!p && id!=='other') throw Error('请检查框架编号');
       const name=p?.name||text('framework',70);
       const link=text('link',350,false);
-      if(link&&!taskSource(link))throw Error('请使用 GitHub、GitCode 或 Hugging Face 模型讨论的 HTTPS 链接');
+      if(link&&!taskSource(link))throw Error('请使用 GitHub、GitCode、Hugging Face 模型讨论或魔搭社区讨论详情的 HTTPS 链接');
       const question=input.type==='question',kind=question?'社区提问':input.kind;
       if(!question&&!kinds.includes(kind))throw Error('请选择适配需求、优化需求或复现需求');
       const area=input.area||areaFor(id);

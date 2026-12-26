@@ -751,7 +751,7 @@ function taskForm(id,question=false){
  <label>领域<select name="area"><option value="">按框架分类</option>${community.areas.map(a=>`<option ${a===area?'selected':''}>${a}</option>`).join('')}</select></label>
  <label>${question?'问题':'需求'}标题<input name="title" required maxlength="100" placeholder="${question?'如：A3 上多卡推理显存不足':'如：降低 A3 上长上下文推理的首字时延'}"></label>
  <label>卡型（选填）<input name="chip" maxlength="40" list="chips" value="${esc(state.chip)}" placeholder="如 A3 或 910B"><datalist id="chips">${chips.map(c=>`<option>${esc(c)}</option>`).join('')}</datalist></label>
- <label><span id="sourceLabel">来源链接（选填）</span><input type="url" name="link" maxlength="350" placeholder="GitHub、GitCode 或 Hugging Face 模型讨论"></label>
+ <label><span id="sourceLabel">来源链接（选填）</span><input type="url" name="link" maxlength="350" placeholder="GitHub、GitCode、Hugging Face 或魔搭讨论原帖"></label>
  <label>${question?'问题描述':'需求说明'}<textarea name="description" required rows="5" maxlength="1200" placeholder="${question?'描述使用环境、报错和已尝试的方法。':'说明现状、目标和验收标准。'}"></textarea></label>
  <small>公开发布后，大家可在原帖${question?'回复和讨论':'认领和更新进度'}。</small>
  <button class="primary">预览${question?'问题':'需求'} ${icon('arrow')}</button></form><div id="preview"></div>`);
