@@ -10897,6 +10897,219 @@
       "issues": [],
       "prs": [],
       "strategies": []
+    },
+    {
+      "id": "model-vllm-field-25737",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-field-25737",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "W4A8 预填充：DP8 / EP8 在源端路由和预量化（在审）",
+      "solution": "W4A8 预填充：DP8 / EP8 在源端路由和预量化（在审）",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "8×64 GB、40 层、CANN 9.2.1、eager、并发 8。TP1 / PCP1、无 LoRA 时，在 AllGather 前完成路由与 INT8 预量化，避免各 rank 重复计算。3 轮中位 TTFT：16K 输入 2.9879→2.7334 秒，128K 且前缀命中 90% 时 2.9141→2.7341 秒。PCP2 路径不变。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/25737",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25737",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "QwertyJack"
+        }
+      ],
+      "strategies": [
+        "量化与精度",
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-vllm-field-25741",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-field-25741",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "1017 W4A8：微批流水重叠 AllGather、专家计算与 ReduceScatter（在审）",
+      "solution": "1017 W4A8：微批流水重叠 AllGather、专家计算与 ReduceScatter（在审）",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "8 卡 A2，CANN 9.2.1、eager、并发 8，stride 大于 2048 时拆成至多 4 个微批。16K 输入、3 轮中位 TTFT：DP4 / PCP2 / EP8 单项 3.7050→3.5194 秒，KV 可用空间增加 1.24 GiB；DP8 / EP8 在源端路由补丁之上 2.7334→2.5335 秒。首 token 一致，未评测完整回答。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/25741",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/25741",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "QwertyJack"
+        }
+      ],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-vllm-field-15076",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-field-15076",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "W4A8 挂载语言侧 LoRA：同时验收解码图和 DSpark 草稿接受长度（在审）",
+      "solution": "W4A8 挂载语言侧 LoRA：同时验收解码图和 DSpark 草稿接受长度（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "LoRA",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "8 个 A3 设备、40 层 rank-8 LoRA，FULL_DECODE_ONLY 图与 AllGather。作者报告实权重验证 16/16 通过，DSpark 接受指标挂载 LoRA 为 5.9490、基座为 5.9468。注意 DP>1、专家无法均分、完全分片 LoRA 和 Engram wkv 适配器等限制。未证明下游任务精度。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/15076",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/20823"
+      ],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/15076",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "Liuchenbing-2026"
+        }
+      ],
+      "strategies": [
+        "量化与精度",
+        "训练与采样"
+      ]
+    },
+    {
+      "id": "model-vllm-field-22509",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-field-22509",
+      "category": "算子优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "A2 预填充 MegaMoE：检查是否回退至普通 GMM（在审）",
+      "solution": "A2 预填充 MegaMoE：检查是否回退至普通 GMM（在审）",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "8 卡、CANN 9.2.1，NZ W4A8、DP1 / TP1 / PCP8 / EP8、eager BF16、仅 KV 生产端。该补丁沿用 enable_fused_mc2=2，不符合条件会告警回退。并发 32 共 64 次请求成功，msprof 中各 rank 的 aclnnInnerMegaMoe 均执行 920 次，草稿路径仍可见普通 GMM。无性能对照。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/22509",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/22509",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "wxhhuawei"
+        }
+      ],
+      "strategies": []
+    },
+    {
+      "id": "model-vllm-field-26736",
+      "generatedBy": "atlas-models-v1",
+      "config": "vllm-field-26736",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "A3"
+      ],
+      "problem": "A3 融合 MC2：专家权重预排布后按并发复核吞吐与离群值（在审）",
+      "solution": "A3 融合 MC2：专家权重预排布后按并发复核吞吐与离群值（在审）",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。"
+      },
+      "result": "单机 8 卡 TP8 / EP8、W4A8、DSpark7，加载时预排布路由专家 W13 与 W2。旧实现 9d4e463f8 的单批观测：并发 512 输出 4825.69→5062.78 tokens/s，256 时反降 1.20%。并发 128 的大幅增长受基线慢请求影响。改用原生 CATLASS 后的算子回放不能替代整网复测，未验证任务精度。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/vllm-project/vllm-ascend/pull/26736",
+      "reproduce": "先查看来源，核对版本、数据与设备。锁定形状和精度，先比数值误差，再分开记录预热、算子耗时和整模性能。",
+      "metrics": [],
+      "issues": [],
+      "prs": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26736",
+          "date": "2026-12-26",
+          "stage": "open",
+          "by": "pb19834141522-a11y"
+        }
+      ],
+      "strategies": [
+        "算子与编图",
+        "推理调度"
+      ]
     }
   ]
 }

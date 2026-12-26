@@ -10641,6 +10641,77 @@
       "note": "保存 DCP 前等待拷贝完成，向状态字典暴露主机分片，加载时写回既有缓冲区并恢复步数。两层 Qwen3、两个 NPU rank，确定性模式下第 3 步保存并重启，第 4–6 步参数、优化器一二阶矩和 loss 与连续运行一致。另用 CPU 导出 HF，25 份权重一致。",
       "scene": "训练",
       "topic": "训练优化"
+    },
+    {
+      "id": "vllm-field-25737",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "W4A8 预填充：DP8 / EP8 在源端路由和预量化（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25737",
+      "note": "8×64 GB、40 层、CANN 9.2.1、eager、并发 8。TP1 / PCP1、无 LoRA 时，在 AllGather 前完成路由与 INT8 预量化，避免各 rank 重复计算。3 轮中位 TTFT：16K 输入 2.9879→2.7334 秒，128K 且前缀命中 90% 时 2.9141→2.7341 秒。PCP2 路径不变。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-field-25741",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1017 W4A8：微批流水重叠 AllGather、专家计算与 ReduceScatter（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/25741",
+      "note": "8 卡 A2，CANN 9.2.1、eager、并发 8，stride 大于 2048 时拆成至多 4 个微批。16K 输入、3 轮中位 TTFT：DP4 / PCP2 / EP8 单项 3.7050→3.5194 秒，KV 可用空间增加 1.24 GiB；DP8 / EP8 在源端路由补丁之上 2.7334→2.5335 秒。首 token 一致，未评测完整回答。",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/pull/25737",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-field-15076",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "W4A8 挂载语言侧 LoRA：同时验收解码图和 DSpark 草稿接受长度（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/15076",
+      "note": "8 个 A3 设备、40 层 rank-8 LoRA，FULL_DECODE_ONLY 图与 AllGather。作者报告实权重验证 16/16 通过，DSpark 接受指标挂载 LoRA 为 5.9490、基座为 5.9468。注意 DP>1、专家无法均分、完全分片 LoRA 和 Engram wkv 适配器等限制。未证明下游任务精度。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "vllm-field-22509",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "A2 预填充 MegaMoE：检查是否回退至普通 GMM（在审）",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/22509",
+      "note": "8 卡、CANN 9.2.1，NZ W4A8、DP1 / TP1 / PCP8 / EP8、eager BF16、仅 KV 生产端。该补丁沿用 enable_fused_mc2=2，不符合条件会告警回退。并发 32 共 64 次请求成功，msprof 中各 rank 的 aclnnInnerMegaMoe 均执行 920 次，草稿路径仍可见普通 GMM。无性能对照。",
+      "scene": "推理",
+      "topic": "算子优化"
+    },
+    {
+      "id": "vllm-field-26736",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "A3 融合 MC2：专家权重预排布后按并发复核吞吐与离群值（在审）",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/26736",
+      "note": "单机 8 卡 TP8 / EP8、W4A8、DSpark7，加载时预排布路由专家 W13 与 W2。旧实现 9d4e463f8 的单批观测：并发 512 输出 4825.69→5062.78 tokens/s，256 时反降 1.20%。并发 128 的大幅增长受基线慢请求影响。改用原生 CATLASS 后的算子回放不能替代整网复测，未验证任务精度。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [
