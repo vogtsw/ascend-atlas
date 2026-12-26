@@ -118,7 +118,7 @@ function readRoute() {
  $('#q').placeholder=({projects:'搜索框架、模型、技术关键词或贡献者…',models:'搜索模型、算子、仓库或作者…',tasks:'搜索框架、问题、任务或发布者…',papers:'搜索论文标题、方向或编号…',people:'搜索 Issue、PR 编号、仓库或作者…'})[page];
  if(page==='people'&&!issueArchive&&!loadingIssues)loadIssues();
  renderFilters(); render();
- if(['models','people','tasks','papers'].includes(page)&&!feed().message)syncFeed();
+ if(['models','people','tasks','papers'].includes(page)&&!feed().loaded)loadFeed();
  if(find(state.id)) details(find(state.id)); else closePanel();
  if(page!==previous)window.scrollTo(0,0);
 }
@@ -199,7 +199,7 @@ function issueList(rows){
    ${r.updated?`<small>更新 ${r.updated}<br> 创建 ${r.created}</small>`:''}
  </article>`).join('');
  if(!list&&loadingIssues)return '<div class="empty">正在读取 Issue…</div>';
- if(!list&&issueError&&!issueArchive)return '<div class="empty">Issue 暂时无法加载，请重试或查看历史精选。</div>';
+ if(!list&&issueError&&!issueArchive)return '<div class="empty">Issue 暂时无法加载，可查看历史精选。</div>';
  if(!list)return '<div class="empty">没有匹配的 Issue。 <button class="accent" data-reset>清除筛选</button></div>';
  return `<div class="prs">${pager}${list}${pager}</div>`;
 }
@@ -314,16 +314,15 @@ function displayPosts(issues){
  renderStats();
  renderFilters();
 }
-async function syncFeed(){
+async function loadFeed(){
  const f=feed();
  if(f.busy)return;
- f.busy=true;f.message='正在读取 GitHub…';renderActivity();
+ f.busy=true;f.message='';renderActivity();
  try{
-   let partial=false;
    if(f===feeds.prs){
      const [saved,live]=await Promise.allSettled([loadProgress(),community.progress()]);
      if(saved.status==='rejected'&&live.status==='rejected')throw Error('offline');
-     partial=saved.status==='rejected'||f.failed||live.status==='rejected'||live.value.partial;
+     if(saved.status==='rejected'||f.failed)f.message='部分仓库数据不完整';
      const unique=new Map(latest.map(r=>[r.url.toLowerCase(),r]));
      for(const r of live.value?.rows||[]){
        const key=r.url.toLowerCase(), old=unique.get(key);
@@ -334,16 +333,12 @@ async function syncFeed(){
      if(page==='people')renderFilters();
    }else{
      const {items,updated}=await community.issues();
-     f.loaded=true;
      displayPosts(items);
-     if(updated){
-       f.message='社区快照 · '+new Date(updated).toLocaleString('zh-CN',{hour12:false});
-       return;
-     }
+     if(updated)f.message='社区快照 · '+new Date(updated).toLocaleString('zh-CN',{hour12:false});
    }
-   f.message=(partial?'部分同步':'已同步')+' · '+new Date().toLocaleTimeString('zh-CN');
+   f.loaded=true;
  }catch{
-   f.message=f===feeds.prs?'实时同步失败，保留 '+latest.length+' 条 PR':'社区动态暂不可用，可到 GitHub 查看';
+   f.message=f===feeds.prs?'当前仅显示已有的 '+latest.length+' 条 PR':'社区动态暂不可用，可到 GitHub 查看';
  }finally{
    f.busy=false;
    if(feed()===f)render();
@@ -354,9 +349,9 @@ function renderActivity(){
  el.hidden=page==='projects';
  if(el.hidden)return;
  if(issueView()){
-   const message=loadingIssues?'读取中…':issueError?'读取失败，保留已有记录':issueArchive?.failed?'部分仓库待重试':'按更新时间倒序';
+   const message=loadingIssues?'读取中…':issueError?'归档暂不可用':issueArchive?.failed?'部分仓库数据不完整':'按更新时间倒序';
    el.innerHTML=`<div>${ext(repo+'/blob/main/data/issues.json','Issue 归档')}<span class="muted">展开查看关联 PR 和合入状态。关闭不等于已解决。</span></div>
-   <div class="refresh"><small role="status">${message}</small><button class="outline" data-issues ${loadingIssues?'disabled':''}>刷新</button></div>`;
+   <small role="status">${message}</small>`;
    return;
  }
  const f=feed();
@@ -366,8 +361,7 @@ function renderActivity(){
    people:ext(repo+'/blob/main/data/progress.json','进展归档')+' <a class="accent" href="#people">查看全部 Issue</a> <span class="muted">点击标题查看原 PR</span>',
    tasks:'<button class="primary" data-question>＋ 提问</button><button class="outline" data-task="">＋ 发布任务</button> '+ext(repo+'/issues?q=is%3Aissue','全部社区讨论')
  };
- el.innerHTML=`<div>${actions[page]}</div><div class="refresh"><small role="status">${esc(f.message)}</small>
- <button class="outline" data-sync ${f.busy?'disabled':''}>刷新进展</button></div>`;
+ el.innerHTML=`<div>${actions[page]}</div>${f.message?`<small role="status">${esc(f.message)}</small>`: ''}`;
 }
 function displayClaims(){
  all('[data-claims]').forEach(el=>{
@@ -578,8 +572,8 @@ function guide(){
  <a class="goto" href="#people">查看开源仓库的 Issue 进展 →</a>`);
  if(issueView())return openPanel('Issue 收录范围',`<p>收录北京时间 2026 年 10 月 1 日起创建或更新的公开 GitHub Issue，包含已关闭记录。历史精选单独展示。</p>
  <p>昇腾专用仓库全量收录，其他仓库按标题、正文和标签中的昇腾相关关键词筛选，可能有遗漏或误收。已关闭不一定代表问题已解决，请查看原帖。</p>
- <p>有明确关联时，可展开 Issue 下方的 PR，查看标题与合入状态。合入不代表已发布或复测通过。</p><p>每天北京时间 09:53 计划同步。点击刷新读取最近一次归档。</p>${ext(repo+'/blob/main/data/issues.json','查看 GitHub 数据','goto')}`);
- if(page==='people')return openPanel('Issue 追踪怎么读',`<p>每天北京时间 09:23 计划同步 16 个仓库，另有历史精选。综合仓库按昇腾相关关键词筛选。刷新时同时查询 vLLM-Ascend、verl-ascend-recipe 的近期 PR。</p>
+ <p>有明确关联时，可展开 Issue 下方的 PR，查看标题与合入状态。合入不代表已发布或复测通过。</p>${ext(repo+'/blob/main/data/issues.json','查看 GitHub 数据','goto')}`);
+ if(page==='people')return openPanel('Issue 追踪怎么读',`<p>收录 16 个仓库的 PR 和历史精选。综合仓库按昇腾相关关键词筛选。</p>
  <p>按 PR 计数。关联来自 PR 中明确引用的 Issue 或人工核对。已合入不等于已发布或已解决。</p>
  <p>点「查看改动」可查看 PR 的文件变更。</p>${ext(repo+'/blob/main/tools/progress.py','查看跟踪仓库','goto')}`);
  if(page==='papers')return openPanel('论文收录标准',`<p>收录在昇腾硬件上开展训练、推理、算子开发或评测的研究。按首次公开日期倒序排列，预印本以首版为准。</p><p>同一篇论文可标注多个方向。社区投稿标为“待核对”，更正建议经核实后更新。</p>${ext(repo+'/blob/main/CONTRIBUTING.md','贡献指南','goto')}`);
@@ -674,7 +668,7 @@ async function checkPost(post){
    form.hidden=true;
    box.innerHTML=`<h3 role="status">已发布 · #${item.number}</h3>${ext(repo+'/issues/'+item.number,'查看原帖','primary')}`;
    feeds.issues.loaded=true;
-   feeds.issues.message=updated?'社区快照 · '+new Date(updated).toLocaleString('zh-CN'):'已同步 · '+new Date().toLocaleTimeString('zh-CN');
+   feeds.issues.message=updated?'社区快照 · '+new Date(updated).toLocaleString('zh-CN'):'';
    displayPosts(items);
    render();
    box.scrollIntoView({block:'end'});
@@ -813,8 +807,6 @@ document.addEventListener('click',e=>{
  if(has(d,'paper')||has(d,'correct'))paperForm(has(d,'correct'));
  if(has(d,'task')||has(d,'question'))taskForm(d.task,has(d,'question'));
  if(has(d,'run'))runForm(models.find(m=>m.id===d.run),d.name);
- if(has(d,'sync'))syncFeed();
- if(has(d,'issues')){loadIssues();syncFeed();renderActivity()}
  if(has(d,'pageNo')){state.p=d.pageNo;save();render();$('#content').scrollIntoView()}
  if(has(d,'share'))copy(b,location.href);
  if(has(d,'close'))closePanel();

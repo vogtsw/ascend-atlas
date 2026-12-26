@@ -141,13 +141,10 @@ kbd{display:grid;place-items:center;min-width:24px;height:24px;background:#f9f9f
 .list .task .cfoot{border:none;padding-top:0;margin:auto}
 .accent,.goto,.source:hover{color:var(--accent);font-weight:550}
 a svg{width:15px;height:15px}
-#activity,.refresh,.pair{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#activity,.pair{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #activity{justify-content:space-between;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:white;padding:14px 18px}
 #activity a{color:var(--accent);font-size:13px;margin-left:8px}
 #activity p{font-size:13px;color:var(--gray);margin-top:4px}
-.refresh{justify-content:space-between}
-.refresh button{font-size:13px;min-height:34px}
-.refresh button:disabled{opacity:.5;cursor:wait}
 .pair label{flex:1;min-width:0}
 .matrix{overflow:hidden}
 .modelHead,.modelGroup>summary{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(200px,1fr) minmax(220px,1fr) 20px;align-items:center;gap:16px;padding:16px 22px}
@@ -320,7 +317,6 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  .config .tags{grid-row:2}
  .config .resources{grid-column:2;grid-row:2}
  .config .badge{justify-self:end}
- .refresh{width:100%}
  #activity{padding:14px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .head{gap:16px}
