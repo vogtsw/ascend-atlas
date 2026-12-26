@@ -18,9 +18,17 @@ def relevant(slug, item):
         return True
     body = re.sub(r"<!--.*?-->", "", item.get("body") or "", flags=re.S)
     # Generic labels can also be attached to unrelated backends.
-    return bool(MARKERS.search(item["title"]) or any(
-        MARKERS.search(line) and not re.search(r"\b(?:skip(?:ped)?|not tested|untested)\b", line, re.I)
-        for line in body.splitlines()))
+    if MARKERS.search(item["title"]):
+        return True
+    # GPU changes sometimes only mention that NPU paths were excluded.
+    gpu = re.search(r"\b(?:CUDA|SM\d+|Hopper|NVIDIA|NVLink)\b", item["title"], re.I)
+    for line in body.splitlines():
+        if not MARKERS.search(line) or re.search(
+                r"\b(?:skip(?:ped)?|not tested|untested|guarded against|unchanged)\b", line, re.I):
+            continue
+        if not gpu or re.search(r"910[B-C]|950(?:DT|PR)|Ascend [A235]|torch_npu|HCCL", line, re.I):
+            return True
+    return False
 
 
 def get(path, **params):

@@ -1176,14 +1176,6 @@
     },
     {
       "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/61574",
-      "title": "[Perf] [SM90] diffusion/minimax-h3: Double-overlapped NVLink TP push and cross-block norm1 fusion",
-      "by": "BBuf",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "sglang",
       "url": "https://github.com/sgl-project/sglang/pull/53499",
       "title": "[Feat] [NPU] attention: Add DeepSeek V4.1 INT8 KV cache on Ascend A3",
       "by": "AndyLi429",
@@ -1772,14 +1764,6 @@
     },
     {
       "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/61621",
-      "title": "[Perf] diffusion: Bit-exact BNSD GQA SDPA, fused 3D QK-Norm+RoPE CUDA kernel, and add+RMSNorm for SenseNova-U1",
-      "by": "BBuf",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "sglang",
       "url": "https://github.com/sgl-project/sglang/pull/41992",
       "title": "[Fix] disaggregation: Slice appended hybrid draft KV across heterogeneous TP",
       "by": "YAMY1234",
@@ -1823,22 +1807,6 @@
       "by": "1u363",
       "stage": "open",
       "date": "2026-12-26"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/59624",
-      "title": "[Fix] weight-sync: Preserve non-CUDA tensor reductions in CUDA IPC patch",
-      "by": "charliechenye",
-      "stage": "open",
-      "date": "2026-12-25"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/61618",
-      "title": "[Perf] diffusion: Fix Hopper SM90 strided LTX-2 QK-Norm+RoPE and enable dense FA3 BCG capture",
-      "by": "BBuf",
-      "stage": "open",
-      "date": "2026-12-25"
     },
     {
       "project": "sglang",
@@ -7065,14 +7033,6 @@
       "date": "2026-12-24"
     },
     {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/53166",
-      "title": "[Fix] gguf: Restore CUDA MoE inference and remove redundant zero fills",
-      "by": "JiaFengYu",
-      "stage": "merged",
-      "date": "2026-12-24"
-    },
-    {
       "project": "llamacpp",
       "url": "https://github.com/ggml-org/llama.cpp/pull/23705",
       "title": "ci : reduce (disable SYCL and CANN builds/releases)",
@@ -7519,14 +7479,6 @@
       "url": "https://github.com/sgl-project/sglang/pull/36073",
       "title": "[Test] disaggregation: add PD combo unit tests (no CI register)",
       "by": "LongCatchen",
-      "stage": "open",
-      "date": "2026-12-24"
-    },
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/57193",
-      "title": "[Perf] [NVIDIA] gdn: Support CuteDSLGDNKernel inside breakable prefill CUDA graphs",
-      "by": "dini-decagon",
       "stage": "open",
       "date": "2026-12-24"
     },

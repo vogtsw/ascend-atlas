@@ -1598,7 +1598,8 @@
       "author": "BBuf",
       "title": "[Perf] [SM90] diffusion/minimax-h3: Double-overlapped NVLink TP push and cross-block norm1 fusion",
       "updated_at": "2026-12-26T01:24:21Z",
-      "references": []
+      "references": [],
+      "context_only": true
     },
     {
       "url": "https://github.com/sgl-project/sglang/pull/53499",
@@ -2440,7 +2441,8 @@
       "author": "BBuf",
       "title": "[Perf] diffusion: Bit-exact BNSD GQA SDPA, fused 3D QK-Norm+RoPE CUDA kernel, and add+RMSNorm for SenseNova-U1",
       "updated_at": "2026-12-26T00:49:02Z",
-      "references": []
+      "references": [],
+      "context_only": true
     },
     {
       "url": "https://github.com/sgl-project/sglang/pull/41992",
@@ -2516,7 +2518,8 @@
       "author": "charliechenye",
       "title": "[Fix] weight-sync: Preserve non-CUDA tensor reductions in CUDA IPC patch",
       "updated_at": "2026-12-25T23:51:42Z",
-      "references": []
+      "references": [],
+      "context_only": true
     },
     {
       "url": "https://github.com/sgl-project/sglang/pull/61618",
@@ -2528,7 +2531,8 @@
       "author": "BBuf",
       "title": "[Perf] diffusion: Fix Hopper SM90 strided LTX-2 QK-Norm+RoPE and enable dense FA3 BCG capture",
       "updated_at": "2026-12-25T23:50:37Z",
-      "references": []
+      "references": [],
+      "context_only": true
     },
     {
       "url": "https://github.com/sgl-project/sglang/pull/61593",
@@ -9810,7 +9814,8 @@
       "author": "JiaFengYu",
       "title": "[Fix] gguf: Restore CUDA MoE inference and remove redundant zero fills",
       "updated_at": "2026-12-24T11:04:56Z",
-      "references": []
+      "references": [],
+      "context_only": true
     },
     {
       "url": "https://github.com/ggml-org/llama.cpp/pull/23705",
@@ -10496,7 +10501,8 @@
       "author": "dini-decagon",
       "title": "[Perf] [NVIDIA] gdn: Support CuteDSLGDNKernel inside breakable prefill CUDA graphs",
       "updated_at": "2026-12-24T04:49:06Z",
-      "references": []
+      "references": [],
+      "context_only": true
     },
     {
       "url": "https://github.com/ByteDance-Seed/VeOmni/pull/1577",

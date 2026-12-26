@@ -6450,6 +6450,37 @@
       "note": "TP4 采样、R3 回放。A3 用 16 个逻辑设备跑 500 步，461 步平均对数概率差低于 0.01；A5 用 8 个设备跑 485 步，全部低于 0.01。副本数与优化器设置不同。",
       "topic": "训练优化",
       "scene": "训练"
+    },
+    {
+      "id": "sglang-practice-48539",
+      "name": "GLM-5.2",
+      "project": "sglang",
+      "route": "按主机缓存命中成本调度：比较单请求与整队耗时",
+      "chips": [
+        "A2",
+        "910B4"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/sgl-project/sglang/pull/48539",
+      "note": "4 机各 8 个 910B4-1，预填充和解码各 TP16。固定组 72 条请求平均首字延迟 12.147 → 8.719 秒。独立队列测试中单请求均值变短，但整队完成时间 13.63 → 22.05 ms。",
+      "topic": "推理优化",
+      "scene": "推理",
+      "guide": "https://github.com/INBreezefall/sglang/blob/73fc30bd3c2a7053b1db6cfdd42d8eb7e24b4005/benchmark/ascend_a2_n231_pr_20261120/results/48539.md"
+    },
+    {
+      "id": "sglang-practice-51026",
+      "name": "Ideogram 4",
+      "project": "sglang",
+      "route": "BF16 权重布局检查和单卡出图对照",
+      "chips": [
+        "910B3",
+        "910B4"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/sgl-project/sglang/pull/51026",
+      "note": "单卡 TP1、torch_sdpa、1024 × 1024。12 步预设下 910B4 为 15.67 秒，910B3 为 13.80 秒。两套环境分别用 CANN 9.0.0 和 9.1.0，不能单独归因于硬件。",
+      "topic": "推理优化",
+      "scene": "推理"
     }
   ],
   "pulls": [

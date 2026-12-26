@@ -54,7 +54,7 @@ def build(archive, catalog):
         url = row["url"]
         slug = url.split("/pull/")[0].removeprefix("https://github.com/")
         project = SOURCES.get(slug) or ids.get(url.lower())
-        if not project:
+        if not project or row.get("context_only"):
             continue
         review = reviews.get(url, {})
         links = [review["issue"]] if review else row.get("references", [])
