@@ -14960,6 +14960,34 @@
       "scene": "训练",
       "guide": "https://gitcode.com/Ascend/MindSpeed-MM/blob/531a4013c1be77f39c9725e1ad510bfe712fb439/examples/wan2.2/README.md",
       "topic": "训练优化"
+    },
+    {
+      "id": "ha65-ds-gate",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "8×910B4 W4A8：gate 让位、Engram JIT 与 RoPE 取表的实测组合",
+      "status": "社区实践",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02201227934229932879",
+      "note": "单机 8×910B4、TP8+EP8、W4A8，16 并发、max-num-batched-tokens=8192、DSpark 5。实测 1389 笔请求 0 失败、64.9 tok/s，TTFT P50 740 ms/P95 3183 ms；改动包括每步让位给 Decode、短请求优先、V41_ENGRAM_JIT=1、V41_ROPE_IDXSEL=1。文中把已证实、被否定和未解决项分开，不能只复制参数。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ha65-ds-prefill",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "8×910B4 W4A8：不要把 MAX_PREFILL=8 当通用提速开关",
+      "status": "社区实践",
+      "chips": [
+        "910B4"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02201227943886039881",
+      "note": "单机 8×910B4、TP8+EP8、W4A8。对照 MAX_PREFILL=1/8：prompt 吞吐约 4176/4190 tok/s 基本不变，但 doc_qa 首字 P90 3787→6505 ms，long_doc P50 12953→16804 ms，rag_huge P50 34823→48196 ms。长文场景应按 TTFT 和请求优先级评估，不能只看 prompt 吞吐。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [
