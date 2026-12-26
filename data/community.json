@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-26T13:49:36.913Z",
+  "updated": "2026-12-26T13:59:24.513Z",
   "items": [
+    {
+      "number": 36,
+      "title": "[社区提问:torchair] Qwen3.5 单步解码编译报 weakref，如何找到真正失败的节点？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 1,
+      "body": "- 框架：TorchAir\n- 卡型：910 A3\n- 链接：https://gitcode.com/Ascend/torchair/issues/1098\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】原帖为 910 A3、CANN 8.5.0、torch 与 torch_npu 2.11.0。torch.compile(backend=\"npu\") 报错指向 position_ids.expand(3,-1,-1)，但单测 expand 通过，StaticCache 预填充也与 eager 一致。未见回复。\n\n有没有人能给出触发 weakref 的最小解码图，或说明哪个 TorchAir 版本可正常编译？"
+    },
     {
       "number": 43,
       "title": "[社区提问:triton] Conformer 分块注意力中，autotune 为何比手工指定相同块更慢？",
@@ -135,15 +144,6 @@
       },
       "comments": 0,
       "body": "- 框架：vLLM-Ascend\n- 卡型：910B3\n- 链接：https://modelscope.cn/models/ZhipuAI/GLM-4.7-Flash/feedback/issueDetail/65857\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】魔搭原帖中 vLLM-Ascend 报 queryD、keyD、valueD 都为 256，不满足当时所选算子的维度约束。未见跟帖，缺软件版本和启动命令。\n\n请分享能跑通的 vLLM-Ascend、CANN 版本和启动参数，以及实际走到的 attention 后端。新版是否仍触发同一检查？"
-    },
-    {
-      "number": 36,
-      "title": "[社区提问:torchair] Qwen3.5 单步解码编译报 weakref，如何找到真正失败的节点？",
-      "user": {
-        "login": "vogtsw"
-      },
-      "comments": 0,
-      "body": "- 框架：TorchAir\n- 卡型：910 A3\n- 链接：https://gitcode.com/Ascend/torchair/issues/1098\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】原帖为 910 A3、CANN 8.5.0、torch 与 torch_npu 2.11.0。torch.compile(backend=\"npu\") 报错指向 position_ids.expand(3,-1,-1)，但单测 expand 通过，StaticCache 预填充也与 eager 一致。未见回复。\n\n有没有人能给出触发 weakref 的最小解码图，或说明哪个 TorchAir 版本可正常编译？"
     },
     {
       "number": 29,
