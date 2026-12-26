@@ -1,6 +1,51 @@
 {
-  "updated": "2026-12-26T10:51:35.808Z",
+  "updated": "2026-12-26T10:51:48.660Z",
   "items": [
+    {
+      "number": 47,
+      "title": "[社区提问:vllm] vLLM-Ascend 有验证过双向 KV 传输的配置吗？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：昇腾（型号待补充）\n- 链接：\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集对应环境实测】论坛提问有方向性回复，未见昇腾两端各自发送和接收的实测。不能据此断言不支持。\n\n哪种 connector 和软件版本支持？能否给出双向命中、实际传输字节数和无缓存对照？\n\n论坛原帖：https://discuss.vllm.ai/t/3068"
+    },
+    {
+      "number": 46,
+      "title": "[社区提问:vllm] MiniMax-M3-MXFP8 在 950DT 解码图捕获时，HcclAllGather 为何导出 IPC 失败？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：950DT\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/28691\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集对应环境实测】原帖为三节点，每节点八卡。FULL_DECODE_ONLY 在捕获阶段报 rtsIpcMemGetExportKey，eager 能启动。UCM 原帖已关闭并转到 vLLM-Ascend。\n\n相同镜像下，哪些 HDK、HCCL 和图模式组合可以通过？能否提供首次失败前的通信日志？\n\n关联讨论：https://github.com/ModelEngine-Group/unified-cache-management/issues/2079"
+    },
+    {
+      "number": 45,
+      "title": "[社区提问:vllm] Qwen3.8-Flash-Next 的 A2 W4A8 分离部署，从 0.34 到 0.35.0rc 吞吐差多少？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：A2 × 16\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/28344\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集对应环境实测】两节点 1P1D，输入 131072、输出 1024、并发 32、前缀重复 90%。原帖多项调优后从 1040 到 1123 输出 tokens/s，但每个输出 token 耗时从 13.5 升至 14.3 ms。缺 0.34 实测值。\n\n能否补齐同硬件同负载的 0.34 基线，再逐项拆出补丁、批处理上限与并行方式的影响？"
+    },
+    {
+      "number": 44,
+      "title": "[社区提问:vllm] Qwen3.8-Flash-Next 在八卡 910B4 上，有哪些跑通的部署与压测配置？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B4 × 8\n- 链接：https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next/feedback/issueDetail/100746\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【征集对应环境实测】魔搭用户求部署和测试结果，未给具体错误，未见跟帖。与 Atlas #9 的 300I DUO 环境不同。\n\n请给出镜像版本、量化格式、并行方式、最小启动命令，以及相同输入输出长度与并发下的首字延迟和吞吐。"
+    },
+    {
+      "number": 43,
+      "title": "[社区提问:triton] Conformer 分块注意力中，autotune 为何比手工指定相同块更慢？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：Triton-Ascend\n- 卡型：昇腾（型号待补充）\n- 链接：https://gitcode.com/Ascend/triton-ascend/issues/476\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n【征集复测与补充信息】Triton-Ascend 3.2.2、CANN 8.5.0。手动 128×128 约 655 μs，同一分块在 autotune 中约 1548 μs；原文又称最终选中 64×128。未见回复。\n\n候选计时和最终执行计时是否一致？固定输入后，调优缓存命中了哪组参数？"
+    },
     {
       "number": 42,
       "title": "[社区提问:mindspeed-mm] MindSpeed-MM 开启 neat_packing 后，如何避免 attention_mask 分片类型冲突？",
