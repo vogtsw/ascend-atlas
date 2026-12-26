@@ -8656,6 +8656,211 @@
         "量化与精度",
         "并行与通信"
       ]
+    },
+    {
+      "id": "model-edge39-q38",
+      "generatedBy": "atlas-models-v1",
+      "config": "edge39-q38",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.8-27B",
+      "framework": "Qwen3.8 AscendC",
+      "project": "qwen38-ascendc",
+      "chips": [
+        "310B"
+      ],
+      "problem": "310B1 单核 W4A16：预填充分块，解码离线重排权重",
+      "solution": "310B1 单核 W4A16：预填充分块，解码离线重排权重",
+      "environment": "310B",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "香橙派 AI Pro 20T，CANN 8.0.0，64 层纯文本。向量反量化后用 Cube 矩阵乘，17 token 预填充 212.8→37.1 秒。解码改为 AX 布局并沿 N 维向量化，14.28→3.60 秒/token，测试输出 token 与基线一致。权重需专用引擎，非通用 AWQ。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://huggingface.co/dong2542107715/Qwen3.8-27B-AscendC-W4A16/blob/6da80c6e42c6db008b0b94b614aa2567dae30eff/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-edge39-qwen3-forced-aligner-0-6b",
+      "generatedBy": "atlas-models-v1",
+      "config": "edge39-qwen3-forced-aligner-0-6b",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3-ForcedAligner-0.6B",
+      "framework": "OrangePi Ascend 310B ASR",
+      "project": "orangepi-asr",
+      "chips": [
+        "310B"
+      ],
+      "problem": "分段共享工作区：逐词核对时间戳边界",
+      "solution": "分段共享工作区：逐词核对时间戳边界",
+      "environment": "310B",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "310B1、CANN 8.5.0。8 秒音频窗，28 层文本对齐器分成 4 段，每段 7 层，共享工作区并用 Scaled-RMSNorm 避免 FP16 溢出。占用约 2.94 GiB。70 秒日语音频对齐用时 8.26 秒，另需加载 14.4 秒；该样本 164 个词边界与 FP32 ONNX 一致。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/pupa880/orangepi-ascend310b-asr/blob/f7643166e5d839721f3df17fb7c1007e6c8836ac/qwen3-forced-aligner-0.6b/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-edge39-cohere-transcribe-2",
+      "generatedBy": "atlas-models-v1",
+      "config": "edge39-cohere-transcribe-2",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Cohere-Transcribe-2.0",
+      "framework": "OrangePi Ascend 310B ASR",
+      "project": "orangepi-asr",
+      "chips": [
+        "310B"
+      ],
+      "problem": "编码器分六段：一次预计算八层交叉注意力 KV",
+      "solution": "编码器分六段：一次预计算八层交叉注意力 KV",
+      "environment": "310B",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "310B1、CANN 8.5.0。48 层编码器每 8 层一段，35 秒固定窗。解码 KV 驻留 NPU，每步两次 16 KB 设备内更新。7 个静态图共享工作区，合计约 5.31 GiB。含原生时间戳的 25 秒中文样本用时 9.80 秒；10 秒英文样本用时 5.10 秒。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/pupa880/orangepi-ascend310b-asr/blob/f7643166e5d839721f3df17fb7c1007e6c8836ac/cohere-transcribe-2/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-edge39-cohere-transcribe-2-nano",
+      "generatedBy": "atlas-models-v1",
+      "config": "edge39-cohere-transcribe-2-nano",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Cohere-Transcribe-2.0-nano",
+      "framework": "OrangePi Ascend 310B ASR",
+      "project": "orangepi-asr",
+      "chips": [
+        "310B"
+      ],
+      "problem": "连续短音频转写：复用静态图引擎，区分冷启动和热态",
+      "solution": "连续短音频转写：复用静态图引擎，区分冷启动和热态",
+      "environment": "310B",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "310B1、CANN 8.5.0。24 层编码器拆六段，最后一段预计算四层解码 KV，图共享工作区，同一实例顺序执行。权重和工作区约 1.55 GiB，加载 17.835 秒。10.02 秒英文第二次转写含时间戳用时 2.187 秒。仅英、日、中各一个 FLEURS 样本与 FP32 逐 token 对照。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/pupa880/orangepi-ascend310b-asr/blob/f7643166e5d839721f3df17fb7c1007e6c8836ac/cohere-transcribe-2-nano/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-edge39-whisper-large-v3-turbo",
+      "generatedBy": "atlas-models-v1",
+      "config": "edge39-whisper-large-v3-turbo",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Whisper-large-v3-turbo",
+      "framework": "OrangePi Ascend 310B ASR",
+      "project": "orangepi-asr",
+      "chips": [
+        "310B"
+      ],
+      "problem": "长音频分窗：静态 KV 解码与词级对齐分别计时",
+      "solution": "长音频分窗：静态 KV 解码与词级对齐分别计时",
+      "environment": "310B",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "310B1、CANN 8.5.0。每 30 秒窗预计算 Cross-KV，长提示并行预填充，NPU 原位更新静态缓存；作者关闭内存复用以排查非确定性。beam_size=1，446.8 秒中文音频用时 265 秒，约 11 GiB。编码器 79 秒、解码器 136.7 秒，另有 CPU 词级对齐 25 秒等开销。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/pupa880/orangepi-ascend310b-asr/blob/f7643166e5d839721f3df17fb7c1007e6c8836ac/whisper-large-v3-turbo/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-edge39-punctuation-restoration-small",
+      "generatedBy": "atlas-models-v1",
+      "config": "edge39-punctuation-restoration-small",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Punctuation-Restoration-Small",
+      "framework": "OrangePi Ascend 310B ASR",
+      "project": "orangepi-asr",
+      "chips": [
+        "310B"
+      ],
+      "problem": "标点恢复：词表驻主机，缩放后计算 FP16 层归一化",
+      "solution": "标点恢复：词表驻主机，缩放后计算 FP16 层归一化",
+      "environment": "310B",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "310B1、CANN 8.5.0。CPU 映射预归一化词表，仅把 22 层主干和分类头放在 NPU。按最大值缩放以避免计算方差时溢出。设备占用约 0.80 GiB，单个 512 token 窗口 156.6–158.1 ms，不含加载。6 组样本共 698 token 的预测与 PyTorch FP32 一致，不是标注集准确率。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://github.com/pupa880/orangepi-ascend310b-asr/blob/f7643166e5d839721f3df17fb7c1007e6c8836ac/punctuation-restoration-small/README.md",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
     }
   ]
 }
