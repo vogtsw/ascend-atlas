@@ -8887,6 +8887,352 @@
       "strategies": [
         "训练与采样"
       ]
+    },
+    {
+      "id": "model-hablog-02241233592038793157",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02241233592038793157",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen4-35B-A3B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B"
+      ],
+      "problem": "四卡启动：扣掉权重后还有 2.13 GiB 为何没有分给 KV 缓存",
+      "solution": "四卡启动：扣掉权重后还有 2.13 GiB 为何没有分给 KV 缓存",
+      "environment": "910B",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+      },
+      "result": "作者按单卡启动日志核算：60.96 GiB × 0.90 得执行器预算约 54.86 GiB，依次扣除权重 18.64、峰值激活 1.62、非 Torch 占用 0.51 GiB，剩下 34.09 GiB 用于 KV。估算上下文容量时还要看后两项，不能只扣权重。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02241233592038793157",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "显存与缓存"
+      ]
+    },
+    {
+      "id": "model-hablog-02201229136084338052",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02201229136084338052",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "MindIE-Motor",
+      "project": "mindie-motor",
+      "chips": [
+        "A3"
+      ],
+      "problem": "1017 W8A8：前缀亲和调度总是回退到负载均衡",
+      "solution": "1017 W8A8：前缀亲和调度总是回退到负载均衡",
+      "environment": "A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "MindIE-Motor 3.2.0、3P1D、块长 128。先查 MemCache 事件是否抵达，再核对协调器和引擎是否都用 deepseek_v41 分词。误用 V4 会让首块哈希不匹配。修复后同一前缀从第二次起命中，1051 个 token 匹配 1024 个；首次冷请求仍可能回退。上游主线修复见补充链接。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02201229136084338052",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-hablog-02241233576529033146",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02241233576529033146",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3-4B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B3"
+      ],
+      "problem": "DFlash 图回放仍按贪心采样：把动态采样移到图外",
+      "solution": "DFlash 图回放仍按贪心采样：把动态采样移到图外",
+      "environment": "910B3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "搭配 Qwen3-4B-DFlash-b16，FULL_DECODE_ONLY 保留草稿 LM Head，回放后按真实行数去掉填充再采样。切回贪心或草稿为空时清除历史概率。贪心 1024 个输出 token 与参考一致；概率单流 7500 输出 token 实测 163.59 tokens/s，不能与贪心路径直接比较。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02241233576529033146",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-hablog-02240233575994623175",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02240233575994623175",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Ming-Image-0.1-Design",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "chips": [
+        "910B3",
+        "A3"
+      ],
+      "problem": "文生图能出图但特征失真：分离重放条件编码器并检查掩码",
+      "solution": "文生图能出图但特征失真：分离重放条件编码器并检查掩码",
+      "environment": "910B3 / A3",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。"
+      },
+      "result": "固定 1024×1024、12 步和种子 42。默认全 1 浮点掩码改成布尔全 True，同输入下 cap_feats 相对 L2 误差 0.763945→0.004570。以 H100 输出为参照，910B3 修复前后 RGB SSIM 为 0.8183→0.8885；A3 修复后为 0.9000，属于另一组环境。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02240233575994623175",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-hablog-02235231093509028004",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02235231093509028004",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "FireRedASR2-LLM",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "310P"
+      ],
+      "problem": "310P3 语音识别：区分图捕获与采样器兼容问题",
+      "solution": "310P3 语音识别：区分图捕获与采样器兼容问题",
+      "environment": "310P",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "使用 vLLM 格式权重，在该版本关闭 V2 runner 并以 --enforce-eager 运行，避免采样参数不兼容。单 Die 预热后预留 28.27 GiB；15 路各 6 秒音频并发总耗时 2.41 秒，4 段共 16.7 秒短音频分开发送耗时 5.88 秒。仅分钟级测试，未验证长时稳定性。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02235231093509028004",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-hablog-02206229761865098091",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02206229761865098091",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3-Embedding-0.6B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "300I",
+        "Duo"
+      ],
+      "problem": "双芯 RAG：流水线提高批量吞吐，也会抬高尾延迟",
+      "solution": "双芯 RAG：流水线提高批量吞吐，也会抬高尾延迟",
+      "environment": "300I / Duo",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "回放相同请求，分开记录首字延迟、输出吞吐和准确率。"
+      },
+      "result": "Atlas 300I Duo 双芯分别运行向量化和 Qwen3-Reranker-0.6B，固定候选集，每轮 20 条、测 3 轮。串行→流水线的吞吐中位数 7.4712→11.0186 QPS，单请求 P95 的中位数 134.93→180.06 ms。计时不含真实检索和生成；交互服务需同时看尾延迟。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02206229761865098091",
+      "reproduce": "先查看来源，核对版本、数据与设备。回放相同请求，分开记录首字延迟、输出吞吐和准确率。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "推理调度"
+      ]
+    },
+    {
+      "id": "model-hablog-02202228879838682010",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02202228879838682010",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "daVinci-MagiHuman",
+      "framework": "CANN Recipes · Infer",
+      "project": "cann-recipes-infer",
+      "chips": [
+        "950PR"
+      ],
+      "problem": "视频 DiT 的 MXFP8 注意力：按分辨率复测量化收益",
+      "solution": "视频 DiT 的 MXFP8 注意力：按分辨率复测量化收益",
+      "environment": "950PR",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "单卡 CANN 9.1，--fa-mxfp8，32 步、无缓存、预热一次再取 3 次中位数。基础分辨率阶段至视频解码：448×256 为 26.101→25.042 秒，768×432 为 83.358→73.782 秒。仅验证 Ulysses，混合 Ring 回退 BF16。上游原型已关闭，耗时对照不能证明画质无损。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02202228879838682010",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度"
+      ]
+    },
+    {
+      "id": "model-hablog-02232231391130721057",
+      "generatedBy": "atlas-models-v1",
+      "config": "hablog-02232231391130721057",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Seb-9B-v2",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910B"
+      ],
+      "problem": "候选打分缺少日志概率：用末位隐藏状态直接读出候选分数",
+      "solution": "候选打分缺少日志概率：用末位隐藏状态直接读出候选分数",
+      "environment": "910B",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "Qwen3.5-9B 微调模型。作者所用 vLLM-Ascend 0.30 的采样限制不能保证返回全部候选概率，改用 pooling runner 取末位隐藏状态，在 CPU 与候选词表行做点积。TP1、CANN 9.2.1，3 问共 330 个输入 token，10 次均时 215.26 ms，P95 229.24 ms；只适用于这种候选读出任务。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://www.hiascend.com/developer/blog/details/02232231391130721057",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
+    },
+    {
+      "id": "model-ms-ds41-orinfer-441066",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms-ds41-orinfer-441066",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "DeepSeek-V4.1-Flash",
+      "framework": "Orinfer · A2 部署案例",
+      "project": "orinfer-a2",
+      "chips": [
+        "910B2"
+      ],
+      "problem": "1017 迁移到 A2：先确认 W4A8 权重布局及并行切分",
+      "solution": "1017 迁移到 A2：先确认 W4A8 权重布局及并行切分",
+      "environment": "910B2",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "固定校准集与评测集，比较显存、延迟和精度，不只测速度。"
+      },
+      "result": "作者的 Atlas 800T A2 八卡环境使用 Orinfer 0.3.14、CANN 9.2.0、256 GiB KV 卸载。W4A8_DYNAMIC 包已按 TP8 切分，每个 rank 48 个专家，不能当通用 HF 权重加载。文中 FP4 转 NZ 失败来自另一款 V4-Flash-0731 权重，不是 1017 的错误。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/posts/441066",
+      "reproduce": "先查看来源，核对版本、数据与设备。固定校准集与评测集，比较显存、延迟和精度，不只测速度。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": [
+        "量化与精度",
+        "并行与通信"
+      ]
+    },
+    {
+      "id": "model-ms-pear-441055",
+      "generatedBy": "atlas-models-v1",
+      "config": "ms-pear-441055",
+      "category": "推理优化",
+      "scene": "推理",
+      "model": "Qwen3.8-27B",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "chips": [
+        "910C"
+      ],
+      "problem": "PEAR 专用权重：减少前缀块拷贝和空闲预填充拆批",
+      "solution": "PEAR 专用权重：减少前缀块拷贝和空闲预填充拆批",
+      "environment": "910C",
+      "recipe": {
+        "task": "inference",
+        "commands": [],
+        "signatures": [],
+        "versions": {},
+        "next": "按原文锁定版本与输入，先记录基线，再只改一项。"
+      },
+      "result": "双设备 TP2、PEAR W8A16、DFlash2 K=7。并发 6、输出 256，12 条 VLA 请求重复两轮。向量化前缀写时复制、展平 GDN、合并空闲时的预填充并移植两项补丁，相对 c6-fasttopp-spec，首字 184.8→65.1 ms，原始吞吐 495.05→533.50 tokens/s。仅适用该变体与负载；冷缓存长提示另测。",
+      "evidence": "经验索引",
+      "verification": "已有方案",
+      "limits": "来自模型目录，未独立复测。性能数字须核对原报告，不能自动参与排名。",
+      "source": "https://modelscope.cn/posts/441055",
+      "reproduce": "先查看来源，核对版本、数据与设备。按原文锁定版本与输入，先记录基线，再只改一项。",
+      "metrics": [],
+      "issues": [],
+      "prs": [],
+      "strategies": []
     }
   ]
 }

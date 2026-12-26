@@ -1628,6 +1628,20 @@
         "https://github.com/sgl-project/sglang-omni",
         "https://github.com/sgl-project/sglang-omni/pull/3802"
       ]
+    },
+    {
+      "id": "orinfer-a2",
+      "name": "Orinfer · A2 部署案例",
+      "group": "推理服务",
+      "status": "社区方案",
+      "summary": "DeepSeek-V4.1 的 A2 专用权重与部署记录",
+      "detail": "依据魔搭作者记录的 0.3.14 环境整理，使用预分片权重和配套执行计划。未核实与其他同名项目的关系。",
+      "chips": [
+        "910B2"
+      ],
+      "links": [
+        "https://modelscope.cn/posts/441066"
+      ]
     }
   ],
   "models": [
@@ -9793,6 +9807,163 @@
       "scene": "训练",
       "guide": "https://gitcode.com/Ascend/FSDPTurbo/merge_requests/537",
       "topic": "训练优化"
+    },
+    {
+      "id": "hablog-02241233592038793157",
+      "project": "vllm",
+      "name": "Qwen4-35B-A3B",
+      "route": "四卡启动：扣掉权重后还有 2.13 GiB 为何没有分给 KV 缓存",
+      "status": "社区实践",
+      "chips": [
+        "910B"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02241233592038793157",
+      "note": "作者按单卡启动日志核算：60.96 GiB × 0.90 得执行器预算约 54.86 GiB，依次扣除权重 18.64、峰值激活 1.62、非 Torch 占用 0.51 GiB，剩下 34.09 GiB 用于 KV。估算上下文容量时还要看后两项，不能只扣权重。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02201229136084338052",
+      "project": "mindie-motor",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1017 W8A8：前缀亲和调度总是回退到负载均衡",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02201229136084338052",
+      "note": "MindIE-Motor 3.2.0、3P1D、块长 128。先查 MemCache 事件是否抵达，再核对协调器和引擎是否都用 deepseek_v41 分词。误用 V4 会让首块哈希不匹配。修复后同一前缀从第二次起命中，1051 个 token 匹配 1024 个；首次冷请求仍可能回退。上游主线修复见补充链接。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/Ascend/MindIE-Motor/merge_requests/1277",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02208229749342932082",
+      "project": "vllm",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1017 W8A8：跨机 1P1D 的 MemCache 缓存池配置",
+      "status": "有配方",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02208229749342932082",
+      "note": "Atlas 800I A3，vLLM-Ascend 0.30.0rc2，预填充 DP4/TP4、解码 DP8/TP2。通过 MultiConnector 组合 MooncakeHybridConnector 与 AscendStoreConnector；按节点设置 DRAM 贡献和 device_sdma 通信，核对代理端口数与 DP 匹配。原文给出服务验证方法，没有首字时延或吞吐对照。",
+      "scene": "推理"
+    },
+    {
+      "id": "hablog-02241233576529033146",
+      "project": "vllm",
+      "name": "Qwen3-4B",
+      "route": "DFlash 图回放仍按贪心采样：把动态采样移到图外",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02241233576529033146",
+      "note": "搭配 Qwen3-4B-DFlash-b16，FULL_DECODE_ONLY 保留草稿 LM Head，回放后按真实行数去掉填充再采样。切回贪心或草稿为空时清除历史概率。贪心 1024 个输出 token 与参考一致；概率单流 7500 输出 token 实测 163.59 tokens/s，不能与贪心路径直接比较。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02240233575994623175",
+      "project": "vllm-omni",
+      "name": "Ming-Image-0.1-Design",
+      "route": "文生图能出图但特征失真：分离重放条件编码器并检查掩码",
+      "status": "社区实践",
+      "chips": [
+        "910B3",
+        "A3"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02240233575994623175",
+      "note": "固定 1024×1024、12 步和种子 42。默认全 1 浮点掩码改成布尔全 True，同输入下 cap_feats 相对 L2 误差 0.763945→0.004570。以 H100 输出为参照，910B3 修复前后 RGB SSIM 为 0.8183→0.8885；A3 修复后为 0.9000，属于另一组环境。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02235231093509028004",
+      "project": "vllm",
+      "name": "FireRedASR2-LLM",
+      "route": "310P3 语音识别：区分图捕获与采样器兼容问题",
+      "status": "社区实践",
+      "chips": [
+        "310P"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02235231093509028004",
+      "note": "使用 vLLM 格式权重，在该版本关闭 V2 runner 并以 --enforce-eager 运行，避免采样参数不兼容。单 Die 预热后预留 28.27 GiB；15 路各 6 秒音频并发总耗时 2.41 秒，4 段共 16.7 秒短音频分开发送耗时 5.88 秒。仅分钟级测试，未验证长时稳定性。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02206229761865098091",
+      "project": "vllm",
+      "name": "Qwen3-Embedding-0.6B",
+      "route": "双芯 RAG：流水线提高批量吞吐，也会抬高尾延迟",
+      "status": "社区实践",
+      "chips": [
+        "300I",
+        "Duo"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02206229761865098091",
+      "note": "Atlas 300I Duo 双芯分别运行向量化和 Qwen3-Reranker-0.6B，固定候选集，每轮 20 条、测 3 轮。串行→流水线的吞吐中位数 7.4712→11.0186 QPS，单请求 P95 的中位数 134.93→180.06 ms。计时不含真实检索和生成；交互服务需同时看尾延迟。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02202228879838682010",
+      "project": "cann-recipes-infer",
+      "name": "daVinci-MagiHuman",
+      "route": "视频 DiT 的 MXFP8 注意力：按分辨率复测量化收益",
+      "status": "社区实践",
+      "chips": [
+        "950PR"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02202228879838682010",
+      "note": "单卡 CANN 9.1，--fa-mxfp8，32 步、无缓存、预热一次再取 3 次中位数。基础分辨率阶段至视频解码：448×256 为 26.101→25.042 秒，768×432 为 83.358→73.782 秒。仅验证 Ulysses，混合 Ring 回退 BF16。上游原型已关闭，耗时对照不能证明画质无损。",
+      "scene": "推理",
+      "guide": "https://gitcode.com/cann/cann-recipes-infer/merge_requests/1190",
+      "topic": "推理优化"
+    },
+    {
+      "id": "hablog-02232231391130721057",
+      "project": "vllm",
+      "name": "Seb-9B-v2",
+      "route": "候选打分缺少日志概率：用末位隐藏状态直接读出候选分数",
+      "status": "社区实践",
+      "chips": [
+        "910B"
+      ],
+      "url": "https://www.hiascend.com/developer/blog/details/02232231391130721057",
+      "note": "Qwen3.5-9B 微调模型。作者所用 vLLM-Ascend 0.30 的采样限制不能保证返回全部候选概率，改用 pooling runner 取末位隐藏状态，在 CPU 与候选词表行做点积。TP1、CANN 9.2.1，3 问共 330 个输入 token，10 次均时 215.26 ms，P95 229.24 ms；只适用于这种候选读出任务。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ms-ds41-orinfer-441066",
+      "project": "orinfer-a2",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "1017 迁移到 A2：先确认 W4A8 权重布局及并行切分",
+      "status": "社区实践",
+      "chips": [
+        "910B2"
+      ],
+      "url": "https://modelscope.cn/posts/441066",
+      "note": "作者的 Atlas 800T A2 八卡环境使用 Orinfer 0.3.14、CANN 9.2.0、256 GiB KV 卸载。W4A8_DYNAMIC 包已按 TP8 切分，每个 rank 48 个专家，不能当通用 HF 权重加载。文中 FP4 转 NZ 失败来自另一款 V4-Flash-0731 权重，不是 1017 的错误。",
+      "scene": "推理",
+      "topic": "推理优化"
+    },
+    {
+      "id": "ms-pear-441055",
+      "project": "vllm",
+      "name": "Qwen3.8-27B",
+      "route": "PEAR 专用权重：减少前缀块拷贝和空闲预填充拆批",
+      "status": "社区实践",
+      "chips": [
+        "910C"
+      ],
+      "url": "https://modelscope.cn/posts/441055",
+      "note": "双设备 TP2、PEAR W8A16、DFlash2 K=7。并发 6、输出 256，12 条 VLA 请求重复两轮。向量化前缀写时复制、展平 GDN、合并空闲时的预填充并移植两项补丁，相对 c6-fasttopp-spec，首字 184.8→65.1 ms，原始吞吐 495.05→533.50 tokens/s。仅适用该变体与负载；冷缓存长提示另测。",
+      "scene": "推理",
+      "topic": "推理优化"
     }
   ],
   "pulls": [
