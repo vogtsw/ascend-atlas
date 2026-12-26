@@ -6411,6 +6411,264 @@
       "topic": "算子优化"
     },
     {
+      "id": "vllm-eplb-a5-20261218",
+      "name": "DeepSeek-V4.1-Flash",
+      "project": "vllm",
+      "route": "异步 EPLB：STAIR 专家布局与 HIXL 迁移",
+      "chips": [
+        "A5"
+      ],
+      "status": "社区实践",
+      "url": "https://blog.vllm.ai/blog/2026-12-18-vllm-ascend-eplb",
+      "note": "vLLM 官方博客。单机 8 卡、CANN 9.3.0、DP8/TP1/EP8、MXFP、MTP 5，16K 输入/1K 输出，并发 64，共 256 请求。相对关闭 EPLB，输出吞吐 562.5 → 604.5 tokens/s（+7.5%），平均 TPOT 105.6 → 97.3 ms。未验证多机或精度一致性。",
+      "topic": "推理优化",
+      "scene": "推理",
+      "guide": "https://github.com/vogtsw/ascend-atlas/issues/31"
+    },
+    {
+      "id": "pytorch-grpo-parity-20261215",
+      "name": "DeepSeek-V4.1-Flash",
+      "project": "pytorch",
+      "route": "1017：GPU 采样与 Atlas 950 训练的 GRPO 对数概率对齐",
+      "chips": [
+        "950"
+      ],
+      "status": "社区实践",
+      "url": "https://blog.vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41",
+      "note": "vLLM 官方博客。4 GPU 运行 vLLM 0.31.0 采样，8 张 Atlas 950 用 PyTorch 2.10.0、torch_npu 2.10.0.post7 训练。40 层 LoRA rank 4，GSM8K 两步 32 条回复，共 3466 个采样 token，更新前的对数概率逐位相同。不代表反向梯度相同或长期收敛。",
+      "topic": "训练优化",
+      "scene": "训练",
+      "guide": "https://github.com/vogtsw/ascend-atlas/issues/32"
+    },
+    {
+      "id": "vllm-wide-ep-20261214",
+      "name": "DeepSeek-V4.1-Flash",
+      "project": "vllm",
+      "route": "Atlas 950 SuperPoD：DEP32 与 DEP64 稳态解码对照",
+      "chips": [
+        "950"
+      ],
+      "status": "社区实践",
+      "url": "https://blog.vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+      "note": "vLLM 官方博客。TP1、Engram 均驻留 HBM，每卡并发 32，总并发 1024 → 2048。输出吞吐 5988.60 → 6604.65 tokens/s/卡（+10.29%），平均步时 17.32 → 15.80 ms。128K 模拟 KV、1K 输出，DSpark 合成接受长度 3.25；不是固定总负载的端到端对照。",
+      "topic": "推理优化",
+      "scene": "推理",
+      "guide": "https://github.com/vogtsw/ascend-atlas/issues/33"
+    },
+    {
+      "id": "verl-adaptive-spec-151",
+      "name": "Qwen3.5-9B",
+      "project": "verl",
+      "route": "AdaptiveSpec 动态投机深度：DAPO-Math 与 APPS 采样吞吐",
+      "chips": [],
+      "status": "社区实践",
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/778c0804cfe61e8d74bbd75ea066a5b4e85cd279/adaptive_spec/PERFORMANCE.md",
+      "note": "huyuluku，verl-ascend-recipe #151。BF16、4 个 TP2 引擎，每轮 32 条输入各采样 8 次。DAPO-Math 三次吞吐中位数从 K12 的 1676.80 升至 1896.73 tokens/s（+13.12%）；APPS 合并统计相对 K7 提升 11.02%，同时总输出减少 8.03%。仅计生成，未标明具体卡型。",
+      "topic": "训练优化",
+      "scene": "训练",
+      "guide": "https://github.com/verl-project/verl-ascend-recipe/pull/151"
+    },
+    {
+      "id": "verl-dapo-ews-142",
+      "name": "Qwen3.5-9B-Base",
+      "project": "verl",
+      "route": "DAPO 预测长度调度：D2 + EWS 与 FCFS 的采样回放对照",
+      "chips": [
+        "910"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/verl-project/verl-ascend-recipe/blob/970be9e689f77dddfae09e7ab2fc83595e2a8018/dapo_predictor/PERFORMANCE.md",
+      "note": "huyuluku，verl-ascend-recipe #142。Ascend 910、vLLM 0.19.1、vLLM-Ascend 0.19.1rc1，4 个 TP2 引擎，256 请求。两台主机回放相同长度轨迹，D2 + EWS 比 FCFS 提升 12.21% 和 13.96%，但未见过的 Group A 输入下降 3.20%。不是在线训练总吞吐。",
+      "topic": "训练优化",
+      "scene": "训练",
+      "guide": "https://github.com/verl-project/verl-ascend-recipe/pull/142"
+    },
+    {
+      "id": "hf-4d6bbed21806",
+      "name": "Qwen3-Embedding-8B",
+      "project": "vllm",
+      "route": "动态 W8A8：对照中文检索耗时、峰值显存与排序质量",
+      "chips": [
+        "910B2"
+      ],
+      "status": "社区实践",
+      "url": "https://huggingface.co/Twu31/Qwen3-Embedding-8B-Ascend-W8A8/blob/4d6bbed21806c78ad617cd29822781d6f5c5a03d/README.md",
+      "note": "Twu31 在单卡 TP1、eager 下量化注意力与前馈投影，嵌入和归一化保留 BF16。相对原始 BF16，每组候选平均 191.70 → 146.07 ms，采样峰值 20.32 → 13.88 GiB，组内 NDCG@10 为 0.75873 → 0.75767。不能代替全库检索指标。",
+      "topic": "推理优化",
+      "scene": "推理"
+    },
+    {
+      "id": "hf-4107d15ff66f",
+      "name": "Qwen3.5-9B",
+      "project": "vllm",
+      "route": "混合 W4A8：压缩下投影，比较短答延迟和选择题得分",
+      "chips": [
+        "910B2"
+      ],
+      "status": "社区实践",
+      "url": "https://huggingface.co/Twu31/Qwen3.5-9B-Ascend-Compact-Mixed-W4A8/blob/4107d15ff66f8e2e0c0dce8623d448c34004ef10/README.md",
+      "note": "Twu31 用同一张 64 GB 卡对比 Eco-Tech W8A8 与混合 W4A8。采样峰值 19.63 → 18.11 GiB，短答均值 210.83 → 198.13 ms，选择题答对 460 → 456 / 608。基线权重名含 310P，实际测试均在 910B2。",
+      "topic": "推理优化",
+      "scene": "推理"
+    },
+    {
+      "id": "hf-3d94166fc2e0",
+      "name": "Qwen3.5-4B",
+      "project": "vllm",
+      "route": "紧凑 W8A8：用两套社区权重对照显存和短答耗时",
+      "chips": [
+        "910B2"
+      ],
+      "status": "社区实践",
+      "url": "https://huggingface.co/Twu31/Qwen3.5-4B-Ascend-Compact-W8A8/blob/3d94166fc2e0d09b39137526d0a274e906996ffb/README.md",
+      "note": "Twu31 单卡同提示词、反向调换加载顺序。相对 zhourunyu 的 W8A8，采样峰值 13.03 → 12.35 GiB，短答均值 216.70 → 205.27 ms。Eco-Tech W8A8 均值已是 205.55 ms，两者时间接近；不能把换权重的收益外推。",
+      "topic": "推理优化",
+      "scene": "推理"
+    },
+    {
+      "id": "hf-48386243d3e9",
+      "name": "Qwen3-VL-8B-Instruct",
+      "project": "vllm",
+      "route": "视觉编码器保留 BF16，只量化语言层以缩短首字等待",
+      "chips": [
+        "910B2"
+      ],
+      "status": "社区实践",
+      "url": "https://huggingface.co/Twu31/Qwen3-VL-8B-Instruct-Ascend-LowLatency/blob/48386243d3e936515d1d9aa0f96011ba252096bd/README.md",
+      "note": "Twu31 单卡测试 16 条文本和 10 条单图输入。相对视觉和语言均量化的 vLLM-Ascend W8A8，语言层采用动态 W8A8 后，平均首字延迟 168.7 → 127.9 ms，固定 16 token 总耗时 363.6 → 303.0 ms。原始 BF16 首字为 127.7 ms。",
+      "topic": "推理优化",
+      "scene": "推理"
+    },
+    {
+      "id": "hf-385aa720bb4c",
+      "name": "Qwen3.8-27B",
+      "project": "vllm",
+      "route": "中间 48 层混合量化：固定长度更快，实际短答更慢",
+      "chips": [
+        "910B2"
+      ],
+      "status": "社区实践",
+      "url": "https://huggingface.co/Twu31/Qwen3.8-27B-Ascend/blob/385aa720bb4c16034b4081779045b08dcb81c203/README.md",
+      "note": "Twu31 的 C-H 版在第 8–55 层用 W4A8，首尾各 8 层用 W8A8，视觉编码器保留 BF16。单卡相对 neusemi MLP W4A8，峰值少 3.34 GiB，固定 16 token 耗时少 7.94%，自然短答反而耗时多 30.17%。",
+      "topic": "推理优化",
+      "scene": "推理"
+    },
+    {
+      "id": "hf-1015a43035b6",
+      "name": "Qwen3.8-27B",
+      "project": "vllm",
+      "route": "300I Duo 长上下文：稀疏压缩权重并按实际批量分配掩码",
+      "chips": [
+        "310P",
+        "300I Duo"
+      ],
+      "status": "社区实践",
+      "url": "https://huggingface.co/adeepv/Qwen3.8-27B-w8a8sc-Ascend310P/blob/1015a43035b631d863f7096a4c3bfb7ecdf7cb25/README.md",
+      "note": "adeepv 使用 vLLM 0.25.1、W8A8SC 和三处掩码补丁，跳过不读取掩码的阶段。单卡双芯 TP2 在约 225K 位置命中检索，输入处理耗时 1051 秒，解码约 4.5–5 tokens/s。单芯 TP1 可用约 31–32K；未打补丁不能直接套用。",
+      "topic": "推理优化",
+      "scene": "推理"
+    },
+    {
+      "id": "hf-a26e2200ee85",
+      "name": "Kimodo-SOMA-RP-v1.2",
+      "project": "pytorch",
+      "route": "动作采样：缓存投影和 DDIM 系数，合并等价引导分支",
+      "chips": [
+        "910C"
+      ],
+      "status": "社区实践",
+      "url": "https://huggingface.co/Moear/Kimodo-Ascend/blob/a26e2200ee85e7faa0b779adb4ecd343f5d753ce/README.md",
+      "note": "Moear 固定 CPU 文本向量和 FP32 初始噪声，90 帧、30 步，预热一次取三次中位数。文本采样 709.04 → 435.08 ms，首尾帧约束 660.35 → 397.93 ms。含采样和回传，不含加载、编码、动作修正或导出。",
+      "topic": "推理优化",
+      "scene": "推理"
+    },
+    {
+      "id": "hf-587266a4a24b",
+      "name": "NeDO",
+      "project": "pytorch",
+      "route": "布料求解：静态图回放、邻接索引复用与特征打包",
+      "chips": [
+        "910C"
+      ],
+      "status": "社区实践",
+      "url": "https://huggingface.co/Moear/NeDO-Ascend/blob/587266a4a24b3df5656e25e3b64a512ca933d9ef/README.md",
+      "note": "Moear 单片 910C，CANN 9.2.1，torch-npu 2.12.0.post3。625 顶点、48 帧，开关 NEDO_NPU_GRAPH，本机 HTTP 三次中位数：long 8.359 → 4.441 秒，long2x 15.590 → 7.600 秒。相对昇腾参考最大顶点距离为 0 mm，物理约束仍在 CPU 计算。",
+      "topic": "推理优化",
+      "scene": "推理"
+    },
+    {
+      "id": "ms-minicpm-v47-35b-flagos",
+      "name": "MiniCPM-V-4.7-35B-A3B",
+      "project": "sglang",
+      "route": "FlagOS 多模态基线：双逻辑设备运行 BF16，核对图文评测",
+      "chips": [
+        "910C"
+      ],
+      "status": "社区实践",
+      "url": "https://modelscope.cn/models/FlagRelease/MiniCPM-V-4.7-35B-A3B-BF16-ascend-FlagOS",
+      "note": "魔搭 FlagRelease：SGLang 配合 sglang-plugin-FL，TP2、eager、预填充分块 8192。EvalScope 1.11.1、批量 32，MMBench 英文 1000 条得分 91.50，MMStar 1500 条得分 75.07，无错误或空输出。为指定样本的评测结果，不代表加速。",
+      "topic": "推理优化",
+      "scene": "推理"
+    },
+    {
+      "id": "ms-glm53-w8a8-flagos-express",
+      "name": "GLM-5.3-Flash",
+      "project": "sglang",
+      "route": "W8A8 + MTP：1P1D 热前缀下的吞吐与首字延迟取舍",
+      "chips": [
+        "910B"
+      ],
+      "status": "社区实践",
+      "url": "https://modelscope.cn/models/FlagRelease/GLM-5.3-Flash-W8A8-ascend-FlagOS-Express",
+      "note": "魔搭 FlagRelease：P、D 各 8 卡，TP8/EP8，预填充分块 8K。输入 128K、输出 1K，约 95% 热前缀，每档 32 请求。并发 8 → 32，聚合输出 481.7 → 728.1 tokens/s，首字 P50 2.52 → 18.67 秒。非冷启动，不能当作单用户速度。",
+      "topic": "推理优化",
+      "scene": "推理"
+    },
+    {
+      "id": "vllm-practice-28572",
+      "name": "DeepSeek-V4-Flash",
+      "project": "vllm",
+      "route": "MTP 接受率回退：恢复注意力和 FFN 前的两处残差副本",
+      "chips": [
+        "A3"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28572",
+      "note": "drslark 在 A3 四卡、W4A8、TP2 × PCP2 + EP、无缓存池条件下对照。原始运行首个草稿位置接受率 26.71%，仅恢复两处副本后为 71.43%。四条短提示词；清理时容器停止，未确认最终 pytest 状态。可能增加激活峰值，不能将差异完全归因于 #27646。",
+      "topic": "推理优化",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/issues/28550"
+    },
+    {
+      "id": "vllm-practice-17498",
+      "name": "DeepSeek-V4-Flash",
+      "project": "vllm",
+      "route": "0731 BF16：修复 ModelSlim 全 FLOAT 权重丢失哈希路由表",
+      "chips": [
+        "A2"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/17498",
+      "note": "liyu119 在 releases/v0.26.0rc 的非量化 MoE 路径向 select_experts 透传 tid2eid，避免误按 logits 选专家。作者在 A2 手测服务可启动、未见乱码；未给精度或性能对照。主线已由独立路由器处理，不能直接照搬该分支补丁。",
+      "topic": "推理优化",
+      "scene": "推理",
+      "guide": "https://github.com/vllm-project/vllm-ascend/issues/17476"
+    },
+    {
+      "id": "vllm-issue-13741-dspark",
+      "name": "Qwen3.5-35B-A3B",
+      "project": "vllm",
+      "route": "DSpark 排障：用 eager 对照定位旧版图回放的输出退化",
+      "chips": [
+        "910B4"
+      ],
+      "status": "社区实践",
+      "url": "https://github.com/vllm-project/vllm-ascend/issues/13741#issuecomment-6558084440",
+      "note": "Nom1rako 在 910B4、CANN 9.2.0、vLLM-Ascend cd0ee6d 下测试 BF16 + DSpark。V1 在 FULL_DECODE_ONLY、并发 128 时出现重复输出；改为 NONE 后 200 题子集准确率 96.50%。不要使用有退化的 V1 长序列吞吐作基线，也不要把子集当成全量成绩。",
+      "topic": "推理优化",
+      "scene": "推理"
+    },
+    {
       "id": "hf-417af525be4b",
       "name": "DeepSeek-V4-Flash",
       "project": "vllm",
