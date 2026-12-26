@@ -1,32 +1,54 @@
 {
-  "since": "2026-12-26T18:10:24Z",
+  "since": "2026-12-26T18:12:47Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T18:10:24Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T18:10:24Z",
-    "verl-project/verl": "2026-12-26T18:10:24Z",
-    "sgl-project/sglang": "2026-12-26T18:10:24Z",
-    "kvcache-ai/Mooncake": "2026-12-26T18:10:24Z",
-    "Ascend/TransferQueue": "2026-12-26T18:10:24Z",
-    "Ascend/pytorch": "2026-12-26T18:10:24Z",
-    "modelscope/ms-swift": "2026-12-26T18:10:24Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T18:10:24Z",
-    "LMCache/LMCache": "2026-12-26T18:10:24Z",
-    "hw-native-sys/pto-isa": "2026-12-26T18:10:24Z",
-    "ggml-org/llama.cpp": "2026-12-26T18:10:24Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T18:10:24Z",
-    "Ascend/MindSpeed": "2026-12-26T18:10:24Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T18:10:24Z",
-    "Ascend/MindIE-LLM": "2026-12-26T18:10:24Z"
+    "vllm-project/vllm-ascend": "2026-12-26T18:12:47Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T18:12:47Z",
+    "verl-project/verl": "2026-12-26T18:12:47Z",
+    "sgl-project/sglang": "2026-12-26T18:12:47Z",
+    "kvcache-ai/Mooncake": "2026-12-26T18:12:47Z",
+    "Ascend/TransferQueue": "2026-12-26T18:12:47Z",
+    "Ascend/pytorch": "2026-12-26T18:12:47Z",
+    "modelscope/ms-swift": "2026-12-26T18:12:47Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T18:12:47Z",
+    "LMCache/LMCache": "2026-12-26T18:12:47Z",
+    "hw-native-sys/pto-isa": "2026-12-26T18:12:47Z",
+    "ggml-org/llama.cpp": "2026-12-26T18:12:47Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T18:12:47Z",
+    "Ascend/MindSpeed": "2026-12-26T18:12:47Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T18:12:47Z",
+    "Ascend/MindIE-LLM": "2026-12-26T18:12:47Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "zhenwenqi2024",
+      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
+      "updated_at": "2026-12-26T18:12:28Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/21053"
+      ]
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28779",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "wang-ling1",
+      "title": "[BugFix][Recipe] Remove redundant /dev/loop0 from DeepSeek-V4.1-Flash A3 DRAM memcache preset",
+      "updated_at": "2026-12-26T18:11:51Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/27804"
+      ]
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28778",
       "framework": "vLLM-Ascend",
       "stage": "open",
       "author": "dypforever",
       "title": "[Performance][Qwen4Exp] Fuse INT8 C8 QSA pre-indexer preparation and inline Q/KV cache stores",
-      "updated_at": "2026-12-26T18:10:01Z",
+      "updated_at": "2026-12-26T18:10:28Z",
       "references": []
     },
     {
@@ -46,17 +68,6 @@
       "title": "[Doc][Recipe] Align Step-5-Preview Ascend labels, descriptions and runbooks with the naming spec",
       "updated_at": "2026-12-26T18:03:58Z",
       "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "zhenwenqi2024",
-      "title": "[Refactor][MRv2] Reuse upstream KV cache allocation and initialized attention groups",
-      "updated_at": "2026-12-26T18:01:28Z",
-      "references": [
-        "https://github.com/vllm-project/vllm-ascend/issues/21053"
-      ]
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/22688",
