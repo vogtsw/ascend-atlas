@@ -1,22 +1,22 @@
 {
-  "since": "2026-12-26T16:53:39Z",
+  "since": "2026-12-26T16:58:14Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T16:53:39Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T16:53:39Z",
-    "verl-project/verl": "2026-12-26T16:53:39Z",
-    "sgl-project/sglang": "2026-12-26T16:53:39Z",
-    "kvcache-ai/Mooncake": "2026-12-26T16:53:39Z",
-    "Ascend/TransferQueue": "2026-12-26T16:53:39Z",
-    "Ascend/pytorch": "2026-12-26T16:53:39Z",
-    "modelscope/ms-swift": "2026-12-26T16:53:39Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T16:53:39Z",
-    "LMCache/LMCache": "2026-12-26T16:53:39Z",
-    "hw-native-sys/pto-isa": "2026-12-26T16:53:39Z",
-    "ggml-org/llama.cpp": "2026-12-26T16:53:39Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T16:53:39Z",
-    "Ascend/MindSpeed": "2026-12-26T16:53:39Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T16:53:39Z",
-    "Ascend/MindIE-LLM": "2026-12-26T16:53:39Z"
+    "vllm-project/vllm-ascend": "2026-12-26T16:58:14Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T16:58:14Z",
+    "verl-project/verl": "2026-12-26T16:58:14Z",
+    "sgl-project/sglang": "2026-12-26T16:58:14Z",
+    "kvcache-ai/Mooncake": "2026-12-26T16:58:14Z",
+    "Ascend/TransferQueue": "2026-12-26T16:58:14Z",
+    "Ascend/pytorch": "2026-12-26T16:58:14Z",
+    "modelscope/ms-swift": "2026-12-26T16:58:14Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T16:58:14Z",
+    "LMCache/LMCache": "2026-12-26T16:58:14Z",
+    "hw-native-sys/pto-isa": "2026-12-26T16:58:14Z",
+    "ggml-org/llama.cpp": "2026-12-26T16:58:14Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T16:58:14Z",
+    "Ascend/MindSpeed": "2026-12-26T16:58:14Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T16:58:14Z",
+    "Ascend/MindIE-LLM": "2026-12-26T16:58:14Z"
   },
   "failed": [],
   "records": [
@@ -26,7 +26,16 @@
       "stage": "open",
       "author": "JosephYouNew",
       "title": "[Doc][Recipe] Align Tencent overlay labels, descriptions and runbooks with the Ascend tutorial",
-      "updated_at": "2026-12-26T16:53:06Z",
+      "updated_at": "2026-12-26T16:57:41Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
+      "framework": "vLLM-Ascend",
+      "stage": "closed",
+      "author": "JosephYouNew",
+      "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
+      "updated_at": "2026-12-26T16:57:29Z",
       "references": []
     },
     {
@@ -366,15 +375,6 @@
       "author": "airMeng",
       "title": "[Feat] xpu: Consolidate simple XPU enablements",
       "updated_at": "2026-12-26T16:34:33Z",
-      "references": []
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "JosephYouNew",
-      "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
-      "updated_at": "2026-12-26T16:33:10Z",
       "references": []
     },
     {

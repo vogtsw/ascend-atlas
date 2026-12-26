@@ -1,5 +1,5 @@
 {
-  "since": "2026-12-26T16:53:39Z",
+  "since": "2026-12-26T16:58:14Z",
   "failed": [],
   "records": [
     {
@@ -8,6 +8,14 @@
       "title": "[Doc][Recipe] Align Tencent overlay labels, descriptions and runbooks with the Ascend tutorial",
       "by": "JosephYouNew",
       "stage": "open",
+      "date": "2026-12-26"
+    },
+    {
+      "project": "vllm",
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
+      "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
+      "by": "JosephYouNew",
+      "stage": "closed",
       "date": "2026-12-26"
     },
     {
@@ -359,14 +367,6 @@
       "url": "https://github.com/sgl-project/sglang/pull/60285",
       "title": "[Feat] xpu: Consolidate simple XPU enablements",
       "by": "airMeng",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
-    {
-      "project": "vllm",
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28772",
-      "title": "[Doc][Recipe] Align GLM-5 overlay variant and preset metadata with the A3 tutorial",
-      "by": "JosephYouNew",
       "stage": "open",
       "date": "2026-12-26"
     },
