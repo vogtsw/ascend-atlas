@@ -1,25 +1,45 @@
 {
-  "since": "2026-12-26T18:16:31Z",
+  "since": "2026-12-26T18:19:51Z",
   "synced": {
-    "vllm-project/vllm-ascend": "2026-12-26T18:16:31Z",
-    "verl-project/verl-ascend-recipe": "2026-12-26T18:16:31Z",
-    "verl-project/verl": "2026-12-26T18:16:31Z",
-    "sgl-project/sglang": "2026-12-26T18:16:31Z",
-    "kvcache-ai/Mooncake": "2026-12-26T18:16:31Z",
-    "Ascend/TransferQueue": "2026-12-26T18:16:31Z",
-    "Ascend/pytorch": "2026-12-26T18:16:31Z",
-    "modelscope/ms-swift": "2026-12-26T18:16:31Z",
-    "ByteDance-Seed/VeOmni": "2026-12-26T18:16:31Z",
-    "LMCache/LMCache": "2026-12-26T18:16:31Z",
-    "hw-native-sys/pto-isa": "2026-12-26T18:16:31Z",
-    "ggml-org/llama.cpp": "2026-12-26T18:16:31Z",
-    "hiyouga/LLaMA-Factory": "2026-12-26T18:16:31Z",
-    "Ascend/MindSpeed": "2026-12-26T18:16:31Z",
-    "Ascend/MindSpeed-LLM": "2026-12-26T18:16:31Z",
-    "Ascend/MindIE-LLM": "2026-12-26T18:16:31Z"
+    "vllm-project/vllm-ascend": "2026-12-26T18:19:51Z",
+    "verl-project/verl-ascend-recipe": "2026-12-26T18:19:51Z",
+    "verl-project/verl": "2026-12-26T18:19:51Z",
+    "sgl-project/sglang": "2026-12-26T18:19:51Z",
+    "kvcache-ai/Mooncake": "2026-12-26T18:19:51Z",
+    "Ascend/TransferQueue": "2026-12-26T18:19:51Z",
+    "Ascend/pytorch": "2026-12-26T18:19:51Z",
+    "modelscope/ms-swift": "2026-12-26T18:19:51Z",
+    "ByteDance-Seed/VeOmni": "2026-12-26T18:19:51Z",
+    "LMCache/LMCache": "2026-12-26T18:19:51Z",
+    "hw-native-sys/pto-isa": "2026-12-26T18:19:51Z",
+    "ggml-org/llama.cpp": "2026-12-26T18:19:51Z",
+    "hiyouga/LLaMA-Factory": "2026-12-26T18:19:51Z",
+    "Ascend/MindSpeed": "2026-12-26T18:19:51Z",
+    "Ascend/MindSpeed-LLM": "2026-12-26T18:19:51Z",
+    "Ascend/MindIE-LLM": "2026-12-26T18:19:51Z"
   },
   "failed": [],
   "records": [
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28774",
+      "framework": "vLLM-Ascend",
+      "stage": "open",
+      "author": "JosephYouNew",
+      "title": "[Doc][Recipe] Align Tencent overlay labels, descriptions and runbooks with the Ascend tutorial",
+      "updated_at": "2026-12-26T18:17:22Z",
+      "references": []
+    },
+    {
+      "url": "https://github.com/vllm-project/vllm-ascend/pull/28779",
+      "framework": "vLLM-Ascend",
+      "stage": "closed",
+      "author": "wang-ling1",
+      "title": "[BugFix][Recipe] Remove redundant /dev/loop0 from DeepSeek-V4.1-Flash A3 DRAM memcache preset",
+      "updated_at": "2026-12-26T18:16:58Z",
+      "references": [
+        "https://github.com/vllm-project/vllm-ascend/issues/27804"
+      ]
+    },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
       "framework": "vLLM-Ascend",
@@ -30,26 +50,6 @@
       "references": [
         "https://github.com/vllm-project/vllm-ascend/issues/21053"
       ]
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28779",
-      "framework": "vLLM-Ascend",
-      "stage": "closed",
-      "author": "wang-ling1",
-      "title": "[BugFix][Recipe] Remove redundant /dev/loop0 from DeepSeek-V4.1-Flash A3 DRAM memcache preset",
-      "updated_at": "2026-12-26T18:16:17Z",
-      "references": [
-        "https://github.com/vllm-project/vllm-ascend/issues/27804"
-      ]
-    },
-    {
-      "url": "https://github.com/vllm-project/vllm-ascend/pull/28774",
-      "framework": "vLLM-Ascend",
-      "stage": "open",
-      "author": "JosephYouNew",
-      "title": "[Doc][Recipe] Align Tencent overlay labels, descriptions and runbooks with the Ascend tutorial",
-      "updated_at": "2026-12-26T18:15:11Z",
-      "references": []
     },
     {
       "url": "https://github.com/vllm-project/vllm-ascend/pull/26162",
