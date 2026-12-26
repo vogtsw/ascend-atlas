@@ -1575,6 +1575,26 @@ window.ATLAS = {
         "https://github.com/modelscope/twinkle",
         "https://github.com/modelscope/twinkle/pull/530"
       ]
+    },
+    {
+      "id": "hyperparallel",
+      "name": "HyperParallel",
+      "group": "训练微调",
+      "status": "社区方案",
+      "summary": "面向昇腾超节点的分布式并行训练框架",
+      "detail": "提供 FSDP、张量和专家并行、联合图编译等训练能力。按模型核对分片布局、权重转换和算子依赖，部分实验只在特定提交或缩减模型上验证。",
+      "chips": [
+        "910",
+        "910B2",
+        "910B3",
+        "A3",
+        "950DT",
+        "950PR"
+      ],
+      "links": [
+        "https://gitcode.com/mindspore/hyper-parallel",
+        "https://github.com/mindspore-ai/hyper-parallel"
+      ]
     }
   ],
   "models": [
@@ -8880,6 +8900,210 @@ window.ATLAS = {
       "note": "非候选层仅取索引时走 CANN lightning_indexer；请求可微分数或依赖候选集合时回退 eager。CP16、BF16、压缩比 4、Top512，完整索引器前向 64K 为 244.78 → 10.01 ms，256K 为 1471.02 → 107.51 ms。只覆盖索引器，不是整步提速。",
       "scene": "训练",
       "topic": "算子优化"
+    },
+    {
+      "id": "lf-q4-hp-11083",
+      "project": "llamafactory",
+      "name": "Qwen4-35B-A3B",
+      "route": "16 卡图文 SFT：固定 PLE 与输入，对照原生 FSDP2 和 Hyper FSDP",
+      "status": "社区实践",
+      "chips": [
+        "910"
+      ],
+      "url": "https://github.com/hiyouga/LlamaFactory/pull/11083",
+      "note": "16×64 GiB，CANN 9.1，真实权重、BF16、每例 2048 token、全局批量 16。两组共享并冻结主机上 38.15 GiB 的 PLE，均开融合算子；Hyper 关闭 TP/EP/CP。30 步中取第 6–30 步，原生→Hyper 的中位步时 17.38→4.71 秒，单卡采样峰值 65533→33307 MiB。重复演示数据且未保存全量权重，不能据此判断长训收敛。",
+      "scene": "训练",
+      "guide": "https://github.com/hiyouga/LlamaFactory/pull/11064",
+      "topic": "训练优化"
+    },
+    {
+      "id": "lf-q4-lora-11064",
+      "project": "llamafactory",
+      "name": "Qwen4-35B-A3B",
+      "route": "双卡 LoRA：融合算子缩短步时，但要留出显存余量",
+      "status": "社区实践",
+      "chips": [
+        "910"
+      ],
+      "url": "https://github.com/hiyouga/LlamaFactory/pull/11064",
+      "note": "原生 FSDP2，真实权重，每例 2048 token，主机共享冻结的 CPU PLE。参考组与融合组各跑 30 步并导出适配器；第 6–30 步中位步时 29.41→25.74 秒，单卡峰值 54415→65521 MiB，已接近 64 GiB。先按目标长度检查峰值；断点恢复和全量导出仅用缩减模型验证。",
+      "scene": "训练",
+      "topic": "训练优化"
+    },
+    {
+      "id": "hp-train-2354",
+      "project": "hyperparallel",
+      "name": "Qwen4-35B-A3B",
+      "route": "Qwen4-MoE：先核对 MTP 以外的权重索引，再做单卡精度对齐",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://gitcode.com/mindspore/hyper-parallel/merge_requests/2354",
+      "note": "实验路径按精确架构名区分文本和多模态，使用 Transformers 5.27.1，关闭缓存、填充与拼接。35B 索引排除 31 个独立 MTP 项后匹配 1435 项。两层文本模型与原生 HF 在合成批次上各对照 10 步 AdamW，FP32 / BF16 自动混合精度的 loss 最大绝对差为 9.54e-7 / 9.59e-4。未加载完整权重或验证多卡。",
+      "scene": "训练",
+      "guide": "https://github.com/mindspore-ai/hyper-parallel/pull/2084",
+      "topic": "训练优化"
+    },
+    {
+      "id": "hp-train-2194",
+      "project": "hyperparallel",
+      "name": "Qwen4-35B-A3B",
+      "route": "分片权重加载：先匹配转换器作用域，再检查 TP/EP 布局（旧草稿）",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/mindspore/hyper-parallel/merge_requests/2194",
+      "note": "沿用 GitCode !2240 的修复，先匹配精确作用域，再回退到基础模型前缀；单列 PLE、循环注意力和 HyperConnection 的布局。旧草稿在 16 个昇腾设备以 TP4、EP4、FSDP 完成两次真实权重更新。双设备图像测试另对照视觉梯度，恢复后新旧布局的 57 个张量一致。与关闭 TP/EP 的 LlamaFactory 配方不同。",
+      "scene": "训练",
+      "guide": "https://gitcode.com/mindspore/hyper-parallel/merge_requests/2240",
+      "topic": "训练优化"
+    },
+    {
+      "id": "hp-train-2386",
+      "project": "hyperparallel",
+      "name": "DeepSeek-V4.1（文本）",
+      "route": "HSDP 副本去重：分摊 FP32 主权重和优化器状态",
+      "status": "社区实践",
+      "chips": [
+        "910"
+      ],
+      "url": "https://gitcode.com/mindspore/hyper-parallel/merge_requests/2386",
+      "note": "开启 replica_dedup 和 overlap_dedup_gather，Muon 按整矩阵、AdamW 按连续区间分工。18 层 MoE、约 6.83B、关闭 Engram，合成批次每步 1024 token。8 卡（4 副本×2 分片）单次对照，第 6–20 步均时 1780.79→1445.56 ms，峰值 39.197→28.386 GiB。打包改变计算顺序，20 步 loss 最大绝对差 0.0069437；非全量模型，PR 待评审。",
+      "scene": "训练",
+      "guide": "https://github.com/mindspore-ai/hyper-parallel/pull/2123",
+      "topic": "训练优化"
+    },
+    {
+      "id": "hp-train-2416",
+      "project": "hyperparallel",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "Host Engram 联合图：全量重算省显存，但查表量翻倍",
+      "status": "社区实践",
+      "chips": [
+        "910"
+      ],
+      "url": "https://gitcode.com/mindspore/hyper-parallel/merge_requests/2416",
+      "note": "8 卡、CANN 9.3.0、BF16、4 层 8 专家、序长 4096，CPU 保留 FP32 表，仅传去重命中行。缩至 100776 行×256 列，联合图关闭→开启全量重算，20 步跨卡峰值 34.568→14.929 GiB；查表 160→320 次，梯度块仍为 160。与对应 eager 的 loss 和全局范数一致。未分配原始大表，采样脚本未公开。",
+      "scene": "训练",
+      "guide": "https://github.com/mindspore-ai/hyper-parallel/pull/2161",
+      "topic": "训练优化"
+    },
+    {
+      "id": "hp-train-2374",
+      "project": "hyperparallel",
+      "name": "DeepSeek-V4.1-Flash",
+      "route": "Native W4A8 量化训练：检查专家 scale 的步幅和物理顺序",
+      "status": "社区实践",
+      "chips": [
+        "A5",
+        "950PR"
+      ],
+      "url": "https://gitcode.com/mindspore/hyper-parallel/merge_requests/2374",
+      "note": "FSDP 打包前保留量化器的 scale 排列，all-gather 后恢复 GMM 所需步幅，不能只检查数值与形状。历史单卡 A5、6 层 16 专家、固定路由、同批次 50 步，相对 BF16 的 loss 平均绝对百分比误差 0.3523%→0.1167%。双卡 950PR 另做系统测试；双卡全量重算 30 步回归只报告损失和梯度范数有限。",
+      "scene": "训练",
+      "guide": "https://github.com/mindspore-ai/hyper-parallel/pull/2110",
+      "topic": "训练优化"
+    },
+    {
+      "id": "hp-train-2380",
+      "project": "hyperparallel",
+      "name": "DeepSeek-V4.1（文本）",
+      "route": "CSA2 的 Indexer KL 异常：跨 TP 汇总后归一化并排除填充",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://gitcode.com/mindspore/hyper-parallel/merge_requests/2380",
+      "note": "复制 Indexer，先对 FP32 教师权重跨 TP 求和再按行归一化；预填充数据传 token_valid_mask，保留真实提示词并排除补齐行。4 卡 TP2×CP2、6 层 BF16，两个 16K 微批，第二批尾部有 257 个填充。开关损失并行的单步 loss 都为 11.9412，梯度范数 3.79592 / 3.79579。未验证长训。",
+      "scene": "训练",
+      "guide": "https://github.com/mindspore-ai/hyper-parallel/pull/2116",
+      "topic": "训练优化"
+    },
+    {
+      "id": "hp-train-2125",
+      "project": "hyperparallel",
+      "name": "DeepSeek-V4.1（文本）",
+      "route": "B77 历史实验：64K 下联合调整 RI 与分块交叉熵",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/mindspore/hyper-parallel/merge_requests/2125",
+      "note": "256 die、77 层、64K、GBS32、CP8/DP32，比较输入摘要一致的 #1256 和 #1260。RI 2→4、CE 分块 1024→4096，第 4–7 步吞吐 122.185→122.539 tokens/s/die，预留显存 50.195→50.625 GiB。两项同时变化，不能单独归因；#1224 输入不同，12 月 26 日同步后的提交未做多机复测。",
+      "scene": "训练",
+      "guide": "https://github.com/mindspore-ai/hyper-parallel/pull/1782",
+      "topic": "训练优化"
+    },
+    {
+      "id": "hp-train-2305",
+      "project": "hyperparallel",
+      "name": "DeepSeek-V4.1",
+      "route": "图文联合图捕获失败：前向前准备图像布局",
+      "status": "社区实践",
+      "chips": [
+        "910B2"
+      ],
+      "url": "https://gitcode.com/mindspore/hyper-parallel/merge_requests/2305",
+      "note": "遇到 GuardOnDataDependentSymNode 时，把 patch 范围和 token 跨度校验移到前向之前，按图像展开换行符，一次 index_copy 插入图像块。4 层解码器、8 专家、1 层 ViT，每例两张图。单卡和 4 卡（TP2/EP2/FSDP2，关闭 SP）各做 10 步确定性 FP32 对照，联合图和 eager 的 loss、梯度范数及更新后参数逐步一致。",
+      "scene": "训练",
+      "guide": "https://github.com/mindspore-ai/hyper-parallel/pull/2016",
+      "topic": "训练优化"
+    },
+    {
+      "id": "hp-train-2171",
+      "project": "hyperparallel",
+      "name": "DeepSeek-V4.1（文本）",
+      "route": "A3 上对齐 Native 与 MegaMoE 的截断 SwiGLU",
+      "status": "社区实践",
+      "chips": [
+        "A3"
+      ],
+      "url": "https://gitcode.com/mindspore/hyper-parallel/merge_requests/2171",
+      "note": "投影为 BF16 时，按 CANN 的计算顺序执行 FP32 前反向，截断掩码包含边界，再恢复投影类型。A3 两种形状、阈值 2/10/100 回放与 CANN 逐位一致。另在固定训练分支对照 20 层、16 专家、EP8、4K，10 步 loss 最大绝对差约 0.000299，梯度范数约 0.00331。",
+      "scene": "训练",
+      "guide": "https://github.com/mindspore-ai/hyper-parallel/pull/1844",
+      "topic": "算子优化"
+    },
+    {
+      "id": "hp-train-2420",
+      "project": "hyperparallel",
+      "name": "DeepSeek-V4.1（文本）",
+      "route": "FSDP 联合图梯度累积：对照保留权重和逐微批归约",
+      "status": "社区实践",
+      "chips": [],
+      "url": "https://gitcode.com/mindspore/hyper-parallel/merge_requests/2420",
+      "note": "非流水线草稿，在别名写入完成后累积梯度；检查分片的物理形状和填充，再比较逻辑行。8 个 NPU、TP2/SP、EP2、Muon 与重计算，BF16 下 1/2 微批及保留权重开关共 64 对 eager/图模式记录，loss、梯度范数和 Indexer 更新量在日志精度内一致。步时有波动，首次 HCCL EI0015 原因未明。",
+      "scene": "训练",
+      "guide": "https://github.com/mindspore-ai/hyper-parallel/pull/2168",
+      "topic": "训练优化"
+    },
+    {
+      "id": "hp-train-2414",
+      "project": "hyperparallel",
+      "name": "Kimi-K3",
+      "route": "长序列 KDA 按头扫描：区分状态交换耗时与模型前反向",
+      "status": "社区实践",
+      "chips": [
+        "950DT"
+      ],
+      "url": "https://gitcode.com/mindspore/hyper-parallel/merge_requests/2414",
+      "note": "8 卡 BF16 合成权重与输入，state_cp_method=head_scan 搭配 ascendc 和 Triton；要求等长稠密分片、头数可整除，不支持拼接文档。128K 单层状态交换与合并的前反向中位耗时 0.991→0.368 ms。另在绑核的 64K 四块 K3 组件上，最慢卡前反向中位数 709.10→707.24 ms，仅降 0.26%，不含优化器或参数梯度归约。",
+      "scene": "训练",
+      "guide": "https://github.com/mindspore-ai/hyper-parallel/pull/2159",
+      "topic": "算子优化"
+    },
+    {
+      "id": "hp-train-2423",
+      "project": "hyperparallel",
+      "name": "Qwen3.5-MoE",
+      "route": "图文 FSDP：按需聚合嵌入行，分离专家分片并合并 AdamW 更新",
+      "status": "社区实践",
+      "chips": [
+        "910B3"
+      ],
+      "url": "https://gitcode.com/mindspore/hyper-parallel/merge_requests/2423",
+      "note": "8 卡 BF16、EP8、CP1、序长上限 4096，随机初始化，图文混合，不重算。开启分层计划、零拷贝、按行聚合与融合梯度归一化等。各跑 100 次更新，第 11–30 次取最慢卡同步时间，默认 2.66472 秒，两次优化平均 1.67183 秒。按行聚合要求嵌入不共享、均匀分片、每步只查一次；后续集成版本未复测。",
+      "scene": "训练",
+      "guide": "https://github.com/mindspore-ai/hyper-parallel/pull/2170",
+      "topic": "训练优化"
     }
   ],
   "pulls": [
