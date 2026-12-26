@@ -1,15 +1,7 @@
 {
-  "since": "2026-12-26T19:12:54Z",
+  "since": "2026-12-26T19:16:17Z",
   "failed": [],
   "records": [
-    {
-      "project": "sglang",
-      "url": "https://github.com/sgl-project/sglang/pull/59149",
-      "title": "[Perf] [NPU] attention: Overlap DeepSeek V4.1 attention preparation during target verification",
-      "by": "xiedeyantu",
-      "stage": "open",
-      "date": "2026-12-26"
-    },
     {
       "project": "vllm",
       "url": "https://github.com/vllm-project/vllm-ascend/pull/28062",
@@ -23,6 +15,14 @@
           "title": "[RFC]: standardize KV cache allocation process"
         }
       ]
+    },
+    {
+      "project": "sglang",
+      "url": "https://github.com/sgl-project/sglang/pull/59149",
+      "title": "[Perf] [NPU] attention: Overlap DeepSeek V4.1 attention preparation during target verification",
+      "by": "xiedeyantu",
+      "stage": "open",
+      "date": "2026-12-26"
     },
     {
       "project": "vllm",
