@@ -11041,7 +11041,7 @@
       "prs": [
         {
           "url": "https://github.com/vllm-project/vllm-ascend/pull/25737",
-          "date": "2026-12-26",
+          "date": "2026-12-27",
           "stage": "open",
           "by": "QwertyJack"
         }
@@ -11084,7 +11084,7 @@
       "prs": [
         {
           "url": "https://github.com/vllm-project/vllm-ascend/pull/25741",
-          "date": "2026-12-26",
+          "date": "2026-12-27",
           "stage": "open",
           "by": "QwertyJack"
         }
@@ -12796,7 +12796,7 @@
       "prs": [
         {
           "url": "https://github.com/vllm-project/vllm-ascend/pull/28665",
-          "date": "2026-12-26",
+          "date": "2026-12-27",
           "stage": "open",
           "by": "wang6788"
         }
