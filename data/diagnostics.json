@@ -817,6 +817,24 @@
       ]
     },
     {
+      "scene": null,
+      "issue": "https://github.com/hw-native-sys/pto-isa/issues/434",
+      "title": "[Bug][A2A3] TReshape names float8_e8m0_t unconditionally, breaking every A2A3 ccec build",
+      "updated": "2026-11-16T07:37:19Z",
+      "framework": "PTO Tile Library",
+      "project": "pto",
+      "reason": "completed",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "Fix: guard TRESHAPE E8M0 checks with architecture capabilities",
+          "url": "https://github.com/hw-native-sys/pto-isa/pull/436",
+          "stage": "closed",
+          "date": "2026-12-27"
+        }
+      ]
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/20211",
       "title": "[Bug]: prefix cache metrics stay at zero when enable_balance_scheduling is on",
