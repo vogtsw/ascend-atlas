@@ -1,6 +1,33 @@
 {
-  "updated": "2026-12-26T19:10:11.255Z",
+  "updated": "2026-12-27T02:17:29.119Z",
   "items": [
+    {
+      "number": 50,
+      "title": "[社区提问:vllm] DeepSeek-V4.1-Flash-1214 W4A8 在 910C 上四卡能启动，两卡为何失败？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910C\n- 链接：https://modelscope.cn/models/Eco-Tech/DeepSeek-V4.1-Flash-1214-w4a8/feedback/issueDetail/102230\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】魔搭原帖描述四卡 DP2/TP4 能部署，两卡 DP1/TP4 失败。这里的卡数与实际可见逻辑设备数还需确认。\n\n请问两组配置各暴露多少个设备，DP、TP 和各 rank 如何映射？希望补充两套启动命令、单卡显存、镜像版本、失败阶段及首个错误，确认是并行布局、显存预算还是通信问题。"
+    },
+    {
+      "number": 49,
+      "title": "[社区提问:vllm] Qwen4-35B-A3B W4A8 运行五六小时后失效，如何定位首个故障？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：昇腾（卡型待补）\n- 链接：https://modelscope.cn/models/Eco-Tech/Qwen4-35B-A3B-w4a8/feedback/issueDetail/102044\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】魔搭原帖称服务运行约 5–6 小时后必挂，尚不清楚是进程退出、请求超时还是服务失去响应。\n\n有没有相同权重的长稳记录？希望补充卡型、镜像版本、并发和输入输出长度，按时间对齐主机内存、HBM、KV 缓存占用、请求延迟、退出码与第一条异常，区分故障前后的变化。"
+    },
+    {
+      "number": 48,
+      "title": "[社区提问:vllm] Qwen4-35B-A3B W4A8-MTP 启动时反复等待共享内存广播块，如何定位？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：昇腾（卡型待补）\n- 链接：https://modelscope.cn/models/Eco-Tech/Qwen4-35B-A3B-w4a8-mtp/feedback/issueDetail/102558\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】魔搭用户使用 vLLM-Ascend v0.35.0rc1，启动时反复提示“No available shared memory broadcast block found in 60 seconds”。这条提示本身不能区分编译耗时、量化加载和进程异常。\n\n有同权重的成功配置或复现记录吗？请提供卡型和卡数、镜像与启动参数、各 rank 的首条异常、加载及图编译耗时，说明最终能否就绪和完成首个请求。"
+    },
     {
       "number": 2,
       "title": "[社区提问:vllm] Qwen4 BF16 双卡显式启用混合图时，失败发生在图捕获还是请求执行阶段？",
