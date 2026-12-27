@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-27T02:17:46.494Z",
+  "updated": "2026-12-27T03:43:35.584Z",
   "items": [
+    {
+      "number": 12,
+      "title": "[社区提问:pytorch] torch-npu 2.10.0 编译时模板文件为什么触发语法错误？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 1,
+      "body": "- 框架：PyTorch · torch_npu\n- 卡型：\n- 链接：https://gitcode.com/Ascend/pytorch/issues/7164\n- 领域：训练环境\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 待补信息 · 2026-12-26】日志显示 torchnpugen 模板中的占位符触发 SyntaxError，最终 pyc compile failed。自动分配负责人不表示问题已经解决。\n\n补齐源码分支、Python 和 PyTorch 版本、操作系统、构建入口及最小命令。确认用的是项目构建脚本还是全目录编译。\n\n以上为原帖记录，本站未独立复测。"
+    },
     {
       "number": 52,
       "title": "[社区提问:vllm] Qwen3.5-27B 在 910B 上四卡可运行、八卡失败，如何排查？",
@@ -342,15 +351,6 @@
       },
       "comments": 0,
       "body": "- 框架：CANN ops-nn\n- 卡型：960DT\n- 链接：https://gitcode.com/cann/ops-nn/issues/13872\n- 领域：其他\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 专项复测 · 2026-12-26】原帖在 Ascend 960DT、CANN 9.3.0 上记录 FP16 NCHW 用例。一个现象是 0x11c8 未匹配到 kernel，另有超时记录；作者已分析分块与同步逻辑。\n\n有同版本的复测记录吗？请按两类用例分别记录 shape、实际 key、构建版本、精度和耗时。\n\n以上为原帖记录，本站未独立复测。"
-    },
-    {
-      "number": 12,
-      "title": "[社区提问:pytorch] torch-npu 2.10.0 编译时模板文件为什么触发语法错误？",
-      "user": {
-        "login": "vogtsw"
-      },
-      "comments": 0,
-      "body": "- 框架：PyTorch · torch_npu\n- 卡型：\n- 链接：https://gitcode.com/Ascend/pytorch/issues/7164\n- 领域：训练环境\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 待补信息 · 2026-12-26】日志显示 torchnpugen 模板中的占位符触发 SyntaxError，最终 pyc compile failed。自动分配负责人不表示问题已经解决。\n\n补齐源码分支、Python 和 PyTorch 版本、操作系统、构建入口及最小命令。确认用的是项目构建脚本还是全目录编译。\n\n以上为原帖记录，本站未独立复测。"
     },
     {
       "number": 11,
