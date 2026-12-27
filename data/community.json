@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-27T03:43:35.584Z",
+  "updated": "2026-12-27T03:59:21.776Z",
   "items": [
+    {
+      "number": 49,
+      "title": "[社区提问:vllm] Qwen4-35B-A3B W4A8 运行五六小时后失效，如何定位首个故障？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 1,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：昇腾（卡型待补）\n- 链接：https://modelscope.cn/models/Eco-Tech/Qwen4-35B-A3B-w4a8/feedback/issueDetail/102044\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】魔搭原帖称服务运行约 5–6 小时后必挂，尚不清楚是进程退出、请求超时还是服务失去响应。\n\n有没有相同权重的长稳记录？希望补充卡型、镜像版本、并发和输入输出长度，按时间对齐主机内存、HBM、KV 缓存占用、请求延迟、退出码与第一条异常，区分故障前后的变化。"
+    },
     {
       "number": 12,
       "title": "[社区提问:pytorch] torch-npu 2.10.0 编译时模板文件为什么触发语法错误？",
@@ -36,15 +45,6 @@
       },
       "comments": 0,
       "body": "- 框架：vLLM-Ascend\n- 卡型：910C\n- 链接：https://modelscope.cn/models/Eco-Tech/DeepSeek-V4.1-Flash-1214-w4a8/feedback/issueDetail/102230\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】魔搭原帖描述四卡 DP2/TP4 能部署，两卡 DP1/TP4 失败。这里的卡数与实际可见逻辑设备数还需确认。\n\n请问两组配置各暴露多少个设备，DP、TP 和各 rank 如何映射？希望补充两套启动命令、单卡显存、镜像版本、失败阶段及首个错误，确认是并行布局、显存预算还是通信问题。"
-    },
-    {
-      "number": 49,
-      "title": "[社区提问:vllm] Qwen4-35B-A3B W4A8 运行五六小时后失效，如何定位首个故障？",
-      "user": {
-        "login": "vogtsw"
-      },
-      "comments": 0,
-      "body": "- 框架：vLLM-Ascend\n- 卡型：昇腾（卡型待补）\n- 链接：https://modelscope.cn/models/Eco-Tech/Qwen4-35B-A3B-w4a8/feedback/issueDetail/102044\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】魔搭原帖称服务运行约 5–6 小时后必挂，尚不清楚是进程退出、请求超时还是服务失去响应。\n\n有没有相同权重的长稳记录？希望补充卡型、镜像版本、并发和输入输出长度，按时间对齐主机内存、HBM、KV 缓存占用、请求延迟、退出码与第一条异常，区分故障前后的变化。"
     },
     {
       "number": 48,
