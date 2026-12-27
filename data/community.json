@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-27T09:15:13.065Z",
+  "updated": "2026-12-27T09:44:36.938Z",
   "items": [
+    {
+      "number": 49,
+      "title": "[社区提问:vllm] Qwen4-35B-A3B W4A8 运行五六小时后失效，如何定位首个故障？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 2,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：昇腾（卡型待补）\n- 链接：https://modelscope.cn/models/Eco-Tech/Qwen4-35B-A3B-w4a8/feedback/issueDetail/102044\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】魔搭原帖称服务运行约 5–6 小时后必挂，尚不清楚是进程退出、请求超时还是服务失去响应。\n\n有没有相同权重的长稳记录？希望补充卡型、镜像版本、并发和输入输出长度，按时间对齐主机内存、HBM、KV 缓存占用、请求延迟、退出码与第一条异常，区分故障前后的变化。"
+    },
     {
       "number": 34,
       "title": "[社区提问:vllm] Qwen4 补齐到 64 行后，前 60 行的 GEMM 结果在 910B3 上也会变吗？",
@@ -39,15 +48,6 @@
       },
       "comments": 2,
       "body": "- 框架：vLLM-Ascend\n- 卡型：910B3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/27839\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\nQwen4-35B-A3B 在 A2 BF16 TP2 混合图下曾出现 LoRA 输出 NaN 或 MTP1 的 QSA 异常。新 nightly 加上 #28388 后，默认 FULL_DECODE_ONLY 两组均通过，显式 FULL_AND_PIECEWISE 却在启动时 capture_end 报 507903。\n\n有没有同学在相同版本组合下复现？希望分别记录 LoRA、MTP1 两组的版本、实际图模式、首次失败阶段和首个错误码，区分图捕获失败和服务启动后的异常。\n\n复测记录：https://github.com/vllm-project/vllm-ascend/pull/28388#issuecomment-8083611930"
-    },
-    {
-      "number": 49,
-      "title": "[社区提问:vllm] Qwen4-35B-A3B W4A8 运行五六小时后失效，如何定位首个故障？",
-      "user": {
-        "login": "vogtsw"
-      },
-      "comments": 1,
-      "body": "- 框架：vLLM-Ascend\n- 卡型：昇腾（卡型待补）\n- 链接：https://modelscope.cn/models/Eco-Tech/Qwen4-35B-A3B-w4a8/feedback/issueDetail/102044\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】魔搭原帖称服务运行约 5–6 小时后必挂，尚不清楚是进程退出、请求超时还是服务失去响应。\n\n有没有相同权重的长稳记录？希望补充卡型、镜像版本、并发和输入输出长度，按时间对齐主机内存、HBM、KV 缓存占用、请求延迟、退出码与第一条异常，区分故障前后的变化。"
     },
     {
       "number": 12,
