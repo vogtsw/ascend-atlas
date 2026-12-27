@@ -1,6 +1,24 @@
 {
-  "updated": "2026-12-27T02:17:29.119Z",
+  "updated": "2026-12-27T02:17:46.494Z",
   "items": [
+    {
+      "number": 52,
+      "title": "[社区提问:vllm] Qwen3.5-27B 在 910B 上四卡可运行、八卡失败，如何排查？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B × 4 / 8\n- 链接：https://modelscope.cn/models/Qwen/Qwen3.5-27B/feedback/issueDetail/67805\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】魔搭用户在 vLLM 0.17.0 上反馈四卡可用、八卡运行失败。原帖较早，当前版本是否仍受影响尚未确认。\n\n希望补充准确卡型、驱动和 CANN 版本、两组并行配置、卡间拓扑、首个失败 rank 及日志。有没有在新版相同硬件上的四卡与八卡对照，能确认可用版本或修复方式？"
+    },
+    {
+      "number": 51,
+      "title": "[社区提问:vllm] Qwen4-35B-A3B W4A8C8 在单机八张 32 GB 910B4 上，能承载多少并发？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B4 32 GB × 8\n- 链接：https://modelscope.cn/models/Eco-Tech/Qwen4-35B-A3B-w4a8c8/feedback/issueDetail/102078\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】魔搭原帖已有启动配置，跟帖 #102671 继续询问 8×32 GB 910B4 的并发与吞吐。成功启动的配置未提供这一规模的压测结果。\n\n能否提供可复测的镜像、驱动、CANN 版本、并行参数与 KV 配置？请固定输入与输出长度，分档报告并发、成功请求数、req/s、输出 tokens/s、首字延迟和错误率。"
+    },
     {
       "number": 50,
       "title": "[社区提问:vllm] DeepSeek-V4.1-Flash-1214 W4A8 在 910C 上四卡能启动，两卡为何失败？",
