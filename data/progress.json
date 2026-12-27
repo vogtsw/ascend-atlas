@@ -19520,7 +19520,13 @@
       "title": "[Feat] [NPU] attention: Add decode context parallelism for GQA",
       "by": "xuhuan51",
       "stage": "open",
-      "date": "2026-12-25"
+      "date": "2026-12-25",
+      "issues": [
+        {
+          "url": "https://github.com/sgl-project/sglang/issues/29736",
+          "title": "[Roadmap][DCP] Decode Context Parallelism & Helix Parallelism (2026 Q4)"
+        }
+      ]
     },
     {
       "project": "vllm",
@@ -19618,6 +19624,10 @@
       "stage": "draft",
       "date": "2026-12-25",
       "issues": [
+        {
+          "url": "https://github.com/sgl-project/sglang/issues/55529",
+          "title": "[Feature] [RFC] diffusion/minimax-h3: a tile decode schedule hook in the video VAE, so a backend can schedule tiles across temporal windows"
+        },
         {
           "url": "https://github.com/sgl-project/sglang/issues/55809",
           "title": "[Feature] [NPU] MiniMax-H3 acceleration roadmap"
