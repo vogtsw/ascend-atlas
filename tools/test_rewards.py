@@ -18,6 +18,19 @@ class Rewards(unittest.TestCase):
         tasks={t['id']:t for t in board(self.tasks,self.events)['tasks']}
         decide(self.events,tasks,self.tasks,action,n,proof,str(run),'2026-12-26T00:10:00Z',fake)
 
+    def test_name_uses_author_id_and_never_creates_points(self):
+        post = dict(self.tasks[1], title='[Atlas 昵称]', body='榜单昵称：双卡实验室')
+        posts = {1:post}
+        self.assertEqual(board(posts, [])['profiles'], {})
+        ledger = [dict(userId=10, points=20)]
+        self.assertEqual(board(posts, ledger)['profiles'], {'10':'双卡实验室'})
+        posts[2] = dict(self.tasks[2], title='[Atlas 昵称]', body='榜单昵称：别人的名字')
+        posts[3] = dict(post, number=3, body='榜单昵称：bad\\nuserId:20')
+        self.assertEqual(board(posts, ledger)['profiles'], {'10':'双卡实验室'})
+        posts[4] = dict(post, number=4, body='恢复默认')
+        self.assertEqual(board(posts, ledger)['profiles'], {})
+        self.assertEqual(ledger, [dict(userId=10, points=20)])
+
     def test_accept_only_once(self):
         def task():
             return next(t for t in board(self.tasks,self.events)['tasks'] if t['id']=='verl')

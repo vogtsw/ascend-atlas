@@ -127,6 +127,22 @@ def diagnostics(issues, prs, projects):
                 groups=[dict(name=k,check=note) for k,reg,note in SYMPTOMS],records=records)
 
 
+def scouting(issues, progress):
+    # Key by exact public URL: edited posts must never inherit an unrelated review.
+    review = read('checkpoints')
+    index = {r['url']: r for r in issues['records']}
+    prs = {r['url']: r for r in progress}
+    rows = {}
+    for url, note in review.items():
+        issue = index.get(url, {})
+        change = prs.get(note['change'], {})
+        rows[url] = {**note, 'issueState': issue.get('state', note.get('issueState')),
+                     'changeStage': change.get('stage', note.get('changeStage')),
+                     'released': note.get('released'), 'verified': note.get('verified'),
+                     'issueUpdated': issue.get('updated'), 'changeUpdated': change.get('date')}
+    return dict(records=rows)
+
+
 def main():
     catalog = read('atlas')
     progress = read('progress')['records']
@@ -142,7 +158,9 @@ def main():
     write('solutions', doc)
     for key, scene in [('training','训练'),('inference','推理'),('other',None)]:
         write('by-scene/'+key,{'records':[r for r in records if r.get('scene')==scene]})
-    diag = diagnostics(read('issues')['records'],progress,{p['id']:p['name'] for p in catalog['projects']})
+    issues = read('issues')
+    write('scouting', scouting(issues, progress))
+    diag = diagnostics(issues['records'],progress,{p['id']:p['name'] for p in catalog['projects']})
     write('diagnostics',diag)
     print(len(records),'solutions;',len(diag['records']),'issue leads')
 

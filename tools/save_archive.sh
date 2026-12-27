@@ -20,7 +20,7 @@ for attempt in 1 2 3; do
   cp "$RUNNER_TEMP/$1.json" "$archive"
   python3 tools/progress.py
   python3 tools/build_evidence.py
-  git add "$archive" data/progress.json data/diagnostics.json data/solutions.json data/by-scene
+  git add "$archive" data/progress.json data/scouting.json data/diagnostics.json data/solutions.json data/by-scene
   if git diff --cached --quiet; then break; fi
   git commit -m "Sync $1 and rebuild linked evidence"
   if git push origin HEAD:main; then break; fi

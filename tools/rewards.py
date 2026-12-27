@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import unicodedata
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -58,6 +59,10 @@ def catalog(issues, ledger):
         a,b,c=(spec[k] for k in ('difficulty','impact','validation'))
         check(a in range(3) and b in range(3) and c in (0,1), 'Invalid score')
         idx=min(a+b+c,4)
+        for field in ('referenceCards', 'requiredCards'):
+            spec.setdefault(field, None)
+            check(spec[field] is None or type(spec[field]) is int and spec[field] > 0, 'Invalid card count')
+        spec.setdefault('needs', [])
         tasks[key]=dict(id=key,**spec,framework=p['name'],kind=t['kind'],area=t['area'],
                         acceptance=t['accept'],context=t['context'],projectUrl=p['links'][0],
                         level='L'+str(idx+1),points=LEVELS[idx],status='待认领',claims=[])
@@ -150,8 +155,30 @@ def decide(ledger, tasks, issues, action, number, proof, run, now, fetch=api):
     ledger.append(event)
 
 
+def profiles(issues, ledger):
+    # Never parse a target login or an award from the post. Only its GitHub
+    # author may change their own public label. A later reset wins.
+    active = {e['userId'] for e in ledger if not e.get('revoked')}
+    names = {}
+    for post in sorted(issues.values(), key=lambda i: (i.get('updated_at', ''), i['number'])):
+        if post['title'] != '[Atlas 昵称]' or post['user']['type'] != 'User':
+            continue
+        uid = post['user']['id']
+        if uid not in active:
+            continue
+        text = unicodedata.normalize('NFKC', post.get('body') or '').strip()
+        if text == '恢复默认':
+            names.pop(str(uid), None)
+            continue
+        if text.startswith('榜单昵称:'):
+            name = text[len('榜单昵称:'):].strip(' ')
+            if re.fullmatch(r'[\u3400-\u9fffA-Za-z0-9][\u3400-\u9fffA-Za-z0-9_ -]{0,19}', name):
+                names[str(uid)] = name
+    return names
+
+
 def board(issues, ledger):
-    return dict(unit='AP', levels=LEVELS, rules=RULES,
+    return dict(unit='AP', levels=LEVELS, rules=RULES, profiles=profiles(issues, ledger),
                 rubric={'difficulty':['核对已有步骤','定位或改动单个环节','核心机制或多组件联调'],
                         'impact':['单个环境','同框架可复用','跨框架可复用'],
                         'validation':['常规验证','额外对照、跨版本或多机验证']},

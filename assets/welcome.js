@@ -4,11 +4,11 @@
  const el=selector=>root.querySelector(selector);
  const all=selector=>[...root.querySelectorAll(selector)];
  const skill='https://vogtsw.github.io/ascend-atlas/skills/ascend-atlas/SKILL.md';
- const pkg='https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.6.0.tgz';
+ const pkg='https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.7.0.tgz';
  const args=['-y','--package='+pkg,'ascend-atlas-mcp'];
  const config={command:'npx',args};
  const cases=[
-  ['悬赏任务','Bounties','用 list_bounties 或读取 data/rewards.json，找仍可认领的悬赏，列出 AP、难度、是否需要真机与验收标准。匹配我的设备后，用 prepare_claim 生成认领草稿，不发布。','Find open bounties via list_bounties or data/rewards.json. Show AP, hardware and acceptance criteria. Draft only.'],
+  ['悬赏任务','Bounties','用 list_bounties 或读取 data/rewards.json，找仍可认领的悬赏，列出 AP、难度、是否需要真机与验收标准。用 recommend_task 传入 chip、cards，核对原测规模和验收卡数、权重、既有实测。只用 prepare_claim 起草。提交成果后可用 prepare_profile 设置榜单昵称，未经确认不发布。','Find open bounties via list_bounties or data/rewards.json. Show AP, hardware and acceptance criteria. Draft only.'],
   ['查找方案','Find recipes','帮我查找 DeepSeek-V4-Flash 在昇腾 A3 上的推理方案，列出配置、实测结果和来源。','Find DeepSeek-V4-Flash inference recipes for Ascend A3. Include settings, measurements and sources.'],
   ['公开基线','Public results','我没有本地昇腾卡。用 search_solutions（publicOnly: true）或 data/solutions.json 查 Qwen3.5-2B 的公开训练基线。核对原文、版本、卡数、统计口径和限制。没有同条件对照就只列参考值，勿算提升。可用 prepare_reference 生成资料草稿，仅预览。','I have no local NPU. Find public Qwen3.5-2B training measurements, verify sources and conditions, and distinguish them from local runs. Do not infer speedup. Draft only.'],
   ['接力实验','Continue a trial','在 Ascend Atlas 读取 glm53-mhc 的配方和后续实验。先核对我的卡型、版本和设备授权，再设计单变量对照，记录精度、耗时、失败与限制。只生成脱敏投稿预览。','Read the glm53-mhc recipe and follow-ups. Check hardware, versions and authorization before designing a controlled trial. Record accuracy, time, failures and limits. Only draft a redacted report.'],

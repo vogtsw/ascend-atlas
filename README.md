@@ -124,7 +124,9 @@ python tools/atlas.py check
 
 ## 悬赏与积分
 
-[查询悬赏](https://vogtsw.github.io/ascend-atlas/#tasks?tab=悬赏任务) · [贡献榜](https://vogtsw.github.io/ascend-atlas/#tasks?tab=贡献榜) · [定分和后台验收规则](REWARDS.md)。用本人的 GitHub 账号认领，完成后回到原帖补充 PR 或报告。AP 按交付标准定分，认领不发分。MCP 1.6.0 可用 `list_bounties`、`get_contributor` 查悬赏和积分。
+[查询悬赏](https://vogtsw.github.io/ascend-atlas/#tasks?tab=悬赏任务) · [贡献榜](https://vogtsw.github.io/ascend-atlas/#tasks?tab=贡献榜) · [定分和后台验收规则](REWARDS.md)。用本人的 GitHub 账号认领，完成后回到原帖补充 PR 或报告。AP 按交付标准定分，认领不发分。[排行榜与昵称](https://vogtsw.github.io/ascend-atlas/#tasks?tab=board)：验收后按账号 ID 计分。可自选公开昵称，账号与证据仍公开。用 `prepare_profile` 生成改名预览。
+
+双卡选题：`recommend_task({"chip":"910B3","cards":2})`，分别检查候选、待核资源和排除原因；`search_community` 返回已有验证和待核条件（有来源时）。MCP 1.7.0 可用 `list_bounties`、`get_contributor` 查悬赏和积分。
 
 ## 在自己的设备上做实验
 

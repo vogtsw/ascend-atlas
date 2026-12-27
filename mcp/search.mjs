@@ -54,7 +54,7 @@ export async function search(name, args={}, get=read) {
   const words=(args.query||'').trim().split(/\s+/).map(normalize);
   const matches=(...fields)=>{
     const line=normalize(fields.join(' '));
-    return words.every(word=>line.includes(word));
+    return words.every(word=>name==='search_community'&&/^#\d+$/.test(word)?fields.includes(word):line.includes(word));
   };
   const chip=normalize(args.chip||'');
   const hardware=row=>!chip||row.chips.some(c=>normalize(c)===chip||(chip==='950'&&c.startsWith('950')));
@@ -62,8 +62,11 @@ export async function search(name, args={}, get=read) {
   const result=(rows,meta={})=>({...meta,total:rows.length,items:rows.slice(0,limit)});
   if(name==='search_community'){
     const {items,updated}=await get('community');
+    let reviews;
+    try{reviews=(await get('scouting')).records}catch{/* reviews optional on older mirrors */}
     return result(items.filter(p=>p.title&&matches(p.title,p.body,p.user.login,'#'+p.number))
-      .map(p=>({...p,url:'https://github.com/vogtsw/ascend-atlas/issues/'+p.number})),{updated});
+      .map(p=>({...p,url:'https://github.com/vogtsw/ascend-atlas/issues/'+p.number,
+        checkpoint:reviews?.[p.body?.match(/^- 链接：(https:\/\/\S+)/m)?.[1]]||null})),{updated,reviewsAvailable:!!reviews});
   }
   if(name==='trace_issues'){
     const [issues,progress]=await Promise.all([get('issues'),get('progress')]);

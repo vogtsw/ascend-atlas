@@ -7,7 +7,17 @@
     "requiresNpu": true,
     "chips": [
       "A2"
-    ]
+    ],
+    "referenceCards": 2,
+    "requiredCards": 2,
+    "needs": [
+      "Qwen4-35B-A3B 权重",
+      "LoRA 适配器",
+      "MTP 配置"
+    ],
+    "tested": "原帖记录双卡图模式异常。",
+    "next": "分别对照 LoRA、MTP，记录速度和数值稳定性。",
+    "evidenceUrl": "https://github.com/vllm-project/vllm-ascend/issues/27839"
   },
   "verl": {
     "title": "降低批量 QSA 的显存占用",
@@ -81,7 +91,16 @@
     "requiresNpu": true,
     "chips": [
       "910B3"
-    ]
+    ],
+    "referenceCards": 8,
+    "needs": [
+      "Ray",
+      "FSDP",
+      "可用训练权重"
+    ],
+    "tested": "原作者在单机 8 张 910B3 上跑通，PR 已合入。",
+    "next": "待独立复测。缩小规模前先确认验收范围。",
+    "evidenceUrl": "https://github.com/agentscope-ai/Trinity-RFT/pull/605"
   },
   "agent-lightning": {
     "title": "复现 SQL Agent 的昇腾训练流程",

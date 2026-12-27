@@ -1,0 +1,31 @@
+{
+  "https://github.com/vllm-project/vllm-ascend/issues/27839": {
+    "change": "https://github.com/vllm-project/vllm-ascend/pull/28388",
+    "tested": "已有 nightly 对照，显式混合图仍有失败记录。",
+    "next": "固定镜像，分别核对 LoRA、MTP 和实际图模式。",
+    "referenceCards": 2,
+    "reviewDate": "2026-12-27"
+  },
+  "https://github.com/vllm-project/vllm-ascend/issues/25297": {
+    "change": "https://github.com/vllm-project/vllm-ascend/pull/25329",
+    "tested": "相关文档记录最小加载，未覆盖 GDN 训练。",
+    "next": "需要训练配方、数据和适配器；分别验证更新与直载。",
+    "referenceCards": 2,
+    "reviewDate": "2026-12-27"
+  },
+  "https://gitcode.com/Ascend/MindSpeed-LLM/issues/2041": {
+    "change": "https://gitcode.com/Ascend/MindSpeed-LLM/merge_requests/5390",
+    "changeStage": "merged",
+    "issueState": "open",
+    "tested": "已有 CPU 构建记录，不能推断训练成功。",
+    "next": "先核对镜像摘要和实际加载路径；预训练、LoRA 首步分别验收。",
+    "probeCards": 0,
+    "reviewDate": "2026-12-27"
+  },
+  "https://gitcode.com/Ascend/MindSpeed-MM/issues/843": {
+    "change": "https://gitcode.com/Ascend/MindSpeed-MM/merge_requests/3395",
+    "tested": "已有最小复现，不能推断已修复。",
+    "next": "对照数据集版本和分片类型，核对异常回退路径。",
+    "reviewDate": "2026-12-27"
+  }
+}
