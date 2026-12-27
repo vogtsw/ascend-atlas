@@ -1040,6 +1040,19 @@
       ]
     },
     {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/12225",
+      "title": "[Bug][NPU]: Nightly / CI failed - LingBot World Accuracy Test · NPU Outputs - vbench and wbench score floors failed",
+      "updated": "2026-12-27T07:16:01Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/sgl-project/sglang/issues/46508",
       "title": "[Bug][MUSA] fa3: scheduler metadata is computed from the draft backend under speculative decoding, hanging when the radix cache hits",
