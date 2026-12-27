@@ -48,15 +48,30 @@ def relevant(slug, item):
     return bool(MARKERS.search(" ".join([item["title"], *labels, body])))
 
 
-def query(variables):
+LINK_QUERY = """
+query($owner:String!, $name:String!, $number:Int!) {
+  repository(owner:$owner, name:$name) {
+    isPrivate
+    issueOrPullRequest(number:$number) {
+      ... on Issue { url title state stateReason createdAt updatedAt }
+    }
+  }
+}
+"""
+
+
+def query(variables, document=QUERY):
     req = Request("https://api.github.com/graphql",
-                  data=json.dumps(dict(query=QUERY, variables=variables)).encode(),
+                  data=json.dumps(dict(query=document, variables=variables)).encode(),
                   headers={"Authorization": "Bearer " + os.environ["GITHUB_TOKEN"],
                            "Content-Type": "application/json", "User-Agent": "Ascend-Atlas"})
     for attempt in range(3):
         try:
             with urlopen(req, timeout=40) as response:
                 answer = json.load(response)
+            if document == LINK_QUERY and answer.get("errors") and all(
+                    e.get("type") == "NOT_FOUND" for e in answer["errors"]):
+                return None
             if answer.get("errors"):
                 raise ValueError(answer["errors"][0]["message"])
             return answer["data"]["repository"]
@@ -64,6 +79,48 @@ def query(variables):
             if attempt == 2 or isinstance(exc, HTTPError) and exc.code in (401, 403):
                 raise
             time.sleep(2 ** attempt)
+
+
+def store(rows, url, project, item):
+    row = dict(project=project, url=url, title=item["title"], state=item["state"].lower(),
+               created=item["createdAt"], updated=item["updatedAt"])
+    if item.get("stateReason"):
+        row["reason"] = item["stateReason"].lower()
+    rows[url.lower()] = row
+
+
+def linked_candidates(prs, manual):
+    # General-purpose repositories may describe the device only in the PR.
+    links = {}
+    for pr in prs:
+        slug = pr["url"].removeprefix("https://github.com/").split("/pull/")[0].lower()
+        if pr.get("context_only") or "ascend" in slug or slug == "hw-native-sys/pto-isa":
+            continue
+        if pr["url"] in manual:
+            refs = [manual[pr["url"]]]
+        elif MARKERS.search(pr["title"]):
+            refs = pr.get("references", [])
+        else:
+            continue
+        for url in refs:
+            match = re.fullmatch(r"https://github[.]com/([\w.-]+/[\w.-]+)/issues/([1-9]\d{0,8})", url)
+            if match and match[1].lower() == slug:
+                links.setdefault(slug, set()).add(int(match[2]))
+    return links
+
+
+def collect_linked(slug, project, numbers, rows):
+    owner, name = slug.split("/")
+    for number in sorted(numbers):
+        key = f"https://github.com/{slug}/issues/{number}".lower()
+        if key in rows:
+            continue
+        repo = query(dict(owner=owner, name=name, number=number), LINK_QUERY)
+        if not repo or repo["isPrivate"]:
+            continue
+        item = repo["issueOrPullRequest"]
+        if item and item.get("url", "").lower() == key and item["updatedAt"] >= START:
+            store(rows, item["url"], project, item)
 
 
 def collect(slug, project, since, rows):
@@ -80,11 +137,7 @@ def collect(slug, project, since, rows):
             url = f'https://github.com/{repository["nameWithOwner"]}/issues/{item["number"]}'
             if item["updatedAt"] < START or (url.lower() not in rows and not relevant(slug, item)):
                 continue
-            rows[url.lower()] = dict(project=project, url=url, title=item["title"],
-                                     state=item["state"].lower(), created=item["createdAt"],
-                                     updated=item["updatedAt"])
-            if item.get("stateReason"):
-                rows[url.lower()]["reason"] = item["stateReason"].lower()
+            store(rows, url, project, item)
         if not page["pageInfo"]["hasNextPage"]:
             return scanned
         cursor = page["pageInfo"]["endCursor"]
@@ -105,10 +158,13 @@ def main():
     before = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     catalog = sources(json.loads((DATA / "atlas.json").read_bytes()))
     cursors = {slug: cursors[slug] for slug, _ in catalog if slug in cursors}
+    links = linked_candidates(json.loads((DATA / "prs.json").read_bytes())["records"],
+                              json.loads((DATA / "links.json").read_bytes()))
     for slug, project in catalog:
         try:
             pending = rows.copy()
             count = collect(slug, project, overlap(cursors.get(slug, START)), pending)
+            collect_linked(slug, project, links.get(slug.lower(), ()), pending)
             rows = pending
             cursors[slug] = before
             print(slug, count, "scanned;", len(rows), "saved", flush=True)
