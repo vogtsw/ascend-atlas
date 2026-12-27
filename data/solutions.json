@@ -17951,7 +17951,9 @@
       "source": "https://github.com/vllm-project/vllm-ascend/pull/28059",
       "reproduce": "先查看来源，核对版本、数据与设备。固定总设备数与批量，只改并行布局，记录通信时间与端到端吞吐。",
       "metrics": [],
-      "issues": [],
+      "issues": [
+        "https://github.com/vllm-project/vllm-ascend/issues/28685"
+      ],
       "prs": [
         {
           "url": "https://github.com/vllm-project/vllm-ascend/pull/28059",

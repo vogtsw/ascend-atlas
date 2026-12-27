@@ -308,7 +308,13 @@
       "title": "[Doc] Add VLLM_ENGINE_READY_TIMEOUT_S to the 950DT single-node script",
       "by": "haidiniao",
       "stage": "open",
-      "date": "2026-12-27"
+      "date": "2026-12-27",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28674",
+          "title": "[Doc]: Feedback for `/zh-cn/latest/tutorials/models/DeepSeek-V4.1-Flash.html`"
+        }
+      ]
     },
     {
       "project": "vllm",
@@ -410,7 +416,13 @@
       "title": "fix(deepseek_v3): cast pid_b to int64 in _bmm_kernel when large tensor flags are set",
       "by": "aplatogg",
       "stage": "open",
-      "date": "2026-12-27"
+      "date": "2026-12-27",
+      "issues": [
+        {
+          "url": "https://github.com/ByteDance-Seed/VeOmni/issues/1712",
+          "title": "[Bug]: _bmm_kernel omits int64 cast on pid_b even when A_LARGE/B_LARGE/C_LARGE is True, causing int32 pointer overflow"
+        }
+      ]
     },
     {
       "project": "sglang",
@@ -3626,7 +3638,13 @@
       "title": "[Doc] Clarify which FlashComm settings were removed in v0.26.0rc1",
       "by": "Zhaocen",
       "stage": "merged",
-      "date": "2026-12-26"
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/10464",
+          "title": "[Usage]: 现在支持在哪些模型上使用FLASHCOMM2、FLASHCOMM3？应该如何使用，没看到文档介绍？"
+        }
+      ]
     },
     {
       "project": "sglang",
@@ -3730,7 +3748,13 @@
       "title": "[Doc] Clarify Qwen3.6-35B-A3B hardware requirements and NPU allocation",
       "by": "744570676",
       "stage": "merged",
-      "date": "2026-12-26"
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/16092",
+          "title": "[Doc]: Feedback for `/zh-cn/main/tutorials/models/Qwen3.6-35B-A3B.html`"
+        }
+      ]
     },
     {
       "project": "vllm",
@@ -4262,7 +4286,13 @@
       "title": "[BugFix][v0.35.0rc] Restore MegaMoE DP synchronization on Ascend A2 and A3",
       "by": "GDzhu01",
       "stage": "merged",
-      "date": "2026-12-26"
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28685",
+          "title": "[Bug]: A2/A3 CANN MegaMoE skips DP sync after #24148, dropping x_active_mask and causing >2x decode TPOT regression"
+        }
+      ]
     },
     {
       "project": "vllm",
@@ -4270,7 +4300,13 @@
       "title": "[BugFix] Restore MegaMoE DP synchronization on Ascend A2 and A3",
       "by": "GDzhu01",
       "stage": "merged",
-      "date": "2026-12-26"
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28685",
+          "title": "[Bug]: A2/A3 CANN MegaMoE skips DP sync after #24148, dropping x_active_mask and causing >2x decode TPOT regression"
+        }
+      ]
     },
     {
       "project": "vllm",
@@ -4732,7 +4768,13 @@
       "title": "[BugFix][Doc] Fix `make gen-zh` crashing on a shadowed stdlib module",
       "by": "crazy-git-helu",
       "stage": "open",
-      "date": "2026-12-26"
+      "date": "2026-12-26",
+      "issues": [
+        {
+          "url": "https://github.com/vllm-project/vllm-ascend/issues/28675",
+          "title": "[Bug]: `make gen-zh` fails with \"cannot import name 'bisect' from 'bisect'\""
+        }
+      ]
     },
     {
       "project": "vllm",

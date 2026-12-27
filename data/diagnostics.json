@@ -33,6 +33,78 @@
   "records": [
     {
       "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/28244",
+      "title": "[Bug]: 模型幻觉了",
+      "updated": "2026-12-26T12:56:56Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "reason": "completed",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[BugFix][Frontend] Fix DeepSeek-V4.1 leading system prompt rendering",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28251",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/28196",
+      "title": "[Doc]: No preset=baseline single-node command for MiniMax-M3.1-Flash A3 W4A8 (TP4, DP4) on rc0.35 — only the tuned nightly preset",
+      "updated": "2026-12-26T10:00:57Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "reason": "completed",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Doc][Recipe] Fix the MiniMax-M3.1-Flash A3 baseline and filter variants by hardware",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28494",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/10464",
+      "title": "[Usage]: 现在支持在哪些模型上使用FLASHCOMM2、FLASHCOMM3？应该如何使用，没看到文档介绍？",
+      "updated": "2026-12-26T09:42:39Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "reason": "completed",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Doc] Clarify which FlashComm settings were removed in v0.26.0rc1",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28310",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/16092",
+      "title": "[Doc]: Feedback for `/zh-cn/main/tutorials/models/Qwen3.6-35B-A3B.html`",
+      "updated": "2026-12-26T09:27:33Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "reason": "completed",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[Doc] Clarify Qwen3.6-35B-A3B hardware requirements and NPU allocation",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27602",
+          "stage": "merged",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/21208",
       "title": "[Doc]: Feedback for `/zh-cn/latest/tutorials/models/DeepSeek-V4.1-Flash.html`",
       "updated": "2026-12-26T07:28:01Z",
@@ -969,11 +1041,89 @@
     },
     {
       "scene": "推理",
+      "issue": "https://github.com/sgl-project/sglang/issues/46508",
+      "title": "[Bug][MUSA] fa3: scheduler metadata is computed from the draft backend under speculative decoding, hanging when the radix cache hits",
+      "updated": "2026-12-27T00:16:42Z",
+      "framework": "SGLang",
+      "project": "sglang",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/sgl-project/sglang/issues/53828",
+      "title": "[Bug] Non-positive `--page-size` bypasses validation and crashes startup internally",
+      "updated": "2026-12-26T17:59:00Z",
+      "framework": "SGLang",
+      "project": "sglang",
+      "reason": "not_planned",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/14666",
+      "title": "[Bug] Qwen3-VL-8B-Instruct fails to start with draft_model speculative decoding: M-RoPE not supported",
+      "updated": "2026-12-26T11:59:01Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "reason": "not_planned",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/ModelEngine-Group/unified-cache-management/issues/2079",
+      "title": "[Bug]:  A5 上按官网配置以 1P1D 拉起 MiniMax-M3-MXFP8（Decode 图模式 `FULL_DECODE_ONLY`）时，Decode 在图捕获阶段 HcclAllGather 报 `rtsIpcMemGetExportKey` driver error:internal error，无法启动",
+      "updated": "2026-12-26T09:15:54Z",
+      "framework": "UCM",
+      "project": "ucm",
+      "reason": "completed",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/22817",
+      "title": "[Bug]: DeepSeek 4.1 flash w4a8 四机3p1d权重加载慢导致超时",
+      "updated": "2026-12-26T09:02:39Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/25581",
       "title": "[Bug]: `enable_fused_mc2=2` crashes on any prefill batch with 256–16383 tokens (`aclnnMatmulReduceScatterV2`, 507018)",
       "updated": "2026-12-26T06:54:13Z",
       "framework": "vLLM-Ascend",
       "project": "vllm",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/13022",
+      "title": "[Bug]: Nightly CI #23591 - Omni · Function Test with H100 · Single-GPU - tests/e2e/online_serving/test_minicpmo_4_5_expansion.py::test_text_to_audio_long_form_001[default] - AssertionError: The audio content is not same as the text (Whisper transcript appends repeated 打赏)",
+      "updated": "2026-12-26T01:37:09Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
       "reason": "completed",
       "symptoms": [
         "启动或执行失败"
@@ -1007,6 +1157,20 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/13023",
+      "title": "[Bug]: Nightly CI #23591 - Omni · MiniCPM-o 4.5 · Async Duplex Omni-DuplexEval Accuracy and Perf Test - test_minicpmo_4_5_omni_duplex_eval-c1_perf - Stage-0 failed during prefill: timed out (14/15 completed)",
+      "updated": "2026-12-25T08:30:59Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住",
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/27495",
       "title": "[Patch Sunset] Remove the TP HCCL initialization barrier for FA3 on Ascend A2",
@@ -1030,6 +1194,19 @@
       "symptoms": [
         "超时或卡住",
         "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/ModelEngine-Group/unified-cache-management/issues/1929",
+      "title": "[Bug]: A5上使用vllm-ascend:v0.34.0rc1镜像测试DeepSeek-V4.1-Flash模型精度时，Prefill节点出现流同步失败后服务崩溃",
+      "updated": "2026-12-25T02:28:32Z",
+      "framework": "UCM",
+      "project": "ucm",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
       ],
       "prs": []
     },
@@ -1073,6 +1250,19 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/ModelEngine-Group/unified-cache-management/issues/1880",
+      "title": "[Bug] UCMConnector crashes with `Invalid fallback NUMA worker geometry: rank=N, count=TP` when TP < visible device count (TP=2, DP=8 on 16 NPUs)",
+      "updated": "2026-12-24T02:53:06Z",
+      "framework": "UCM",
+      "project": "ucm",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/sgl-project/sglang/issues/46312",
       "title": "[Bug] DeepSeek AWQ checkpoints fail to load on CUDA: ModuleNotFoundError: No module named 'sglang.kernel_api_logging'",
@@ -1082,6 +1272,45 @@
       "reason": "completed",
       "symptoms": [
         "环境或导入"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/10548",
+      "title": "[CI] MiniMax-H3-Image functional, performance and accuracy coverage on GPU and NPU",
+      "updated": "2026-12-23T09:22:25Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/vllm-plugin-FL/issues/894",
+      "title": "[Bug][Core] V2 JIT warmup ignores enable_jit_warmup, so --enforce-eager still JIT-compiles vLLM's bincount kernel and Ascend fails to start",
+      "updated": "2026-12-23T09:06:47Z",
+      "framework": "vLLM Plugin FL",
+      "project": "vllm-plugin-fl",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/12875",
+      "title": "[Bug][NPU]: NPU READY CI failed - tests/diffusion/quantization/test_ascend_online_moe.py::test_stage_expert_selection[spec0-int8-ar] - AssertionError: assert None == 'int8' (A5 NPU device access transient, 23 skipped)",
+      "updated": "2026-12-23T07:40:26Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
       ],
       "prs": []
     },
@@ -1268,6 +1497,19 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/ModelEngine-Group/unified-cache-management/issues/1676",
+      "title": "[Suspicion]: UCM 以 token hash 缓存 KV，缺少 NaN/Inf 内容校验与失效机制，坏 KV 可能跨请求/跨实例扩散",
+      "updated": "2026-12-23T03:23:11Z",
+      "framework": "UCM",
+      "project": "ucm",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/13256",
       "title": "[Bug][Upstream]: tests/config/test_speculative_draft_hf_overrides.py:107: AssertionError  assert out is text_config",
@@ -1333,6 +1575,19 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/11892",
+      "title": "[Bug][NPU]: HCCL_*_SOCKET_PORT_RANGE=auto 导致 MiniMax-H3-Image 多卡 Dummy run 失败（HCCL error 5）",
+      "updated": "2026-12-22T07:44:41Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/20220",
       "title": "[Bug][Upstream]: AssertionError: assert 'length' == 'stop'   E                E             - stop   E             + length",
@@ -1372,6 +1627,19 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/12685",
+      "title": "[Bug][NPU]: Nightly / CI failed - MiniMax-H3-Image · Diffusers Accuracy Calibration · A3 - Could not find a suitable TLS CA certificate bundle, invalid path: /etc/ca-bundle/squid-bundle.pem",
+      "updated": "2026-12-22T07:11:23Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/27349",
       "title": "[Performance]: Avoid expanded BF16 activations in AllGather MoE routing with MXFP4",
@@ -1391,6 +1659,19 @@
       "updated": "2026-12-22T00:07:56Z",
       "framework": "vLLM-Ascend",
       "project": "vllm",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/sgl-project/SpecForge/issues/1401",
+      "title": "[Bug] Domino prefix GRU training crashes on Ascend NPU (DynamicGRUV2Grad Autotiling failed)",
+      "updated": "2026-12-21T11:39:07Z",
+      "framework": "PyTorch · torch_npu",
+      "project": "pytorch",
       "reason": "completed",
       "symptoms": [
         "启动或执行失败"
@@ -1425,11 +1706,1129 @@
     },
     {
       "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12541",
+      "title": "Ascend sparse_mm_reduce_impl native reference segfaults",
+      "updated": "2026-12-19T05:12:42Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12539",
+      "title": "Ascend sparse_csc_tensor daily regression",
+      "updated": "2026-12-19T05:12:39Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12444",
+      "title": "Ascend standard_gamma daily regression in BF16 CPU reference",
+      "updated": "2026-12-19T05:12:33Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12549",
+      "title": "Ascend topk_backward daily regression",
+      "updated": "2026-12-19T05:03:57Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12548",
+      "title": "Ascend thnn_differentiable_lstm_cell_backward daily regression",
+      "updated": "2026-12-19T05:03:52Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12543",
+      "title": "Ascend special_entr daily regression",
+      "updated": "2026-12-19T05:03:46Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12542",
+      "title": "Ascend special_airy_ai daily regression",
+      "updated": "2026-12-19T05:03:43Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12540",
+      "title": "Ascend sparse_csc_tensor_unsafe daily regression",
+      "updated": "2026-12-19T05:03:40Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12537",
+      "title": "Ascend softplus daily regression",
+      "updated": "2026-12-19T05:03:37Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12535",
+      "title": "Ascend soft_margin_loss daily regression",
+      "updated": "2026-12-19T05:03:33Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12534",
+      "title": "Ascend slow_conv_dilated3d_backward daily regression",
+      "updated": "2026-12-19T05:03:30Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12532",
+      "title": "Ascend slice_scatter daily regression",
+      "updated": "2026-12-19T05:03:27Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12530",
+      "title": "Ascend select_scatter daily regression",
+      "updated": "2026-12-19T05:03:24Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12529",
+      "title": "Ascend scatter_reduce_two daily regression",
+      "updated": "2026-12-19T05:03:20Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12528",
+      "title": "Ascend scaled_dot_product_fused_attention_overrideable daily regression",
+      "updated": "2026-12-19T05:03:17Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12526",
+      "title": "Ascend rwkv_ka_fusion daily regression",
+      "updated": "2026-12-19T05:03:13Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12525",
+      "title": "Ascend rsqrt daily regression",
+      "updated": "2026-12-19T05:03:10Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12524",
+      "title": "Ascend rrelu_ daily regression",
+      "updated": "2026-12-19T05:03:06Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12522",
+      "title": "Ascend rnn_tanh daily regression",
+      "updated": "2026-12-19T05:03:03Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12521",
+      "title": "Ascend resize_output daily regression",
+      "updated": "2026-12-19T05:03:00Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12520",
+      "title": "Ascend replication_pad1d_backward daily regression",
+      "updated": "2026-12-19T05:02:57Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12519",
+      "title": "Ascend reglu daily regression",
+      "updated": "2026-12-19T05:02:54Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12518",
+      "title": "Ascend real daily regression",
+      "updated": "2026-12-19T05:02:51Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12517",
+      "title": "Ascend rand daily regression",
+      "updated": "2026-12-19T05:02:47Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12515",
+      "title": "Ascend pixel_unshuffle daily regression",
+      "updated": "2026-12-19T05:02:42Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12514",
+      "title": "Ascend pad_sequence daily regression",
+      "updated": "2026-12-19T05:02:39Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12513",
+      "title": "Ascend ones_like daily regression",
+      "updated": "2026-12-19T05:02:35Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12512",
+      "title": "Ascend normed_cumsum daily regression",
+      "updated": "2026-12-19T05:02:32Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12511",
+      "title": "Ascend norm daily regression",
+      "updated": "2026-12-19T05:02:29Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12510",
+      "title": "Ascend nonzero daily regression",
+      "updated": "2026-12-19T05:02:26Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12509",
+      "title": "Ascend nll_loss2d_backward daily regression",
+      "updated": "2026-12-19T05:02:23Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12508",
+      "title": "Ascend new_zeros_with_same_feature_meta daily regression",
+      "updated": "2026-12-19T05:02:19Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12507",
+      "title": "Ascend nested_view_from_buffer_copy daily regression",
+      "updated": "2026-12-19T05:02:16Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12506",
+      "title": "Ascend nested_tensor_from_tensor_list daily regression",
+      "updated": "2026-12-19T05:02:13Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12505",
+      "title": "Ascend neg_backward daily regression",
+      "updated": "2026-12-19T05:02:10Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12504",
+      "title": "Ascend nansum daily regression",
+      "updated": "2026-12-19T05:02:07Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12503",
+      "title": "Ascend multiply_ daily regression",
+      "updated": "2026-12-19T05:02:03Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12502",
+      "title": "Ascend multiply daily regression",
+      "updated": "2026-12-19T05:02:00Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12501",
+      "title": "Ascend movedim daily regression",
+      "updated": "2026-12-19T05:01:56Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12500",
+      "title": "Ascend moe_load_balance_loss daily regression",
+      "updated": "2026-12-19T05:01:53Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12498",
+      "title": "Ascend mish daily regression",
+      "updated": "2026-12-19T05:01:49Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12497",
+      "title": "Ascend matmul_bias_activation daily regression",
+      "updated": "2026-12-19T05:01:46Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12496",
+      "title": "Ascend margin_ranking_loss daily regression",
+      "updated": "2026-12-19T05:01:42Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12495",
+      "title": "Ascend logsumexp daily regression",
+      "updated": "2026-12-19T05:01:39Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12494",
+      "title": "Ascend logical_and daily regression",
+      "updated": "2026-12-19T05:01:36Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12493",
+      "title": "Ascend log_sigmoid daily regression",
+      "updated": "2026-12-19T05:01:33Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12492",
+      "title": "Ascend log10 daily regression",
+      "updated": "2026-12-19T05:01:30Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12491",
+      "title": "Ascend linalg_tensorinv daily regression",
+      "updated": "2026-12-19T05:01:27Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12489",
+      "title": "Ascend mean daily regression",
+      "updated": "2026-12-19T05:01:23Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12487",
+      "title": "Ascend matrix_H daily regression",
+      "updated": "2026-12-19T05:01:20Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12485",
+      "title": "Ascend masked_scatter daily regression",
+      "updated": "2026-12-19T05:01:16Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12483",
+      "title": "Ascend lt daily regression",
+      "updated": "2026-12-19T05:01:13Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12480",
+      "title": "Ascend logical_or daily regression",
+      "updated": "2026-12-19T05:01:09Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12476",
+      "title": "Ascend log_sigmoid_forward daily regression",
+      "updated": "2026-12-19T05:01:06Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12472",
+      "title": "Ascend log2 daily regression",
+      "updated": "2026-12-19T05:01:03Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12470",
+      "title": "Ascend linalg_vander daily regression",
+      "updated": "2026-12-19T05:00:59Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12466",
+      "title": "Ascend linalg_norm daily regression",
+      "updated": "2026-12-19T05:00:56Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12464",
+      "title": "Ascend linalg_lu_solve_backward daily regression",
+      "updated": "2026-12-19T05:00:52Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12546",
+      "title": "Ascend std_mean_backward daily regression",
+      "updated": "2026-12-19T04:57:27Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12465",
+      "title": "Ascend asinh_backward daily regression",
+      "updated": "2026-12-19T04:57:19Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12463",
+      "title": "Ascend addmv daily regression",
+      "updated": "2026-12-19T04:57:14Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12460",
+      "title": "Ascend linalg_cross_backward daily regression",
+      "updated": "2026-12-19T04:57:10Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12454",
+      "title": "Ascend erfinv_ daily regression",
+      "updated": "2026-12-19T04:57:05Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12461",
+      "title": "Ascend acosh daily regression",
+      "updated": "2026-12-19T04:54:54Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12467",
+      "title": "Ascend cat daily regression",
+      "updated": "2026-12-19T04:54:52Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12473",
+      "title": "Ascend eq_ daily regression",
+      "updated": "2026-12-19T04:54:49Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12475",
+      "title": "Ascend erfinv_ daily regression",
+      "updated": "2026-12-19T04:54:46Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12477",
+      "title": "Ascend expand_copy daily regression",
+      "updated": "2026-12-19T04:54:43Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12479",
+      "title": "Ascend index_copy daily regression",
+      "updated": "2026-12-19T04:54:41Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12482",
+      "title": "Ascend linalg_cross_backward daily regression",
+      "updated": "2026-12-19T04:54:38Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12484",
+      "title": "Ascend linalg_lstsq_backward daily regression",
+      "updated": "2026-12-19T04:54:35Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12486",
+      "title": "Ascend linalg_lu_solve_backward daily regression",
+      "updated": "2026-12-19T04:54:32Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12488",
+      "title": "Ascend linalg_norm daily regression",
+      "updated": "2026-12-19T04:54:29Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12446",
+      "title": "Ascend unsafe_masked_index_backward daily regression",
+      "updated": "2026-12-19T04:54:16Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12440",
+      "title": "Ascend mv daily regression in profiler setup",
+      "updated": "2026-12-19T04:54:13Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12452",
+      "title": "Ascend cat daily regression",
+      "updated": "2026-12-19T04:40:09Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12451",
+      "title": "Ascend acosh daily regression",
+      "updated": "2026-12-19T04:40:05Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12551",
+      "title": "Ascend unbind_copy daily regression",
+      "updated": "2026-12-19T04:39:23Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12550",
+      "title": "Ascend trilinear daily regression",
+      "updated": "2026-12-19T04:39:19Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12547",
+      "title": "Ascend take_backward daily regression",
+      "updated": "2026-12-19T04:39:10Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12544",
+      "title": "Ascend special_zeta_backward daily regression",
+      "updated": "2026-12-19T04:38:58Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12531",
+      "title": "Ascend sinh daily regression",
+      "updated": "2026-12-19T04:38:26Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12462",
+      "title": "Ascend linalg_lstsq_backward daily regression",
+      "updated": "2026-12-19T04:36:05Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12457",
+      "title": "Ascend index_copy daily regression",
+      "updated": "2026-12-19T04:35:59Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12455",
+      "title": "Ascend expand_copy daily regression",
+      "updated": "2026-12-19T04:35:55Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
       "issue": "https://github.com/kvcache-ai/Mooncake/issues/6010",
       "title": "[Bug] Ascend 910C: consumer reports a segfault during SSD-backed KV reads with promotion_on_hit enabled",
       "updated": "2026-12-18T07:29:52Z",
       "framework": "Mooncake",
       "project": "mooncake",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/12019",
+      "title": "[Bug][Ascend] _clone_kernel crashes with coreDim > 65535 on large tensors (> 67.1M elements)",
+      "updated": "2026-12-18T02:45:13Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
       "reason": "completed",
       "symptoms": [
         "启动或执行失败"
@@ -1446,6 +2845,97 @@
       "reason": "not_planned",
       "symptoms": [
         "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/tile-ai/tilelang-ascend/issues/2093",
+      "title": "[Bug][CI] test_mha_sink_fwd_bhsd.py needs 52 GiB of NPU memory and causes OOM when examples run in parallel",
+      "updated": "2026-12-17T12:03:48Z",
+      "framework": "TileLang-Ascend",
+      "project": "tilelang-ascend",
+      "reason": "completed",
+      "symptoms": [
+        "显存不足"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/11369",
+      "title": "[Bug][NPU][Flaky]: NPU READY CI failed - tests/e2e/online_serving/test_minimax_h3_image.py::test_text_to_image[single-a3-die-dlo] - TimeoutError: Orchestrator did not become ready within 900s",
+      "updated": "2026-12-17T09:44:29Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/modelscope/twinkle/issues/408",
+      "title": "[Ulysses SP] sdpa/eager x non-packed inputs crash with NPU vector-core exception 507035 (IndexCheckKernel OOB)",
+      "updated": "2026-12-17T07:03:06Z",
+      "framework": "Twinkle",
+      "project": "twinkle",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/11812",
+      "title": "[Bug][Ascend] tensorview.py HAS_TENSORVIEW 探测用 hasattr() 吞不了 RuntimeError，导致 FlagTree tle 不可用时 vllm_fl.register() 崩溃",
+      "updated": "2026-12-17T06:38:22Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagTree/issues/1969",
+      "title": "[P0][Ascend] tle.language.__getattr__ 对缺失符号抛 RuntimeError 而非 AttributeError，破坏 hasattr/getattr 探测约定，导致 FlagGems 导入崩溃",
+      "updated": "2026-12-17T06:36:03Z",
+      "framework": "FlagTree",
+      "project": "flagtree",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/flagos-ai/sglang-plugin-FL/issues/209",
+      "title": "fix(cuda): SGLang 0.5.18 基座未含 sglang#47984 —— MambaPool.copy_from 一次性 gather 导致 TP2 + 长上下文下 i4k 场景必 OOM",
+      "updated": "2026-12-17T06:32:45Z",
+      "framework": "SGLang",
+      "project": "sglang",
+      "reason": "completed",
+      "symptoms": [
+        "显存不足"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/vllm-plugin-FL/issues/732",
+      "title": "[Hygon] vllm-0.32.0+flagos breaks vllm-plugin-FL 0.5.0-dev WorkerFL: cannot import is_residual_scattered_for_sp (removed in upstream vLLM v0.32.0)",
+      "updated": "2026-12-17T02:19:32Z",
+      "framework": "vLLM Plugin FL",
+      "project": "vllm-plugin-fl",
+      "reason": "not_planned",
+      "symptoms": [
+        "环境或导入"
       ],
       "prs": []
     },
@@ -1471,6 +2961,46 @@
       "project": "vllm",
       "reason": "completed",
       "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/10417",
+      "title": "[Bug]: READY CI failed - tests/e2e/online_serving/test_minicpmo_4_5_duplex_recognition.py::test_duplex_long_video_scene_recognition[three-stage-single-gpu] - AssertionError: {'passed': False, 'covered_scenes': [1, 2, 3, 4, 5, 6, ...], 'missing_scenes': [12], 'protocol_errors': [], ...}",
+      "updated": "2026-12-15T09:14:57Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/11747",
+      "title": "[Bug][Ascend] index_select_kernel crashes with coreDim=0 on empty (length-0) index tensor",
+      "updated": "2026-12-15T06:32:16Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/11941",
+      "title": "[Bug][NPU]: Nightly / CI failed - tests/dfx/perf/scripts/run_benchmark.py::test_performance_benchmark[test_minicpmo_4_5_a3_2card-seed-tts] - RuntimeError: Server processes exited with code 1 before becoming ready (talker prefill precapture TimeoutError, timeout=30s)",
+      "updated": "2026-12-15T03:05:42Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住",
         "启动或执行失败"
       ],
       "prs": []
@@ -1515,6 +3045,201 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/tile-ai/tilelang-ascend/issues/1720",
+      "title": "[Bug] T.tile.bitwise_rshift int64/uint64 crashes OptimizeForTarget on A2/A3",
+      "updated": "2026-12-14T09:35:20Z",
+      "framework": "TileLang-Ascend",
+      "project": "tilelang-ascend",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/tile-ai/tilelang-ascend/issues/1722",
+      "title": "[Bug] T.tile.bitwise_xor int32/uint32 crashes OptimizeForTarget",
+      "updated": "2026-12-14T09:33:41Z",
+      "framework": "TileLang-Ascend",
+      "project": "tilelang-ascend",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/9140",
+      "title": "[华为 / Ascend910C] remainder：冷启动首请求 JIT 超时（rem_ts_kernel，LFM2-2.6B）",
+      "updated": "2026-12-14T03:04:10Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/9137",
+      "title": "[华为 / Ascend910C] clamp_：冷启动首请求 JIT 超时（clamp_func_min_kernel，LFM2-8B-A1B）",
+      "updated": "2026-12-14T03:03:49Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/9136",
+      "title": "[华为 / Ascend910C] sub：冷启动首请求 JIT 超时（sub_func_kernel / sub_func_tensor_scalar_kernel，LFM2 系列）",
+      "updated": "2026-12-14T03:03:41Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/9134",
+      "title": "[华为 / Ascend910C] mul：冷启动首请求 JIT/autotune 超时（mul_broadcast_tiled_kernel autotune 约 6s/次，LFM2 系列）",
+      "updated": "2026-12-14T03:03:29Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/9133",
+      "title": "[华为 / Ascend910C] floor_divide：冷启动首请求 JIT 超时（floor_div_func_tensor_scalar_kernel，LFM2 系列）",
+      "updated": "2026-12-14T03:03:19Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/9132",
+      "title": "[华为 / Ascend910C] arange：冷启动首请求 JIT 超时（arange_func，LFM2 系列）",
+      "updated": "2026-12-14T03:03:11Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/9131",
+      "title": "[华为 / Ascend910C] add：冷启动首请求 JIT 超时（add_func_kernel rank_1/rank_2，LFM2 系列）",
+      "updated": "2026-12-14T03:03:05Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/vllm-plugin-FL/issues/470",
+      "title": "[Ascend 910C] MiniCPM4-8B 服务崩溃：vllm-plugin-FL 显存探测 bug 导致 persistent OOM",
+      "updated": "2026-12-14T03:00:50Z",
+      "framework": "vLLM Plugin FL",
+      "project": "vllm-plugin-fl",
+      "reason": "not_planned",
+      "symptoms": [
+        "显存不足"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/5953",
+      "title": "[FR] A batch of FlagGems operators crash or produce wrong results on Ascend 910 NPU (pre-blacklisted by vllm-plugin-FL)",
+      "updated": "2026-12-14T02:57:16Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/5624",
+      "title": "[Ascend] modules/fused 融合内核精度污染: gmes_rope_forward/silu_and_mul/rms_forward 经 sglang_fl 调用输出乱码(prefer=vendor 正常)",
+      "updated": "2026-12-14T02:57:06Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/flagos-ai/sglang-plugin-FL/issues/71",
+      "title": "[Ascend] flagos 融合算子精度污染: prefer=flagos 输出乱码(prefer=vendor 正常)",
+      "updated": "2026-12-14T02:56:58Z",
+      "framework": "SGLang",
+      "project": "sglang",
+      "reason": "not_planned",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/5594",
+      "title": "[Ascend] 5.3.0rc2 算子破损: full_like/index_put/argmax 编译崩溃 + index 精度污染与 decode 崩塌 180x",
+      "updated": "2026-12-14T02:56:51Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/4549",
+      "title": "【FR】Bug: operator crash on huawei (google/gemma-3-1b-it)",
+      "updated": "2026-12-14T02:49:16Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "not_planned",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/sgl-project/sglang/issues/42672",
       "title": "[Bug] NPU HiCache: MHATokenToKVPoolHost crashes when the device k_buffer is a single tensor (since #40326)",
@@ -1537,6 +3262,97 @@
       "reason": "not_planned",
       "symptoms": [
         "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/11954",
+      "title": "[Bug][NPU]: NPU READY CI failed - tests/platforms/npu/test_contiguous_kv_cache.py - ImportError: cannot import name 'KVCacheGroup' from 'vllm.v1.kv_cache_interface'",
+      "updated": "2026-12-11T10:44:51Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "环境或导入"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/12027",
+      "title": "[Bug][CI]: Nightly #22206 - Diffusion X2I · MiniMax-H3-Image · Perf · 1-GPU - t2i_2048x2048_steps6 - TimeoutError: Orchestrator did not become ready within 900s (transformer download 756s)",
+      "updated": "2026-12-11T08:04:12Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/hw-native-sys/pypto-lib/issues/2031",
+      "title": "[Bug] DeepSeek V4.1 DSpark decode NaN in _deepseek_select (select_rows leaks SPR.CTRL[60]=1 missed by #1998)",
+      "updated": "2026-12-11T08:03:27Z",
+      "framework": "PyPTO-Lib",
+      "project": "pypto-lib",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/modelscope/twinkle/issues/494",
+      "title": "[bug] colocate 放置下 0.5.1 只能走 standalone(HCCL)，NPU 上建组报 HCCL parameter error 且无明确提示",
+      "updated": "2026-12-10T10:42:17Z",
+      "framework": "Twinkle",
+      "project": "twinkle",
+      "reason": "not_planned",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/tile-ai/tilelang-ascend/issues/2073",
+      "title": "[Bug] Container processes may remain running after CI cancellation or timeout",
+      "updated": "2026-12-10T08:15:22Z",
+      "framework": "TileLang-Ascend",
+      "project": "tilelang-ascend",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/hw-native-sys/pypto-lib/issues/2168",
+      "title": "[Bug] DeepSeek V4.1 MegaMHC Post MAD poisons active rows with NaN when inactive tail rows of attention_output/moe_output retain -inf/NaN",
+      "updated": "2026-12-10T06:17:26Z",
+      "framework": "PyPTO-Lib",
+      "project": "pypto-lib",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/hw-native-sys/pypto-lib/issues/2164",
+      "title": "[Bug] DeepSeek V4.1 l3_decode_fwd_dspark deadlocks (SCHEDULER_TIMEOUT) when any DP rank is idle with lm_head_tp > 1",
+      "updated": "2026-12-10T02:29:23Z",
+      "framework": "PyPTO-Lib",
+      "project": "pypto-lib",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住"
       ],
       "prs": []
     },
@@ -1659,6 +3475,19 @@
     },
     {
       "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/11829",
+      "title": "[Bug][CI]: MERGE CI failed - Diffusion · MiniMax-H3-Image · TP2 Generation and Editing - TimeoutError: Orchestrator did not become ready within 900s (MiniMaxAI/MiniMax-H3 text_encoder download took 807s)",
+      "updated": "2026-12-08T09:42:03Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
       "issue": "https://github.com/Ascend/pytorch/issues/206",
       "title": "[Bug] TASK_QUEUE_ENABLE=1 can deadlock between NPU task queue and caching allocator",
       "updated": "2026-12-08T03:27:46Z",
@@ -1667,6 +3496,19 @@
       "reason": "completed",
       "symptoms": [
         "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/mindspore-ai/hyper-parallel/issues/1888",
+      "title": "[Bug]: qwen3 dryrun与真实跑测执行都报错“ValueError: GQA CP factors must multiply to accelerator.cp_size: 1 × 1 × 1 != 2”",
+      "updated": "2026-12-08T02:44:37Z",
+      "framework": "HyperParallel",
+      "project": "hyperparallel",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
       ],
       "prs": []
     },
@@ -1738,6 +3580,20 @@
     },
     {
       "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/10645",
+      "title": "[Bug][Ascend 950PR] HCCL_NPU_SOCKET_PORT_RANGE=auto causes HcclBroadcast socket timeout on first 8-NPU request",
+      "updated": "2026-12-07T04:06:12Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "集合通信",
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
       "issue": "https://github.com/modelscope/ms-swift/issues/10703",
       "title": "[Bug] examples/train/grpo/plugin/treepo 无法运行：从 swift.rewards 导入未导出的 MultiTurnScheduler 触发 ImportError",
       "updated": "2026-12-06T18:46:29Z",
@@ -1746,6 +3602,19 @@
       "reason": "completed",
       "symptoms": [
         "环境或导入"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/11646",
+      "title": "[Bug][NPU]: tests/diffusion/quantization/test_ascend_online_moe.py (pytest startup, exit 139) - RuntimeError: Only a single TORCH_LIBRARY can be used to register the namespace triton",
+      "updated": "2026-12-05T17:34:31Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
       ],
       "prs": []
     },
@@ -1803,6 +3672,19 @@
     },
     {
       "scene": null,
+      "issue": "https://github.com/hw-native-sys/pypto-lib/issues/2061",
+      "title": "[Bug] DeepSeek V4.1 GSM8K accuracy collapses (99% -> 1%) with repetition loops after #2023 (5755a5dd)",
+      "updated": "2026-12-03T07:00:27Z",
+      "framework": "PyPTO-Lib",
+      "project": "pypto-lib",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
       "issue": "https://github.com/kvcache-ai/Mooncake/issues/5436",
       "title": "[A5/850E 单机 8 卡] Mooncake v0.3.11.post1 + CANN 9.2.0：`ub_ctp` 通道建链超时（PutEnd 无法完成）",
       "updated": "2026-12-03T04:01:03Z",
@@ -1841,6 +3723,19 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/mindspore-ai/hyper-parallel/issues/1772",
+      "title": "[Bug]:  torch.topk with keyword args (sorted= / input=) crashes distributed dispatch: _normalize_topk_args mis-names parameters",
+      "updated": "2026-12-02T04:48:14Z",
+      "framework": "HyperParallel",
+      "project": "hyperparallel",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/8858",
       "title": "[Bug]: kvpool layerwise loading crashes when use_layerwise=true",
@@ -1867,6 +3762,32 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/mindspore-ai/hyper-parallel/issues/1776",
+      "title": "[Feature]: TextTrainer 整图 FSDP＋TP＋EP 混合精度",
+      "updated": "2026-12-01T11:57:47Z",
+      "framework": "HyperParallel",
+      "project": "hyperparallel",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/mindspore-ai/hyper-parallel/issues/1560",
+      "title": "[Feature]: TextTrainer 整图 FSDP 混合精度",
+      "updated": "2026-12-01T11:57:46Z",
+      "framework": "HyperParallel",
+      "project": "hyperparallel",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/15222",
       "title": "[Bug][v0.26.0rc] DeepSeek-V4-Flash TTFT regression with prefix cache and KV Pool",
@@ -1880,6 +3801,19 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/ModelEngine-Group/unified-cache-management/issues/1792",
+      "title": "[Bug]: 使用 UCM 时 D 节点部分 DP 域无输出卡死（ucm 0.9.1 + vllm-ascend 0.30.0 + DSV4.1）",
+      "updated": "2026-12-01T09:31:56Z",
+      "framework": "UCM",
+      "project": "ucm",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/9873",
       "title": "[Bug] Qwen 3.5 397b DP=2 with TP=8 on Ascend 910_9391 causes HCCL vector core exception (AIV AllGather MTE out-of-range)",
@@ -1889,6 +3823,20 @@
       "reason": "completed",
       "symptoms": [
         "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/11183",
+      "title": "[Bug]: Nightly / CI failed - tests/e2e/accuracy/test_hunyuan_image3.py::test_hunyuan_image3_dit_tp4_it2i_online[omni_server_function0] - AssertionError: PSNR below threshold, got 26.952768, expected >= 29.000000",
+      "updated": "2026-12-01T06:08:15Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常",
+        "启动或执行失败"
       ],
       "prs": []
     },
@@ -1984,6 +3932,32 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/11306",
+      "title": "[Bug][NPU]: Nightly / CI failed - tests/dfx/perf/scripts/run_benchmark.py::test_performance_benchmark[test_minicpmo_4_5_a3_2card-seed-tts] - RuntimeError: Server processes exited with code 1 before becoming ready.",
+      "updated": "2026-11-28T09:00:57Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/11254",
+      "title": "[Bug][NPU]: Nightly / CI failed - :full_moon: Omni · Qwen3-Omni · Duplex Omni-DuplexEval Accuracy and Perf Test - ERROR: Could not install packages due to an OSError: Could not find a suitable TLS CA certificate bundle",
+      "updated": "2026-11-28T04:59:11Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/23490",
       "title": "[Bug]: Qwen3.5-4B (hybrid GDN+full, single-layer MTP) enabling speculative decoding (qwen3_5_mtp, K=3) gives no decode TPS gain or even severe regression under concurrency on 310P3 and 910B (vllm-ascend v0.30.0)",
@@ -2006,6 +3980,45 @@
       "reason": "completed",
       "symptoms": [
         "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/10786",
+      "title": "[Bug]: NPU Nightly CI failed - LingBot World Accuracy Test · NPU Data - LingBot npu capture requires released vLLM 0.33.0",
+      "updated": "2026-11-25T02:22:22Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/10220",
+      "title": "[Bug][Flaky]: READY CI failed - tests/e2e/features/rlhf_test/test_qwen3_omni_merged_lora.py::test_qwen3_omni_merged_lora_ipc_preserves_graph_storage_and_restores_output - TimeoutError: stage-0 not ready within 300s",
+      "updated": "2026-11-25T02:21:49Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/9951",
+      "title": "[Bug]: Ascend pin_memory OOM in diffusion IPC, and USP4 replicates DiT weights",
+      "updated": "2026-11-25T02:21:30Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "显存不足"
       ],
       "prs": []
     },
@@ -2154,6 +4167,32 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/6270",
+      "title": "【FR】Bug: Operator crash on 华为(Ascend) (Alibaba-NLP/Tongyi-DeepResearch-30B-A3B)",
+      "updated": "2026-11-23T10:05:08Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/6109",
+      "title": "【FR】Bug: FlagGems linear/softmax 在 Ascend910 输出乱码 (RekaAI/reka-flash-3)",
+      "updated": "2026-11-23T10:05:08Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/20099",
       "title": "[Bug][Upstream]: AssertionError  assert self.host_manager is not None",
@@ -2176,6 +4215,19 @@
       "reason": "completed",
       "symptoms": [
         "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/mindspore-ai/hyper-parallel/issues/1478",
+      "title": "[Bug]: Level1 NPU cases report Angel timeout without command or case logs",
+      "updated": "2026-11-21T03:34:57Z",
+      "framework": "HyperParallel",
+      "project": "hyperparallel",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住"
       ],
       "prs": []
     },
@@ -2247,6 +4299,19 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/10718",
+      "title": "[Bug][Flaky]: READY CI failed - tests/engine/duplex/test_session_runner.py::test_semantic_timeout_logs_session_and_last_decision[answer1-smart_turn_error] - assert 0 == 1 (semantic timeout log record missing)",
+      "updated": "2026-11-19T12:27:47Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/8153",
       "title": "[Bug]: Qwen3.5-397B-A17B-w8a8 service crash when doing multimodel perf test",
@@ -2300,6 +4365,19 @@
     },
     {
       "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/10037",
+      "title": "[Bug][Perf][NPU] Qwen3-Omni A3 Thinker regressions persist across four v0.33 nightlies",
+      "updated": "2026-11-18T07:43:40Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
       "issue": "https://github.com/pytorch/torchtitan/issues/5854",
       "title": "FLUX: tensor_parallel_degree / expert_parallel_degree > 1 are silently ignored and fail later as OOM",
       "updated": "2026-11-18T05:40:03Z",
@@ -2338,6 +4416,46 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/10296",
+      "title": "[Bug]: Nightly / CI failed - tests/dfx/perf/scripts/run_diffusion_benchmark.py::test_diffusion_performance_benchmark[test_hunyuan_image3_ti2i_inline-inline_dataset_5_requests] - AssertionError: Expected 96 completed requests, got 13",
+      "updated": "2026-11-17T07:34:16Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/10344",
+      "title": "[Bug][NPU]: Nightly / CI failed - tests/e2e/online_serving/test_minicpmo_4_5_duplex.py::test_duplex_single_session_response_required[three-stage-single-gpu] - TimeoutError: Timed out waiting for 继续 response.created",
+      "updated": "2026-11-17T07:34:11Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/7013",
+      "title": "[Bug]: [Regression] HSDP loads full model onto individual NPU cards instead of sharding across all workers (4-card OOM, was working in v0.20.0)",
+      "updated": "2026-11-16T07:42:53Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "显存不足",
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/4379",
       "title": "[Bug]: The Qwen3 - Next - 80B - A3B - Instruct model is deployed on 8 cards of the 910B with 64G memory, and out - of - memory (OOM) occurs.",
@@ -2347,6 +4465,19 @@
       "reason": "completed",
       "symptoms": [
         "显存不足"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/10234",
+      "title": "[Bug][NPU]: Nightly / CI failed - tests/e2e/online_serving/test_minicpmo_4_5_duplex.py::test_duplex_seeded_text_to_long_audio_output[three-stage-single-gpu] - AssertionError: expected a long answer, got 53760 bytes",
+      "updated": "2026-11-16T05:27:43Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
       ],
       "prs": []
     },
@@ -2364,6 +4495,84 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/10109",
+      "title": "[Bug][CI] vllm-omni-npu-ci - test_production_symmetric_memory_matches_hccl - libshmem.so not found",
+      "updated": "2026-11-16T02:53:58Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/afd-plugin/issues/581",
+      "title": "[Bug]: AFD MERGE CI failed - tests/unit/compat/npu/test_feature_validation.py::test_npu_feature_validation[gate-on-attention] - Failed: DID NOT RAISE any of (RuntimeError, ValueError)",
+      "updated": "2026-11-15T14:17:06Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/mindspore-ai/hyper-parallel/issues/1318",
+      "title": "[草稿] [Bug]: 单 rank 显式混合精度策略被 Trainer 静默丢弃",
+      "updated": "2026-11-14T09:53:46Z",
+      "framework": "HyperParallel",
+      "project": "hyperparallel",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/mindspore-ai/hyper-parallel/issues/1322",
+      "title": "[草稿] [Feature]: 为 Muon 提供独立归一化精度与 epsilon 策略",
+      "updated": "2026-11-14T09:53:43Z",
+      "framework": "HyperParallel",
+      "project": "hyperparallel",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/mindspore-ai/hyper-parallel/issues/1324",
+      "title": "[草稿] [Bug]: Chunk CE 在低精度 head 上逐块累加导致梯度小项丢失",
+      "updated": "2026-11-14T09:53:41Z",
+      "framework": "HyperParallel",
+      "project": "hyperparallel",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/mindspore-ai/hyper-parallel/issues/1464",
+      "title": "[草稿][Bug]: Xing4 路由计数与专家修正偏置被模型 dtype 转换降低精度",
+      "updated": "2026-11-14T09:53:09Z",
+      "framework": "HyperParallel",
+      "project": "hyperparallel",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/sgl-project/sglang/issues/50436",
       "title": "[NPU][Docs] Accuracy evaluation fails when `--model` points to a read-only weights directory",
@@ -2377,6 +4586,19 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/10311",
+      "title": "[Bug]: MERGE CI failed - tests/e2e/online_serving/test_minicpmo_4_5.py::test_text_to_audio_talker_dspark[turn_mrv2_talker_dspark] - ValueError: Reduced-vocabulary Qwen3 DSpark checkpoints must include a d2t mapping",
+      "updated": "2026-11-14T02:35:47Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/sgl-project/sglang/issues/39343",
       "title": "按照指导操作后，A5仍然无法拉起dsv4.1，报错如下：ValueError: The checkpoint you are trying to load has model type deepseek_v41 but Transformers does not recognize this architecture.",
@@ -2386,6 +4608,45 @@
       "reason": "completed",
       "symptoms": [
         "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/6278",
+      "title": "【FR】Bug: Operator crash: FlagGems Ascend `ones_like` / `ones` kernel 在 N=0 时 BLOCK_SIZE 计算为 0，触发 Triton 编译崩溃（Qwen/Qwen3-Coder-30B-A3B-Instruct）",
+      "updated": "2026-11-13T07:49:54Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/4280",
+      "title": "[Bug] [Ascend] index_put_ Triton kernel MLIR compilation fails in SGLang Mamba path: TritonToUnstructureIncubated pass crash",
+      "updated": "2026-11-13T07:44:12Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/10090",
+      "title": "[Bug][NPU]: Nightly / CI failed - tests/dfx/perf/scripts/run_benchmark.py::test_performance_benchmark[test_qwen3_omni-random] - torch.OutOfMemoryError: NPU out of memory.",
+      "updated": "2026-11-13T07:06:07Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "显存不足"
       ],
       "prs": []
     },
@@ -2429,6 +4690,33 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/10054",
+      "title": "[Bug][NPU]: Nightly / CI failed - tests/e2e/accuracy/test_qwen_image.py::test_qwen_image_matches_diffusers - AssertionError: SSIM below threshold for Qwen/Qwen-Image: got 0.964515, expected >= 0.980000.",
+      "updated": "2026-11-12T02:25:23Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常",
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/afd-plugin/issues/568",
+      "title": "[Bug]: AFD MERGE CI failed - tests/unit/model_executor/models/test_sync_attention_gate_proxy.py - ModuleNotFoundError: No module named 'torch_npu'",
+      "updated": "2026-11-12T02:00:45Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "reason": "completed",
+      "symptoms": [
+        "环境或导入"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/21064",
       "title": "[Bug]: Boolean env vars COMPILE_CUSTOM_KERNELS / VERBOSE raise unclear ValueError for true/false or empty values",
@@ -2449,6 +4737,71 @@
       "framework": "vLLM-Ascend",
       "project": "vllm",
       "reason": "not_planned",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/hw-native-sys/pypto-lib/issues/1072",
+      "title": "[Bug] DeepSeek-V4-Flash MTP packed prefill emits NaN logits for extents > 128 tokens (real W8A8 weights)",
+      "updated": "2026-11-07T07:05:37Z",
+      "framework": "PyPTO-Lib",
+      "project": "pypto-lib",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/hw-native-sys/pypto-lib/issues/954",
+      "title": "[Bug] DeepSeek V4 Flash EP8 GBS32 first fused MTP decode fails with TENSOR_WAIT_TIMEOUT",
+      "updated": "2026-11-07T07:05:35Z",
+      "framework": "PyPTO-Lib",
+      "project": "pypto-lib",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/flagos-ai/FlagGems/issues/4466",
+      "title": "[Ascend] argmax 在 dim!=None 路径因重复 @libentry() 崩溃：RuntimeError: Invalid Runtime Function",
+      "updated": "2026-11-04T02:43:24Z",
+      "framework": "FlagGems",
+      "project": "flaggems",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/hw-native-sys/pypto-lib/issues/1666",
+      "title": "[Question][DeepSeek V4.1] 滑窗 KV 量化与 recipes AscendC 的 scale 策略不同，是否影响精度？",
+      "updated": "2026-11-03T10:34:39Z",
+      "framework": "PyPTO-Lib",
+      "project": "pypto-lib",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/9754",
+      "title": "[Bug][Flaky]: READY CI failed - tests/worker/test_omni_connector_recv_drain.py::test_burst_receive_yields_the_model_thread - AssertionError: assert 38 < (38 * 0.85)",
+      "updated": "2026-11-03T08:29:58Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
       "symptoms": [
         "启动或执行失败"
       ],
@@ -2495,6 +4848,19 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/9752",
+      "title": "[Bug]: MERGE CI failed - tests/entrypoints/openai_api/test_qwen3_omni_realtime_websocket.py::TestQwen3OmniRealtimeColdStart::test_livekit_client_vad_replay_without_runtime_jit[async_chunk] - AssertionError: kernels JIT-compiled mid-request",
+      "updated": "2026-11-02T12:00:26Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/19226",
       "title": "[Bug][Kimi-K3] Decode nodes hang & die: engines stop stepping, then ERR00100 / rtEventSynchronize task timeout (stream wait timeout 340s)",
@@ -2534,6 +4900,32 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/hw-native-sys/pypto-lib/issues/1606",
+      "title": "[Bug] Daily simulator timeouts lack distinct verdicts and CPU admission evidence",
+      "updated": "2026-11-02T10:36:10Z",
+      "framework": "PyPTO-Lib",
+      "project": "pypto-lib",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/mindspore-ai/hyper-parallel/issues/1363",
+      "title": "[Feature]: 图模式按模块进行 FSDP AllGather / ReduceScatter 通信分桶",
+      "updated": "2026-11-02T07:26:31Z",
+      "framework": "HyperParallel",
+      "project": "hyperparallel",
+      "reason": "completed",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/10499",
       "title": "[Bug][Upstream]: AssertionError: reasoning tokens (99) exceeded thinking_token_budget (5)",
@@ -2556,6 +4948,58 @@
       "reason": "not_planned",
       "symptoms": [
         "环境或导入"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/9556",
+      "title": "[Bug][NPU]: Nightly / CI failed - tests/e2e/online_serving/test_drama_3.py::test_voice_clone_streaming_002[seed0-drama_3-npu] - RuntimeError: Server processes exited with code 1 before becoming ready.",
+      "updated": "2026-10-29T09:23:04Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/ModelEngine-Group/unified-cache-management/issues/939",
+      "title": "[Bug]: 1P1D部署时，并发25出现decode节点报错：RPC call to sample_tokens timed out",
+      "updated": "2026-10-29T08:38:55Z",
+      "framework": "UCM",
+      "project": "ucm",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/ModelEngine-Group/unified-cache-management/issues/804",
+      "title": "[Usage]: import ucm_custom_ops报错ModuleNotFoundError: No module named 'ucm_custom_ops'",
+      "updated": "2026-10-29T08:37:50Z",
+      "framework": "UCM",
+      "project": "ucm",
+      "reason": "completed",
+      "symptoms": [
+        "环境或导入"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/ModelEngine-Group/unified-cache-management/issues/1469",
+      "title": "[Bug]: UCM部署GLM5.3在命中L3Cache时，输出出现乱码",
+      "updated": "2026-10-29T08:35:12Z",
+      "framework": "UCM",
+      "project": "ucm",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
       ],
       "prs": []
     },
@@ -2595,6 +5039,32 @@
       "reason": "completed",
       "symptoms": [
         "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/8725",
+      "title": "[Bug]: NPU 910B2场景vllm-omni 0.30.0比0.28.0版本测试Minimax-H3性能下降8%左右",
+      "updated": "2026-10-27T11:39:17Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/8507",
+      "title": "[Bug]: CI failing due to cannot import name 'MultiModalProcessingResult'",
+      "updated": "2026-10-27T11:01:38Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "环境或导入"
       ],
       "prs": []
     },
@@ -2665,6 +5135,32 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/6620",
+      "title": "[Bug]: NPU: stopping torch profiler mid-RECORD causes Segfault and crashes Stage-0 EngineCore",
+      "updated": "2026-10-24T16:57:04Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/7493",
+      "title": "[Installation]: Start the VoxCPM2 model based on vLLM-Omni 0.28.0. The system crashed and the service stopped several seconds after startup, without any tests being executed.",
+      "updated": "2026-10-24T16:54:52Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/18710",
       "title": "[Bug]: 0.30.0rc1 kimi-k3精度异常，回答中英文混杂乱码",
@@ -2717,6 +5213,46 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/mindspore-ai/hyper-parallel/issues/1054",
+      "title": "Linear 低精度策略重构，归一对外replacement配置",
+      "updated": "2026-10-21T06:15:57Z",
+      "framework": "HyperParallel",
+      "project": "hyperparallel",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/9110",
+      "title": "[Bug][NPU]: NPU READY CI failed - tests/e2e/online_serving/test_minicpmo_4_5.py::test_text_to_text_001[async_chunk] - RuntimeError: Server processes exited with code 1 (registry subprocess SIGSEGV)",
+      "updated": "2026-10-21T03:45:40Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/9089",
+      "title": "[Bug][NPU]: Nightly / CI failed - tests/e2e/accuracy/omni_duplex_eval/test_omni_duplex_eval_ci.py::test_omni_duplex_eval_ci[three-stage-single-gpu] - AssertionError: evaluation did not complete",
+      "updated": "2026-10-21T03:29:46Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常",
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/6394",
       "title": "[Bug]:Failed to import Triton kernels. Please make sure your triton version is compatible. Error: No module named 'triton.language.target_info'",
@@ -2724,6 +5260,19 @@
       "framework": "vLLM-Ascend",
       "project": "vllm",
       "reason": "not_planned",
+      "symptoms": [
+        "环境或导入"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/9139",
+      "title": "[Bug][NPU]: Nightly / CI failed - 23 steps fail during collection - cannot import RequestError from vllm.outputs",
+      "updated": "2026-10-20T11:56:12Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
       "symptoms": [
         "环境或导入"
       ],
@@ -2756,6 +5305,59 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/mindspore-ai/hyper-parallel/issues/1022",
+      "title": "[Feature]: KDA AllGather 与 Ulysses/P2P 混合上下文并行",
+      "updated": "2026-10-19T12:44:46Z",
+      "framework": "HyperParallel",
+      "project": "hyperparallel",
+      "reason": "completed",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/afd-plugin/issues/471",
+      "title": "[Bug]: AFD MERGE CI failed - tests/unit/compat/test_runtime.py::test_ascend_forward_context_installs_afd_metadata - ImportError: cannot import name 'set_forward_context' from 'vllm.forward_context'",
+      "updated": "2026-10-19T12:11:58Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "reason": "completed",
+      "symptoms": [
+        "环境或导入"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/hw-native-sys/pypto-lib/issues/1106",
+      "title": "[Bug] DSv4-Pro decode_fwd / prefill_fwd need 180 GiB of resident expert weights per rank and OOM on a 128 GiB card",
+      "updated": "2026-10-19T08:06:16Z",
+      "framework": "PyPTO-Lib",
+      "project": "pypto-lib",
+      "reason": "not_planned",
+      "symptoms": [
+        "显存不足"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/8115",
+      "title": "[Bug][NPU]: Nightly / CI failed - tests/e2e/accuracy/omni_duplex_eval/test_omni_duplex_eval_ci.py::test_omni_duplex_eval_ci[three-stage-single-gpu] - RuntimeError: Judge server failed to become healthy at http://127.0...",
+      "updated": "2026-10-19T07:08:15Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常",
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/18898",
       "title": "[Bug][KVPool][MRV2] Mamba align 模式从 KVPool 恢复前缀后输出乱码",
@@ -2778,6 +5380,19 @@
       "reason": "not_planned",
       "symptoms": [
         "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/9018",
+      "title": "[Bug]: MERGE CI failed - tests/e2e/online_serving/test_minicpmo_4_5_duplex.py::test_duplex_single_session_response_required[three-stage-single-gpu] - TimeoutError: Timed out waiting for 继续 response.created",
+      "updated": "2026-10-16T11:42:17Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住"
       ],
       "prs": []
     },
@@ -2912,6 +5527,58 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/5700",
+      "title": "[Roadmap] MiniMax-H3 follow-up: accuracy/performance CI, quantization, and optimizations",
+      "updated": "2026-10-13T11:46:54Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/afd-plugin/issues/456",
+      "title": "[Bug]: AFD MERGE CI failed - tests/unit/v1/worker/test_npu_runtime.py::test_npu_async_feature_validation_rejects_native_ubatching[parallel_override0-ubatching] - AssertionError: Regex pattern did not match (expected 'ubatching')",
+      "updated": "2026-10-13T08:58:38Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/afd-plugin/issues/457",
+      "title": "[Bug]: AFD MERGE CI failed - tests/unit/v1/worker/test_npu_runtime.py::test_npu_ubatch_enabled_when_thresholds_are_met - ImportError: cannot import name 'is_last_ubatch_empty'",
+      "updated": "2026-10-13T08:58:31Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "reason": "completed",
+      "symptoms": [
+        "环境或导入"
+      ],
+      "prs": []
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/afd-plugin/issues/458",
+      "title": "[Bug]: AFD MERGE CI failed - tests/unit/v1/worker/test_npu_runtime.py::test_async_cam_dbo_configuration_reuses_mrv1_thresholds / test_async_moe_flag_initializes_two_workspace_lanes_before_runner (8 variants) - ModuleNotFoundError: No module named 'vllm_ascend'",
+      "updated": "2026-10-13T08:58:25Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "reason": "completed",
+      "symptoms": [
+        "环境或导入"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/18509",
       "title": "[Bug]:  【kv-pool】lookup 只查 dcp0 导致假命中，但是load是查询所有dcp的，导致load失败，大量500（不开启重计算）、或进入失败重计算（特性耦合问题，重计算也可能有精度问题，现网我们是修改重计算不存store防止精度问题）",
@@ -2977,6 +5644,19 @@
       "prs": []
     },
     {
+      "scene": null,
+      "issue": "https://github.com/hw-native-sys/pypto-lib/issues/1275",
+      "title": "[Bug] DeepSeek V4.1 TP→EP 布局链路未闭合：使用 ReduceScatter / AllGather 对接标准 EP MoE",
+      "updated": "2026-10-10T06:36:12Z",
+      "framework": "PyPTO-Lib",
+      "project": "pypto-lib",
+      "reason": "completed",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": []
+    },
+    {
       "scene": "推理",
       "issue": "https://github.com/sgl-project/sglang/issues/34211",
       "title": "[Bug] [NPU] (v0.5.17)Eco-Tech/Qwen3.6-35B-A3B-w8a8 Model Served with four 910B: ValueError: Unsupported ModelSlim MoE schemes for layer mtp.layers.0.mlp.experts: W13='FLOAT', W2='FLOAT'",
@@ -3012,6 +5692,19 @@
       "reason": "not_planned",
       "symptoms": [
         "精度异常"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/6944",
+      "title": "[Bug]: Wan2.2-T2V LoRA distill backend crashes with \"corrupted size vs. prev_size\" on Ascend NPU with HSDP (official v0.28.0 image)",
+      "updated": "2026-10-09T08:20:55Z",
+      "framework": "vLLM-Omni",
+      "project": "vllm-omni",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
       ],
       "prs": []
     },
