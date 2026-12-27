@@ -5,7 +5,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from urllib.error import HTTPError, URLError
 from progress import SOURCES, build, references, save
-from sync_issues import MARKERS
+from sync_issues import MARKERS, overlap
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -58,9 +58,12 @@ def update(rows, item, framework):
     merged = item.get("merged_at") or item.get("pull_request", {}).get("merged_at")
     stage = "merged" if merged else "closed" if item["state"] == "closed" else (
         "draft" if item.get("draft") else "open")
+    context = rows.get(url.lower(), {}).get("context_only")
     rows[url.lower()] = dict(url=url, framework=framework, stage=stage,
                      author=(item.get("user") or {}).get("login"), title=item["title"].strip(),
                      updated_at=item["updated_at"], references=references(url, item.get("body")))
+    if context:
+        rows[url.lower()]["context_only"] = True
 
 
 def main():
@@ -74,13 +77,15 @@ def main():
     failed = []
     initial = (datetime.now(timezone.utc) - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
     for slug, project in SOURCES.items():
-        since = cursors.setdefault(slug, initial)
+        since = overlap(cursors[slug]) if slug in cursors else initial
         try:
+            pending = rows.copy()
             for item in changes(slug, since):
                 if item["html_url"].lower() in rows or relevant(slug, item):
-                    update(rows, item, names[project])
+                    update(pending, item, names[project])
+            rows = pending
             cursors[slug] = before
-        except (URLError, TimeoutError) as exc:
+        except (URLError, TimeoutError, ValueError) as exc:
             if isinstance(exc, HTTPError) and exc.code in (401, 403):
                 raise
             failed.append(slug)

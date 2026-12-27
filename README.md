@@ -20,11 +20,11 @@
 
 **分享实测**：在对应配置点“＋ 分享实测”，填仓库、实际卡型（也可自填）、卡数、版本、命令和效果。发布后筛选[有社区实测](https://vogtsw.github.io/ascend-atlas/#models?status=有社区实测)。上游卡型只来自原始资料；社区自报独立标注，复核后才进入正式记录。同一模型可点“补充其他方案”，新模型点“补充模型”，填写模型、框架和场景，发布后会标为“社区自报”。
 
-**Issue 归档**：GitHub Pages 直接读取仓库的 [data/issues.json](data/issues.json)。[每日北京时间 09:53 同步](https://github.com/vogtsw/ascend-atlas/actions/workflows/issues.yml)，范围是框架、模型和 PR 目录所链接的 GitHub 仓库，含已关闭问题，不含 PR。默认按北京时间 2026-10-01 起有更新的记录倒序展示，可切换到[只看这段时间新建的记录](https://vogtsw.github.io/ascend-atlas/#people?period=10%20月起新建)或[历史精选](https://vogtsw.github.io/ascend-atlas/#people?period=历史精选)。
+**Issue 归档**：GitHub Pages 直接读取仓库的 [data/issues.json](data/issues.json)。[每日计划于北京时间 09:53 同步](https://github.com/vogtsw/ascend-atlas/actions/workflows/issues.yml)，范围是框架、模型和 PR 目录所链接的 GitHub 仓库，含已关闭问题，不含 PR。默认按北京时间 2026-10-01 起有更新的记录倒序展示，可切换到[只看这段时间新建的记录](https://vogtsw.github.io/ascend-atlas/#people?period=10%20月起新建)或[历史精选](https://vogtsw.github.io/ascend-atlas/#people?period=历史精选)。
 
 昇腾专用仓库全量收录，通用仓库按标题、正文和标签里的 Ascend、昇腾、torch_npu、CANN、NPU 等词筛选，可能有误收或遗漏。只保存标题、状态、创建和更新时间、项目和原帖链接，讨论请看原帖。失败的仓库保留原进度并在下次重试。
 
-网页读取本站最近更新的 100 条 Issue / PR，排除 PR 和普通关闭帖。标记「已解决」的提问和标记「已完成」的需求与认领记录可在关闭后继续展示。接口限流时显示[社区快照](data/community.json)，标明上次快照时间。快照只保存格式匹配的本站公开帖子展示字段，随 Issue 和回复变动更新；公开提交历史可能保留旧内容。请勿提交密钥或私有日志。保留生成的标题前缀和正文字段；较早或已关闭的记录见 [Issues](https://github.com/vogtsw/ascend-atlas/issues?q=is%3Aissue)。行业 Issue 与本站帖子分开，追踪页读取公开归档，并尝试实时刷新 vLLM-Ascend 和 verl-ascend-recipe 的 PR。
+网页读取本站最近更新的 100 条 Issue / PR，排除 PR 和普通关闭帖。标记「已解决」的提问和标记「已完成」的需求与认领记录可在关闭后继续展示。接口限流时显示[社区快照](data/community.json)，标明上次快照时间。快照只保存格式匹配的本站公开帖子展示字段，随 Issue 和回复变动更新；公开提交历史可能保留旧内容。请勿提交密钥或私有日志。保留生成的标题前缀和正文字段；较早或已关闭的记录见 [Issues](https://github.com/vogtsw/ascend-atlas/issues?q=is%3Aissue)。行业 Issue 与本站帖子分开，各页面的 PR 作者数和列表统一读取公开归档，作者按 GitHub 账号去重。定时任务可能延迟，实际时间以归档为准。Issue 或 PR 同步后会重建关联和诊断索引。GitHub 标记完成、重复或不计划处理均不代表通过复测。
 
 **发帖**：在本站填写并预览，点「去 GitHub 确认发布」。新标签页会预填标题和正文，使用自己的 GitHub 账号点「Create / 创建」。长文请先复制正文并完整粘贴。返回原页面会自动检查，快照延迟时可点「检查发布结果」。正文末尾的随机标记用来匹配本次投稿，不含账号或密钥。无需额外注册、填写令牌或部署服务。
 
@@ -97,7 +97,7 @@ node tools/contribute.js entry.json --publish
 
 [Issue 追踪](https://vogtsw.github.io/ascend-atlas/#people?tab=Issue%20追踪) 默认按 Issue 计数，记录来自开源仓库，与本社区的提问和任务分开。点击关联 PR 展开进展。其余标签按 PR 计数，一个 Issue 可以对应多个 PR。原始报错和评论请查看 Issue 原帖，完整代码改动请查看对应 PR。示例：[DeepSeek V4 激活显存](https://vogtsw.github.io/ascend-atlas/#people?q=%2327638)。
 
-- **自动发现**：GitHub Actions 每天北京时间 09:23 执行 [Python 脚本](tools/sync_prs.py)，可[手动运行](https://github.com/vogtsw/ascend-atlas/actions/workflows/pr-archive.yml)。[16 个仓库](tools/progress.py) 分别记录进度。专用仓库收录非机器人 PR；综合仓库按标题、正文中的昇腾、NPU、CANN、HCCL 等关键词筛选，有误报和遗漏。新仓库从近 48 小时的更新开始，另有历史精选，不代表全部历史。仓库筛选只列有记录的仓库。
+- **自动发现**：GitHub Actions 计划每天北京时间 09:23 执行 [Python 脚本](tools/sync_prs.py)，可[手动运行](https://github.com/vogtsw/ascend-atlas/actions/workflows/pr-archive.yml)。[16 个仓库](tools/progress.py) 分别记录进度。专用仓库收录非机器人 PR；综合仓库按标题、正文中的昇腾、NPU、CANN、HCCL 等关键词筛选，有误报和遗漏。新仓库从近 48 小时的更新开始，另有历史精选，不代表全部历史。仓库筛选只列有记录的仓库。
 - **关联**：只采用同仓库 PR 正文中的明确引用（如 Fixes、Refs、Related to）且在 [Issue 索引](data/issues.json) 中查到的记录，或逐条核对的链接。Issue 索引晚于 PR 同步时，关联可能次日才出现。关联不等于解决；只有 `stage=merged` 表示已合入，还需核对发布版本和实际复测。
 - **公开范围**：只发布 Issue 和 PR 元数据及原帖关联。[links.json](data/links.json) 仅存 PR 到 Issue 的 URL 映射。运行 `python tools/progress.py` 生成 [网页索引](data/progress.json)。请勿将个人笔记、原帖正文、评论或分析报告提交到公开仓库。
 - **模型经验**：定时脚本不抓取 Hugging Face，也不自动发布经验。可按 Ascend、910B、950DT、W8A8 等搜索模型卡和 GitHub PR，确认卡型、框架、复现条件，再按[贡献指南](CONTRIBUTING.md#补充优化经验)提交。模型卡请链接到带提交哈希的 README，区分算子、整模和小规模实验。

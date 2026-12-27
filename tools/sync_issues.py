@@ -3,7 +3,7 @@ import json
 import os
 import re
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -14,10 +14,10 @@ START = "2026-09-30T16:00:00Z"  # 2026-10-01 00:00 Asia/Shanghai
 QUERY = """
 query($owner:String!, $name:String!, $since:DateTime!, $cursor:String) {
   repository(owner:$owner, name:$name) {
-    nameWithOwner
+    nameWithOwner isPrivate
     issues(first:100, after:$cursor, filterBy:{since:$since},
            states:[OPEN,CLOSED], orderBy:{field:UPDATED_AT,direction:ASC}) {
-      nodes { number title state createdAt updatedAt body labels(first:30) { nodes { name } } }
+      nodes { number title state stateReason createdAt updatedAt body labels(first:30) { nodes { name } } }
       pageInfo { hasNextPage endCursor }
     }
   }
@@ -72,6 +72,8 @@ def collect(slug, project, since, rows):
     scanned = 0
     while True:
         repository = query(dict(owner=owner, name=name, since=since, cursor=cursor))
+        if not repository or repository["isPrivate"]:
+            raise ValueError("Not a public repository")
         page = repository["issues"]
         for item in page["nodes"]:
             scanned += 1
@@ -81,9 +83,18 @@ def collect(slug, project, since, rows):
             rows[url.lower()] = dict(project=project, url=url, title=item["title"],
                                      state=item["state"].lower(), created=item["createdAt"],
                                      updated=item["updatedAt"])
+            if item.get("stateReason"):
+                rows[url.lower()]["reason"] = item["stateReason"].lower()
         if not page["pageInfo"]["hasNextPage"]:
             return scanned
         cursor = page["pageInfo"]["endCursor"]
+
+
+def overlap(timestamp):
+    # Re-read the last day: page boundaries can move during a multi-page scan.
+    point = datetime.fromisoformat(timestamp.replace("Z", "+00:00")) - timedelta(days=1)
+    return max(START, point.strftime("%Y-%m-%dT%H:%M:%SZ"))
+
 
 def main():
     target = DATA / "issues.json"
@@ -92,9 +103,13 @@ def main():
     cursors = archive.get("synced", {})
     failed = []
     before = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    for slug, project in sources(json.loads((DATA / "atlas.json").read_bytes())):
+    catalog = sources(json.loads((DATA / "atlas.json").read_bytes()))
+    cursors = {slug: cursors[slug] for slug, _ in catalog if slug in cursors}
+    for slug, project in catalog:
         try:
-            count = collect(slug, project, cursors.get(slug, START), rows)
+            pending = rows.copy()
+            count = collect(slug, project, overlap(cursors.get(slug, START)), pending)
+            rows = pending
             cursors[slug] = before
             print(slug, count, "scanned;", len(rows), "saved", flush=True)
         except (URLError, TimeoutError, ValueError, KeyError, TypeError) as exc:

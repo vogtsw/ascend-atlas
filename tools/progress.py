@@ -47,16 +47,17 @@ def save(name, data):
 
 def build(archive, catalog):
     issues = {r["url"].lower(): r for r in read("issues.json")["records"]}
-    manual = read("links.json")
+    manual = {u.lower(): v for u, v in read("links.json").items()}
+    sources = {slug.lower(): project for slug, project in SOURCES.items()}
     ids = {p["url"].lower(): p["project"] for p in catalog["pulls"]}
     public = []
     for row in archive["records"]:
         url = row["url"]
         slug = url.split("/pull/")[0].removeprefix("https://github.com/")
-        project = SOURCES.get(slug) or ids.get(url.lower())
+        project = sources.get(slug.lower()) or ids.get(url.lower())
         if not project or row.get("context_only"):
             continue
-        links = [manual[url]] if url in manual else row.get("references", [])
+        links = [manual[url.lower()]] if url.lower() in manual else row.get("references", [])
         linked = [issues[u.lower()] for u in links if u.lower() in issues]
         item = dict(project=project, url=url, title=row["title"], by=row["author"] or "ghost",
                     stage=row["stage"], date=row["updated_at"][:10])

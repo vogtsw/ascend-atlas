@@ -19,7 +19,8 @@ test('navigation replaces task cards with PRs and papers even when no live feed 
   const pending=()=>new Promise(()=>{});
   const archive=require('../data/issues.json');
   const progress=require('../data/progress.json');
-  const fetch=async url=>({ok:true,json:async()=>url.endsWith('solutions.json')?require('../data/solutions.json'):url.endsWith('progress.json')?progress:archive});
+  let archives=0;
+  const fetch=async url=>({ok:!url.endsWith('progress.json')||++archives===1,json:async()=>url.endsWith('solutions.json')?require('../data/solutions.json'):url.endsWith('progress.json')?progress:archive});
   runInNewContext(readFileSync(require.resolve('../assets/site.js'),'utf8'),{
     window,document,location,history,URLSearchParams,URL,fetch,community:{...require('../assets/community.js'),issues:pending,progress:pending}
   });
@@ -28,6 +29,11 @@ test('navigation replaces task cards with PRs and papers even when no live feed 
   assert.match(content(),/data-claims=/);
   assert.match(select('#activity').innerHTML,/data-question/);
   assert.doesNotMatch(select('#tabs').innerHTML,/Issue/);
+  const authors=()=>select('#stats').innerHTML.match(/<strong>([^<]+)<\/strong>PR 作者/)[1];
+  assert.equal(authors(),'…');
+  await new Promise(resolve=>setImmediate(resolve));
+  const total=String(new Set(progress.records.map(r=>r.by.toLowerCase()).filter(u=>u!=='ghost')).size);
+  assert.equal(authors(),total);
   navigate('#people');
   await new Promise(resolve=>setImmediate(resolve));
   assert.match(content(),/data-case="glm53-mhc"/);
@@ -58,7 +64,12 @@ test('navigation replaces task cards with PRs and papers even when no live feed 
   assert.doesNotMatch(content(),/class="pr"/);
   assert.doesNotMatch(content(),/class="card task"/);
   assert.doesNotMatch(select('#activity').innerHTML,/data-task=/);
+  navigate('#people?tab=全部%20PR');
+  assert.ok(select('#summary').innerHTML.includes(progress.records.length+' 条 PR'));
+  assert.ok(select('#summary').innerHTML.includes(total+' 位作者'));
   navigate('#papers');
+  assert.equal(archives,1);
+  assert.equal(authors(),total);
   assert.match(content(),/class="paper"/);
   assert.doesNotMatch(content(),/class="pr"/);
   navigate('#models');

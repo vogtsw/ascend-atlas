@@ -107,13 +107,13 @@ def diagnostics(issues, prs, projects):
     links = {}
     for p in prs:
         for ref in p.get('issues', []):
-            links.setdefault(ref['url'], []).append({k:p[k] for k in ['title','url','stage','date']})
+            links.setdefault(ref['url'].lower(), []).append({k:p[k] for k in ['title','url','stage','date']})
     records = []
     for t in issues:
         if t['state']!='closed' or t['project'] not in projects:
             continue
         title = t['title']
-        linked = links.get(t['url'],[])
+        linked = links.get(t['url'].lower(),[])
         hits = [key for key, regex, _ in SYMPTOMS if re.search(regex,title,re.I)]
         if not hits and not linked:
             continue
@@ -121,7 +121,7 @@ def diagnostics(issues, prs, projects):
             continue
         scene = '推理' if t['project'] in ('vllm','sglang','llamacpp') else None
         records.append(dict(scene=scene, issue=t['url'], title=title, updated=t['updated'], framework=projects[t['project']],
-                            project=t['project'], symptoms=hits, prs=linked))
+                            project=t['project'], reason=t.get('reason'), symptoms=hits, prs=linked))
     records.sort(key=lambda r:(any(p['stage']=='merged' for p in r['prs']),bool(r['prs']),r['updated']),reverse=True)
     return dict(notice='仅按公开标题和明确关联的 PR 检索。关闭或合入均不代表复测成功。',
                 groups=[dict(name=k,check=note) for k,reg,note in SYMPTOMS],records=records)

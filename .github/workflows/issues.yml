@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/sync_issues.py', '.github/workflows/issues.yml']
+    paths: ['data/atlas.json', 'tools/sync_issues.py', '.github/workflows/issues.yml']
 permissions:
   contents: write
 concurrency: issue-archive
@@ -23,13 +23,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 tools/sync_issues.py
-      - name: Save public issue index
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/issues.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Refresh Ascend issue index"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+      - name: Save archive and rebuild links and diagnostics
+        run: bash tools/save_archive.sh issues

@@ -1,5 +1,5 @@
 'use strict';
-const {projects, pulls, date, receipts} = window.ATLAS;
+const {projects, date, receipts} = window.ATLAS;
 let models=window.ATLAS.models;
 const {paperTags}=window.ATLAS;
 let papers=window.ATLAS.papers;
@@ -82,8 +82,9 @@ function familyFilters(){
  $('#shortcuts').innerHTML=Object.entries({'':'全部系列',...familyNames}).map(([key,label])=>
    `<button data-family="${key}" aria-pressed="${state.family===key}">${label}</button>`).join('');
 }
+const authorCount=rows=>uniq(rows.map(r=>r.by.toLowerCase()).filter(by=>by!=='ghost')).length;
 function renderStats(){
-const stats=[['projects',projects.length,'框架与工具'],['models',modelCount(models),'收录模型'],['tasks',tasks.length,'问题与任务'],['people',uniq(latest.map(r=>r.by)).length,'PR 作者']];
+const stats=[['projects',projects.length,'框架与工具'],['models',modelCount(models),'收录模型'],['tasks',tasks.length,'问题与任务'],['people?tab=全部%20PR',prCount(),'PR 作者']];
 $('#stats').innerHTML=stats.map(([key,n,text])=>`<a href="#${key}"><strong>${n}</strong>${text}</a>`).join('');
 }
 const has=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k);
@@ -134,9 +135,11 @@ function readRoute() {
  $('#q').placeholder=({projects:'搜索框架、模型、技术关键词或贡献者…',models:'搜索模型、算子、仓库或作者…',tasks:'搜索框架、问题、需求或发布者…',papers:'搜索论文标题、方向或编号…',people:'搜索 Issue、PR 编号、仓库或作者…'})[page];
  if(['people','tasks','models'].includes(page))loadSolutions();
  if(['tasks','projects'].includes(page)&&window.atlasWelcome)loadPoints().catch(()=>{});
+ if(!feeds.prs.loaded&&!feeds.prs.busy)loadProgress();
+ renderStats();
  if(page==='people'&&!issueArchive&&!loadingIssues)loadIssues();
  renderFilters(); render();
- if(['models','people','tasks','papers'].includes(page)&&!feed().loaded)loadFeed();
+ if(['models','tasks','papers'].includes(page)&&!feeds.issues.loaded)loadFeed();
  if(find(state.id)) details(find(state.id)); else closePanel();
  if(page!==previous)window.scrollTo(0,0);
 }
@@ -321,9 +324,10 @@ async function loadIssues(){
      const parts=/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/issues\/(\d+)$/.exec(r.url);
      if(!parts||!find(r.project))return null;
      return {link:r.url,number:parts[2],slug:parts[1],name:find(r.project).name,title:r.title,
+       reason:({completed:'GitHub 标记完成',not_planned:'不计划处理',duplicate:'重复问题',reopened:'重新打开'})[r.reason]||'',
        status:r.state==='open'?'开放中':'已关闭',created:localDate(r.created),updated:localDate(r.updated)};
    }).filter(Boolean);
-   issueArchive={rows,day:localDate(Object.values(data.synced).sort().pop())};
+   issueArchive={rows,day:localDate(Object.values(data.synced).sort().pop())+(data.failed?.length?' · 部分仓库未同步':'')};
  }catch{issueError=true}
  loadingIssues=false;
  if(page==='people'){renderFilters();render()}
@@ -378,7 +382,7 @@ function paginate(rows){
 function issueList(rows){
  const {selected,pager}=paginate(rows);
  const list=selected.map(r=>`<article class="issueRow">
-   ${badge(r.status)}<div><span>${esc(r.slug)} · #${esc(r.number)}</span>${ext(r.link,r.title)}${issueUpdates(r)}</div>
+   ${badge(r.status)}<div><span>${esc(r.slug)} · #${esc(r.number)}${r.reason?' · '+esc(r.reason):''}</span>${ext(r.link,r.title)}${issueUpdates(r)}</div>
    <small>${r.updated?'更新 '+esc(r.updated)+'<br>':''}${solutionFor(r.link)?solutionLink(solutionFor(r.link)):trackButton(r.link,r.title,r.name)}</small>
  </article>`).join('');
  if(!list&&loadingIssues)return '<div class="empty">正在读取 Issue…</div>';
@@ -450,8 +454,8 @@ const prWords=r=>[slugOf(r),...(r.issues||[]).flatMap(i=>[i.title,'#'+i.url.spli
 const chipMatches=c=>c===state.chip||(state.chip==='950'&&c.startsWith('950'));
 const matchChip=item=>!state.chip||item.chips.some(chipMatches)||(item.route&&records(item).length>0);
 const byDate=(a,b)=>b.date.localeCompare(a.date);
-let latest=[...pulls].sort(byDate);
-renderStats();
+let latest=[];
+const prCount=()=>feeds.prs.loaded?authorCount(latest):feeds.prs.error?'—':'…';
 function results(){
  const w=state.q.trim().split(/\s+/).map(normalize);
  const checkStatus=v=>!state.status||v===state.status;
@@ -626,26 +630,12 @@ async function loadFeed(){
  if(f.busy)return;
  f.busy=true;f.message='';renderActivity();
  try{
-   if(f===feeds.prs){
-     const [saved,live]=await Promise.allSettled([loadProgress(),community.progress()]);
-     if(saved.status==='rejected'&&live.status==='rejected')throw Error('offline');
-     if(saved.status==='rejected'||f.failed)f.message='部分仓库数据不完整';
-     const unique=new Map(latest.map(r=>[r.url.toLowerCase(),r]));
-     for(const r of live.value?.rows||[]){
-       const key=r.url.toLowerCase(), old=unique.get(key);
-       if(!old||old.date<=r.date&&old.stage!=='merged')unique.set(key,{...old,...r});
-     }
-     latest=[...unique.values()].sort(byDate);
-     renderStats();
-     if(page==='people')renderFilters();
-   }else{
-     const {items,updated}=await community.issues();
-     displayPosts(items);
-     if(updated)f.message='社区快照 · '+new Date(updated).toLocaleString('zh-CN',{hour12:false});
-   }
+   const {items,updated}=await community.issues();
+   displayPosts(items);
+   if(updated)f.message='社区快照 · '+new Date(updated).toLocaleString('zh-CN',{hour12:false});
    f.loaded=true;
  }catch{
-   f.message=f===feeds.prs?'当前仅显示已有的 '+latest.length+' 条 PR':'社区动态暂不可用，可到 GitHub 查看';
+   f.message='社区动态暂不可用，可到 GitHub 查看';
  }finally{
    f.busy=false;
    if(feed()===f)render();
@@ -782,17 +772,25 @@ function progressList(items){
  return `<div class="prs">${pager}${header}${selected.map(progressRow).join('')}${pager}</div>`;
 }
 async function loadProgress(){
- const response=await fetch('data/progress.json',{cache:'no-cache'});
- if(!response.ok)throw Error('progress');
- const data=await response.json();
- const rows=data.records.filter(r=>find(r.project)&&has(statusNames,r.stage)&&r.url.startsWith('https://github.com/'));
- if(!rows.length)throw Error('empty progress');
- const indexed=new Map([...pulls,...rows].map(r=>[r.url.toLowerCase(),r]));
- latest=[...indexed.values()].sort(byDate);
- feeds.prs.day=localDate(data.since);
- feeds.prs.failed=data.failed?.length;
- renderStats();
- if(page==='people'){renderFilters();render()}
+ const f=feeds.prs;
+ f.busy=true;f.error=false;f.message='';
+ try{
+   const response=await fetch('data/progress.json',{cache:'no-cache'});
+   if(!response.ok)throw Error('progress');
+   const data=await response.json();
+   const rows=data.records.filter(r=>find(r.project)&&has(statusNames,r.stage)&&r.url.startsWith('https://github.com/'));
+   if(!rows.length)throw Error('empty progress');
+   f.day=localDate(data.since);
+   latest=[...new Map(rows.map(r=>[r.url.toLowerCase(),r])).values()].sort(byDate);
+   if(data.failed?.length)f.message='部分仓库未同步';
+   f.loaded=true;
+ }catch{
+   f.error=true;f.message='PR 归档暂不可用';
+ }finally{
+   f.busy=false;
+   renderStats();
+   if(page==='people'||page==='projects'&&state.q){renderFilters();render()}
+ }
 }
 function prRow(r){
  const id=r.url.split('/').pop();
@@ -821,8 +819,9 @@ function render(){
  const tabCount=t=>{
    if(page==='tasks'&&t==='悬赏任务')return apData?.tasks.length??'…';
    if(page==='tasks'&&t==='贡献榜')return apData?apModule.leaders(apData).length:'…';
-   if(page==='people'&&t==='Issue 追踪')return issueArchive||state.period==='历史精选'?issues.length:'…';
+   if(page==='people'&&t==='Issue 追踪')return issueArchive||state.period==='历史精选'?issues.length:issueError?'—':'…';
    if(page==='people'&&!t&&!solutionView())return solutionResults().length;
+   if(page==='people'&&t&&t!=='Issue 追踪'&&!solutionKinds.includes(t)&&!feeds.prs.loaded)return prCount();
    if(solutionView()&&t==='全部 PR')return state.q?latest.filter(r=>matches(state.q.trim().split(/\s+/).map(normalize),...prWords(r))).length:latest.length;
    if(page==='tasks'&&t==='社区提问'&&!feeds.issues.loaded)return feeds.issues.busy?'…':'—';
    return count(matchesAll.filter(p=>inTab(p,t)));
@@ -834,16 +833,23 @@ function render(){
  if(solutionView()){showSolutions(items);return}
  if(issueView()){
    const previous=new Set(all('.issueUpdates[open]').map(el=>el.dataset.issueUrl));
-   const linked=items.filter(r=>r.prs.length).length;
-   $('#summary').innerHTML=`<div>${items.length} 条 Issue · ${linked} 条有关联 PR ${filtering||state.period||state.issueState?'<button class="accent" data-reset>清除筛选</button>':''}</div><span>${issueArchive?'归档 '+issueArchive.day:''}</span>`;
+   const linked=feeds.prs.loaded?items.filter(r=>r.prs.length).length+' 条有关联 PR':feeds.prs.error?'PR 关联暂不可用':'正在读取 PR…';
+   const total=state.period==='历史精选'||issueArchive?items.length:issueError?'—':'…';
+   $('#summary').innerHTML=`<div>${total} 条 Issue · ${linked} ${filtering||state.period||state.issueState?'<button class="accent" data-reset>清除筛选</button>':''}</div><span>${issueArchive?'归档 '+issueArchive.day:''}</span>`;
    $('#content').className='';
    $('#content').innerHTML=issueList(items);
    for(const el of all('.issueUpdates'))el.open=previous.has(el.dataset.issueUrl);
    renderActivity();
    return;
  }
+ if(page==='people'&&!feeds.prs.loaded){
+   $('#summary').innerHTML='';
+   $('#content').className='';
+   $('#content').innerHTML='<div class="empty">'+(feeds.prs.error?'PR 归档暂不可用':'正在读取 PR…')+'</div>';
+   renderActivity();return;
+ }
  const taskHint={'社区提问':'交流使用问题，分享解决办法','适配需求':'让框架或新功能在昇腾上跑通','优化需求':'改进已有方案的性能、显存或精度','复现需求':'用昇腾真机核对已有方案'}[state.tab];
- const note={papers:items.length+' 篇论文 · 最新在前',projects:'待适配为建议任务，待验证表示证据不足',models:page==='models'?[count(items)+' 个模型',modelBreakdown(items)].filter(Boolean).join(' · '):'',tasks:taskHint||'点击帖子参与讨论，或认领一项需求',people:page==='people'?items.length+' 条 PR · '+uniq(items.map(slugOf)).length+' 个仓库 · '+uniq(items.map(r=>r.by)).length+' 位作者':''}[page];
+ const note={papers:items.length+' 篇论文 · 最新在前',projects:'待适配为建议任务，待验证表示证据不足',models:page==='models'?[count(items)+' 个模型',modelBreakdown(items)].filter(Boolean).join(' · '):'',tasks:taskHint||'点击帖子参与讨论，或认领一项需求',people:page==='people'?items.length+' 条 PR · '+uniq(items.map(slugOf)).length+' 个仓库 · '+authorCount(items)+' 位作者':''}[page];
  const mCount=page==='projects'&&state.q.trim()?models.filter(m=>matchChip(m)&&matches(modelQuery(state.q),...modelWords(m))).length:0;
  $('#summary').innerHTML=`<div>${filtering?`<span>${['models','people'].includes(page)?esc(note):page==='tasks'&&taskHint?esc(taskHint)+' · '+items.length+' 项':'匹配 '+items.length+' 项'}</span><button class="accent" data-reset>清除筛选</button>`:esc(note)}${mCount?`<a class="accent" href="${esc(route('models',{q:state.q,chip:state.chip}))}">查看 ${mCount} 条模型记录 →</a>`:''}</div><span>${page==='people'?(feeds.prs.day?'归档 '+feeds.prs.day:''):page==='tasks'?'':'快照 '+date}</span>`;
  $('#content').className=items.length&&['projects','tasks'].includes(page)?view:'';
