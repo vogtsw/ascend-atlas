@@ -1,6 +1,15 @@
 {
-  "updated": "2026-12-27T08:24:27.703Z",
+  "updated": "2026-12-27T08:53:48.629Z",
   "items": [
+    {
+      "number": 35,
+      "title": "[社区提问:triton] 910B3 上 RMSNorm 为什么小输入慢于 Torch，大输入却更快？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 3,
+      "body": "- 框架：Triton-Ascend\n- 卡型：910B3\n- 链接：https://gitcode.com/Ascend/triton-ascend/issues/471\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】Triton-Ascend 3.2.1、CANN 9.0.0。FP16 下，4096×1024 的 Triton/Torch 耗时为 0.324/0.141 ms，25384×4096 为 1.743/3.334 ms。原帖未见回复。\n\n排除首次编译和调优时间后，性能在哪些尺寸发生反转？哪些分块参数能改善小输入延迟，同时保持精度？\n\n关联讨论：https://github.com/vogtsw/ascend-atlas/issues/14"
+    },
     {
       "number": 25,
       "title": "[适配需求:other] 在昇腾 A3 上验证 NextTransformer 的 SimpleHC 原生 PyTorch 训练路径",
@@ -21,15 +30,6 @@
       },
       "comments": 2,
       "body": "- 框架：vLLM-Ascend\n- 卡型：910B2 / 910B3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/28681\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】原帖为 910B2 单卡，Qwen4-35B-A3B W4A8 中的 BF16 投影层。原作者固定输入和权重，补齐后前 60 行中 28/122880 个元素不同，最大绝对差 0.5；同尺寸重复运行一致。已有复现脚本和修复原型。\n\n想征集 910B3 跨版本对照：哪些 CANN 和 torch_npu 组合也出现差异？误差能否传到最终 token？\n\n关联讨论：https://github.com/vogtsw/ascend-atlas/issues/2"
-    },
-    {
-      "number": 35,
-      "title": "[社区提问:triton] 910B3 上 RMSNorm 为什么小输入慢于 Torch，大输入却更快？",
-      "user": {
-        "login": "vogtsw"
-      },
-      "comments": 2,
-      "body": "- 框架：Triton-Ascend\n- 卡型：910B3\n- 链接：https://gitcode.com/Ascend/triton-ascend/issues/471\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】Triton-Ascend 3.2.1、CANN 9.0.0。FP16 下，4096×1024 的 Triton/Torch 耗时为 0.324/0.141 ms，25384×4096 为 1.743/3.334 ms。原帖未见回复。\n\n排除首次编译和调优时间后，性能在哪些尺寸发生反转？哪些分块参数能改善小输入延迟，同时保持精度？\n\n关联讨论：https://github.com/vogtsw/ascend-atlas/issues/14"
     },
     {
       "number": 2,
