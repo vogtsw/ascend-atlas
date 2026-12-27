@@ -1,6 +1,18 @@
 {
-  "updated": "2026-12-27T04:25:34.205Z",
+  "updated": "2026-12-27T08:24:27.703Z",
   "items": [
+    {
+      "number": 25,
+      "title": "[适配需求:other] 在昇腾 A3 上验证 NextTransformer 的 SimpleHC 原生 PyTorch 训练路径",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：NextTransformer / SimpleHC\n- 卡型：A3\n- 链接：https://github.com/aHapBean/SimpleHC/issues/2\n- 领域：预训练\n- 来源：社区发布\n\n### 问题与目标\n目标：在已核实的昇腾 A3 上跑通单卡小模型前向、反向和短训，提供可复现命令与误差数据。原帖询问代码发布进度；作者已在 https://github.com/aHapBean/SimpleHC/issues/2#issuecomment-8114768306 指向 NextTransformer，建议从原生 PyTorch 入手。本任务由社区发起。\n\n基线：https://github.com/Interactive-Active-AI/NextTransformer/tree/8c6772b549695c39ed2afe3fa03bfb213b029694 。用 tests/test_simplehc.py 的 3 层、4 流调试模型和合成输入，先跑 CPU，再用相同权重和输入跑 NPU ",
+      "labels": [
+        "待认领"
+      ]
+    },
     {
       "number": 34,
       "title": "[社区提问:vllm] Qwen4 补齐到 64 行后，前 60 行的 GEMM 结果在 910B3 上也会变吗？",
@@ -261,15 +273,6 @@
       },
       "comments": 0,
       "body": "- 框架：DeepSeek-OCR\n- 卡型：910B\n- 链接：https://modelscope.cn/models/deepseek-ai/DeepSeek-OCR/feedback/issueDetail/62203\n- 领域：推理\n- 来源：社区发布\n\n### 问题与目标\n【魔搭社区求助整理 · 2026-12-26】原帖在 910B 上用 vLLM 启动 DeepSeek-OCR，报 npu_fast_gelu 调用 aclnnFastGelu 失败，错误码 161002。原帖时间较早，尚缺完整版本信息。\n\n有没有当前版本的可用配置？请注明镜像、torch_npu、CANN、精度、启动参数和输入形状，说明是在启动还是首个请求时报错。\n\n以上为原帖记录，本站未独立复测。"
-    },
-    {
-      "number": 25,
-      "title": "[社区提问:other] SimpleHC 是否计划适配昇腾 A3？代码和 kernels 何时发布？",
-      "user": {
-        "login": "vogtsw"
-      },
-      "comments": 0,
-      "body": "- 框架：SimpleHC\n- 卡型：A3\n- 链接：https://github.com/aHapBean/SimpleHC/issues/2\n- 领域：其他\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理 · 征集对照 · 2026-12-26】SimpleHC 仓库目前只见论文、README 与 assets，未发现训练/推理代码或 Ascend A3 适配；README 称训练代码与 DeepGEMM kernels 可能在未来 1–2 月发布。已向作者提 issue #2。有人了解发布时间表、基线代码或已有 NPU 移植吗？如果作者不支持，社区是否应准备 A3 适配？"
     },
     {
       "number": 24,
