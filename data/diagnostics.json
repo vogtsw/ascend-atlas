@@ -397,6 +397,44 @@
     },
     {
       "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/28232",
+      "title": "[Bug]: NoPE sparse-MLA (sparse_mla) returns padded query rows unmasked",
+      "updated": "2026-12-28T01:08:55Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "reason": "completed",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[BugFix][SFA] Zero unwritten rows in the NoPE sparse-MLA output",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28234",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/sgl-project/sglang/issues/53085",
+      "title": "[Bug] Glm5Next compressed-tensors NVFP4 (RedHatAI/GLM-5.3-Flash-NVFP4): f_a_proj startup ValueError and silent output corruption from shared experts fusion",
+      "updated": "2026-12-27T20:30:30Z",
+      "framework": "SGLang",
+      "project": "sglang",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": [
+        {
+          "title": "[Fix] glm5_next: fix compressed-tensors ignore mapping and shared-experts fusion gate",
+          "url": "https://github.com/sgl-project/sglang/pull/53086",
+          "stage": "open",
+          "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/24053",
       "title": "[Doc]: Feedback for `/zh-cn/v0.32.0rc/tutorials/models/DeepSeek-V4-Flash.html`",
       "updated": "2026-12-25T12:42:18Z",
@@ -1038,6 +1076,45 @@
           "date": "2026-12-26"
         }
       ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/ggml-org/llama.cpp/issues/24939",
+      "title": "Eval bug: [CANN]CANN backend crash in aclnnWeightQuantBatchMatmulV2 when batch > 1 with Q8_0 weight (multi-slot matmul)",
+      "updated": "2026-12-28T03:25:56Z",
+      "framework": "llama.cpp",
+      "project": "llamacpp",
+      "reason": "not_planned",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/ModelEngine-Group/unified-cache-management/issues/2045",
+      "title": "[Bug]: 在A5（Ascend950DT 1P1D）上使用 vLLM-Ascend v0.34.0 + UCM 拉起 MiniMax-M3.1-Flash 后，预埋数据后删除部分 pp_0 缓存，并重拉服务后以相同请求重跑，日志大量报 -50005（StoreNotFoundError），随后服务卡死（Waiting 堆积、NPU KV 99%、无新请求日志）",
+      "updated": "2026-12-28T03:09:50Z",
+      "framework": "UCM",
+      "project": "ucm",
+      "reason": "completed",
+      "symptoms": [
+        "超时或卡住"
+      ],
+      "prs": []
+    },
+    {
+      "scene": null,
+      "issue": "https://github.com/ModelEngine-Group/unified-cache-management/issues/1922",
+      "title": "[Bug]: A5上使用vllm-ascend:v0.34.0rc1镜像测试DeepSeek-V4-Flash-0731模型性能时，hbm全名中情况下ucm性能下降超过20%",
+      "updated": "2026-12-28T03:09:10Z",
+      "framework": "UCM",
+      "project": "ucm",
+      "reason": "completed",
+      "symptoms": [
+        "性能回退"
+      ],
+      "prs": []
     },
     {
       "scene": null,
