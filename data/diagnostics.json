@@ -33,6 +33,44 @@
   "records": [
     {
       "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/28232",
+      "title": "[Bug]: NoPE sparse-MLA (sparse_mla) returns padded query rows unmasked",
+      "updated": "2026-12-28T01:08:55Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "reason": "completed",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[BugFix][SFA] Zero unwritten rows in the NoPE sparse-MLA output",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/28234",
+          "stage": "merged",
+          "date": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/sgl-project/sglang/issues/53085",
+      "title": "[Bug] Glm5Next compressed-tensors NVFP4 (RedHatAI/GLM-5.3-Flash-NVFP4): f_a_proj startup ValueError and silent output corruption from shared experts fusion",
+      "updated": "2026-12-27T20:30:30Z",
+      "framework": "SGLang",
+      "project": "sglang",
+      "reason": "completed",
+      "symptoms": [
+        "启动或执行失败"
+      ],
+      "prs": [
+        {
+          "title": "[Fix] glm5_next: fix compressed-tensors ignore mapping and shared-experts fusion gate",
+          "url": "https://github.com/sgl-project/sglang/pull/53086",
+          "stage": "merged",
+          "date": "2026-12-27"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/28244",
       "title": "[Bug]: 模型幻觉了",
       "updated": "2026-12-26T12:56:56Z",
@@ -378,6 +416,24 @@
       ]
     },
     {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/26899",
+      "title": "[Bug][AI Review] resolveReviewThread fails with GITHUB_TOKEN after the PAT switch: any round with a resolved finding ends as \"Run failed\" and publishes nothing",
+      "updated": "2026-12-18T06:50:30Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "reason": "completed",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[CI] Fix AI Review thread resolution and stale pass labels",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26965",
+          "stage": "merged",
+          "date": "2026-12-28"
+        }
+      ]
+    },
+    {
       "scene": null,
       "issue": "https://github.com/Ascend/TransferQueue/issues/255",
       "title": "[Bug] TQ_STREAMING_DATASET_EMPTY_BATCH_SLEEP_INTERVAL has no effect, empty-batch sleep hardcoded to 1s",
@@ -392,44 +448,6 @@
           "url": "https://github.com/Ascend/TransferQueue/pull/256",
           "stage": "merged",
           "date": "2026-12-08"
-        }
-      ]
-    },
-    {
-      "scene": "推理",
-      "issue": "https://github.com/vllm-project/vllm-ascend/issues/28232",
-      "title": "[Bug]: NoPE sparse-MLA (sparse_mla) returns padded query rows unmasked",
-      "updated": "2026-12-28T01:08:55Z",
-      "framework": "vLLM-Ascend",
-      "project": "vllm",
-      "reason": "completed",
-      "symptoms": [],
-      "prs": [
-        {
-          "title": "[BugFix][SFA] Zero unwritten rows in the NoPE sparse-MLA output",
-          "url": "https://github.com/vllm-project/vllm-ascend/pull/28234",
-          "stage": "open",
-          "date": "2026-12-26"
-        }
-      ]
-    },
-    {
-      "scene": "推理",
-      "issue": "https://github.com/sgl-project/sglang/issues/53085",
-      "title": "[Bug] Glm5Next compressed-tensors NVFP4 (RedHatAI/GLM-5.3-Flash-NVFP4): f_a_proj startup ValueError and silent output corruption from shared experts fusion",
-      "updated": "2026-12-27T20:30:30Z",
-      "framework": "SGLang",
-      "project": "sglang",
-      "reason": "completed",
-      "symptoms": [
-        "启动或执行失败"
-      ],
-      "prs": [
-        {
-          "title": "[Fix] glm5_next: fix compressed-tensors ignore mapping and shared-experts fusion gate",
-          "url": "https://github.com/sgl-project/sglang/pull/53086",
-          "stage": "open",
-          "date": "2026-12-26"
         }
       ]
     },
@@ -617,6 +635,26 @@
     },
     {
       "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/27304",
+      "title": "[Bug]: MoE LoRA with DP > 1 misroutes tokens in AllGather and diverges W8A8 collectives",
+      "updated": "2026-12-23T06:52:17Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "reason": "completed",
+      "symptoms": [
+        "集合通信"
+      ],
+      "prs": [
+        {
+          "title": "[BugFix][LoRA] Gather MoE LoRA slots across DP and PCP and unify distributed W8A8 dispatch",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/27305",
+          "stage": "open",
+          "date": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
       "issue": "https://github.com/vllm-project/vllm-ascend/issues/22994",
       "title": "[Doc]: vLLM Ascend (中文) Qwen3.8-Flash-Next的模型教程章节的Ascend 950DT系列的容器启动脚本缺少““-v /etc/hccl_rootinfo.json:/etc/hccl_rootinfo.json \\””",
       "updated": "2026-12-23T04:04:29Z",
@@ -779,6 +817,24 @@
           "url": "https://github.com/vllm-project/vllm-ascend/pull/26671",
           "stage": "open",
           "date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "scene": "推理",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/21451",
+      "title": "[RFC]: Add AI review mechanism",
+      "updated": "2026-12-16T09:37:19Z",
+      "framework": "vLLM-Ascend",
+      "project": "vllm",
+      "reason": "completed",
+      "symptoms": [],
+      "prs": [
+        {
+          "title": "[CI][BugFix] Avoid triggering E2E when AI Review adds ai-review-passed",
+          "url": "https://github.com/vllm-project/vllm-ascend/pull/26437",
+          "stage": "closed",
+          "date": "2026-12-28"
         }
       ]
     },
@@ -1466,19 +1522,6 @@
       "reason": "completed",
       "symptoms": [
         "精度异常"
-      ],
-      "prs": []
-    },
-    {
-      "scene": "推理",
-      "issue": "https://github.com/vllm-project/vllm-ascend/issues/27304",
-      "title": "[Bug]: MoE LoRA with DP > 1 misroutes tokens in AllGather and diverges W8A8 collectives",
-      "updated": "2026-12-23T06:52:17Z",
-      "framework": "vLLM-Ascend",
-      "project": "vllm",
-      "reason": "completed",
-      "symptoms": [
-        "集合通信"
       ],
       "prs": []
     },

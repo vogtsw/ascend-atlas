@@ -2844,7 +2844,7 @@
       "prs": [
         {
           "url": "https://github.com/vllm-project/vllm-ascend/pull/27944",
-          "date": "2026-12-26",
+          "date": "2026-12-28",
           "stage": "open",
           "by": "yingyingzizi"
         }
@@ -3110,7 +3110,7 @@
       "prs": [
         {
           "url": "https://github.com/vllm-project/vllm-ascend/pull/23841",
-          "date": "2026-12-26",
+          "date": "2026-12-27",
           "stage": "open",
           "by": "realliujiaxu"
         }
@@ -3938,7 +3938,7 @@
       "prs": [
         {
           "url": "https://github.com/vllm-project/vllm-ascend/pull/28043",
-          "date": "2026-12-26",
+          "date": "2026-12-27",
           "stage": "open",
           "by": "dwoai22"
         }
@@ -5032,7 +5032,7 @@
       "prs": [
         {
           "url": "https://github.com/sgl-project/sglang/pull/58567",
-          "date": "2026-12-26",
+          "date": "2026-12-28",
           "stage": "open",
           "by": "JinyanYi"
         }
@@ -7624,7 +7624,7 @@
       "prs": [
         {
           "url": "https://github.com/vllm-project/vllm-ascend/pull/25741",
-          "date": "2026-12-27",
+          "date": "2026-12-28",
           "stage": "open",
           "by": "QwertyJack"
         }
@@ -7671,7 +7671,7 @@
       "prs": [
         {
           "url": "https://github.com/vllm-project/vllm-ascend/pull/15076",
-          "date": "2026-12-26",
+          "date": "2026-12-28",
           "stage": "open",
           "by": "Liuchenbing-2026"
         }
@@ -8844,7 +8844,7 @@
       "prs": [
         {
           "url": "https://github.com/vllm-project/vllm-ascend/pull/27832",
-          "date": "2026-12-26",
+          "date": "2026-12-28",
           "stage": "open",
           "by": "wzx0726"
         }
@@ -8887,7 +8887,7 @@
       "prs": [
         {
           "url": "https://github.com/vllm-project/vllm-ascend/pull/27832",
-          "date": "2026-12-26",
+          "date": "2026-12-28",
           "stage": "open",
           "by": "wzx0726"
         }
@@ -8931,7 +8931,7 @@
       "prs": [
         {
           "url": "https://github.com/vllm-project/vllm-ascend/pull/28665",
-          "date": "2026-12-27",
+          "date": "2026-12-28",
           "stage": "open",
           "by": "wang6788"
         }
@@ -9894,7 +9894,7 @@
       "prs": [
         {
           "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
-          "date": "2026-12-26",
+          "date": "2026-12-28",
           "stage": "open",
           "by": "ghphotoframe"
         }
@@ -9941,7 +9941,7 @@
       "prs": [
         {
           "url": "https://github.com/vllm-project/vllm-ascend/pull/28460",
-          "date": "2026-12-26",
+          "date": "2026-12-28",
           "stage": "open",
           "by": "ghphotoframe"
         }
@@ -10621,7 +10621,7 @@
       "prs": [
         {
           "url": "https://github.com/vllm-project/vllm-ascend/pull/25455",
-          "date": "2026-12-26",
+          "date": "2026-12-28",
           "stage": "open",
           "by": "hualimin"
         }
@@ -10666,7 +10666,7 @@
       "prs": [
         {
           "url": "https://github.com/sgl-project/sglang/pull/56288",
-          "date": "2026-12-26",
+          "date": "2026-12-28",
           "stage": "open",
           "by": "iridiumine"
         }
@@ -12257,7 +12257,7 @@
       "prs": [
         {
           "url": "https://github.com/sgl-project/sglang/pull/49522",
-          "date": "2026-12-26",
+          "date": "2026-12-28",
           "stage": "open",
           "by": "chaijiacheng888"
         }
@@ -12304,7 +12304,7 @@
       "prs": [
         {
           "url": "https://github.com/sgl-project/sglang/pull/58735",
-          "date": "2026-12-26",
+          "date": "2026-12-28",
           "stage": "open",
           "by": "chaijiacheng888"
         }
@@ -12477,7 +12477,7 @@
       "prs": [
         {
           "url": "https://github.com/vllm-project/vllm-ascend/pull/26775",
-          "date": "2026-12-26",
+          "date": "2026-12-28",
           "stage": "open",
           "by": "yingyingzizi"
         }
@@ -14234,7 +14234,7 @@
       "prs": [
         {
           "url": "https://github.com/vllm-project/vllm-ascend/pull/28519",
-          "date": "2026-12-27",
+          "date": "2026-12-28",
           "stage": "open",
           "by": "lilillian"
         }
@@ -14387,7 +14387,7 @@
       "prs": [
         {
           "url": "https://github.com/sgl-project/sglang/pull/55752",
-          "date": "2026-12-26",
+          "date": "2026-12-27",
           "stage": "open",
           "by": "fangfangssj"
         }
@@ -14430,7 +14430,7 @@
       "prs": [
         {
           "url": "https://github.com/sgl-project/sglang/pull/55752",
-          "date": "2026-12-26",
+          "date": "2026-12-27",
           "stage": "open",
           "by": "fangfangssj"
         }
