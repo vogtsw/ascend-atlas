@@ -1,6 +1,18 @@
 {
-  "updated": "2026-12-27T09:44:36.938Z",
+  "updated": "2026-12-28T02:35:10.884Z",
   "items": [
+    {
+      "number": 25,
+      "title": "[适配需求:other] 在昇腾 A3 上验证 NextTransformer 的 SimpleHC 原生 PyTorch 训练路径",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 1,
+      "body": "- 框架：NextTransformer / SimpleHC\n- 卡型：A3\n- 链接：https://github.com/aHapBean/SimpleHC/issues/2\n- 领域：预训练\n- 来源：社区发布\n\n### 问题与目标\n目标：在已核实的昇腾 A3 上跑通单卡小模型前向、反向和短训，提供可复现命令与误差数据。原帖询问代码发布进度；作者已在 https://github.com/aHapBean/SimpleHC/issues/2#issuecomment-8114768306 指向 NextTransformer，建议从原生 PyTorch 入手。本任务由社区发起。\n\n基线：https://github.com/Interactive-Active-AI/NextTransformer/tree/8c6772b549695c39ed2afe3fa03bfb213b029694 。用 tests/test_simplehc.py 的 3 层、4 流调试模型和合成输入，先跑 CPU，再用相同权重和输入跑 NPU ",
+      "labels": [
+        "待认领"
+      ]
+    },
     {
       "number": 49,
       "title": "[社区提问:vllm] Qwen4-35B-A3B W4A8 运行五六小时后失效，如何定位首个故障？",
@@ -27,18 +39,6 @@
       },
       "comments": 4,
       "body": "- 框架：Triton-Ascend\n- 卡型：910B3\n- 链接：https://gitcode.com/Ascend/triton-ascend/issues/471\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n【外部求助整理】Triton-Ascend 3.2.1、CANN 9.0.0。FP16 下，4096×1024 的 Triton/Torch 耗时为 0.324/0.141 ms，25384×4096 为 1.743/3.334 ms。原帖未见回复。\n\n排除首次编译和调优时间后，性能在哪些尺寸发生反转？哪些分块参数能改善小输入延迟，同时保持精度？\n\n关联讨论：https://github.com/vogtsw/ascend-atlas/issues/14"
-    },
-    {
-      "number": 25,
-      "title": "[适配需求:other] 在昇腾 A3 上验证 NextTransformer 的 SimpleHC 原生 PyTorch 训练路径",
-      "user": {
-        "login": "vogtsw"
-      },
-      "comments": 0,
-      "body": "- 框架：NextTransformer / SimpleHC\n- 卡型：A3\n- 链接：https://github.com/aHapBean/SimpleHC/issues/2\n- 领域：预训练\n- 来源：社区发布\n\n### 问题与目标\n目标：在已核实的昇腾 A3 上跑通单卡小模型前向、反向和短训，提供可复现命令与误差数据。原帖询问代码发布进度；作者已在 https://github.com/aHapBean/SimpleHC/issues/2#issuecomment-8114768306 指向 NextTransformer，建议从原生 PyTorch 入手。本任务由社区发起。\n\n基线：https://github.com/Interactive-Active-AI/NextTransformer/tree/8c6772b549695c39ed2afe3fa03bfb213b029694 。用 tests/test_simplehc.py 的 3 层、4 流调试模型和合成输入，先跑 CPU，再用相同权重和输入跑 NPU ",
-      "labels": [
-        "待认领"
-      ]
     },
     {
       "number": 2,
