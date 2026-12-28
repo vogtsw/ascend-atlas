@@ -1,4 +1,5 @@
 // Only fixed, public Atlas endpoints are fetched. Query terms stay in the client.
+import {handoffTools,handoff} from './handoff.mjs';
 import {atlasTools,atlasQuery} from './directory.mjs';
 import {feedbackTools,feedback} from './feedback.mjs';
 import {rewardTools,rewards} from './rewards.mjs';
@@ -22,6 +23,7 @@ async function read(name) {
 }
 const text = {type:'string', maxLength:180};
 const definitions = {
+  ...handoffTools,
   ...atlasTools,
   ...solutionTools,
   ...feedbackTools,
@@ -53,6 +55,7 @@ export async function search(name, args={}, get=read) {
        (rule.type==='integer'? !Number.isInteger(value)||value<rule.minimum||value>rule.maximum : rule.type==='number'? !Number.isFinite(value)||value<=0||value>rule.maximum : typeof value!==rule.type) ||
        (rule.enum&&!rule.enum.includes(value)) || value.length>rule.maxLength)throw Error('Invalid field: '+key);
   }
+  if(Object.hasOwn(handoffTools,name))return handoff(name,args,get);
   if(Object.hasOwn(atlasTools,name))return atlasQuery(name,args,get);
   if(name==='prepare_feedback')return feedback(args);
   if(Object.hasOwn(rewardTools,name))return rewards(name,args,get);
