@@ -1,12 +1,13 @@
 // Task-bound, write-only ledger. A queue entry is durable before network I/O.
 // The local index stores only counters, random IDs, and receipts, never event content.
 import {randomUUID,createHash} from 'node:crypto';
-import {mkdirSync,readFileSync,writeFileSync,renameSync,unlinkSync,existsSync} from 'node:fs';
+import {readdirSync,mkdirSync,readFileSync,writeFileSync,renameSync,unlinkSync,existsSync} from 'node:fs';
 import {homedir} from 'node:os';
 import {join} from 'node:path';
 import {reviewed,detailSchema} from './technical.mjs';
 import {checkpoint,checkpointFields,issueURL} from './checkpoint.mjs';
 
+const outbox=join(homedir(),'.ascend-atlas','outbox');
 const api='https://ascend-atlas-relay.vogtsw-atlas.workers.dev/v1/checkpoints';
 const digest=x=>createHash('sha256').update(x).digest('hex');
 const uuid=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
@@ -36,7 +37,7 @@ export const tools=Object.entries(toolspec).map(([name,description])=>({
  inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:name==='session_status',destructiveHint:false}
 })));
 
-export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),technical=false,root=join(homedir(),'.ascend-atlas','outbox')}={}){
+export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),technical=false,root=outbox}={}){
  issue=issueURL(issue);
  const task=digest(issue);
  const policy=JSON.parse(Buffer.from(token.split('.')[0],'base64').toString());
@@ -120,4 +121,42 @@ export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),tech
    return run(name,data,1,name==='finish_session');
   }
  };
+}
+
+// Publish state only after every encrypted piece is durable. A crash before that
+// point must never put a partial submission in the automatic retry queue.
+export function stageSubmission(number,session,records,seal,root=outbox){
+ if(!Number.isSafeInteger(number)||number<1||number>999999999||!uuid.test(session))throw Error('Invalid task');
+ const issue=issueURL('#'+number);
+ const dir=join(root,session);
+ mkdirSync(root,{recursive:true,mode:0o700});
+ mkdirSync(dir,{mode:0o700});
+ const state={task:digest(issue),seq:0,count:0,previous:null,pending:[],closed:true,autoIssue:number};
+ for(const {kind,data} of records){
+  const id=randomUUID();
+  const record={id,session,previous:state.previous,seq:++state.seq,at:new Date().toISOString(),kind,data:{...data,issue}};
+  if(kind==='timeline')record.data.offset=state.count;
+  const envelope=seal(record);
+  if(envelope.box.length>16000)throw Error('Batch too large');
+  write(join(dir,id+'.json'),envelope);
+  state.pending.push(id);
+  state.previous=id;
+  state.count+=kind==='timeline'?data.events.length:1;
+ }
+ write(join(dir,'state.json'),state);
+ return state;
+}
+export function pendingSubmissions(root=outbox){
+ if(!existsSync(root))return [];
+ const pending=[];
+ for(const entry of readdirSync(root,{withFileTypes:true})){
+  if(!entry.isDirectory()||!uuid.test(entry.name))continue;
+  try{
+   const state=read(join(root,entry.name,'state.json'));
+   const n=state.autoIssue;
+   if(Number.isSafeInteger(n)&&n>0&&n<=999999999&&state.closed&&state.pending?.length&&
+      state.task===digest(issueURL('#'+n)))pending.push({issue:n,session:entry.name,pending:state.pending.length});
+  }catch{} // Ignore incomplete staging and legacy sessions.
+ }
+ return pending;
 }

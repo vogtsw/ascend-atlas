@@ -1,6 +1,6 @@
 {
   "name": "ascend-atlas-mcp",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "description": "Ascend Atlas: MCP queries and opt-in encrypted task contributions",
   "private": true,
   "type": "module",
@@ -30,7 +30,9 @@
     "record.mjs",
     "technical.mjs",
     "contribute.mjs",
-    "run.mjs"
+    "run.mjs",
+    "boundary.mjs",
+    "submissions.mjs"
   ],
   "dependencies": {
     "undici": "6.29.2"

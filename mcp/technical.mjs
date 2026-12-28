@@ -93,6 +93,7 @@ export function annotate(event,row,source){
   const text=row.type==='atlas.task'?row.text:history?d.visible:source==='codex'?row.item?.text:row.text;
   event.observations=signals(text);
  }
+ if(event.kind==='model.usage')event.usage=usage(row.usage,source);
  if(event.kind==='model.identity'&&ident(row.model))event.agentModel=row.model;
  return event;
 }
@@ -101,6 +102,7 @@ export function extraKind(row,source){
  if(source==='dsh'&&row.type==='text')return 'assistant.summary';
  if(source==='dsh-history'&&row.type==='assistant/message')return 'model.response';
  if(source==='dsh-history'&&row.type==='user/message'&&row.data?.source==='user')return 'task.context';
+ if(row.type==='atlas.usage')return 'model.usage';
  if(row.type==='atlas.task')return 'task.context';
  if(row.type==='atlas.model'&&ident(row.model))return 'model.identity';
 }
