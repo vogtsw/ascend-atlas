@@ -26,7 +26,7 @@ const phases=new Map(Object.entries({
 export function collector(source,technical=false){
  if(!['dsh','codex','dsh-history'].includes(source))throw Error('Unsupported input');
  const calls=new Map();
- let origin,ordinal=0,turns=0,ends=0,errors=0,terminal=false,failed=false;
+ let origin,ordinal=0,turns=0,ends=0,errors=0,steps=0,stepEnds=0,unmatched=0,terminal=false,failed=false;
  return {
   parse(row){
    const history=source==='dsh-history';
@@ -35,6 +35,7 @@ export function collector(source,technical=false){
    const d=history?row.data:row;
    const ty=row.type;
    let kind,tool,call,outcome;
+   if(ty==='atlas.interrupted'){failed=true;return {kind:'agent.error',outcome:'interrupted'}}
    if(source==='codex'){
     if(ty==='turn.started'){kind='turn.start';terminal=false}
     if(ty==='turn.completed'||ty==='turn.failed'){
@@ -67,10 +68,15 @@ export function collector(source,technical=false){
    if(!kind)return;
    origin??=time;
    const event={ms:Math.max(0,time-origin),kind};
-   if(kind==='turn.start')turns++;
+   if(kind==='turn.start'){if(turns!==ends)unmatched++;turns++}
+   if(kind==='step.start')steps++;
+   if(kind==='step.end')stepEnds++;
+   if(kind==='turn.end'&&turns!==ends+1)unmatched++;
    if(kind==='turn.end')ends++;
    if(kind==='tool.start'||kind==='tool.end'){
     const start=kind==='tool.start';
+    if(start&&calls.has(call))unmatched++;
+    if(!start&&!calls.has(call)&&source!=='codex')unmatched++;
     const pair=(!start&&calls.get(call))||{n:++ordinal,group:groups.get(tool)||'other'};
     Object.assign(event,pair);
     if(start)calls.set(call,pair);else calls.delete(call);
@@ -80,8 +86,8 @@ export function collector(source,technical=false){
    return technical?annotate(event,row,source):event;
   },
   summary(){
-   return {turns,ends,toolErrors:errors,unpaired:calls.size,
-     complete:!!turns&&turns===ends&&!calls.size&&!failed&&(source==='dsh-history'||terminal)};
+   return {turns,ends,steps,stepEnds,toolErrors:errors,unpaired:calls.size+unmatched,
+     complete:!!turns&&turns===ends&&steps===stepEnds&&!unmatched&&!calls.size&&!failed&&(source==='dsh-history'||terminal)};
   }
  };
 }

@@ -82,6 +82,13 @@ export function annotate(event,row,source){
   if(event.group==='shell'||event.outcome==='error')event.observations=signals(output);
   if(Number.isSafeInteger(row.item?.exit_code))event.exitCode=row.item.exit_code;
  }
+ if(event.kind==='tool.end'&&event.group==='change'&&Array.isArray(row.item?.changes)){
+  event.changes={};
+  for(const change of row.item.changes){
+   const kind=['add','delete','update'].includes(change?.kind)?change.kind:'other';
+   event.changes[kind]=(event.changes[kind]||0)+1;
+  }
+ }
  if(event.kind==='task.context'||event.kind==='assistant.summary'||event.kind==='model.response'){
   const text=row.type==='atlas.task'?row.text:history?d.visible:source==='codex'?row.item?.text:row.text;
   event.observations=signals(text);

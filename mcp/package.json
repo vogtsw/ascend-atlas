@@ -1,7 +1,7 @@
 {
   "name": "ascend-atlas-mcp",
-  "version": "2.3.0",
-  "description": "Ascend Atlas: bounded public searches and local drafts",
+  "version": "2.4.0",
+  "description": "Ascend Atlas: MCP queries and opt-in encrypted task contributions",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -28,7 +28,9 @@
     "client.mjs",
     "ledger.mjs",
     "record.mjs",
-    "technical.mjs"
+    "technical.mjs",
+    "contribute.mjs",
+    "run.mjs"
   ],
   "dependencies": {
     "undici": "6.29.2"

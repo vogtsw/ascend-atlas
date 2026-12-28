@@ -13,6 +13,7 @@ function systemProxy(){
  }catch{}
 }
 const dispatcher=new EnvHttpProxyAgent({httpsProxy:systemProxy()});
+export const atlasFetch=(url,options)=>fetch(url,{...options,dispatcher});
 async function remote(name,args){
  const res=await fetch(base+'/api/v1/tools',{dispatcher,method:'POST',redirect:'error',headers:{'content-type':'application/json'},body:JSON.stringify({name,args}),signal:AbortSignal.timeout(25000)});
  if(!res.ok)throw Error(res.status===429?'查询过快，请稍后重试':'查询失败，请核对参数 ('+res.status+')');
