@@ -1984,8 +1984,36 @@
       "issues": [],
       "prs": [],
       "applicability": {
-        "task": "inference"
+        "task": "inference",
+        "nodes": 4,
+        "parallel": "四机 800T",
+        "cards": 32,
+        "network": "RoCE",
+        "validation": "公开报告，未独立复测",
+        "workload": {
+          "groups": [
+            {
+              "chip": "A2",
+              "concurrency": 1024,
+              "statistic": "聚合解码"
+            }
+          ]
+        }
       },
+      "observations": [
+        {
+          "metric": "Output throughput",
+          "level": "End-to-End",
+          "unit": "tokens/s",
+          "value": 1552,
+          "condition": "RoCE",
+          "workload": {
+            "chip": "A2",
+            "concurrency": 1024,
+            "statistic": "聚合解码"
+          }
+        }
+      ],
       "strategies": [
         "并行与通信",
         "推理调度"
@@ -2104,8 +2132,47 @@
       "issues": [],
       "prs": [],
       "applicability": {
-        "task": "inference"
+        "task": "inference",
+        "nodes": 1,
+        "devices": 8,
+        "topology": "PD",
+        "parallel": "4P4D",
+        "workload": {
+          "outputTokens": 128,
+          "qps": 10
+        },
+        "validation": "公开报告，未独立复测"
       },
+      "observations": [
+        {
+          "level": "End-to-End",
+          "metric": "Median decode speed",
+          "unit": "tokens/s/request",
+          "condition": "原方案",
+          "value": 122.45
+        },
+        {
+          "level": "End-to-End",
+          "metric": "Median decode speed",
+          "unit": "tokens/s/request",
+          "condition": "新方案",
+          "value": 62.49
+        },
+        {
+          "level": "Quality",
+          "metric": "First-token timeout",
+          "unit": "per 1000 requests",
+          "condition": "原方案",
+          "value": 391
+        },
+        {
+          "level": "Quality",
+          "metric": "First-token timeout",
+          "unit": "per 1000 requests",
+          "condition": "新方案",
+          "value": 0
+        }
+      ],
       "strategies": [
         "并行与通信"
       ]
@@ -2221,8 +2288,44 @@
       "issues": [],
       "prs": [],
       "applicability": {
-        "task": "inference"
+        "task": "inference",
+        "cards": 1,
+        "parallel": "TP1",
+        "precision": "W4A8C8",
+        "versions": {
+          "cann": "9.3.0.P257"
+        },
+        "workload": {
+          "inputTokens": 80,
+          "outputTokens": 128,
+          "concurrency": 1,
+          "statistic": "8 次中位数"
+        },
+        "validation": "公开报告，未独立复测"
       },
+      "observations": [
+        {
+          "level": "End-to-End",
+          "metric": "Decode speed",
+          "unit": "tokens/s",
+          "condition": "单流贪心",
+          "value": 74.9
+        },
+        {
+          "level": "End-to-End",
+          "metric": "TPOT",
+          "unit": "ms/token",
+          "condition": "单流贪心",
+          "value": 13.35
+        },
+        {
+          "level": "Quality",
+          "metric": "Changed outputs",
+          "unit": "requests",
+          "condition": "另测固定批量 8",
+          "value": 5
+        }
+      ],
       "strategies": [
         "算子与编图"
       ]
@@ -3016,8 +3119,72 @@
       "issues": [],
       "prs": [],
       "applicability": {
-        "task": "inference"
+        "task": "inference",
+        "parallel": "TP8 + EP",
+        "cards": 8,
+        "precision": "W8A8",
+        "versions": {
+          "vllm-ascend": "0.32.0rc1"
+        },
+        "validation": "公开报告，未独立复测",
+        "workload": {
+          "groups": [
+            {
+              "chip": "910B2",
+              "inputTokens": 8192,
+              "statistic": "原表 TTFT"
+            },
+            {
+              "chip": "910B2",
+              "inputTokens": 32768,
+              "statistic": "原表 TTFT"
+            },
+            {
+              "chip": "910B2",
+              "inputTokens": 131072,
+              "statistic": "原表 TTFT"
+            }
+          ]
+        }
       },
+      "observations": [
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 1374,
+          "condition": "W8A8 v2",
+          "workload": {
+            "chip": "910B2",
+            "inputTokens": 8192,
+            "statistic": "原表 TTFT"
+          }
+        },
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 3773,
+          "condition": "W8A8 v2",
+          "workload": {
+            "chip": "910B2",
+            "inputTokens": 32768,
+            "statistic": "原表 TTFT"
+          }
+        },
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 14346,
+          "condition": "W8A8 v2",
+          "workload": {
+            "chip": "910B2",
+            "inputTokens": 131072,
+            "statistic": "原表 TTFT"
+          }
+        }
+      ],
       "strategies": [
         "量化与精度",
         "推理调度"
@@ -3620,8 +3787,45 @@
         }
       ],
       "applicability": {
-        "task": "inference"
+        "task": "inference",
+        "nodes": 4,
+        "parallel": "TP16 → TP16",
+        "cards": 32,
+        "topology": "四机 PD",
+        "validation": "公开报告，未独立复测",
+        "workload": {
+          "groups": [
+            {
+              "chip": "910B4-1",
+              "statistic": "平均值"
+            }
+          ]
+        }
       },
+      "observations": [
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 12147,
+          "condition": "原始实现",
+          "workload": {
+            "chip": "910B4-1",
+            "statistic": "平均值"
+          }
+        },
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 8719,
+          "condition": "PR 实现",
+          "workload": {
+            "chip": "910B4-1",
+            "statistic": "平均值"
+          }
+        }
+      ],
       "strategies": [
         "推理调度"
       ]
@@ -4567,8 +4771,58 @@
         }
       ],
       "applicability": {
-        "task": "inference"
+        "task": "inference",
+        "parallel": "PP2 / TP1 → DP2 / EP2",
+        "cards": 2,
+        "topology": "PD",
+        "precision": "W4A8C8",
+        "versions": {
+          "cann": "9.3.0.P253",
+          "vllm": "4cc0dd4"
+        },
+        "validation": "公开报告，未独立复测",
+        "workload": {
+          "groups": [
+            {
+              "chip": "A3",
+              "inputTokens": 131072,
+              "outputTokens": 1024,
+              "concurrency": 4,
+              "statistic": "平均值"
+            }
+          ]
+        }
       },
+      "observations": [
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 16600,
+          "condition": "2c85b7ab",
+          "workload": {
+            "chip": "A3",
+            "inputTokens": 131072,
+            "outputTokens": 1024,
+            "concurrency": 4,
+            "statistic": "平均值"
+          }
+        },
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 15114,
+          "condition": "779b92a0",
+          "workload": {
+            "chip": "A3",
+            "inputTokens": 131072,
+            "outputTokens": 1024,
+            "concurrency": 4,
+            "statistic": "平均值"
+          }
+        }
+      ],
       "strategies": []
     },
     {
@@ -5447,8 +5701,38 @@
         }
       ],
       "applicability": {
-        "task": "inference"
+        "task": "inference",
+        "devices": 8,
+        "parallel": "TP8 / Attention DP8 / EP8",
+        "backend": "DeepEP",
+        "versions": {
+          "cann": "9.2.0",
+          "torch": "2.13.0",
+          "torch_npu": "2.13.0"
+        },
+        "workload": {
+          "decodeSteps": 30,
+          "requestsPerRank": 1,
+          "routing": "simulated round-robin"
+        },
+        "validation": "公开报告，未独立复测"
       },
+      "observations": [
+        {
+          "level": "Runtime",
+          "metric": "Decode-only generated tokens",
+          "unit": "tokens/s",
+          "condition": "模拟路由，原版",
+          "value": 884.07
+        },
+        {
+          "level": "Runtime",
+          "metric": "Decode-only generated tokens",
+          "unit": "tokens/s",
+          "condition": "模拟路由，补丁",
+          "value": 1026.05
+        }
+      ],
       "strategies": []
     },
     {
@@ -6603,8 +6887,80 @@
         }
       ],
       "applicability": {
-        "task": "inference"
+        "task": "inference",
+        "parallel": "TP4 eager",
+        "precision": "MXFP4",
+        "validation": "公开报告，未独立复测",
+        "workload": {
+          "groups": [
+            {
+              "chip": "950DT",
+              "inputTokens": 16384,
+              "outputTokens": 1,
+              "concurrency": 1,
+              "statistic": "中位数"
+            }
+          ]
+        }
       },
+      "observations": [
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 3449.17,
+          "condition": "原始实现",
+          "workload": {
+            "chip": "950DT",
+            "inputTokens": 16384,
+            "outputTokens": 1,
+            "concurrency": 1,
+            "statistic": "中位数"
+          }
+        },
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 2712.84,
+          "condition": "只优化读",
+          "workload": {
+            "chip": "950DT",
+            "inputTokens": 16384,
+            "outputTokens": 1,
+            "concurrency": 1,
+            "statistic": "中位数"
+          }
+        },
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 3395.97,
+          "condition": "只融合写",
+          "workload": {
+            "chip": "950DT",
+            "inputTokens": 16384,
+            "outputTokens": 1,
+            "concurrency": 1,
+            "statistic": "中位数"
+          }
+        },
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 2657.95,
+          "condition": "读写联合",
+          "workload": {
+            "chip": "950DT",
+            "inputTokens": 16384,
+            "outputTokens": 1,
+            "concurrency": 1,
+            "statistic": "中位数"
+          }
+        }
+      ],
       "strategies": [
         "算子与编图"
       ]
@@ -8340,8 +8696,57 @@
         }
       ],
       "applicability": {
-        "task": "inference"
+        "task": "inference",
+        "devices": 8,
+        "parallel": "TP4 / DP2",
+        "precision": "W8A8",
+        "versions": {
+          "cann": "9.3.0.P253",
+          "integration": "5cb3ae89a"
+        },
+        "validation": "公开报告，未独立复测",
+        "workload": {
+          "groups": [
+            {
+              "chip": "A3",
+              "inputTokens": 16384,
+              "outputTokens": 1,
+              "concurrency": 16,
+              "statistic": "P50"
+            }
+          ]
+        }
       },
+      "observations": [
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 15575,
+          "condition": "原始布局",
+          "workload": {
+            "chip": "A3",
+            "inputTokens": 16384,
+            "outputTokens": 1,
+            "concurrency": 16,
+            "statistic": "P50"
+          }
+        },
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 15114,
+          "condition": "保留 ND 步幅",
+          "workload": {
+            "chip": "A3",
+            "inputTokens": 16384,
+            "outputTokens": 1,
+            "concurrency": 16,
+            "statistic": "P50"
+          }
+        }
+      ],
       "strategies": [
         "量化与精度"
       ]
@@ -15196,8 +15601,111 @@
         }
       ],
       "applicability": {
-        "task": "inference"
+        "task": "inference",
+        "parallel": "TP8",
+        "precision": "BF16",
+        "versions": {
+          "sglang": "6d613fe45",
+          "sgl-kernel-npu": "2c0da138"
+        },
+        "validation": "公开报告，未独立复测",
+        "workload": {
+          "groups": [
+            {
+              "chip": "A3",
+              "inputTokens": 1024,
+              "outputTokens": 128,
+              "statistic": "平均值"
+            },
+            {
+              "chip": "950DT",
+              "inputTokens": 1024,
+              "outputTokens": 128,
+              "statistic": "平均值"
+            }
+          ]
+        }
       },
+      "observations": [
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 1596.69,
+          "condition": "BF16",
+          "workload": {
+            "chip": "A3",
+            "inputTokens": 1024,
+            "outputTokens": 128,
+            "statistic": "平均值"
+          }
+        },
+        {
+          "metric": "TPOT",
+          "level": "End-to-End",
+          "unit": "ms/token",
+          "value": 30.85,
+          "condition": "BF16",
+          "workload": {
+            "chip": "A3",
+            "inputTokens": 1024,
+            "outputTokens": 128,
+            "statistic": "平均值"
+          }
+        },
+        {
+          "metric": "Output throughput",
+          "level": "End-to-End",
+          "unit": "tokens/s",
+          "value": 738.46,
+          "condition": "BF16",
+          "workload": {
+            "chip": "A3",
+            "inputTokens": 1024,
+            "outputTokens": 128,
+            "statistic": "平均值"
+          }
+        },
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 1566.5,
+          "condition": "BF16",
+          "workload": {
+            "chip": "950DT",
+            "inputTokens": 1024,
+            "outputTokens": 128,
+            "statistic": "平均值"
+          }
+        },
+        {
+          "metric": "TPOT",
+          "level": "End-to-End",
+          "unit": "ms/token",
+          "value": 19.81,
+          "condition": "BF16",
+          "workload": {
+            "chip": "950DT",
+            "inputTokens": 1024,
+            "outputTokens": 128,
+            "statistic": "平均值"
+          }
+        },
+        {
+          "metric": "Output throughput",
+          "level": "End-to-End",
+          "unit": "tokens/s",
+          "value": 997.48,
+          "condition": "BF16",
+          "workload": {
+            "chip": "950DT",
+            "inputTokens": 1024,
+            "outputTokens": 128,
+            "statistic": "平均值"
+          }
+        }
+      ],
       "strategies": [
         "显存与缓存",
         "量化与精度"
@@ -15325,8 +15833,59 @@
         }
       ],
       "applicability": {
-        "task": "inference"
+        "task": "inference",
+        "parallel": "TP1",
+        "cards": 1,
+        "precision": "BF16",
+        "versions": {
+          "cann": "9.2.2"
+        },
+        "validation": "公开报告，未独立复测",
+        "workload": {
+          "groups": [
+            {
+              "chip": "950PR",
+              "inputTokens": 512,
+              "statistic": "前缀测试",
+              "workload": "PFX bs=1"
+            },
+            {
+              "chip": "950PR",
+              "inputTokens": 512,
+              "statistic": "前缀测试",
+              "workload": "PFX bs=1"
+            }
+          ]
+        }
       },
+      "observations": [
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 86.5,
+          "condition": "Full HBM",
+          "workload": {
+            "chip": "950PR",
+            "inputTokens": 512,
+            "statistic": "前缀测试",
+            "workload": "PFX bs=1"
+          }
+        },
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 147.7,
+          "condition": "ExpertCache-160",
+          "workload": {
+            "chip": "950PR",
+            "inputTokens": 512,
+            "statistic": "前缀测试",
+            "workload": "PFX bs=1"
+          }
+        }
+      ],
       "strategies": [
         "显存与缓存",
         "推理调度"
@@ -17193,8 +17752,90 @@
       "issues": [],
       "prs": [],
       "applicability": {
-        "task": "inference"
+        "task": "inference",
+        "nodes": 1,
+        "parallel": "DP2 / TP8 · DSpark5",
+        "cards": 8,
+        "topology": "单机",
+        "precision": "W8A8",
+        "validation": "公开报告，未独立复测",
+        "workload": {
+          "groups": [
+            {
+              "chip": "910C",
+              "outputTokens": 256,
+              "concurrency": 32,
+              "statistic": "三轮中位数",
+              "workload": "单热前缀"
+            },
+            {
+              "chip": "910C",
+              "outputTokens": 256,
+              "concurrency": 32,
+              "statistic": "三轮中位数",
+              "workload": "双热前缀"
+            }
+          ]
+        }
       },
+      "observations": [
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 912,
+          "condition": "单热前缀",
+          "workload": {
+            "chip": "910C",
+            "outputTokens": 256,
+            "concurrency": 32,
+            "statistic": "三轮中位数",
+            "workload": "单热前缀"
+          }
+        },
+        {
+          "metric": "Output throughput",
+          "level": "End-to-End",
+          "unit": "tokens/s",
+          "value": 1831.6,
+          "condition": "单热前缀",
+          "workload": {
+            "chip": "910C",
+            "outputTokens": 256,
+            "concurrency": 32,
+            "statistic": "三轮中位数",
+            "workload": "单热前缀"
+          }
+        },
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 401,
+          "condition": "双热前缀",
+          "workload": {
+            "chip": "910C",
+            "outputTokens": 256,
+            "concurrency": 32,
+            "statistic": "三轮中位数",
+            "workload": "双热前缀"
+          }
+        },
+        {
+          "metric": "Output throughput",
+          "level": "End-to-End",
+          "unit": "tokens/s",
+          "value": 2253.4,
+          "condition": "双热前缀",
+          "workload": {
+            "chip": "910C",
+            "outputTokens": 256,
+            "concurrency": 32,
+            "statistic": "三轮中位数",
+            "workload": "双热前缀"
+          }
+        }
+      ],
       "strategies": [
         "量化与精度"
       ]
@@ -18052,8 +18693,74 @@
       "issues": [],
       "prs": [],
       "applicability": {
-        "task": "inference"
+        "task": "inference",
+        "parallel": "TP2",
+        "validation": "公开报告，未独立复测",
+        "workload": {
+          "groups": [
+            {
+              "chip": "A3",
+              "concurrency": 2,
+              "statistic": "TPOT 均值"
+            },
+            {
+              "chip": "A3",
+              "concurrency": 8,
+              "statistic": "TPOT 均值"
+            }
+          ]
+        }
       },
+      "observations": [
+        {
+          "metric": "TPOT",
+          "level": "End-to-End",
+          "unit": "ms/token",
+          "value": 8.5,
+          "condition": "DSpine",
+          "workload": {
+            "chip": "A3",
+            "concurrency": 2,
+            "statistic": "TPOT 均值"
+          }
+        },
+        {
+          "metric": "Output throughput",
+          "level": "End-to-End",
+          "unit": "tokens/s",
+          "value": 206.52,
+          "condition": "DSpine",
+          "workload": {
+            "chip": "A3",
+            "concurrency": 2,
+            "statistic": "TPOT 均值"
+          }
+        },
+        {
+          "metric": "TPOT",
+          "level": "End-to-End",
+          "unit": "ms/token",
+          "value": 13.7,
+          "condition": "DSpine",
+          "workload": {
+            "chip": "A3",
+            "concurrency": 8,
+            "statistic": "TPOT 均值"
+          }
+        },
+        {
+          "metric": "Output throughput",
+          "level": "End-to-End",
+          "unit": "tokens/s",
+          "value": 503.93,
+          "condition": "DSpine",
+          "workload": {
+            "chip": "A3",
+            "concurrency": 8,
+            "statistic": "TPOT 均值"
+          }
+        }
+      ],
       "strategies": [
         "推理调度"
       ]
@@ -19424,8 +20131,65 @@
       "issues": [],
       "prs": [],
       "applicability": {
-        "task": "inference"
+        "task": "inference",
+        "parallel": "TP1",
+        "cards": 1,
+        "versions": {
+          "cann": "9.3"
+        },
+        "validation": "公开报告，未独立复测",
+        "workload": {
+          "groups": [
+            {
+              "chip": "910B2",
+              "outputTokens": 64,
+              "concurrency": 1,
+              "statistic": "时延中位数"
+            }
+          ]
+        }
       },
+      "observations": [
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 629.736,
+          "condition": "重复提示",
+          "workload": {
+            "chip": "910B2",
+            "outputTokens": 64,
+            "concurrency": 1,
+            "statistic": "时延中位数"
+          }
+        },
+        {
+          "metric": "TPOT",
+          "level": "End-to-End",
+          "unit": "ms/token",
+          "value": 334.299,
+          "condition": "重复提示",
+          "workload": {
+            "chip": "910B2",
+            "outputTokens": 64,
+            "concurrency": 1,
+            "statistic": "时延中位数"
+          }
+        },
+        {
+          "metric": "Output throughput",
+          "level": "End-to-End",
+          "unit": "tokens/s",
+          "value": 2.97865,
+          "condition": "重复提示",
+          "workload": {
+            "chip": "910B2",
+            "outputTokens": 64,
+            "concurrency": 1,
+            "statistic": "时延中位数"
+          }
+        }
+      ],
       "strategies": [
         "算子与编图"
       ]
@@ -19600,8 +20364,57 @@
       "issues": [],
       "prs": [],
       "applicability": {
-        "task": "inference"
+        "task": "inference",
+        "devices": 1,
+        "workload": {
+          "test": "部分块索引构造，不含整网"
+        },
+        "validation": "公开报告，未独立复测"
       },
+      "observations": [
+        {
+          "level": "Quality",
+          "metric": "Exposed unwritten slots",
+          "unit": "slots",
+          "condition": "部分块样例 1 · 原版",
+          "value": 56
+        },
+        {
+          "level": "Quality",
+          "metric": "Exposed unwritten slots",
+          "unit": "slots",
+          "condition": "部分块样例 1 · 补丁",
+          "value": 0
+        },
+        {
+          "level": "Quality",
+          "metric": "Exposed unwritten slots",
+          "unit": "slots",
+          "condition": "部分块样例 2 · 原版",
+          "value": 36
+        },
+        {
+          "level": "Quality",
+          "metric": "Exposed unwritten slots",
+          "unit": "slots",
+          "condition": "部分块样例 2 · 补丁",
+          "value": 0
+        },
+        {
+          "level": "Quality",
+          "metric": "Exposed unwritten slots",
+          "unit": "slots",
+          "condition": "部分块样例 3 · 原版",
+          "value": 152
+        },
+        {
+          "level": "Quality",
+          "metric": "Exposed unwritten slots",
+          "unit": "slots",
+          "condition": "部分块样例 3 · 补丁",
+          "value": 0
+        }
+      ],
       "strategies": [
         "显存与缓存",
         "推理调度"
@@ -19641,8 +20454,57 @@
       ],
       "prs": [],
       "applicability": {
-        "task": "inference"
+        "task": "inference",
+        "nodes": 2,
+        "parallel": "PCP8 / DP8",
+        "topology": "双机 PD",
+        "backend": "UCM",
+        "versions": {
+          "vllm-ascend": "0.34.0rc"
+        },
+        "validation": "公开报告，未独立复测",
+        "workload": {
+          "groups": [
+            {
+              "chip": "950DT",
+              "inputTokens": 131072,
+              "outputTokens": 512,
+              "concurrency": 32,
+              "statistic": "原表 TTFT"
+            }
+          ]
+        }
       },
+      "observations": [
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 1958.1,
+          "condition": "HBM",
+          "workload": {
+            "chip": "950DT",
+            "inputTokens": 131072,
+            "outputTokens": 512,
+            "concurrency": 32,
+            "statistic": "原表 TTFT"
+          }
+        },
+        {
+          "metric": "TTFT",
+          "level": "End-to-End",
+          "unit": "ms",
+          "value": 2376.6,
+          "condition": "UCM",
+          "workload": {
+            "chip": "950DT",
+            "inputTokens": 131072,
+            "outputTokens": 512,
+            "concurrency": 32,
+            "statistic": "原表 TTFT"
+          }
+        }
+      ],
       "strategies": [
         "推理调度"
       ]

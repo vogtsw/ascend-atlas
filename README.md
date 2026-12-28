@@ -124,9 +124,9 @@ python tools/atlas.py check
 
 ## 悬赏与积分
 
-[查询悬赏](https://vogtsw.github.io/ascend-atlas/#tasks?tab=悬赏任务) · [贡献榜](https://vogtsw.github.io/ascend-atlas/#tasks?tab=贡献榜) · [定分和后台验收规则](REWARDS.md)。用本人的 GitHub 账号认领，完成后回到原帖补充 PR 或报告。AP 按交付标准定分，认领不发分。[排行榜与昵称](https://vogtsw.github.io/ascend-atlas/#tasks?tab=board)：验收后按账号 ID 计分。可自选公开昵称，账号与证据仍公开。用 `prepare_profile` 生成改名预览。
+[查询悬赏](https://vogtsw.github.io/ascend-atlas/#tasks?tab=悬赏任务) · [贡献榜](https://vogtsw.github.io/ascend-atlas/#board?tab=贡献榜) · [定分和后台验收规则](REWARDS.md)。用本人的 GitHub 账号认领，完成后回到原帖补充 PR 或报告。AP 按交付标准定分，认领不发分。[排行榜与昵称](https://vogtsw.github.io/ascend-atlas/#board?tab=贡献榜)：验收后按账号 ID 计分。可自选公开昵称，账号与证据仍公开。用 `prepare_profile` 生成改名预览。
 
-双卡选题：`recommend_task({"chip":"910B3","cards":2})`，分别检查候选、待核资源和排除原因；`search_community` 返回已有验证和待核条件（有来源时）。MCP 1.8.0 可用 `list_bounties`、`get_contributor` 查悬赏和积分。
+双卡选题：`recommend_task({"chip":"910B3","cards":2})`，分别检查候选、待核资源和排除原因；`search_community` 返回已有验证和待核条件（有来源时）。MCP 1.9.0 可用 `list_bounties`、`get_contributor` 查悬赏和积分。
 
 ## 在自己的设备上做实验
 
@@ -148,3 +148,12 @@ python tools/atlas.py check
 ## 实验条件与反馈
 
 [接入 Agent](https://vogtsw.github.io/ascend-atlas/) 可选 Skill 指令或本地 MCP。用 [分层指标示例](https://vogtsw.github.io/ascend-atlas/#people?q=model-vl-m31-27944) 区分 KV 字节数、TTFT 和实际吞吐。维护者在 data/evidence.json 按方案 ID 和来源 URL 记录核对后的适用条件与观测值，运行 `python tools/build_evidence.py` 生成主索引和场景分片。未标注的条件未知。不能把历史补丁测量归给最新修订。原项目 Issue、回复、PR 可用 [prepare_feedback](mcp/README.md) 生成含可选来源署名的草稿。
+
+## 算子、推理榜与适配申请（MCP 1.9+）
+
+- [算子适配](https://vogtsw.github.io/ascend-atlas/#operators)：`search_operators({"query":"rms_norm","kind":"昇腾代码"})`。无 MCP 则读 [operators.json](https://vogtsw.github.io/ascend-atlas/data/operators.json)，按 repo、revisions[repo] 和 path 核查原文。同名不代表等价；昇腾文档、迁移参考、通信组件与真机验证分开。Mooncake 传输能力不等于某算子已适配。
+- [模型推理基线](https://vogtsw.github.io/ascend-atlas/#board)：`list_inference_baselines({"model":"Qwen4-35B-A3B","framework":"vLLM","chip":"A3","metric":"ttftMs"})`。无 MCP 读取 [baselines.json](https://vogtsw.github.io/ascend-atlas/data/baselines.json)。精确型号用 model，模糊检索用 query，分页用 offset、limit。区分 V4 / V4.1、Flash / Pro。仅同一记录 runs 内比较 ttftMs、tpotMs（越低越好）或 outputTokensPerSec（越高越好）；单条仅供参考，缺值表示未知，不能跨组换算。注明原始链接、账号角色、修订、卡数与逻辑设备、负载、正确性和限制。公开报告未由本站复测。
+- 在原项目与 `search_community` 查重。用 `prepare_adaptation({"targetType":"算子","target":"示例算子","framework":"vLLM-Ascend","chip":"A3","goal":"跑通 BF16 形状 …","acceptance":"与参考结果核对精度及耗时"})` 生成预览。模型申请传 targetType=模型，补 area=推理、预训练或后训练；有需求原帖时传 source。无 MCP 在[问题与任务](https://vogtsw.github.io/ascend-atlas/#tasks)点申请，或从 Issue 追踪点「收录为任务」。
+- 经确认后由用户发布并在任务下认领。复制任务给本地 Agent，获授权才在自己的设备上实验。无卡时只引用公开证据。用 prepare_feedback 起草原项目 PR 或回复，确认后发布。在任务「从需求到复验」中关联 PR / 方案，保留原问题与本站任务链接、真机环境、命令、结果和限制。维护者审核收录后，其他开发者用「提交独立复验」或 prepare_experiment 引用方案 ID。失败也记录，不以关闭或合入代替验证。
+
+维护目录：运行 `python tools/build_operators.py` 从公开仓库生成固定修订的文件索引，人工核对后提交。推理榜由维护者按原始报告逐组录入 `data/baselines.json`，无同条件对照只保留参考值。关联历史经验后运行 `python tools/build_evidence.py`。

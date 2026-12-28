@@ -341,5 +341,179 @@
       "峰值保留显存（五副本 + NovaSwap）": "Runtime"
     },
     "source": "https://gitcode.com/cann/torchtitan-npu/blob/c8990d9ad56fbbc2353fb6057f5530dceba2d90f/docs/feature_guides/deepseek_v4_1_lora.md"
+  },
+  "model-vllm-lab-074": {
+    "source": "https://github.com/ruifenggong/qwen4-ascend-decode/blob/9c2bbe1769b2cc27022e0109bcfcb09bee175b04/README.md",
+    "scope": {
+      "cards": 1,
+      "parallel": "TP1",
+      "precision": "W4A8C8",
+      "versions": {
+        "cann": "9.3.0.P257"
+      },
+      "workload": {
+        "inputTokens": 80,
+        "outputTokens": 128,
+        "concurrency": 1,
+        "statistic": "8 次中位数"
+      },
+      "validation": "公开报告，未独立复测"
+    },
+    "observations": [
+      {
+        "level": "End-to-End",
+        "metric": "Decode speed",
+        "unit": "tokens/s",
+        "condition": "单流贪心",
+        "value": 74.9
+      },
+      {
+        "level": "End-to-End",
+        "metric": "TPOT",
+        "unit": "ms/token",
+        "condition": "单流贪心",
+        "value": 13.35
+      },
+      {
+        "level": "Quality",
+        "metric": "Changed outputs",
+        "unit": "requests",
+        "condition": "另测固定批量 8",
+        "value": 5
+      }
+    ]
+  },
+  "model-deepinfer-lab-071": {
+    "source": "https://github.com/autokernel-sz/autokernel-deepseek-v4.1-flash-4p4d/blob/4aaa869f6602bab0a4d872414565f67b68a03255/README.md",
+    "scope": {
+      "nodes": 1,
+      "devices": 8,
+      "topology": "PD",
+      "parallel": "4P4D",
+      "workload": {
+        "outputTokens": 128,
+        "qps": 10
+      },
+      "validation": "公开报告，未独立复测"
+    },
+    "observations": [
+      {
+        "level": "End-to-End",
+        "metric": "Median decode speed",
+        "unit": "tokens/s/request",
+        "condition": "原方案",
+        "value": 122.45
+      },
+      {
+        "level": "End-to-End",
+        "metric": "Median decode speed",
+        "unit": "tokens/s/request",
+        "condition": "新方案",
+        "value": 62.49
+      },
+      {
+        "level": "Quality",
+        "metric": "First-token timeout",
+        "unit": "per 1000 requests",
+        "condition": "原方案",
+        "value": 391
+      },
+      {
+        "level": "Quality",
+        "metric": "First-token timeout",
+        "unit": "per 1000 requests",
+        "condition": "新方案",
+        "value": 0
+      }
+    ]
+  },
+  "model-sg-dsv41-60182": {
+    "source": "https://github.com/sgl-project/sglang/pull/60182",
+    "scope": {
+      "devices": 8,
+      "parallel": "TP8 / Attention DP8 / EP8",
+      "backend": "DeepEP",
+      "versions": {
+        "cann": "9.2.0",
+        "torch": "2.13.0",
+        "torch_npu": "2.13.0"
+      },
+      "workload": {
+        "decodeSteps": 30,
+        "requestsPerRank": 1,
+        "routing": "simulated round-robin"
+      },
+      "validation": "公开报告，未独立复测"
+    },
+    "observations": [
+      {
+        "level": "Runtime",
+        "metric": "Decode-only generated tokens",
+        "unit": "tokens/s",
+        "condition": "模拟路由，原版",
+        "value": 884.07
+      },
+      {
+        "level": "Runtime",
+        "metric": "Decode-only generated tokens",
+        "unit": "tokens/s",
+        "condition": "模拟路由，补丁",
+        "value": 1026.05
+      }
+    ]
+  },
+  "model-gh56-ds-swa": {
+    "source": "https://github.com/vllm-project/vllm-ascend/pull/26857",
+    "scope": {
+      "devices": 1,
+      "workload": {
+        "test": "部分块索引构造，不含整网"
+      },
+      "validation": "公开报告，未独立复测"
+    },
+    "observations": [
+      {
+        "level": "Quality",
+        "metric": "Exposed unwritten slots",
+        "unit": "slots",
+        "condition": "部分块样例 1 · 原版",
+        "value": 56
+      },
+      {
+        "level": "Quality",
+        "metric": "Exposed unwritten slots",
+        "unit": "slots",
+        "condition": "部分块样例 1 · 补丁",
+        "value": 0
+      },
+      {
+        "level": "Quality",
+        "metric": "Exposed unwritten slots",
+        "unit": "slots",
+        "condition": "部分块样例 2 · 原版",
+        "value": 36
+      },
+      {
+        "level": "Quality",
+        "metric": "Exposed unwritten slots",
+        "unit": "slots",
+        "condition": "部分块样例 2 · 补丁",
+        "value": 0
+      },
+      {
+        "level": "Quality",
+        "metric": "Exposed unwritten slots",
+        "unit": "slots",
+        "condition": "部分块样例 3 · 原版",
+        "value": 152
+      },
+      {
+        "level": "Quality",
+        "metric": "Exposed unwritten slots",
+        "unit": "slots",
+        "condition": "部分块样例 3 · 补丁",
+        "value": 0
+      }
+    ]
   }
 }

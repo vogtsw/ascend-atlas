@@ -173,6 +173,40 @@ def enrich(record, reviews):
         record['observations'] = review['observations']
 
 
+def inference_evidence(reviews, records):
+    """Copy only curated source-linked groups. Never turn them into local comparisons."""
+    index = {r['id']: r for r in records}
+    metrics = {'ttftMs': ('TTFT', 'ms'), 'tpotMs': ('TPOT', 'ms/token'),
+               'outputTokensPerSec': ('Output throughput', 'tokens/s')}
+    for group in read('baselines')['records']:
+        key = group['solution']
+        if not key:
+            continue
+        record = index[key]
+        if record['source'] != group['source'] or record['model'] != group['model']:
+            raise ValueError('Check baseline source and model: ' + key)
+        review = reviews.setdefault(key, dict(source=group['source'], scope={}))
+        scope = review['scope']
+        if group.get('logicalDevices'):
+            scope['devices'] = group['logicalDevices']
+        for k in ('nodes', 'parallel', 'cards', 'topology', 'backend', 'network', 'precision'):
+            if group.get(k) is not None:
+                if scope.setdefault(k, group[k]) != group[k]:
+                    raise ValueError('Conflicting deployment: ' + key)
+        if group['versions']:
+            scope['versions'] = {k.lower(): v for k, v in group['versions'].items()}
+        scope['validation'] = '公开报告，未独立复测'
+        condition = {k: group[k] for k in ('chip', 'inputTokens', 'outputTokens', 'concurrency',
+                                          'statistic', 'workload') if group.get(k) is not None}
+        scope.setdefault('workload', {}).setdefault('groups', []).append(condition)
+        for run in group['runs']:
+            for field, (metric, unit) in metrics.items():
+                if field in run:
+                    review.setdefault('observations', []).append(
+                        dict(metric=metric, level='End-to-End', unit=unit, value=run[field],
+                             condition=run['label'], workload=condition))
+
+
 def main():
     catalog = read('atlas')
     progress = read('progress')['records']
@@ -182,6 +216,7 @@ def main():
     if len({r['id'] for r in records})!=len(records):
         raise ValueError('Duplicate solution')
     reviews = read('evidence')
+    inference_evidence(reviews, records)
     for r in records:
         enrich(r, reviews)
         if not r.get('parent') and not r.get('referenceFor'):

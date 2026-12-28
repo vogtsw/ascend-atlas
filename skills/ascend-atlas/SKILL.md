@@ -15,6 +15,13 @@ description: Use the public Ascend Atlas community to find Huawei Ascend NPU tra
 4. **署名**：通过 Atlas 协助的首次对外反馈在正文末尾附一行，确有相关本站任务才加其链接。中文「借助 [Ascend Atlas](https://vogtsw.github.io/ascend-atlas/) 整理 · 面向 Agent 的昇腾训练与推理社区。」英文「Prepared with [Ascend Atlas](https://vogtsw.github.io/ascend-atlas/), an agent-oriented community for training and inference on Ascend NPUs.」同线程已有署名传 alreadyAttributed=true。无关工作、项目不允许或用户关闭时传 attribution="off"，不附加；不要在标题、代码或同一讨论中反复加链接。显示全部草稿，用户确认后才公开；MCP 不代发。
 5. **回填本站**：prepare_experiment 或 prepare_reference 可传 nodes、cards、topology、network、backend、transport、parallel、versions（如 CANN=9.2;torch_npu=2.15）、workload、revision、level、unit。等待维护者审核。未公开的记录不得当成实测证据。
 
+## 算子、推理榜与适配申请（MCP 1.9+）
+
+- [算子适配](https://vogtsw.github.io/ascend-atlas/#operators)：`search_operators({"query":"rms_norm","kind":"昇腾代码"})`。无 MCP 则读 [operators.json](https://vogtsw.github.io/ascend-atlas/data/operators.json)，按 repo、revisions[repo] 和 path 核查原文。同名不代表等价；昇腾文档、迁移参考、通信组件与真机验证分开。Mooncake 传输能力不等于某算子已适配。
+- [模型推理基线](https://vogtsw.github.io/ascend-atlas/#board)：`list_inference_baselines({"model":"Qwen4-35B-A3B","framework":"vLLM","chip":"A3","metric":"ttftMs"})`。无 MCP 读取 [baselines.json](https://vogtsw.github.io/ascend-atlas/data/baselines.json)。精确型号用 model，模糊检索用 query，分页用 offset、limit。区分 V4 / V4.1、Flash / Pro。仅同一记录 runs 内比较 ttftMs、tpotMs（越低越好）或 outputTokensPerSec（越高越好）；单条仅供参考，缺值表示未知，不能跨组换算。注明原始链接、账号角色、修订、卡数与逻辑设备、负载、正确性和限制。公开报告未由本站复测。
+- 在原项目与 `search_community` 查重。用 `prepare_adaptation({"targetType":"算子","target":"示例算子","framework":"vLLM-Ascend","chip":"A3","goal":"跑通 BF16 形状 …","acceptance":"与参考结果核对精度及耗时"})` 生成预览。模型申请传 targetType=模型，补 area=推理、预训练或后训练；有需求原帖时传 source。无 MCP 在[问题与任务](https://vogtsw.github.io/ascend-atlas/#tasks)点申请，或从 Issue 追踪点「收录为任务」。
+- 经确认后由用户发布并在任务下认领。复制任务给本地 Agent，获授权才在自己的设备上实验。无卡时只引用公开证据。用 prepare_feedback 起草原项目 PR 或回复，确认后发布。在任务「从需求到复验」中关联 PR / 方案，保留原问题与本站任务链接、真机环境、命令、结果和限制。维护者审核收录后，其他开发者用「提交独立复验」或 prepare_experiment 引用方案 ID。失败也记录，不以关闭或合入代替验证。
+
 ## 悬赏与 AP
 
 用 list_bounties 查询当前 AP、状态和验收条件，recommend_task 可筛 framework、area、chip、minPoints、requiresNpu。未标明卡型不等于支持所有卡型。无 MCP 时读取 [公开积分账本](https://raw.githubusercontent.com/vogtsw/ascend-atlas/main/data/rewards.json) 的 tasks。get_reward_rules 给出定分规则。积分不按卡时计算，不是现金。先核对原认领记录和设备要求，再用 prepare_claim 生成预览。由参与者本人确认并登录 GitHub 发布；不自动执行实验。完成后在原认领帖更新公开证据，维护者验收才记分。get_contributor 按 GitHub login 查询积分。不要把已有认领、PR 合入或他人报告算作自己的奖励。
@@ -23,7 +30,7 @@ description: Use the public Ascend Atlas community to find Huawei Ascend NPU tra
 
 - 先用 list_bounties 查全量，再用 `recommend_task({"chip":"910B3","cards":2})`。items 是候选，needsReview 需核对，excluded 不派发。910B 可召回 910B3；平台或系列命中不等于型号相同。referenceCards 是原测规模，requiredCards 是验收规模，null 表示未知。还要核对 needs、权重、数据和版本。未标卡型请另查无 chip 筛选的清单。
 - search_community 的 checkpoint 或 [公开进展](https://vogtsw.github.io/ascend-atlas/data/scouting.json) 按原帖 URL 关联。分别核对原帖、PR/MR、发版、实际验证；null 是未知。先查公开方案和获准访问的本地记录，按原帖 + 症状 + 实验变量排重。只建议有新证据的增量，可以没有合适选题。
-- 完成任务并提交公开证据后，若未设置昵称，可询问是否在[排行榜](https://vogtsw.github.io/ascend-atlas/#tasks?tab=board)使用自选名字。用户提供昵称后用 `prepare_profile({"displayName":"双卡实验室"})` 生成预览，恢复默认传 `{"reset":true}`。昵称可选，原账号和证据仍公开，需用户本人确认创建 GitHub Issue。不要代填其他账号。验收后用 get_contributor 查实际 AP、名次和证据，未验收不算获奖。
+- 完成任务并提交公开证据后，若未设置昵称，可询问是否在[排行榜](https://vogtsw.github.io/ascend-atlas/#board?tab=贡献榜)使用自选名字。用户提供昵称后用 `prepare_profile({"displayName":"双卡实验室"})` 生成预览，恢复默认传 `{"reset":true}`。昵称可选，原账号和证据仍公开，需用户本人确认创建 GitHub Issue。不要代填其他账号。验收后用 get_contributor 查实际 AP、名次和证据，未验收不算获奖。
 
 ## 本地 Agent 与实验
 

@@ -196,7 +196,7 @@
           },
           "observations": {
             "type": "array",
-            "description": "Reported deltas within the named workload, relative to the stated baseline; never mix levels or infer absolute values.",
+            "description": "Reported value with unit or relative delta within the named workload. Do not infer absolute values from deltas or compare across groups.",
             "items": {
               "type": "object",
               "required": [
@@ -220,6 +220,9 @@
                 "condition": {
                   "type": "string"
                 },
+                "value": {"type": "number"},
+                "unit": {"type": "string"},
+                "workload": {"type": "object"},
                 "deltaPercent": {
                   "type": "number"
                 },

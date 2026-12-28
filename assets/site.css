@@ -526,7 +526,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
 .scoreHint{color:var(--gray);font-size:12px;margin:9px 0 0}
 .bounty .cfoot{justify-content:space-between}
 .onBoard .banner{min-height:196px;background:url(rank.svg) right 6% center / auto 100% no-repeat}
-.onBoard :is(.chip,#stats,#summary:empty,#filters){display:none}
+.onBoard :is(.chip,#stats,#summary:empty){display:none}
 .onBoard .intro{width:65%}
 .onBoard h1{font-size:40px}
 .onBoard .catalog{padding-top:22px}
@@ -591,8 +591,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
 
 .onBoard .pointsBoard{margin-top:18px}
 @media(max-width:720px){
- .onBoard[data-page="tasks"] .search{flex-basis:100%}
- .onBoard #guide{display:none}
+ .onBoard[data-page="board"] .search{flex-basis:100%}
+ .onBoard #guide{white-space:nowrap}
  .onBoard .apToolbar{flex-wrap:wrap}
 }
 
@@ -606,3 +606,67 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  .measureTable td,.measureTable th{padding:7px 3px}
 }
 #entry details summary{font-weight:600;cursor:pointer;color:var(--accent);font-size:14px}
+
+/* Dedicated directories */
+@media(min-width:1031px){.head{gap:clamp(15px,1.6vw,23px)}nav{gap:clamp(12px,1.45vw,24px)}}
+@media(min-width:1031px) and (max-width:1230px){nav{font-size:14px;gap:12px}.github span,.github i:last-child{display:none}.actions{gap:10px}}
+nav a{flex:none}
+.onBoard .apBoardGrid{grid-template-columns:1fr}
+.onBoard #filters{display:flex;min-width:0}
+.onBoard #filters:empty{display:none}
+:is(.onBoard,[data-page=operators]) #filters .select{max-width:205px;min-width:0}
+:is(.onBoard,[data-page=operators]) #summary{margin:14px 0;flex-wrap:wrap;gap:10px}
+:is(.onBoard,[data-page=operators]) #summary>div{flex-wrap:wrap}
+.benchLink,.modelActions{color:var(--accent);font-size:14px;font-weight:600;white-space:nowrap}
+.modelActions{padding:14px 0 4px;gap:20px;flex-wrap:wrap}
+.library{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+.bench{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px 22px;font-size:13px}
+.benchTop,.benchFoot{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.benchTop>a{font-size:18px;font-weight:650}
+.benchTop small{margin-left:auto;color:#656b76;font-size:13px}
+.benchTop small a,.opLine a:hover{color:var(--accent)}
+.benchMeta{margin:6px 0 14px;color:#595f6d}
+.benchScroll{overflow-x:auto}
+.bench table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bench :is(td,th){padding:9px 12px;text-align:right}
+.bench th{background:#f6f7f9;color:#666f7d;font-weight:500}
+.bench :is(td,th):nth-child(-n+2){text-align:left}
+.bench :is(td,th):first-child{width:72px}
+.bench td{font-size:15px;border-bottom:1px solid #f0f1f3}
+.bench .keyMetric{font-weight:650;color:var(--accent)}
+.benchFoot{margin-top:12px;color:#6a717f;line-height:1.6}
+.benchFoot span{flex:1;min-width:160px}
+.opLine{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) auto;align-items:center;gap:18px;padding:15px 21px;font-size:13px;overflow-wrap:anywhere}
+.opLine strong{font-size:15px}
+.opLine small{display:block;color:var(--gray);margin-top:3px}
+.opLine+.opLine{border-top:1px solid var(--line)}
+.opLine .mode{margin:3px 6px 3px 0}
+.taskSteps{font-size:13px;color:var(--gray);line-height:1.7}
+.taskSteps summary{cursor:pointer;color:#455269;font-weight:550;margin-top:9px}
+.taskSteps ol{padding-left:1.45em;margin:8px 0}
+.taskSteps a{color:var(--accent)}
+@media(max-width:1120px){
+ .onBoard .tools{flex-wrap:wrap}.onBoard .search{flex-basis:100%}
+ .onBoard #filters{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .onBoard #filters .select{max-width:none;width:100%}
+}
+@media(max-width:760px){
+ .onBoard #filters,[data-page=operators] #filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ :is(.onBoard,[data-page=operators]) .select select{min-width:0;padding:0 30px 0 10px;text-overflow:ellipsis}
+ [data-page=operators] .tools{flex-wrap:wrap}
+ [data-page=operators] #tabs,[data-page=models] #tabs{flex-wrap:wrap;gap:0 12px}
+ [data-page=operators] #tabs button,[data-page=models] #tabs button{height:39px}
+ .bench{padding:14px}.benchTop small,.benchFoot span{margin:0;flex-basis:100%}
+ .bench :is(td,th){padding:8px 6px;font-size:12px}
+ .opLine{grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:14px}
+ .opLine>div:nth-child(2){grid-row:2;grid-column:1/-1}
+ .benchLink{font-size:13px;line-height:39px}
+}
+
+@media(max-width:720px){
+ :is(.onBoard,[data-page=operators]) .categories{display:flex;align-items:center}
+ :is(.onBoard,[data-page=operators]) #guide{position:static;flex:none}
+ :is(.onBoard,[data-page=operators]) #summary>div{gap:6px 12px}
+ .onBoard .intro p{max-width:100%}
+ nav{font-size:clamp(10px,2.8vw,14px);gap:3px}
+}

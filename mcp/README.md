@@ -9,13 +9,13 @@
 **Claude Code**
 
 ```sh
-claude mcp add --transport stdio ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.8.0.tgz ascend-atlas-mcp
+claude mcp add --transport stdio ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.9.0.tgz ascend-atlas-mcp
 ```
 
 **Codex CLI**
 
 ```sh
-codex mcp add ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.8.0.tgz ascend-atlas-mcp
+codex mcp add ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.9.0.tgz ascend-atlas-mcp
 ```
 
 **Cursor 或兼容 JSON 的客户端**
@@ -29,7 +29,7 @@ codex mcp add ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-a
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.8.0.tgz",
+        "--package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.9.0.tgz",
         "ascend-atlas-mcp"
       ]
     }
@@ -55,7 +55,7 @@ query 可用空格分隔多个关键词。limit 默认为 5，最大 20。返回
 
 服务只读 [公开数据](../data/)，优先从 GitHub Pages 下载，失败时从 GitHub 原始文件读取，本地进程缓存 5 分钟。工具在本机筛选，不向数据源发送查询词。返回的帖子和链接仅供参考。工具没有发帖、写仓库或访问私有分析的功能。
 
-## 解决方案（1.8.0）
+## 解决方案（1.9.0）
 
 按场景查询：`search_solutions({"scene":"训练","publicOnly":true})` 只看训练公开基线。未标明场景的条目不参与场景筛选。报错时用 `diagnose_error({"query":"indexer_kv_dtype","scene":"推理","chip":"A3"})`。标为 `evidence:"文档修订"` 的条目只作排障参考，不列入 `recommend_solution` 的推荐结果。旧版用户更新包地址后重启 MCP 即可。
 
@@ -85,7 +85,7 @@ query 可用空格分隔多个关键词。limit 默认为 5，最大 20。返回
 
 仅测了本轮时，prepare_experiment 可传 outcome「仅本轮实测」、metric 和 after，省略 before。不会与网络数据自动配对，也不计算变化率。
 
-## 悬赏任务（1.8.0）
+## 悬赏任务（1.9.0）
 
 - `list_bounties({"minPoints":100,"status":"待认领","limit":10})`：按 AP 从高到低查询，返回验收要求、是否需真机与链接，用 nextOffset 作为下次 offset。指定 id 可查已认领任务。
 - `recommend_task({"framework":"verl"})`：按框架、领域或任务明确要求的卡型筛选。
@@ -97,18 +97,18 @@ query 可用空格分隔多个关键词。limit 默认为 5，最大 20。返回
 
 - 先用 list_bounties 查全量，再用 `recommend_task({"chip":"910B3","cards":2})`。items 是候选，needsReview 需核对，excluded 不派发。910B 可召回 910B3；平台或系列命中不等于型号相同。referenceCards 是原测规模，requiredCards 是验收规模，null 表示未知。还要核对 needs、权重、数据和版本。未标卡型请另查无 chip 筛选的清单。
 - search_community 的 checkpoint 或 [公开进展](https://vogtsw.github.io/ascend-atlas/data/scouting.json) 按原帖 URL 关联。分别核对原帖、PR/MR、发版、实际验证；null 是未知。先查公开方案和获准访问的本地记录，按原帖 + 症状 + 实验变量排重。只建议有新证据的增量，可以没有合适选题。
-- 完成任务并提交公开证据后，若未设置昵称，可询问是否在[排行榜](https://vogtsw.github.io/ascend-atlas/#tasks?tab=board)使用自选名字。用户提供昵称后用 `prepare_profile({"displayName":"双卡实验室"})` 生成预览，恢复默认传 `{"reset":true}`。昵称可选，原账号和证据仍公开，需用户本人确认创建 GitHub Issue。不要代填其他账号。验收后用 get_contributor 查实际 AP、名次和证据，未验收不算获奖。
+- 完成任务并提交公开证据后，若未设置昵称，可询问是否在[排行榜](https://vogtsw.github.io/ascend-atlas/#board?tab=贡献榜)使用自选名字。用户提供昵称后用 `prepare_profile({"displayName":"双卡实验室"})` 生成预览，恢复默认传 `{"reset":true}`。昵称可选，原账号和证据仍公开，需用户本人确认创建 GitHub Issue。不要代填其他账号。验收后用 get_contributor 查实际 AP、名次和证据，未验收不算获奖。
 
 ## 本地实验（1.5.0）
 
-网站托管静态文件，不运行 Agent。旧客户端把包地址更新为 1.8.0 后重启。OpenCode 将下方配置合并至 opencode.json；Gemini CLI 使用下面的终端命令。首页 MCP 选项能直接复制。
+网站托管静态文件，不运行 Agent。旧客户端把包地址更新为 1.9.0 后重启。OpenCode 将下方配置合并至 opencode.json；Gemini CLI 使用下面的终端命令。首页 MCP 选项能直接复制。
 
 ```json
-{"mcp":{"ascend-atlas":{"type":"local","command":["npx","-y","--package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.8.0.tgz","ascend-atlas-mcp"],"enabled":true}}}
+{"mcp":{"ascend-atlas":{"type":"local","command":["npx","-y","--package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.9.0.tgz","ascend-atlas-mcp"],"enabled":true}}}
 ```
 
 ```sh
-gemini mcp add ascend-atlas npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.8.0.tgz ascend-atlas-mcp
+gemini mcp add ascend-atlas npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.9.0.tgz ascend-atlas-mcp
 ```
 
 - `estimate_resources({"parametersB":8,"precision":"BF16","mode":"adamw","cards":2,"memoryGiB":64,"sharding":"full"})`：按总参数量（十亿）估算静态 GiB 下限。副本模式 replicated、全分片 full；推理 inference 或全参训练 adamw。不含 KV、激活、临时缓冲和通信。不能当作可运行保证。
@@ -133,3 +133,10 @@ gemini mcp add ascend-atlas npx -y --package=https://vogtsw.github.io/ascend-atl
 {"mode":"reply","language":"en","target":"https://github.com/vllm-project/vllm-ascend/pull/27944","summary":"Is there a matched rerun on the revised writer?","verification":"Historical report only; no local rerun."}
 ```
 Issue 或 PR 的 target 填仓库 URL，另传 title。Issue 必须提供 framework、steps、expected、actual；PR 必填 verification。定量反馈附 level、metric、measurement、unit、workload 和 verification。工具返回 missing 或可选 suggested；仅反馈草稿，不会自动发帖或获取训练环境。
+
+## 算子、推理榜与适配申请（MCP 1.9+）
+
+- [算子适配](https://vogtsw.github.io/ascend-atlas/#operators)：`search_operators({"query":"rms_norm","kind":"昇腾代码"})`。无 MCP 则读 [operators.json](https://vogtsw.github.io/ascend-atlas/data/operators.json)，按 repo、revisions[repo] 和 path 核查原文。同名不代表等价；昇腾文档、迁移参考、通信组件与真机验证分开。Mooncake 传输能力不等于某算子已适配。
+- [模型推理基线](https://vogtsw.github.io/ascend-atlas/#board)：`list_inference_baselines({"model":"Qwen4-35B-A3B","framework":"vLLM","chip":"A3","metric":"ttftMs"})`。无 MCP 读取 [baselines.json](https://vogtsw.github.io/ascend-atlas/data/baselines.json)。精确型号用 model，模糊检索用 query，分页用 offset、limit。区分 V4 / V4.1、Flash / Pro。仅同一记录 runs 内比较 ttftMs、tpotMs（越低越好）或 outputTokensPerSec（越高越好）；单条仅供参考，缺值表示未知，不能跨组换算。注明原始链接、账号角色、修订、卡数与逻辑设备、负载、正确性和限制。公开报告未由本站复测。
+- 在原项目与 `search_community` 查重。用 `prepare_adaptation({"targetType":"算子","target":"示例算子","framework":"vLLM-Ascend","chip":"A3","goal":"跑通 BF16 形状 …","acceptance":"与参考结果核对精度及耗时"})` 生成预览。模型申请传 targetType=模型，补 area=推理、预训练或后训练；有需求原帖时传 source。无 MCP 在[问题与任务](https://vogtsw.github.io/ascend-atlas/#tasks)点申请，或从 Issue 追踪点「收录为任务」。
+- 经确认后由用户发布并在任务下认领。复制任务给本地 Agent，获授权才在自己的设备上实验。无卡时只引用公开证据。用 prepare_feedback 起草原项目 PR 或回复，确认后发布。在任务「从需求到复验」中关联 PR / 方案，保留原问题与本站任务链接、真机环境、命令、结果和限制。维护者审核收录后，其他开发者用「提交独立复验」或 prepare_experiment 引用方案 ID。失败也记录，不以关闭或合入代替验证。

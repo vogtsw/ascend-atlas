@@ -4,7 +4,7 @@
  const el=selector=>root.querySelector(selector);
  const all=selector=>[...root.querySelectorAll(selector)];
  const skill='https://vogtsw.github.io/ascend-atlas/skills/ascend-atlas/SKILL.md';
- const pkg='https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.8.0.tgz';
+ const pkg='https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.9.0.tgz';
  const args=['-y','--package='+pkg,'ascend-atlas-mcp'];
  const config={command:'npx',args};
  const cases=[
@@ -12,7 +12,8 @@
   ['反馈问题','Report or reply','帮我为原项目起草 Issue、回复或 PR。先查重，只问缺失的关键信息。写明环境、版本、负载、复现、实际与预期、分层指标和验证限制。首次对外反馈附一行 Ascend Atlas 来源。只生成脱敏预览，不发布。','Draft a sanitized issue, reply or PR. Check prior work, setup, versions, workload, steps, expected and actual results, metric levels and limits. Credit Ascend Atlas once. Preview only.'],
   ['悬赏任务','Bounties','用 list_bounties 或读取 data/rewards.json，找仍可认领的悬赏，列出 AP、难度、是否需要真机与验收标准。用 recommend_task 传入 chip、cards，核对原测规模和验收卡数、权重、既有实测。只用 prepare_claim 起草。提交成果后可用 prepare_profile 设置榜单昵称，未经确认不发布。','Find open bounties via list_bounties or data/rewards.json. Show AP, hardware and acceptance criteria. Draft only.'],
   ['查找方案','Find recipes','帮我查找 DeepSeek-V4-Flash 在昇腾 A3 上的推理方案，列出配置、实测结果和来源。','Find DeepSeek-V4-Flash inference recipes for Ascend A3. Include settings, measurements and sources.'],
-  ['公开基线','Public results','我没有本地昇腾卡。用 search_solutions（publicOnly: true）或 data/solutions.json 查 Qwen3.5-2B 的公开训练基线。核对原文、版本、卡数、统计口径和限制。没有同条件对照就只列参考值，勿算提升。可用 prepare_reference 生成资料草稿，仅预览。','I have no local NPU. Find public Qwen3.5-2B training measurements, verify sources and conditions, and distinguish them from local runs. Do not infer speedup. Draft only.'],
+  ['推理基线','Inference results','用 list_inference_baselines 或 data/baselines.json 查 Qwen4-35B-A3B 在 A3 上的推理实测。区分首字时延、每 token 时延和输出吞吐，只在同组内排名。附原文、账号角色和限制。','Find Qwen4-35B-A3B on A3 via list_inference_baselines or data/baselines.json. Compare latency and throughput within groups only. Cite sources, roles and limitations.'],
+  ['算子适配','Operators','用 search_operators 或 data/operators.json 查 RMSNorm 的昇腾实现，核对卡型、版本、精度和形状。查重后用 prepare_adaptation 起草缺失的适配需求，不发布。','Find Ascend RMSNorm source using search_operators or data/operators.json. Check chip, version, precision and shape. Draft any missing request via prepare_adaptation without publishing.'],
   ['接力实验','Continue a trial','在 Ascend Atlas 读取 glm53-mhc 的配方和后续实验。先核对我的卡型、版本和设备授权，再设计单变量对照，记录精度、耗时、失败与限制。只生成脱敏投稿预览。','Read the glm53-mhc recipe and follow-ups. Check hardware, versions and authorization before designing a controlled trial. Record accuracy, time, failures and limits. Only draft a redacted report.'],
   ['分析经验','Compare results','分析 Kimi Linear 在昇腾 910C 上的 KDA 算子优化经验，核对基线、精度和耗时，注明适用范围和来源。','Review Kimi Linear KDA optimization on Ascend 910C. Check baselines, accuracy and timings, and cite the evidence.'],
   ['分享实测','Share a run','帮我把昇腾实测整理成社区投稿。先问我模型、框架、卡型、命令和结果，去除敏感信息，只生成预览。','Help me prepare a community post. Ask for model, framework, hardware, commands and results. Remove sensitive details and only draft a preview.']
