@@ -6,6 +6,9 @@ import {solutionTools,solutions} from './solutions.mjs';
 const read=async()=>{throw Error('Use Atlas API')};
 const text = {type:'string', maxLength:180};
 const definitions = {
+  prepare_post:['Draft a public Atlas GitHub issue locally. For bounty results include task ID and a public evidence URL. No upload or login.',{
+    kind:{type:'string',enum:['提问','任务','经验','适配需求','复现记录','论文','悬赏成果']},title:{type:'string',maxLength:120},body:{type:'string',maxLength:3000},task:text,link:{type:'string',maxLength:350}
+  }],
   ...handoffTools,
   ...atlasTools,
   ...solutionTools,
@@ -40,6 +43,16 @@ export async function search(name, args={}, get=read) {
   }
   if(Object.hasOwn(handoffTools,name))return handoff(name,args,get);
   if(Object.hasOwn(atlasTools,name))return atlasQuery(name,args,get);
+  if(name==='prepare_post'){
+    const {kind,title,body,task,link}=args;
+    if(!kind||!title?.trim()||!body?.trim()||/[\r\n]/.test(title)||/github_pat_|gh[pousr]_|-----BEGIN|\b(?:password|token|api_key)\s*[:=]/i.test(JSON.stringify(args)))throw Error('请补全投稿并移除敏感信息');
+    if(link){
+      const u=new URL(link);
+      if(!/^https:\/\/\S+$/.test(link)||u.username||u.password)throw Error('需要公开 HTTPS 链接');
+    }
+    if(kind==='悬赏成果'&&(!link||!task||!/^[\w.-]+$/.test(task)))throw Error('请提供任务 ID 和公开证据');
+    return {published:false,title:'[Atlas:'+kind+'] '+title.trim(),body:[kind==='悬赏成果'&&'- 任务：'+task,link&&'- 链接：'+link,'\n'+body.trim()].filter(Boolean).join('\n').trim()};
+  }
   if(name==='prepare_feedback')return feedback(args);
   if(Object.hasOwn(rewardTools,name))return rewards(name,args,get);
   if(Object.hasOwn(solutionTools,name))return solutions(name,args,get);

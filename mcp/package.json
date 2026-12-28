@@ -1,6 +1,6 @@
 {
   "name": "ascend-atlas-mcp",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Ascend Atlas: bounded public searches and local drafts",
   "private": true,
   "type": "module",

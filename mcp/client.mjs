@@ -28,10 +28,14 @@ export async function search(name,args={}){
   throw Error('Unsupported source')
  };
  const out=await local(name,args,get);
- if(out?.published===false&&name!=='prepare_feedback'){
-   delete out.url;
-   out.community=base+'/#tasks';
-   out.notice='This is a local preview. Review, redact and confirm before submitting on the site.';
+ if(out?.published===false&&out.body){
+   if(name!=='prepare_feedback'){
+     out.repository='vogtsw/ascend-atlas';
+     out.url='https://github.com/vogtsw/ascend-atlas/issues/new';
+     out.community=base+'/#tasks';
+     delete out.long;
+   }
+   out.notice=[out.notice,'仅本地草稿，Atlas 免登录。先查重、脱敏，展示目标仓库、账号和正文。本人明确确认后由本地 GitHub 客户端或浏览器提交，不向 Atlas 提供凭据。公开 Issue 经审核后才在 Atlas 收录。'].filter(Boolean).join(' ');
  }
  return out
 }

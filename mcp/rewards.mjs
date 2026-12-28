@@ -51,7 +51,7 @@ export function claimDraft(t){
  const title='[Atlas-'+t.id+'] 认领：'+t.title;
  const body=['项目：'+t.framework,'目标：'+t.title,'验收：'+t.acceptance,'',
    '- 设备和版本：','- 计划与时间：','- 验收结果（完成后补充）：','- 公开 PR 或报告（完成后补充）：','',
-   '请用本人 GitHub 账号提交，先确认没有重复认领。更新此帖即可，勿填写密钥或内部日志。'].join('\n');
+   '请用本人 GitHub 账号提交，先确认没有重复认领。完成后另用 prepare_post 提交悬赏成果，勿填写密钥或内部日志。'].join('\n');
  return {id:t.id,points:t.points,published:false,title,body,url:'https://github.com/vogtsw/ascend-atlas/issues/new?'+new URLSearchParams({title,body})};
 }
 export function leaders(data,period='总榜',now=Date.now()){
@@ -76,7 +76,7 @@ export async function rewards(name,args,get){
  const {unit,rules,levels,rubric,policy,tasks}=data;
  if(name==='get_reward_rules')return {unit,rules,levels,rubric,policy};
  if(name==='prepare_claim')return {...claimDraft(tasks.find(t=>t.id===args.id)),
-   afterSubmission:'回原认领帖提交公开证据。可选 prepare_profile 设置昵称，验收后用 get_contributor 查排名。'};
+   afterSubmission:'用 prepare_post（悬赏成果）附任务 ID 和公开证据。可选 prepare_profile 设置昵称，验收后用 get_contributor 查排名。'};
  const start=args.offset||0;
  if(name==='get_contributor'){
    const login=norm(args.login),users=leaders(data,args.period);
