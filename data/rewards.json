@@ -64,8 +64,14 @@
       "projectUrl": "https://github.com/vllm-project/vllm-ascend",
       "level": "L4",
       "points": 200,
-      "status": "待认领",
-      "claims": []
+      "status": "进行中",
+      "claims": [
+        {
+          "issue": 53,
+          "userId": 48743929,
+          "login": "yunjuanya"
+        }
+      ]
     },
     {
       "id": "verl",
