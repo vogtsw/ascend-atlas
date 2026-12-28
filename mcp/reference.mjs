@@ -1,5 +1,7 @@
 // Same format for browser previews and MCP drafts. No network or publishing.
+import {redactCheck,scopeFields,validateMetric} from './feedback.mjs';
 export function referenceDraft(input,records){
+  redactCheck(input);validateMetric(input);
   const row=input.id&&records.find(r=>r.id===input.id);
   if(input.id&&!row)throw Error('未找到关联方案');
   const v={};
@@ -17,7 +19,7 @@ export function referenceDraft(input,records){
   if(!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(v.value)||!Number.isFinite(Number(v.value)))throw Error('参考值应为有限数值，单位请单独填写');
   const title='[方案跟踪] '+[v.model||v.framework,v.metric,'公开基线'].join(' · ');
   const body=Object.entries({来源类型:'公开基线',关联方案:row?.id,方案链接:v.source,方向:v.category,框架:v.framework,模型:v.model,
-    卡型:v.chip,测试条件:v.setup,指标:v.metric,参考值:v.value,单位:v.unit,限制:v.notes})
+    卡型:v.chip,测试条件:v.setup,指标:v.metric,参考值:v.value,单位:v.unit,限制:v.notes,...scopeFields(input)}).filter(([,v])=>v!==undefined)
     .map(([k,val])=>'- '+k+'：'+(val||'')).join('\n')+'\n\n公开资料引用，未在本站独立复测。';
   const base='https://github.com/vogtsw/ascend-atlas/issues/new?';
   const link=base+new URLSearchParams({title,body});

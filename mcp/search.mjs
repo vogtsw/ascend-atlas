@@ -1,4 +1,5 @@
 // Only fixed, public Atlas endpoints are fetched. Query terms stay in the client.
+import {feedbackTools,feedback} from './feedback.mjs';
 import {rewardTools,rewards} from './rewards.mjs';
 import {solutionTools,solutions} from './solutions.mjs';
 const cache = new Map();
@@ -21,6 +22,7 @@ async function read(name) {
 const text = {type:'string', maxLength:180};
 const definitions = {
   ...solutionTools,
+  ...feedbackTools,
   ...rewardTools,
   search_models: ['Find training/inference recipes and experience reports. Verify conditions at source URLs before comparing performance.', {
     chip:text, framework:text, scene:{type:'string',enum:['训练','推理']}, experienceOnly:{type:'boolean'}
@@ -49,6 +51,7 @@ export async function search(name, args={}, get=read) {
        (rule.type==='integer'? !Number.isInteger(value)||value<rule.minimum||value>rule.maximum : rule.type==='number'? !Number.isFinite(value)||value<=0||value>rule.maximum : typeof value!==rule.type) ||
        (rule.enum&&!rule.enum.includes(value)) || value.length>rule.maxLength)throw Error('Invalid field: '+key);
   }
+  if(name==='prepare_feedback')return feedback(args);
   if(Object.hasOwn(rewardTools,name))return rewards(name,args,get);
   if(Object.hasOwn(solutionTools,name))return solutions(name,args,get);
   const words=(args.query||'').trim().split(/\s+/).map(normalize);

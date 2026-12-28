@@ -143,6 +143,36 @@ def scouting(issues, progress):
     return dict(records=rows)
 
 
+# Curated scopes are keyed by record id AND checked against the original source.
+LEVELS = ('Operator', 'Transfer', 'Runtime', 'End-to-End', 'Quality')
+
+
+def enrich(record, reviews):
+    recipe = record.get('recipe') or {}
+    scope = {k: recipe[k] for k in ('nodes','cards','devices','precision','parallel','versions','task',
+             'batch','sequence','revision') if recipe.get(k) not in (None, {}, '')}
+    scope.update(record.get('submittedScope', {}))
+    review = reviews.get(record['id'], {})
+    if review and review['source'] != record['source']:
+        raise ValueError('Recheck experimental provenance: '+record['id'])
+    scope.update(review.get('scope', {}))
+    if review.get('historical'):
+        record['caution'] = '仅早期补丁完成双机实测，所列后续修订未重复同条件测试。'
+        record['recipe']['next'] = '在相同双机布局复测后续修订，分别检查数据量、首字延迟、吞吐和正确性。'
+    record['applicability'] = scope
+    for metric in record['metrics'] + record.get('referenceValues', []) + ([record['measurement']] if record.get('measurement') else []):
+        level = review.get('levels', {}).get(metric['metric'], metric.get('level'))
+        if level:
+            if level not in LEVELS:
+                raise ValueError('Unknown metric level')
+            metric['level'] = level
+    if 'observations' in review:
+        for obs in review['observations']:
+            if obs['level'] not in LEVELS or not obs.get('metric') or not obs.get('condition'):
+                raise ValueError('Incomplete observation')
+        record['observations'] = review['observations']
+
+
 def main():
     catalog = read('atlas')
     progress = read('progress')['records']
@@ -151,7 +181,9 @@ def main():
     records = curated + list(cards(catalog, curated, {p['url']:p for p in progress}))
     if len({r['id'] for r in records})!=len(records):
         raise ValueError('Duplicate solution')
+    reviews = read('evidence')
     for r in records:
+        enrich(r, reviews)
         if not r.get('parent') and not r.get('referenceFor'):
             r['strategies'] = [k for k,_ in strategy(r['problem']+' '+r['solution'])]
     doc['records'] = records

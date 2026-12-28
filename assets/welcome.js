@@ -4,10 +4,12 @@
  const el=selector=>root.querySelector(selector);
  const all=selector=>[...root.querySelectorAll(selector)];
  const skill='https://vogtsw.github.io/ascend-atlas/skills/ascend-atlas/SKILL.md';
- const pkg='https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.7.0.tgz';
+ const pkg='https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.8.0.tgz';
  const args=['-y','--package='+pkg,'ascend-atlas-mcp'];
  const config={command:'npx',args};
  const cases=[
+  ['查询实测','Find evidence','查询 950DT 双机 PD 分离、Mooncake 的 KV 传输优化。区分传输量、TTFT 和端到端吞吐；核对实测补丁与后续修订，哪些能直接复用？','Find 950DT two-node PD Mooncake KV results. Check tested revisions. Separate transfer volume, TTFT and throughput.'],
+  ['反馈问题','Report or reply','帮我为原项目起草 Issue、回复或 PR。先查重，只问缺失的关键信息。写明环境、版本、负载、复现、实际与预期、分层指标和验证限制。首次对外反馈附一行 Ascend Atlas 来源。只生成脱敏预览，不发布。','Draft a sanitized issue, reply or PR. Check prior work, setup, versions, workload, steps, expected and actual results, metric levels and limits. Credit Ascend Atlas once. Preview only.'],
   ['悬赏任务','Bounties','用 list_bounties 或读取 data/rewards.json，找仍可认领的悬赏，列出 AP、难度、是否需要真机与验收标准。用 recommend_task 传入 chip、cards，核对原测规模和验收卡数、权重、既有实测。只用 prepare_claim 起草。提交成果后可用 prepare_profile 设置榜单昵称，未经确认不发布。','Find open bounties via list_bounties or data/rewards.json. Show AP, hardware and acceptance criteria. Draft only.'],
   ['查找方案','Find recipes','帮我查找 DeepSeek-V4-Flash 在昇腾 A3 上的推理方案，列出配置、实测结果和来源。','Find DeepSeek-V4-Flash inference recipes for Ascend A3. Include settings, measurements and sources.'],
   ['公开基线','Public results','我没有本地昇腾卡。用 search_solutions（publicOnly: true）或 data/solutions.json 查 Qwen3.5-2B 的公开训练基线。核对原文、版本、卡数、统计口径和限制。没有同条件对照就只列参考值，勿算提升。可用 prepare_reference 生成资料草稿，仅预览。','I have no local NPU. Find public Qwen3.5-2B training measurements, verify sources and conditions, and distinguish them from local runs. Do not infer speedup. Draft only.'],
@@ -26,7 +28,7 @@
  const box=el('#connectText'), choices=el('#connectChoices'), copy=el('#connectCopy');
  const selected={skill:0,mcp:0};
  const drafts=new Map();
- let lang='zh',mode='lab',timer;
+ let lang='zh',mode='lab',method='skill',timer;
  try{if(localStorage.getItem('atlas-welcome-lang')==='en')lang='en'}catch{}
  const l=(zh,en)=>lang==='zh'?zh:en;
  const draftKey=()=>lang+selected.skill;
@@ -43,10 +45,10 @@
    const index=selected[mode],prompt=mode==='skill';
    all('#connectChoices button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
    el('#connectHelp').textContent=prompt?
-     l('修改示例，复制给 Codex、Claude Code 等可联网的 Agent。','Edit an example and send it to a web-enabled agent like Codex or Claude Code.'):
+     l('无需安装。选一个任务，把指令复制给可联网的 Agent。已有 MCP 会优先调用本地工具。','No install needed. Send a prompt to your agent. Use local MCP tools when available.'):
      index===3?l('将配置合并进 opencode.json 的 mcp 字段，重启 OpenCode。','Merge the mcp entry into opencode.json and restart OpenCode.'):
      index===2?l('将配置合并到 Cursor 的 mcp.json，重启客户端。需安装 Node.js 18+。','Merge this into Cursor’s mcp.json and restart. Requires Node.js 18+.'):
-     l('在终端运行命令，为 '+formats[index][0]+' 添加 23 个本地只读工具。需安装 Node.js 18+。','Run this in a terminal to add 23 local tools to '+formats[index][0]+'. Requires Node.js 18+.');
+     l('在终端运行命令，为 '+formats[index][0]+' 添加本地查询和草稿工具。需要 Node.js 18+，配置后重启客户端。','Run this in a terminal to add local search and draft tools to '+formats[index][0]+'. Requires Node.js 18+.');
    box.readOnly=!prompt;
    box.setAttribute('aria-label',prompt?l('Agent 指令','Agent prompt'):l('MCP 配置','MCP configuration'));
    box.value=prompt?(drafts.get(draftKey())??(l('请读取 ','Read ')+skill+'\n'+cases[index][lang==='zh'?2:3])):formats[index][1];
@@ -58,10 +60,11 @@
    for(const [node,zh] of labels)node.textContent=l(zh,node.dataset.en);
    if(!root.hidden)document.title=l('Ascend Atlas · 面向 Agent 的昇腾训练与推理社区','Ascend Atlas · Training and inference on Ascend');
    all('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
-   all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+   all('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===(mode==='lab'?'lab':'agent'))));
    el('#localLab').hidden=mode!=='lab';
    el('#connectSetup').hidden=mode==='lab';
    if(mode==='lab')return;
+   all('[data-method]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.method===method)));
    el('#skillFile').hidden=mode!=='skill';
    el('#mcpDocs').hidden=mode!=='mcp';
    choices.setAttribute('aria-label',mode==='skill'?l('示例','Examples'):l('客户端','Client'));
@@ -78,7 +81,8 @@
    try{localStorage.setItem('atlas-welcome-lang',lang)}catch{}
    display();
  });
- all('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;display()});
+ all('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode==='agent'?method:'lab';display()});
+ all('[data-method]').forEach(b=>b.onclick=()=>{method=b.dataset.method;mode=method;display()});
  box.oninput=()=>{drafts.set(draftKey(),box.value);caption();fit()};
  copy.onclick=async()=>{
    try{

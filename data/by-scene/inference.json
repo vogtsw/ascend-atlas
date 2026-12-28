@@ -50,7 +50,10 @@
       "strategies": [
         "显存与缓存",
         "量化与精度"
-      ]
+      ],
+      "applicability": {
+        "task": "inference"
+      }
     },
     {
       "id": "mistral-wide",
@@ -72,7 +75,8 @@
           "metric": "残差读取耗时",
           "before": 758.51,
           "after": 80.57,
-          "unit": "μs"
+          "unit": "μs",
+          "level": "Operator"
         }
       ],
       "verification": "作者实测",
@@ -104,7 +108,11 @@
       },
       "baselineOrigin": "public",
       "scene": "推理",
-      "strategies": []
+      "strategies": [],
+      "applicability": {
+        "precision": "BF16",
+        "task": "inference"
+      }
     },
     {
       "id": "mistral-serving-16k",
@@ -126,13 +134,15 @@
           "metric": "端到端输出吞吐",
           "before": 36.09,
           "after": 40.39,
-          "unit": "tokens/s"
+          "unit": "tokens/s",
+          "level": "End-to-End"
         },
         {
           "metric": "端到端 TTFT",
           "before": 10329.52,
           "after": 8420.6,
-          "unit": "ms"
+          "unit": "ms",
+          "level": "End-to-End"
         }
       ],
       "verification": "作者实测",
@@ -168,7 +178,14 @@
       "scene": "推理",
       "strategies": [
         "推理调度"
-      ]
+      ],
+      "applicability": {
+        "cards": 4,
+        "precision": "BF16",
+        "parallel": "TP4",
+        "task": "inference",
+        "sequence": 16384
+      }
     },
     {
       "id": "kimi-kda",
@@ -190,13 +207,15 @@
           "metric": "Decode 耗时",
           "before": 97.2,
           "after": 23.35,
-          "unit": "μs"
+          "unit": "μs",
+          "level": "Operator"
         },
         {
           "metric": "Prefill 耗时",
           "before": 337.6,
           "after": 292,
-          "unit": "μs"
+          "unit": "μs",
+          "level": "Operator"
         }
       ],
       "verification": "作者实测",
@@ -219,7 +238,10 @@
       },
       "baselineOrigin": "public",
       "scene": "推理",
-      "strategies": []
+      "strategies": [],
+      "applicability": {
+        "task": "operator"
+      }
     },
     {
       "id": "kimi-situ",
@@ -260,18 +282,23 @@
         {
           "metric": "torch_npu 路径耗时",
           "value": 0.4568,
-          "unit": "ms"
+          "unit": "ms",
+          "level": "Operator"
         },
         {
           "metric": "torch_npu 路径带宽",
           "value": 987,
-          "unit": "GB/s"
+          "unit": "GB/s",
+          "level": "Operator"
         }
       ],
       "scene": "推理",
       "strategies": [
         "算子与编图"
-      ]
+      ],
+      "applicability": {
+        "task": "operator"
+      }
     },
     {
       "id": "dsv4-breakable",
@@ -293,7 +320,8 @@
           "metric": "历史激活峰值",
           "before": 1184.13,
           "after": 752.02,
-          "unit": "MiB"
+          "unit": "MiB",
+          "level": "Runtime"
         }
       ],
       "verification": "作者实测",
@@ -338,7 +366,13 @@
       "scene": "推理",
       "strategies": [
         "显存与缓存"
-      ]
+      ],
+      "applicability": {
+        "cards": 4,
+        "precision": "W4A8",
+        "parallel": "DP2 × TP2 + EP",
+        "task": "inference"
+      }
     },
     {
       "id": "model-hf-4d6bbed21806",
@@ -373,19 +407,22 @@
           "metric": "每组平均耗时",
           "before": 191.7,
           "after": 146.07,
-          "unit": "ms"
+          "unit": "ms",
+          "level": "End-to-End"
         },
         {
           "metric": "采样峰值",
           "before": 20.32,
           "after": 13.88,
-          "unit": "GiB"
+          "unit": "GiB",
+          "level": "Runtime"
         },
         {
           "metric": "NDCG@10",
           "before": 0.75873,
           "after": 0.75767,
-          "unit": ""
+          "unit": "",
+          "level": "Quality"
         }
       ],
       "issues": [],
@@ -395,7 +432,12 @@
         "量化与精度"
       ],
       "baselineOrigin": "public",
-      "reviewed": "2026-12-26"
+      "reviewed": "2026-12-26",
+      "applicability": {
+        "cards": 1,
+        "precision": "W8A8",
+        "task": "inference"
+      }
     },
     {
       "id": "model-sglang-practice-12287",
@@ -428,13 +470,15 @@
           "metric": "输出吞吐",
           "before": 1769.183,
           "after": 2079.687,
-          "unit": "tokens/s"
+          "unit": "tokens/s",
+          "level": "End-to-End"
         },
         {
           "metric": "准确率",
           "before": 76,
           "after": 75.9,
-          "unit": "%"
+          "unit": "%",
+          "level": "Quality"
         }
       ],
       "issues": [],
@@ -451,7 +495,10 @@
         "推理调度"
       ],
       "baselineOrigin": "public",
-      "reviewed": "2026-12-26"
+      "reviewed": "2026-12-26",
+      "applicability": {
+        "task": "inference"
+      }
     },
     {
       "id": "model-ktransformers-lab-051",
@@ -486,6 +533,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -519,6 +569,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -554,6 +607,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -590,6 +646,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "量化与精度"
@@ -627,6 +686,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信",
         "推理调度"
@@ -664,6 +726,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "量化与精度"
@@ -703,6 +768,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -738,6 +806,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -773,6 +844,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "推理调度"
@@ -810,6 +884,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "推理调度"
@@ -846,6 +923,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -881,6 +961,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -914,6 +997,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -949,6 +1035,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -984,6 +1073,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -1017,6 +1109,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -1052,6 +1147,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "推理调度"
@@ -1088,6 +1186,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "量化与精度"
@@ -1124,6 +1225,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -1159,6 +1263,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -1195,6 +1302,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -1228,6 +1338,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -1261,6 +1374,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -1294,6 +1410,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -1327,6 +1446,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "推理调度"
@@ -1372,6 +1494,9 @@
           "by": "drslark"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -1405,6 +1530,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -1440,6 +1568,9 @@
         "https://github.com/vllm-project/vllm-ascend/issues/13741"
       ],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -1473,6 +1604,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "推理调度"
@@ -1509,6 +1643,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -1544,6 +1681,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "推理调度"
@@ -1582,6 +1722,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -1616,6 +1759,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -1652,6 +1798,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -1688,6 +1837,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -1724,6 +1876,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -1758,6 +1913,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "量化与精度"
@@ -1795,6 +1953,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "并行与通信"
@@ -1832,6 +1993,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -1868,6 +2032,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -1911,6 +2078,9 @@
           "by": "INBreezefall"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -1954,6 +2124,9 @@
           "by": "vitaly-vitaly"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -1987,6 +2160,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "并行与通信"
@@ -2024,6 +2200,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -2060,6 +2239,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -2093,6 +2275,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "算子与编图"
@@ -2129,6 +2314,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "算子与编图"
@@ -2165,6 +2353,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "推理调度"
@@ -2208,6 +2399,9 @@
           "by": "Nothing-98"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -2241,6 +2435,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "推理调度"
@@ -2277,6 +2474,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "推理调度"
@@ -2313,6 +2513,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "推理调度"
@@ -2349,6 +2552,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -2371,7 +2577,7 @@
         "commands": [],
         "signatures": [],
         "versions": {},
-        "next": "固定请求长度与并发，分别记录权重加载、预填充、解码或训练峰值。"
+        "next": "在相同双机布局复测后续修订，分别检查数据量、首字延迟、吞吐和正确性。"
       },
       "result": "双机 W4A4，预填充 TP4 eager、解码 TP1 / DP8、Mooncake Pull。与拉取后在解码端量化相比，52 个压缩层各少传 37.5% KV 字节。DSpark7 合成短请求输出 64 tokens，六档 TTFT 中位数下降 9.30%–39.76%，常驻解码吞吐无稳定提升。早期补丁实测，新修订仅离线验证。",
       "evidence": "经验索引",
@@ -2387,6 +2593,229 @@
           "date": "2026-12-26",
           "stage": "open",
           "by": "yingyingzizi"
+        }
+      ],
+      "caution": "仅早期补丁完成双机实测，所列后续修订未重复同条件测试。",
+      "applicability": {
+        "task": "inference",
+        "nodes": 2,
+        "topology": "PD",
+        "backend": "Mooncake",
+        "transport": "V2 Pull",
+        "precision": "W4A4",
+        "network": null,
+        "devices": 12,
+        "parallel": {
+          "prefill": {
+            "devices": 4,
+            "tp": 4,
+            "pp": 1,
+            "eager": true
+          },
+          "decode": {
+            "devices": 8,
+            "tp": 1,
+            "dp": 8
+          }
+        },
+        "versions": {
+          "vllm": "99330f37",
+          "cann": null,
+          "torch_npu": null,
+          "mooncake": null
+        },
+        "workload": {
+          "short": {
+            "inputTokens": [
+              1152,
+              4096,
+              7936
+            ],
+            "outputTokens": 64,
+            "concurrency": [
+              1,
+              4
+            ],
+            "batches": 5,
+            "prompts": "synthetic",
+            "sampling": "greedy",
+            "dspark": 7
+          },
+          "resident": {
+            "dspark": false,
+            "windows": 3,
+            "seconds": 6,
+            "inputTokens": 256,
+            "outputTokensByConcurrency": {
+              "8": 832,
+              "32": 704
+            },
+            "arrivalInputTokens": 4096,
+            "arrivalOutputTokens": 8
+          }
+        },
+        "baseline": "D pack + Pull",
+        "candidate": "P pack + Pull",
+        "testedRevision": "d2295aaaaa7891aee6820fa9de5986a3910779a3",
+        "patchSha256": "517beaf0714ffc6dfaf13d1420b156e9ca90579b6d9e0c554a8024c0ea95cd3a",
+        "testedPatch": "control.diff · 513 slots/P rank, earlier unfused FP8 writer",
+        "validation": "historical-patch",
+        "reviewedRevision": "9394bf2a0d8e9e776dc2a557b8755f72b2bf23ae",
+        "reviewedValidation": "offline-only",
+        "matchedRerun": false
+      },
+      "observations": [
+        {
+          "level": "Transfer",
+          "metric": "KV bytes per compact layer",
+          "condition": "52 compact layers",
+          "deltaPercent": -37.5
+        },
+        {
+          "level": "End-to-End",
+          "metric": "TTFT",
+          "condition": "short",
+          "statistic": "request median",
+          "samples": [
+            {
+              "concurrency": 1,
+              "inputTokens": 1152,
+              "deltaPercent": -39.76
+            },
+            {
+              "concurrency": 1,
+              "inputTokens": 4096,
+              "deltaPercent": -26.59
+            },
+            {
+              "concurrency": 1,
+              "inputTokens": 7936,
+              "deltaPercent": -31.89
+            },
+            {
+              "concurrency": 4,
+              "inputTokens": 1152,
+              "deltaPercent": -20.34
+            },
+            {
+              "concurrency": 4,
+              "inputTokens": 4096,
+              "deltaPercent": -10.43
+            },
+            {
+              "concurrency": 4,
+              "inputTokens": 7936,
+              "deltaPercent": -9.3
+            }
+          ]
+        },
+        {
+          "level": "End-to-End",
+          "metric": "End-to-end latency",
+          "condition": "short",
+          "statistic": "request median",
+          "samples": [
+            {
+              "concurrency": 1,
+              "inputTokens": 1152,
+              "deltaPercent": -22.76
+            },
+            {
+              "concurrency": 1,
+              "inputTokens": 4096,
+              "deltaPercent": -16.65
+            },
+            {
+              "concurrency": 1,
+              "inputTokens": 7936,
+              "deltaPercent": -21.93
+            },
+            {
+              "concurrency": 4,
+              "inputTokens": 1152,
+              "deltaPercent": -15.63
+            },
+            {
+              "concurrency": 4,
+              "inputTokens": 4096,
+              "deltaPercent": -20.48
+            },
+            {
+              "concurrency": 4,
+              "inputTokens": 7936,
+              "deltaPercent": -28.84
+            }
+          ]
+        },
+        {
+          "level": "End-to-End",
+          "metric": "Output throughput",
+          "condition": "short",
+          "statistic": "tokens / sum of batch wall times",
+          "samples": [
+            {
+              "concurrency": 1,
+              "inputTokens": 1152,
+              "deltaPercent": 21.97
+            },
+            {
+              "concurrency": 1,
+              "inputTokens": 4096,
+              "deltaPercent": 18.82
+            },
+            {
+              "concurrency": 1,
+              "inputTokens": 7936,
+              "deltaPercent": 26.71
+            },
+            {
+              "concurrency": 4,
+              "inputTokens": 1152,
+              "deltaPercent": 4.52
+            },
+            {
+              "concurrency": 4,
+              "inputTokens": 4096,
+              "deltaPercent": -3.45
+            },
+            {
+              "concurrency": 4,
+              "inputTokens": 7936,
+              "deltaPercent": 0.5
+            }
+          ]
+        },
+        {
+          "level": "End-to-End",
+          "metric": "Resident throughput",
+          "condition": "resident",
+          "finding": "no stable improvement",
+          "samples": [
+            {
+              "concurrency": 8,
+              "arrivals": 1,
+              "intervalSeconds": 1,
+              "deltaPercent": 0.81
+            },
+            {
+              "concurrency": 8,
+              "arrivals": 4,
+              "intervalSeconds": 2,
+              "deltaPercent": 0.16
+            },
+            {
+              "concurrency": 32,
+              "arrivals": 1,
+              "intervalSeconds": 1,
+              "deltaPercent": 0.48
+            },
+            {
+              "concurrency": 32,
+              "arrivals": 4,
+              "intervalSeconds": 2,
+              "deltaPercent": -0.67
+            }
+          ]
         }
       ],
       "strategies": [
@@ -2432,6 +2861,9 @@
           "by": "realliujiaxu"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -2474,6 +2906,9 @@
           "by": "do420"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -2507,6 +2942,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -2542,6 +2980,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -2584,6 +3025,9 @@
           "by": "AndyLi429"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -2617,6 +3061,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "推理调度"
@@ -2653,6 +3100,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -2687,6 +3137,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -2723,6 +3176,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -2757,6 +3213,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -2791,6 +3250,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -2822,6 +3284,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -2857,6 +3322,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -2892,6 +3360,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信",
         "算子与编图"
@@ -2935,6 +3406,9 @@
           "by": "curnane-lab"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -2968,6 +3442,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -3010,6 +3487,9 @@
           "by": "Byter-s"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -3045,6 +3525,9 @@
         "https://github.com/vllm-project/vllm-ascend/issues/27297"
       ],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "算子与编图",
@@ -3084,6 +3567,9 @@
         "https://github.com/vllm-project/vllm-ascend/issues/27297"
       ],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "算子与编图",
@@ -3130,6 +3616,9 @@
           "by": "do420"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -3170,6 +3659,9 @@
           "by": "dwoai22"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -3212,6 +3704,9 @@
           "by": "tgrhn"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -3252,6 +3747,9 @@
           "by": "tgrhn"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -3294,6 +3792,9 @@
           "by": "tgrhn"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -3329,6 +3830,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "并行与通信"
@@ -3365,6 +3869,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -3398,6 +3905,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -3431,6 +3941,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -3466,6 +3979,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -3501,6 +4017,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -3534,6 +4053,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -3569,6 +4091,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "并行与通信"
@@ -3605,6 +4130,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -3640,6 +4168,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -3675,6 +4206,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -3710,6 +4244,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -3745,6 +4282,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -3778,6 +4318,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -3815,6 +4358,9 @@
         "https://github.com/vllm-project/vllm-ascend/issues/25297"
       ],
       "prs": [],
+      "applicability": {
+        "task": "LoRA"
+      },
       "strategies": [
         "训练与采样"
       ]
@@ -3850,6 +4396,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -3883,6 +4432,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -3918,6 +4470,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -3953,6 +4508,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -3993,6 +4551,9 @@
           "by": "2019598399"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -4028,6 +4589,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -4068,6 +4632,9 @@
           "by": "JinyanYi"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -4108,6 +4675,9 @@
           "by": "JinyanYi"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -4150,6 +4720,9 @@
           "by": "JinyanYi"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "量化与精度"
@@ -4186,6 +4759,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -4219,6 +4795,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -4254,6 +4833,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "推理调度"
@@ -4290,6 +4872,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -4325,6 +4910,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -4358,6 +4946,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -4398,6 +4989,9 @@
           "by": "TallMessiWu"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "量化与精度"
@@ -4434,6 +5028,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -4467,6 +5064,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "LoRA"
+      },
       "strategies": [
         "并行与通信",
         "训练与采样"
@@ -4503,6 +5103,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -4536,6 +5139,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -4569,6 +5175,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -4604,6 +5213,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "算子与编图"
@@ -4638,6 +5250,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -4671,6 +5286,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -4706,6 +5324,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -4741,6 +5362,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -4776,6 +5400,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -4809,6 +5436,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -4842,6 +5472,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -4877,6 +5510,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -4910,6 +5546,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -4951,6 +5590,9 @@
           "by": "hereisaway"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -4992,6 +5634,9 @@
           "by": "hereisaway"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -5023,6 +5668,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -5058,6 +5706,16 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference",
+        "backend": "Mooncake",
+        "nodes": 1,
+        "cards": 8,
+        "parallel": "TP8 + DSpark",
+        "workload": {
+          "restoreTokens": 130944
+        }
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -5093,6 +5751,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -5128,6 +5789,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -5163,6 +5827,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "推理调度"
@@ -5199,6 +5866,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -5233,6 +5903,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -5268,6 +5941,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -5302,6 +5978,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -5337,6 +6016,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -5372,6 +6054,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -5405,6 +6090,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "并行与通信"
@@ -5441,6 +6129,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -5474,6 +6165,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "量化与精度",
@@ -5511,6 +6205,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -5545,6 +6242,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -5580,6 +6280,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -5615,6 +6318,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -5648,6 +6354,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -5683,6 +6392,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -5719,6 +6431,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -5752,6 +6467,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -5785,6 +6503,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -5818,6 +6539,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "并行与通信",
@@ -5855,6 +6579,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -5890,6 +6617,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -5925,6 +6655,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -5958,6 +6691,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "并行与通信",
@@ -5995,6 +6731,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -6028,6 +6767,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -6061,6 +6803,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -6094,6 +6839,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -6129,6 +6877,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "量化与精度",
@@ -6166,6 +6917,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -6199,6 +6953,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -6232,6 +6989,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -6265,6 +7025,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -6298,6 +7061,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -6333,6 +7099,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -6366,6 +7135,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -6406,6 +7178,9 @@
           "by": "QwertyJack"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "并行与通信"
@@ -6449,6 +7224,9 @@
           "by": "QwertyJack"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -6493,6 +7271,9 @@
           "by": "Liuchenbing-2026"
         }
       ],
+      "applicability": {
+        "task": "LoRA"
+      },
       "strategies": [
         "量化与精度",
         "训练与采样"
@@ -6536,6 +7317,9 @@
           "by": "wxhhuawei"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -6576,6 +7360,9 @@
           "by": "pb19834141522-a11y"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图",
         "推理调度"
@@ -6612,6 +7399,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -6647,6 +7437,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -6689,6 +7482,9 @@
           "by": "chaijiacheng888"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -6722,6 +7518,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -6757,6 +7556,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -6792,6 +7594,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -6825,6 +7630,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -6858,6 +7666,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "算子与编图"
@@ -6894,6 +7705,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "并行与通信"
@@ -6930,6 +7744,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -6963,6 +7780,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -6994,6 +7814,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -7027,6 +7850,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "量化与精度",
@@ -7064,6 +7890,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -7099,6 +7928,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "推理调度"
@@ -7135,6 +7967,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -7170,6 +8005,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信",
         "推理调度"
@@ -7206,6 +8044,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -7241,6 +8082,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -7276,6 +8120,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -7311,6 +8158,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -7346,6 +8196,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -7379,6 +8232,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -7421,6 +8277,9 @@
           "by": "lcz479"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -7461,6 +8320,9 @@
           "by": "leedongkun30-arch"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -7501,6 +8363,9 @@
           "by": "JinyanYi"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -7534,6 +8399,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -7576,6 +8444,9 @@
           "by": "wzx0726"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -7616,6 +8487,9 @@
           "by": "wzx0726"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -7657,6 +8531,9 @@
           "by": "wang6788"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -7690,6 +8567,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -7723,6 +8603,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "推理调度"
@@ -7759,6 +8642,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -7794,6 +8680,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信",
         "推理调度"
@@ -7831,6 +8720,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -7865,6 +8757,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -7902,6 +8797,11 @@
         "https://github.com/vllm-project/vllm-ascend/issues/26097"
       ],
       "prs": [],
+      "applicability": {
+        "task": "inference",
+        "topology": "PD",
+        "backend": "Mooncake"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -7939,6 +8839,9 @@
         "https://github.com/vllm-project/vllm-ascend/issues/26864"
       ],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -7974,6 +8877,9 @@
         "https://github.com/vllm-project/vllm-ascend/issues/16870"
       ],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -8011,6 +8917,9 @@
         "https://github.com/vllm-project/vllm-ascend/issues/21821"
       ],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -8048,6 +8957,9 @@
         "https://github.com/vllm-project/vllm-ascend/issues/23325"
       ],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "算子与编图"
@@ -8087,6 +8999,9 @@
         "https://github.com/vllm-project/vllm-ascend/issues/24082"
       ],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -8124,6 +9039,9 @@
         "https://github.com/vllm-project/vllm-ascend/issues/20180"
       ],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -8165,6 +9083,9 @@
           "by": "Catherinecttt"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "量化与精度"
@@ -8201,6 +9122,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -8243,6 +9167,9 @@
           "by": "ssshinigami"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -8285,6 +9212,9 @@
           "by": "appleinsky"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "推理调度"
@@ -8321,6 +9251,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -8363,6 +9296,9 @@
           "by": "dongyang1006"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -8404,6 +9340,9 @@
           "by": "ghphotoframe"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "并行与通信"
@@ -8448,6 +9387,9 @@
           "by": "ghphotoframe"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "量化与精度",
@@ -8485,6 +9427,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -8520,6 +9465,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -8553,6 +9501,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -8586,6 +9537,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -8619,6 +9573,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -8652,6 +9609,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "并行与通信"
@@ -8688,6 +9648,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "推理调度"
@@ -8724,6 +9687,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -8757,6 +9723,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -8792,6 +9761,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -8825,6 +9797,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -8860,6 +9835,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -8893,6 +9871,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -8928,6 +9909,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -8961,6 +9945,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -8994,6 +9981,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "算子与编图"
@@ -9030,6 +10020,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "并行与通信",
@@ -9074,6 +10067,9 @@
           "by": "hualimin"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -9116,6 +10112,9 @@
           "by": "iridiumine"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "量化与精度"
@@ -9152,6 +10151,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "并行与通信"
@@ -9195,6 +10197,9 @@
           "by": "muma378"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "量化与精度"
@@ -9238,6 +10243,9 @@
           "by": "zzy1205"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -9271,6 +10279,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -9306,6 +10317,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -9339,6 +10353,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -9372,6 +10389,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -9407,6 +10427,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -9440,6 +10463,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -9475,6 +10501,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "并行与通信",
@@ -9512,6 +10541,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -9547,6 +10579,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -9580,6 +10615,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -9613,6 +10651,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -9646,6 +10687,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -9684,6 +10728,9 @@
         "https://github.com/vllm-project/vllm-ascend/issues/20352"
       ],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -9722,6 +10769,11 @@
         "https://github.com/vllm-project/vllm-ascend/issues/21406"
       ],
       "prs": [],
+      "applicability": {
+        "task": "inference",
+        "backend": "Mooncake",
+        "network": "RoCE"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -9760,6 +10812,9 @@
         "https://github.com/vllm-project/vllm-ascend/issues/22817"
       ],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -9797,6 +10852,9 @@
         "https://github.com/vllm-project/vllm-ascend/issues/24487"
       ],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -9831,6 +10889,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "并行与通信"
@@ -9867,6 +10928,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -9900,6 +10964,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -9935,6 +11002,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -9971,6 +11041,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -10007,6 +11080,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -10043,6 +11119,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -10079,6 +11158,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -10115,6 +11197,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "量化与精度"
@@ -10151,6 +11236,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "推理调度"
@@ -10188,6 +11276,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -10223,6 +11314,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -10257,6 +11351,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -10293,6 +11390,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信",
         "算子与编图"
@@ -10329,6 +11429,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -10364,6 +11467,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -10404,6 +11510,9 @@
           "by": "leedongkun30-arch"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -10446,6 +11555,9 @@
           "by": "chaijiacheng888"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -10490,6 +11602,9 @@
           "by": "chaijiacheng888"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -10525,6 +11640,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "并行与通信",
@@ -10571,6 +11689,9 @@
           "by": "bzncu"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -10611,6 +11732,9 @@
           "by": "XuMinhan"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -10651,6 +11775,9 @@
           "by": "yingyingzizi"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -10695,6 +11822,9 @@
           "by": "BlackScorpio19921109"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -10735,6 +11865,9 @@
           "by": "BlackScorpio19921109"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "量化与精度",
@@ -10773,6 +11906,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -10806,6 +11942,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -10839,6 +11978,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -10874,6 +12016,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -10907,6 +12052,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -10942,6 +12090,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -10977,6 +12128,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "推理调度"
@@ -11013,6 +12167,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -11048,6 +12205,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "量化与精度"
@@ -11084,6 +12244,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -11119,6 +12282,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -11155,6 +12321,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -11190,6 +12359,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存"
       ]
@@ -11225,6 +12397,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -11260,6 +12435,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -11295,6 +12473,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -11328,6 +12509,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "并行与通信",
@@ -11366,6 +12550,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -11401,6 +12588,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -11434,6 +12624,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -11476,6 +12669,17 @@
           "by": "zsponly"
         }
       ],
+      "applicability": {
+        "task": "inference",
+        "topology": "PD",
+        "backend": "Mooncake",
+        "cards": 2,
+        "parallel": "1P1D · TP1/TP1",
+        "precision": "BF16 GDN",
+        "workload": {
+          "inputTokens": 16384
+        }
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -11511,6 +12715,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -11555,6 +12762,9 @@
           "by": "GDzhu01"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -11590,6 +12800,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "推理调度"
@@ -11628,6 +12841,9 @@
         "https://github.com/ModelEngine-Group/unified-cache-management/issues/1984"
       ],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -11663,6 +12879,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -11696,6 +12915,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -11736,6 +12958,9 @@
           "by": "lizhenfc"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -11767,6 +12992,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -11802,6 +13030,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -11839,6 +13070,9 @@
         "https://github.com/vllm-project/vllm-ascend/issues/20550"
       ],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -11872,6 +13106,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "量化与精度",
@@ -11909,6 +13146,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "推理调度"
@@ -11947,6 +13187,9 @@
         "https://github.com/vllm-project/vllm-ascend/issues/14122"
       ],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -11980,6 +13223,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -12013,6 +13259,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "推理调度"
@@ -12049,6 +13298,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -12082,6 +13334,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -12122,6 +13377,9 @@
           "by": "lilillian"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -12155,6 +13413,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -12188,6 +13449,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -12223,6 +13487,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -12263,6 +13530,9 @@
           "by": "fangfangssj"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -12303,6 +13573,9 @@
           "by": "fangfangssj"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -12343,6 +13616,9 @@
           "by": "wincy6533"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -12374,6 +13650,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -12409,6 +13688,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -12449,6 +13731,9 @@
           "by": "leedongkun30-arch"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "推理调度"
       ]
@@ -12484,6 +13769,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -12519,6 +13807,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -12561,6 +13852,9 @@
           "by": "chaijiacheng888"
         }
       ],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "算子与编图"
       ]
@@ -12596,6 +13890,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "并行与通信"
       ]
@@ -12632,6 +13929,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -12665,6 +13965,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "推理调度"
@@ -12699,6 +14002,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "显存与缓存",
         "量化与精度"
@@ -12735,6 +14041,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -12768,6 +14077,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -12801,6 +14113,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -12836,6 +14151,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度"
       ]
@@ -12871,6 +14189,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "量化与精度",
         "并行与通信"
@@ -12907,6 +14228,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": []
     },
     {
@@ -12938,6 +14262,9 @@
       "metrics": [],
       "issues": [],
       "prs": [],
+      "applicability": {
+        "task": "inference"
+      },
       "strategies": [
         "训练与采样"
       ]

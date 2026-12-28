@@ -42,7 +42,10 @@
         ],
         "next": "用空批次和正常批次分别测轮询间隔及恢复时间。"
       },
-      "strategies": []
+      "strategies": [],
+      "applicability": {
+        "task": "dataloader"
+      }
     }
   ]
 }

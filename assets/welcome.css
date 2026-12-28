@@ -151,3 +151,11 @@
 #contact .labChoices{margin:0 0 18px;gap:16px}
 #welcome .connectModes{gap:18px}
 @media(max-width:640px){#welcome .publicOnly{display:none}#welcome .connectModes{width:100%;justify-content:space-between;gap:4px}#welcome .connectModes button{font-size:13px}#labForm input{font-size:13px}#labForm button{padding-inline:12px}}
+
+#welcome .agentMethods{display:flex;padding:4px;gap:4px;background:#091a373b;border:1px solid #b6d8ff26;border-radius:11px}
+.agentMethods button{border-radius:7px;padding:7px 14px;font-size:14px;font-weight:600;color:#bdd1eb}
+.agentMethods [aria-pressed=true]{color:#fff;background:#3d659a80;box-shadow:0 1px 4px #0d223c42}
+#welcome .connectCaption{gap:9px;flex-wrap:wrap}
+@media(max-width:640px){#welcome .connectModes{justify-content:flex-start;gap:28px}.agentMethods button{font-size:12px;padding:6px 9px}}
+
+#welcome .agentMethods button{transition:none}

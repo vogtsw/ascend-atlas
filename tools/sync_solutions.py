@@ -35,7 +35,7 @@ def reference_card(item, fields):
                 reviewed=item['updated_at'][:10])
 
 
-def card(item):
+def parse_card(item):
     """Only called on an explicit maintainer approval, using the event's frozen text."""
     fields = dict(re.findall(r'^- ([^\n：]+)：(.*)$', item['body'].replace('\r', ''), re.M))
     if fields.get('来源类型') == '公开基线':
@@ -74,6 +74,37 @@ def card(item):
             if not all(map(math.isfinite, values)):
                 raise ValueError('Invalid benchmark')
             row['metrics'] = [dict(metric=fields['指标'][:60], before=values[0], after=values[1], unit='')]
+    return row
+
+
+def card(item):
+    row = parse_card(item)
+    fields = dict(re.findall(r'^- ([^\n：]+)：(.*)$', item['body'].replace('\r', ''), re.M))
+    scope = {}
+    for key, label in {'nodes':'节点数','cards':'物理卡数','topology':'部署拓扑','network':'网络',
+                       'backend':'通信后端','transport':'传输方式','parallel':'并行策略',
+                       'workload':'工作负载','revision':'实测修订','versions':'软件版本'}.items():
+        value = fields.get(label, '').strip()
+        if not value:
+            continue
+        if key in ('nodes','cards'):
+            if not re.fullmatch('[1-9][0-9]{0,5}', value):
+                raise ValueError('Invalid hardware count')
+            value = int(value)
+        elif key == 'versions':
+            pairs = [v.strip().split('=', 1) for v in re.split('[,;，；]', value)]
+            value = {k.strip():v.strip() for k,v in pairs} if all(len(pair)==2 for pair in pairs) else {'reported':value}
+        scope[key] = value
+    if scope:
+        row['submittedScope'] = scope
+    level = fields.get('指标层级')
+    if level and level not in ('Operator','Transfer','Runtime','End-to-End','Quality'):
+        raise ValueError('Unknown metric level')
+    for metric in row['metrics'] + row.get('referenceValues', []) + ([row['measurement']] if 'measurement' in row else []):
+        if level:
+            metric['level'] = level
+        if fields.get('单位'):
+            metric['unit'] = fields['单位'][:30]
     return row
 
 

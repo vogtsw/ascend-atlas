@@ -4,6 +4,28 @@ import sync_solutions as sync
 
 
 class TrackingTest(unittest.TestCase):
+    def test_approved_scope_preserves_units_and_backend(self):
+        item = dict(number=50, title='[方案跟踪] 结果', updated_at='2026-12-28', user={'login':'tester'},
+                    body="""- 来源类型：公开基线
+- 方案链接：https://github.com/org/example/pull/42
+- 框架：vLLM
+- 方向：推理优化
+- 测试条件：同一传输路径
+- 卡型：950DT
+- 通信后端：Mooncake
+- 软件版本：CANN=9.2;vllm=123abc
+- 部署拓扑：PD
+- 节点数：2
+- 指标层级：Transfer
+- 指标：传输延迟
+- 参考值：4
+- 单位：ms""")
+        row = sync.card(item)
+        self.assertEqual(row['referenceValues'][0]['level'], 'Transfer')
+        self.assertEqual(row['submittedScope']['nodes'], 2)
+        self.assertEqual(row['submittedScope']['versions']['vllm'], '123abc')
+        self.assertEqual(row['submittedScope']['backend'], 'Mooncake')
+
     def test_reference_does_not_count_as_local_evidence(self):
         rows = [{'id':'base'}]
         body = """- 来源类型：公开基线

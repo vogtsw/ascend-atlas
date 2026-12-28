@@ -168,6 +168,27 @@ const solutionPrs=r=>r.prs.map(p=>{
  const fresh=latest.find(t=>t.url===p.url);
  return fresh&&fresh.date>=p.date&&p.stage!=='merged'?fresh:p;
 });
+function scopeDetails(r){
+ const a=r.applicability||{};
+ const layout=a.parallel;
+ const parallel=layout?.prefill&&layout.decode?
+   'Prefill TP'+layout.prefill.tp+' / PP'+layout.prefill.pp+' · Decode TP'+layout.decode.tp+' / DP'+layout.decode.dp:layout;
+ const info=[a.nodes&&a.nodes+' 节点',a.topology==='PD'?'PD 分离':a.topology,a.backend,a.transport,a.network,parallel].filter(Boolean);
+ const groups=[...new Set([...(r.metrics||[]),...(r.referenceValues||[]),...(r.observations||[])].map(m=>m.level).filter(Boolean))];
+ const details=info.length?'<p><strong>部署条件</strong>'+esc(info.join(' · '))+'</p>':'';
+ const levels=groups.length?'<p><strong>指标层级</strong>'+groups.map(esc).join(' · ')+'</p>':'';
+ if(!r.observations)return details+levels;
+ const names={TTFT:'TTFT', 'End-to-end latency':'端到端延迟','Output throughput':'输出吞吐'};
+ const obs=r.observations;
+ const stats=obs.filter(m=>m.condition==='short'&&m.samples);
+ const rows=stats[0]?.samples||[];
+ const delta=n=>n==null?'—':(n>0?'+':'')+n.toFixed(2)+'%';
+ const table=rows.length?`<div style="overflow-x:auto"><table class="measureTable"><thead><tr><th>并发</th><th>输入 tokens</th>${stats.map(m=>'<th>'+esc(names[m.metric]||m.metric)+'</th>').join('')}</tr></thead>
+ <tbody>${rows.map(row=>'<tr><td>'+esc(row.concurrency)+'</td><td>'+esc(row.inputTokens)+'</td>'+stats.map(m=>'<td>'+delta(m.samples.find(s=>s.concurrency===row.concurrency&&s.inputTokens===row.inputTokens)?.deltaPercent)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`:'';
+ return details+levels+
+   (a.testedRevision?'<p><strong>实测版本</strong>'+esc(a.testedRevision.slice(0,8))+' + 补丁 · 另一个修订 '+esc(a.reviewedRevision?.slice(0,8))+' 仅离线验证</p>':'')+
+   (table?'<p><strong>短请求对照</strong>'+esc(a.candidate)+' 相对 '+esc(a.baseline)+' · 合成输入，输出 '+esc(a.workload.short.outputTokens)+' tokens。延迟取中位数，吞吐按整批计时。</p>'+table:'');
+}
 function solutionResults(){
  const exact=solutions.find(s=>s.id===state.q.trim());
  const terms=modelQuery(state.q);
@@ -175,7 +196,7 @@ function solutionResults(){
    const prs=solutionPrs(r);
    const urls=[r.source,...r.issues,...prs.map(p=>p.url)];
    const nums=urls.map(u=>'#'+u.split('/').pop());
-   const fields=[r.id,r.model,r.model.replace(/^DeepSeek-V4-/,'DeepSeek-V4.0-'),r.framework,r.project,r.scene,r.evidence,r.strategies,r.recipe?.task,r.category,r.problem,r.solution,r.result,r.environment,r.verification,r.caution,r.chips,r.contributor,...urls,...prs.flatMap(p=>[p.by,statusNames[p.stage]])];
+   const fields=[JSON.stringify(r.applicability||{}),...(r.observations||[]).map(m=>m.metric),r.id,r.model,r.model.replace(/^DeepSeek-V4-/,'DeepSeek-V4.0-'),r.framework,r.project,r.scene,r.evidence,r.strategies,r.recipe?.task,r.category,r.problem,r.solution,r.result,r.environment,r.verification,r.caution,r.chips,r.contributor,...urls,...prs.flatMap(p=>[p.by,statusNames[p.stage]])];
    if(r.baselineOrigin==='public')fields.push('公开基线',...(r.referenceValues||[]).map(m=>m.metric),...r.metrics.map(m=>m.metric));
    return (!state.framework||r.framework===state.framework)&&matchChip(r)&&
     (!state.stage||state.stage===r.verification||state.stage===r.evidence||(state.stage==='有启动命令'&&r.recipe?.commands?.length)||(state.stage==='实验记录'&&r.parent)||(state.stage==='独立复现'&&r.independent)||(state.stage==='公开基线'&&r.baselineOrigin==='public'&&!r.caution&&r.verification!=='已失效')||(state.stage==='需复测'&&r.caution)||(state.stage==='已合入'&&prs.some(p=>p.stage==='merged')))&&
@@ -197,6 +218,7 @@ function solutionRow(r,open){
  ${published&&r.verification!=='已失效'?badge('公开基线'):''}${r.outcome?badge(r.outcome):''}${r.independent?badge('独立复现'):''}
  ${r.caution?'<strong class="accent">'+esc(r.caution)+'</strong>':''}<p>${esc(r.result)}</p></div>${icon('down')}</summary>
  <div class="solutionBody">
+ ${scopeDetails(r)}
  ${published?`<p><strong>${r.metrics.length?'原文对照':'原文参考值'}</strong>${esc(values.join('；'))} · ${ext(r.source,'查看原文','accent')}</p><p>来自公开资料，本站未独立复测。${r.metrics.length?'仅比较原报告中的同条件结果。':'单组数据不计算优化收益。'}</p>`:''}
  ${solutions.filter(s=>s.referenceFor===r.id&&s.verification!=='已失效').map(s=>'<p>'+solutionLink(s)+'</p>').join('')}
  ${baseline?`<p>基线：<a class="accent" href="${esc(solutionHref(baseline))}">${esc(baseline.problem)}</a></p>`:''}
@@ -228,6 +250,12 @@ function showSolutions(items){
 function trackButton(url,title,framework='',question=''){
  return `<button class="accent" data-track="${esc(url)}" data-title="${esc(title)}" data-name="${esc(framework)}" data-question-url="${esc(question)}">关联 PR / 方案</button>`;
 }
+function conditionForm(){
+ const fields={nodes:'节点数',cards:'物理卡数',topology:'部署拓扑（如 PD）',network:'网络（如 RoCE）',backend:'通信后端（如 Mooncake）',transport:'传输方式（如 V2 Pull）',parallel:'并行策略',versions:'软件版本（如 CANN=9.2;vllm=版本号）',workload:'负载、并发与输入输出长度',revision:'实测提交或补丁'};
+ return `<details><summary>适用条件与指标层级（选填）</summary>
+ <label>指标层级<select name="level"><option value="">未注明</option>${['Operator','Transfer','Runtime','End-to-End','Quality'].map((v,i)=>'<option value="'+v+'">'+['算子','传输','运行时','端到端','质量'][i]+' · '+v+'</option>').join('')}</select></label>
+ ${Object.entries(fields).map(([key,label])=>'<label>'+label+'<input name="'+key+'" maxlength="180" '+(['nodes','cards'].includes(key)?'type="number" min="1" max="100000"':'')+'></label>').join('')}</details>`;
+}
 function referenceForm(id){
  const base=solutions.find(r=>r.id===id);
  openPanel('补充公开基线',`<form id="entry">
@@ -241,6 +269,7 @@ function referenceForm(id){
  <label>卡型<input name="chip" required maxlength="40" placeholder="原文实际卡型，如 910B3"></label>
  <label>测试条件<textarea name="setup" required maxlength="350" placeholder="卡数、版本、精度、输入、并行和测量方法；原文未说明的标为未知"></textarea></label>
  <label>指标<input name="metric" required maxlength="60" placeholder="如单卡训练吞吐"></label>
+ ${conditionForm()}
  <label>参考值<input name="value" type="number" step="any" required placeholder="131.72"></label>
  <label>单位<input name="unit" required maxlength="30" placeholder="tokens/s"></label>
  <label>出处位置与限制（选填）<textarea name="notes" maxlength="350" placeholder="表格、章节或适用限制"></textarea></label>
@@ -251,7 +280,7 @@ function referenceForm(id){
  form.onsubmit=async e=>{
   e.preventDefault();
   try{
-   const {referenceDraft}=await import('../mcp/reference.mjs?v=27');
+   const {referenceDraft}=await import('../mcp/reference.mjs?v=33');
    if(!form.isConnected)return;
    const draft=referenceDraft({id,...Object.fromEntries(new FormData(form))},solutions);
    if(draft.missing)throw Error('请填完整，并核对原始测量条件');
@@ -270,6 +299,7 @@ function trackForm(d){
  <label>本轮结果<select name="outcome">${['仅本轮实测','复现成功','有提升','无提升','出现回退','复现失败'].map(t=>'<option>'+t+'</option>').join('')}</select></label>
  <label>对照条件<select name="conditions"><option>条件不同或不完整</option><option>同条件对照</option></select></label>
  <label>对照指标与单位（选填）<input name="metric" maxlength="60" placeholder="例如 TTFT (ms)"></label>
+ <label>单位（选填）<input name="unit" maxlength="30" placeholder="ms"></label>
  <label>本地基线值（没测可留空）<input name="before" type="number" step="any"></label><label>本轮值<input name="after" type="number" step="any"></label>`:''}
  <p>代码请提交到原项目仓库。在这里关联公开链接，维护者收录后可查看进展。GitHub PR 自动跟踪，GitCode MR 由维护者核对。</p>
  <label>原问题或任务链接<input name="issue" required type="url" maxlength="350" value="${esc(d.track)}" placeholder="本站提问或原项目 Issue"></label>
@@ -279,6 +309,7 @@ function trackForm(d){
  <label>问题<input name="problem" required maxlength="120" value="${esc(d.title.slice(0,120))}"></label>
  <label>模型（选填）<input name="model" maxlength="90"></label>
  <label>卡型${parent?'':'（选填）'}<input name="chip" ${parent?'required':''} maxlength="40" placeholder="如 A3"></label>
+ ${conditionForm()}
  <label>解决方法<textarea name="solution" required maxlength="350"></textarea></label>
  <label>环境、版本与复现步骤<textarea name="reproduce" required maxlength="350"></textarea></label>
  <label>结果与限制<textarea name="result" required maxlength="350" placeholder="同条件下的前后对照，未验证请写明"></textarea></label>
@@ -291,7 +322,7 @@ function trackForm(d){
    form.elements.chip.value=parent.chips.length===1?parent.chips[0]:'';
  }
  form.oninput=()=>{pendingPost=null;$('#preview').replaceChildren()};
- form.onsubmit=e=>{
+ form.onsubmit=async e=>{
   e.preventDefault();
   const fields=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,v.trim().replace(/\s+/g,' ')]));
   const {issue,source,category,framework,problem,model,chip,solution,reproduce,result}=fields;
@@ -302,12 +333,19 @@ function trackForm(d){
   if(Object.values(fields).some(v=>/(?:token|password|secret|api[_-]?key)\s*[:=]|gh[pousr]_|github_pat_|-----BEGIN|\b(?:10|127|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d+\.\d+\.\d+\b/i.test(v))){
     $('#preview').innerHTML='<p role="alert">请先移除密钥、私网地址和内部信息。</p>';return;
   }
+  let scope;
+  try{
+    const {scopeFields,validateMetric}=await import('../mcp/feedback.mjs');
+    if(!form.isConnected)return;
+    validateMetric(fields);
+    scope=Object.fromEntries(Object.entries(scopeFields(fields)).filter(([,v])=>v));
+  }catch(err){$('#preview').innerHTML='<p role="alert">'+esc(err.message)+'</p>';return}
   const experiment=parent?{基线:parent.id,实验结果:fields.outcome,对照条件:fields.conditions,指标:fields.metric,基线值:fields.before,本轮值:fields.after}:{};
   if(parent&&[fields.metric,fields.before,fields.after].some(Boolean)&&!(fields.metric&&fields.after)){
     $('#preview').innerHTML='<p role="alert">请填写指标和本轮值，或全部留空。</p>';return;
   }
   if(parent&&fields.after&&!fields.before)Object.assign(experiment,{实验结果:fields.outcome==='复现失败'?'复现失败':'仅本轮实测',对照条件:'无本地基线'});
-  preview('[方案跟踪] '+problem,Object.entries({原问题:issue,本站提问:d.questionUrl,方案链接:source,方向:category,框架:framework,模型:model,卡型:chip,解决方法:solution,复现:reproduce,结果:result,...experiment}).map(([k,v])=>'- '+k+'：'+v).join('\n'));
+  preview('[方案跟踪] '+problem,Object.entries({原问题:issue,本站提问:d.questionUrl,方案链接:source,方向:category,框架:framework,模型:model,卡型:chip,解决方法:solution,复现:reproduce,结果:result,...scope,...experiment,...(fields.unit?{单位:fields.unit}:{})}).map(([k,v])=>'- '+k+'：'+v).join('\n'));
  };
 }
 const issuePageSize=40;

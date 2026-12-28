@@ -1,8 +1,9 @@
 // Public, reviewed cases. A PR status is never a verification level.
+import {conditions,level,reportFields,redactCheck,scopeFields,validateMetric} from './feedback.mjs';
 import {estimate,diagnose,experimentPlan} from './lab.mjs';
 import {referenceDraft} from './reference.mjs';
 const field={type:'string',maxLength:180};
-const filters={strategy:field,id:field,scene:{type:'string',enum:['训练','推理'],description:'Only records with this explicit usage scene.'},model:field,framework:field,chip:field,category:field,verification:field,publicOnly:{type:'boolean',description:'Require a public benchmark with traceable source, not a local reproduction.'}};
+const filters={...conditions,level,measuredOnly:{type:'boolean',description:'Includes reported measurements of historical patches. Check caution and revision.'},strategy:field,id:field,scene:{type:'string',enum:['训练','推理'],description:'Only records with this explicit usage scene.'},model:field,framework:field,chip:field,category:field,verification:field,publicOnly:{type:'boolean',description:'Require a public benchmark with traceable source, not a local reproduction.'}};
 const resources={...filters,task:field,cards:{type:'integer',minimum:1,maximum:99999},precision:field,cann:field,torch_npu:field,version:field};
 export const solutionTools={
   estimate_resources:['Static memory lower bound. Use total parameters in billions, not active MoE size. Excludes activations and KV cache.',{
@@ -11,11 +12,11 @@ export const solutionTools={
   get_reproduction:['Read the local experiment plan and approved trial evidence by solution id. No execution.',{id:field}],
   get_updates:['Recent public issue and PR changes, optionally since YYYY-MM-DD, filtered by keyword.',{since:field}],
   prepare_reference:['Draft an unpublished citation without local hardware. Cite one measured value and unit, source and conditions. Never count this as an independent run.',{
-    id:field,model:field,framework:field,chip:field,category:field,metric:field,value:{...field,description:'Numeric string, e.g. 131.72'},unit:field,
+    ...reportFields,id:field,model:field,framework:field,chip:field,category:field,metric:field,value:{...field,description:'Numeric string, e.g. 131.72'},unit:field,
     source:{type:'string',maxLength:350},setup:{type:'string',maxLength:350},notes:{type:'string',maxLength:350}
   }],
   prepare_experiment:['Create a local, unpublished Atlas experiment preview from a baseline id, public report/PR URL, change, setup, outcome and result. Redact first. Show user before public submission.',{
-    id:field,source:{type:'string',maxLength:350},chip:field,change:field,setup:field,result:field,
+    ...reportFields,unit:field,id:field,source:{type:'string',maxLength:350},chip:field,change:field,setup:field,result:field,
     outcome:{type:'string',enum:['仅本轮实测','复现成功','有提升','无提升','出现回退','复现失败']},
     sameConditions:{type:'boolean'},metric:field,before:field,after:field
   }],
@@ -29,22 +30,34 @@ export const solutionTools={
   trace_solution:['Trace a solution by id or query (URL, issue, PR or model). Returns follow-up changes and original issue states. A merge alone does not prove resolution.',filters]
 };
 function compatibility(r,args){
-  const recipe=r.recipe||{};
+  const a=r.applicability||{};
+  const recipe={...r.recipe,...a};
+  const versions=recipe.versions||{};
   const unknown=[],conflicts=[];
   for(const [key,value] of Object.entries({chip:r.chips,cards:recipe.cards,task:recipe.task,precision:recipe.precision,
-    cann:recipe.versions?.cann,torch_npu:recipe.versions?.torch_npu,version:recipe.versions?.framework})){
+    nodes:a.nodes,topology:a.topology,backend:a.backend,network:a.network,transport:a.transport,
+    cann:versions.cann||versions.CANN,torch_npu:versions.torch_npu,version:versions.framework||versions[r.framework]})){
     const request=args[key];
     if(request===undefined)continue;
     if(value==null||Array.isArray(value)&&!value.length)unknown.push(key);
     else if(key==='cards'?request<value:key==='chip'?!value.some(v=>norm(v)===norm(request)||request==='950'&&v.startsWith('950')):norm(value)!==norm(request))conflicts.push(key);
   }
   if(args.cards&&recipe.devices){unknown.push('物理卡与逻辑设备映射');if(args.cards<recipe.devices)conflicts.push('需核对逻辑设备数')}
+  if(a.matchedRerun===false||r.caution)unknown.push('当前修订需复测');
+  if(a.backend&&!a.network&&!args.network)unknown.push('network');
   return {requiredDevices:recipe.devices||null,status:conflicts.length?'条件不符':unknown.length||!args.chip||!args.cards?'信息不足':'所填条件匹配',unknown,conflicts,
     note:'仅检查记录中的条件。未核对显存、驱动和未提供的软件版本，不能保证运行。'};
 }
 const norm=v=>String(v??'').normalize('NFKC').toLowerCase()
   .replace(/(?:deepseek|ds)[\s_-]*v?4(?:\.([01]))?(?=$|[\s_-]|flash|pro)/g,(_,minor)=>'deepseekv4.'+(minor||'0'))
   .replace(/[\s_-]+/g,'');
+function byLevel(r,level){
+  if(!level)return r;
+  const item={...r};
+  for(const k of ['metrics','referenceValues','observations'])if(r[k])item[k]=r[k].filter(m=>m.level===level);
+  if(r.measurement?.level!==level)delete item.measurement;
+  return item;
+}
 export async function solutions(name,args,get){
   if(name==='estimate_resources')return estimate(args);
   if(name==='get_updates'){
@@ -73,13 +86,14 @@ export async function solutions(name,args,get){
     if(missing.length)return {published:false,missing};
     if(args.source===base.source||args.source===(base.issues[0]||base.source)||!/^https:\/\/(github\.com|gitcode\.com)\/[\w.-]+\/[\w./-]+$/.test(args.source))throw Error('Use a public GitHub or GitCode link');
     if(Object.values(args).some(v=>/[\r\n]|(?:token|password|secret|api[_-]?key)\s*[:=]|gh[pousr]_|github_pat_|-----BEGIN|\b(?:10|127|192\.168|172\.(?:1[6-9]|2\d|3[01]))\.\d+\.\d+\b/i.test(String(v))))throw Error('Remove credentials, internal IPs and line breaks');
+    redactCheck(args);validateMetric(args);
     const single=args.after&&!args.before;
     if([args.metric,args.before,args.after].some(Boolean)&&(!args.metric?.trim()||!(single?[args.after]:[args.before,args.after]).every(v=>v?.trim()&&Number.isFinite(Number(v)))))throw Error('Include metric with units and numeric measurement');
     const fields={原问题:base.issues[0]||base.source,方案链接:args.source,方向:base.category,框架:base.framework,模型:base.model,卡型:args.chip,
-      解决方法:args.change,复现:args.setup,结果:args.result,基线:base.id,实验结果:args.outcome,对照条件:args.sameConditions?'同条件对照':'条件不同或不完整',指标:args.metric,基线值:args.before,本轮值:args.after};
+      解决方法:args.change,复现:args.setup,结果:args.result,基线:base.id,实验结果:args.outcome,对照条件:args.sameConditions?'同条件对照':'条件不同或不完整',指标:args.metric,基线值:args.before,本轮值:args.after,单位:args.unit,...scopeFields(args)};
     if(single)Object.assign(fields,{实验结果:args.outcome==='复现失败'?'复现失败':'仅本轮实测',对照条件:'无本地基线'});
     const title='[方案跟踪] '+base.problem;
-    const body=Object.entries(fields).map(([k,v])=>'- '+k+'：'+(v||'')).join('\n');
+    const body=Object.entries(fields).filter(([,v])=>v!==undefined).map(([k,v])=>'- '+k+'：'+(v||'')).join('\n');
     const url='https://github.com/vogtsw/ascend-atlas/issues/new?';
     const link=url+new URLSearchParams({title,body});
     return {published:false,title,body,long:link.length>7500,url:link.length>7500?url+new URLSearchParams({title}):link};
@@ -89,6 +103,10 @@ export async function solutions(name,args,get){
   const words=(args.query||'').trim().replace(/\b(deepseek|ds)\s+v?4(?!\d)/gi,'DeepSeek-V4')
     .split(/\s+/).map(t=>t.startsWith('https://')?t.toLowerCase():norm(t));
   const matchesFilters=r=>{
+    const a=r.applicability||{};
+    const measured=[...r.metrics,...(r.referenceValues||[]),...(r.observations||[]),...(r.measurement?[r.measurement]:[])];
+    if(args.measuredOnly&&!measured.length||args.level&&!measured.some(m=>m.level===args.level))return false;
+    if(name!=='check_compatibility'&&Object.keys(conditions).some(k=>args[k]!==undefined&&norm(args[k])!==norm(a[k])))return false;
     if(args.strategy&&!r.strategies?.includes(args.strategy))return false;
     if(args.scene&&r.scene!==args.scene)return false;
     if(args.category&&args.category!==r.category||args.verification&&args.verification!==r.verification)return false;
@@ -97,23 +115,26 @@ export async function solutions(name,args,get){
     if(name!=='check_compatibility'&&args.chip&&!r.chips.some(c=>norm(c)===norm(args.chip)||args.chip==='950'&&c.startsWith('950')))return false;
     return true;
   };
-  const rows=records.filter(r=>{
+  let rows=records.filter(r=>{
     if(!matchesFilters(r))return false;
     if(args.publicOnly&&(r.baselineOrigin!=='public'||unsafe(r)))return false;
     if(args.id&&args.id!==r.id)return false;
-    if(comparing&&(!r.metrics.length||unsafe(r)||r.sameConditions===false||r.verification==='已有方案'))return false;
+    if(comparing&&(!r.metrics.some(m=>!args.level||m.level===args.level)||unsafe(r)||r.sameConditions===false||r.verification==='已有方案'))return false;
     if(name==='recommend_solution'&&(unsafe(r)||r.evidence==='文档修订'||r.referenceFor||r.verification==='公开资料'||compatibility(r,args).conflicts.length||args.task&&!r.recipe?.task||args.task&&args.cards&&!r.recipe?.cards&&!r.recipe?.devices))return false;
     if(name==='diagnose_error')return r.recipe?.signatures.some(s=>norm(args.query).includes(norm(s)));
     const urls=[r.source,r.post,...r.issues,...r.prs.map(p=>p.url)].filter(Boolean);
     const nums=urls.map(u=>'#'+u.split('/').pop());
     const line=norm([r.id,r.model,r.project,r.framework,r.chips,r.scene,r.category,r.evidence,r.strategies,r.recipe?.task,r.problem,r.solution,r.environment,
-      r.result,r.limits,r.verification,r.caution,r.contributor,r.baselineOrigin==='public'?'公开基线':'',
+      r.result,r.limits,r.verification,JSON.stringify(r.applicability||{}),...(r.observations||[]).map(m=>m.metric),r.caution,r.contributor,r.baselineOrigin==='public'?'公开基线':'',
       ...(r.referenceValues||[]).map(m=>m.metric),...r.metrics.map(m=>m.metric),...urls,...r.prs.map(p=>p.by)].join(' '));
     return words.every(w=>/^#\d+$/.test(w)?nums.includes(w):w.startsWith('https://')?
       urls.some(url=>url.toLowerCase()===w):line.includes(w));
   });
+  if(args.level){
+    for(const [i,r] of rows.entries())rows[i]=byLevel(r,args.level);
+  }
   if(name==='recommend_solution'&&args.objective){
-    const signals=r=>[...r.metrics,...(r.referenceValues||[])].filter(m=>/吞吐|throughput/i.test(m.metric)&&r.baselineOrigin==='public');
+    const signals=r=>[...r.metrics,...(r.referenceValues||[])].filter(m=>m.level==='End-to-End'&&/吞吐|throughput/i.test(m.metric)&&r.baselineOrigin==='public');
     rows.sort((a,b)=>Number(!!signals(b).length)-Number(!!signals(a).length));
     for(const [i,r] of rows.entries())rows[i]={...r,throughputEvidence:signals(r)};
   }
@@ -153,7 +174,7 @@ export async function solutions(name,args,get){
   if(comparing){
     result.comparison='Only within-report pairs. Public data are not independent reproductions. Never compare different environments or extrapolate kernel gains.';
     result.references=records.filter(r=>r.baselineOrigin==='public'&&!unsafe(r)&&matchesFilters(r)&&
-      (r.id===args.id||r.referenceFor===args.id)&&r.referenceValues?.length);
+      (r.id===args.id||r.referenceFor===args.id)&&r.referenceValues?.some(m=>!args.level||m.level===args.level)).map(r=>byLevel(r,args.level));
     result.items=result.items.map(r=>({...r,metrics:r.metrics.map(m=>({...m,
       changePercent:m.before?Number(((m.after-m.before)*100/m.before).toFixed(2)):null}))}));
   }

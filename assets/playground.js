@@ -38,8 +38,9 @@
        const terms=words.filter(w=>w.toUpperCase()!==chip&&!/^(?:i|use|on|for|with|have|training|inference|serving|npu|run|ascend|an|a)$/i.test(w));
        terms.push(...(q.match(/显存|量化|卸载|编图|吞吐|算子|调度|推理优化|训练优化|融合|并行|缓存|精度|投机|预训练/g)||[]));
        const filtered=doc.records.filter(r=>{
-         const line=clean([r.model,r.project,r.framework,r.problem,r.category,r.strategies,r.recipe?.task].join(' '));
-         return (terms.length||chip||scene)&&(!scene||r.scene===scene)&&!r.caution&&r.verification!=='已失效'&&
+         if(/双机|双节点/.test(q)&&r.applicability?.nodes!==2)return false;
+         const line=clean([JSON.stringify(r.applicability||{}),r.result,r.model,r.project,r.framework,r.problem,r.category,r.strategies,r.recipe?.task].join(' '));
+         return (terms.length||chip||scene)&&(!scene||r.scene===scene)&&(!r.caution||r.applicability?.matchedRerun===false)&&r.verification!=='已失效'&&
            r.evidence!=='文档修订'&&terms.every(t=>clean(t)&&line.includes(clean(t)))&&(!chip||r.chips.some(c=>c===chip||chip==='950'&&c.startsWith(chip)));
        });
        hit.push(...filtered.slice(0,4));
@@ -47,9 +48,9 @@
      for(const r of hit.slice(0,4)){
        const needs=r.recipe?.devices||r.recipe?.cards;
        const gap=count&&needs>count;
-       const tag=gap?text('资源需核对','Check resources'):r.evidence||r.verification;
+       const tag=r.caution?text('历史实测 · 需复测','Historical · retest needed'):gap?text('资源需核对','Check resources'):r.evidence||r.verification;
        add('a',tag+' · '+[r.model,r.framework,r.problem].filter(Boolean).join(' · ')+' →','#people?q='+encodeURIComponent(r.id));
-       add('small',r.environment+(gap?text(' 不可直接按所填卡数套用。',' Do not assume this fits your cards.'):''));
+       add('small',(r.caution||r.environment)+(gap?text(' 不可直接按所填卡数套用。',' Do not assume this fits your cards.'):''));
      }
      if((diag.check||!hit.length)&&diag.leads.length){
        add('p',text('相关 Issue · 关闭不等于已解决','Related issues · closure does not prove resolution'));

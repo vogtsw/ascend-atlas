@@ -595,3 +595,14 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f9f9f
  .onBoard #guide{display:none}
  .onBoard .apToolbar{flex-wrap:wrap}
 }
+
+.measureTable{width:100%;font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums;border-collapse:collapse}
+.measureTable th,.measureTable td{text-align:right;padding:7px 12px;border-bottom:1px solid var(--line)}
+.measureTable th{background:#f7f8fa;color:var(--gray)}
+.solutionBody{min-width:0}
+
+@media(max-width:600px){
+ .measureTable{font-size:11px}
+ .measureTable td,.measureTable th{padding:7px 3px}
+}
+#entry details summary{font-weight:600;cursor:pointer;color:var(--accent);font-size:14px}

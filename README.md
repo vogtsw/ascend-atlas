@@ -126,7 +126,7 @@ python tools/atlas.py check
 
 [查询悬赏](https://vogtsw.github.io/ascend-atlas/#tasks?tab=悬赏任务) · [贡献榜](https://vogtsw.github.io/ascend-atlas/#tasks?tab=贡献榜) · [定分和后台验收规则](REWARDS.md)。用本人的 GitHub 账号认领，完成后回到原帖补充 PR 或报告。AP 按交付标准定分，认领不发分。[排行榜与昵称](https://vogtsw.github.io/ascend-atlas/#tasks?tab=board)：验收后按账号 ID 计分。可自选公开昵称，账号与证据仍公开。用 `prepare_profile` 生成改名预览。
 
-双卡选题：`recommend_task({"chip":"910B3","cards":2})`，分别检查候选、待核资源和排除原因；`search_community` 返回已有验证和待核条件（有来源时）。MCP 1.7.0 可用 `list_bounties`、`get_contributor` 查悬赏和积分。
+双卡选题：`recommend_task({"chip":"910B3","cards":2})`，分别检查候选、待核资源和排除原因；`search_community` 返回已有验证和待核条件（有来源时）。MCP 1.8.0 可用 `list_bounties`、`get_contributor` 查悬赏和积分。
 
 ## 在自己的设备上做实验
 
@@ -144,3 +144,7 @@ python tools/atlas.py check
 给合格的跟踪帖加「已收录」。独立复现需维护者核对不同贡献者、独立公开报告、同条件原始数值与版本，并加「已复核」「独立复现」两个标签。失败、回退、单组值及公开资料都不计作独立复现。更正审核内容需移除再添加「已收录」重新审核。
 
 静态只读接口：[OpenAPI](data/openapi.json) · [方案 JSON Schema](data/solutions.schema.json) · [训练](data/by-scene/training.json) · [推理](data/by-scene/inference.json) · [排障索引](data/diagnostics.json)。仅支持 GET，筛选在客户端完成。
+
+## 实验条件与反馈
+
+[接入 Agent](https://vogtsw.github.io/ascend-atlas/) 可选 Skill 指令或本地 MCP。用 [分层指标示例](https://vogtsw.github.io/ascend-atlas/#people?q=model-vl-m31-27944) 区分 KV 字节数、TTFT 和实际吞吐。维护者在 data/evidence.json 按方案 ID 和来源 URL 记录核对后的适用条件与观测值，运行 `python tools/build_evidence.py` 生成主索引和场景分片。未标注的条件未知。不能把历史补丁测量归给最新修订。原项目 Issue、回复、PR 可用 [prepare_feedback](mcp/README.md) 生成含可选来源署名的草稿。

@@ -60,6 +60,15 @@
                 },
                 "after": {
                   "type": "number"
+                },
+                "level": {
+                  "enum": [
+                    "Operator",
+                    "Transfer",
+                    "Runtime",
+                    "End-to-End",
+                    "Quality"
+                  ]
                 }
               }
             }
@@ -80,6 +89,153 @@
                 "type": "array",
                 "items": {
                   "type": "string"
+                }
+              }
+            }
+          },
+          "referenceValues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "level": {
+                  "enum": [
+                    "Operator",
+                    "Transfer",
+                    "Runtime",
+                    "End-to-End",
+                    "Quality"
+                  ]
+                }
+              }
+            }
+          },
+          "applicability": {
+            "type": "object",
+            "description": "Known experiment conditions only. Absent or null means unknown. devices are logical NPUs, not physical cards.",
+            "properties": {
+              "cards": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "devices": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "nodes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "topology": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "network": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "backend": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "transport": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "validation": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "testedRevision": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reviewedRevision": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "reviewedValidation": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "versions": {
+                "type": "object"
+              },
+              "matchedRerun": {
+                "type": "boolean"
+              },
+              "workload": {
+                "type": [
+                  "string",
+                  "object"
+                ]
+              },
+              "parallel": {
+                "type": [
+                  "string",
+                  "object"
+                ]
+              }
+            }
+          },
+          "observations": {
+            "type": "array",
+            "description": "Reported deltas within the named workload, relative to the stated baseline; never mix levels or infer absolute values.",
+            "items": {
+              "type": "object",
+              "required": [
+                "metric",
+                "level",
+                "condition"
+              ],
+              "properties": {
+                "level": {
+                  "enum": [
+                    "Operator",
+                    "Transfer",
+                    "Runtime",
+                    "End-to-End",
+                    "Quality"
+                  ]
+                },
+                "metric": {
+                  "type": "string"
+                },
+                "condition": {
+                  "type": "string"
+                },
+                "deltaPercent": {
+                  "type": "number"
+                },
+                "samples": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "deltaPercent"
+                    ],
+                    "properties": {
+                      "deltaPercent": {
+                        "type": "number"
+                      }
+                    }
+                  }
                 }
               }
             }
