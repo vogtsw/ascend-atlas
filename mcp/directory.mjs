@@ -41,12 +41,22 @@ export function baselines(data,a){
     (!chip||norm(g.chip)===chip||(['950','910b'].includes(chip)&&norm(g.chip).startsWith(chip))||
       (chip==='a3'&&g.chip==='910C'))&&norm(g.framework).includes(norm(a.framework))&&
     match((a.query||'').replace(/\bds\s*(?=v?\d)/gi,'DeepSeek').replace(/deepseek[- ]?v?4\.0/gi,'DeepSeekV4'),
-      [g.model,g.chip,g.framework,g.github,g.parallel,g.backend,g.note,g.topology,g.source,...g.runs.map(r=>r.label)]))
+      [g.model,g.chip,g.framework,g.github,g.parallel,g.backend,g.note,g.topology,g.source,g.precision,g.workload,g.protocol,g.strategy,g.scenario,g.statistic,...g.runs.map(r=>r.label)]))
     .map(g=>{
-      const metric=a.metric||Object.keys(metrics).find(m=>g.runs.some(r=>r[m]!=null));
+      // One primary metric. Missing TTFT must not silently switch the leaderboard to throughput.
+      const metric=a.metric||'ttftMs';
+      const valid=x=>Number.isFinite(x)&&x>0;
+      const runs=g.runs.filter(r=>!a.metric||valid(r[metric]));
+      const refs=runs.filter(r=>r.label===g.baselineLabel&&valid(r.ttftMs));
+      const comparable=metric==='ttftMs'&&refs.length===1&&runs.filter(r=>valid(r.ttftMs)).length>1;
+      const base=comparable?refs[0].ttftMs:null;
       const order=metric==='outputTokensPerSec'?-1:1;
-      const runs=g.runs.filter(r=>r[metric]!=null).sort((x,y)=>order*(x[metric]-y[metric]));
-      return {...g,metric,runs:runs.map(r=>({...r,rank:runs.length>1?1+runs.filter(t=>order*(t[metric]-r[metric])<0).length:null}))};
+      runs.sort((x,y)=>valid(x[metric])&&valid(y[metric])?order*(x[metric]-y[metric]):Number(valid(y[metric]))-Number(valid(x[metric])));
+      return {...g,metric,primaryMetric:'ttftMs',comparable,runs:runs.map(r=>{
+        const ranked=comparable&&valid(r.ttftMs),isBaseline=refs.length===1&&r===refs[0];
+        return {...r,isBaseline,rank:ranked?1+runs.filter(t=>valid(t.ttftMs)&&t.ttftMs<r.ttftMs).length:null,
+          ttftReductionPct:ranked&&!isBaseline?Number(((base-r.ttftMs)*100/base).toFixed(2)):null}
+      })};
     }).filter(g=>g.runs.length);
 }
 function request(a){
@@ -67,5 +77,5 @@ export async function atlasQuery(name,args,get){
   const data=await get(op?'operators':'baselines');
   const rows=(op?operators:baselines)(data,args);
   const start=args.offset||0;
-  return {total:rows.length,items:rows.slice(start,start+(args.limit||5)),...(op?{}:{reviewed:data.reviewed,scope:'Rank only within runs of one record. Public evidence, not independently verified.'})};
+  return {total:rows.length,items:rows.slice(start,start+(args.limit||5)),...(op?{}:{reviewed:data.reviewed,scope:'TTFT only, lower is better. Rank within an explicitly paired group. Positive ttftReductionPct means lower latency vs baselineLabel. Public evidence, not independently verified.'})};
 }
