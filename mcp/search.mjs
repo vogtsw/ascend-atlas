@@ -29,7 +29,7 @@ const definitions = {
   ...feedbackTools,
   ...rewardTools,
   search_models: ['Find training/inference recipes and experience reports. Verify conditions at source URLs before comparing performance.', {
-    chip:text, framework:text, scene:{type:'string',enum:['训练','推理']}, experienceOnly:{type:'boolean'}
+    chip:text, framework:text, scene:{type:'string',enum:['训练','推理']}, category:text,includeLeads:{type:'boolean',description:'Include separately flagged discovery leads; not verified recipes.'},experienceOnly:{type:'boolean'}
   }],
   search_frameworks: ['Look up Ascend framework coverage, limitations and source links.', {chip:text}],
   trace_issues: ['Search public Ascend issue metadata and explicitly linked PRs by repository, title or #number. Closed does not imply fixed.', {}],
@@ -91,7 +91,7 @@ export async function search(name, args={}, get=read) {
       .sort((a,b)=>b.updated.localeCompare(a.updated));
     return result(rows,{incomplete:!!(issues.failed?.length||progress.failed?.length)});
   }
-  const {date,projects,models,papers,receipts}=await get('atlas');
+  const {date,projects,models,papers,receipts,modelTags={},modelLeads=[]}=await get('atlas');
   if(name==='search_papers')return result(papers.filter(p=>matches(p.title,p.tags,p.date,p.url))
     .sort((a,b)=>b.date.localeCompare(a.date)),{date});
   if(name==='search_frameworks')return result(projects.filter(p=>hardware(p)&&matches(p.id,p.name,p.alias,p.group,p.summary,p.detail)),{date});
@@ -102,8 +102,16 @@ export async function search(name, args={}, get=read) {
     const scene=m.scene||(p.group==='推理服务'?'推理':'训练');
     if(!hardware(m)||(args.scene&&args.scene!==scene)||(args.experienceOnly&&!m.topic))continue;
     if(args.framework&&![p.id,p.name].some(f=>normalize(f)===normalize(args.framework)))continue;
-    if(!matches(m.name,m.route,m.note,m.topic,m.chips,m.url,p.id,p.name,scene))continue;
-    rows.push({...m,scene,framework:p.name,receipts:receipts.filter(r=>r.config===m.id)});
+    if(args.category&&!modelTags[m.name]?.includes(args.category))continue;
+    if(!matches(m.name,modelTags[m.name],m.route,m.note,m.topic,m.chips,m.url,p.id,p.name,scene))continue;
+    rows.push({...m,categories:modelTags[m.name]||[],scene,framework:p.name,receipts:receipts.filter(r=>r.config===m.id)});
+  }
+  if(args.includeLeads&&!args.framework&&!args.experienceOnly&&!args.scene){
+    for(const m of modelLeads){
+      const categories=modelTags[m.name]||[];
+      if(hardware(m)&&(!args.category||categories.includes(args.category))&&matches(m.name,m.pipeline,m.status,categories,m.note,m.operator,m.url))
+        rows.push({...m,categories,lead:true,scene:null,framework:null,receipts:[]});
+    }
   }
   return result(rows.sort((a,b)=>Number(!!b.topic)-Number(!!a.topic)),{date});
 }

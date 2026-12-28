@@ -18256,5 +18256,183 @@
         }
       ]
     }
+  ],
+  "cases": [
+    {
+      "name": "aclnnInplaceCos",
+      "group": "基础与其他",
+      "model": "Voxtral-Mini-3B-2507",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/25227",
+      "repo": "vllm-project/vllm-ascend",
+      "status": "适配受阻",
+      "note": "910B3 · 音频分支传入 int64，接口要求浮点类型，报 161002。",
+      "implementation": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "name": "npu_scatter_pa_kv_cache",
+      "group": "注意力与 KV",
+      "model": "Late chunking",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/24076",
+      "repo": "vllm-project/vllm-ascend",
+      "status": "适配受阻",
+      "note": "A2 · 分块预填充传入 FP32 KV，写缓存时类型不受支持。",
+      "implementation": null,
+      "checked": "2026-12-28"
+    },
+    {
+      "name": "tl.histogram(mask)",
+      "group": "基础与其他",
+      "model": "FlagTree",
+      "issue": "https://github.com/flagos-ai/FlagTree/issues/1383",
+      "repo": "flagos-ai/FlagTree",
+      "status": "适配受阻",
+      "note": "Ascend 后端 0.7.0+ascend3.5 · mask 参数编译失败。关联尝试已关闭，需核对新版本。",
+      "implementation": "https://github.com/flagos-ai/FlagTree/pull/1509",
+      "checked": "2026-12-28"
+    },
+    {
+      "name": "FFT",
+      "group": "信号处理",
+      "model": "Qwen3-TTS / IndexTTS",
+      "issue": "https://github.com/Ascend/pytorch/issues/194",
+      "repo": "Ascend/pytorch",
+      "status": "适配受阻",
+      "note": "310P3 · CANN 9.2.0，复数 FFT 内核报错。有第三方替代实现，非原生支持。",
+      "implementation": "https://github.com/green-hand-shandong/npu-fft-310p",
+      "checked": "2026-12-28"
+    },
+    {
+      "name": "STFT",
+      "group": "信号处理",
+      "model": "Qwen3-TTS / IndexTTS",
+      "issue": "https://github.com/Ascend/pytorch/issues/194",
+      "repo": "Ascend/pytorch",
+      "status": "适配受阻",
+      "note": "310P3 · CANN 9.2.0，语音前端 STFT 返回 161002。有第三方替代实现，非原生支持。",
+      "implementation": "https://github.com/green-hand-shandong/npu-fft-310p",
+      "checked": "2026-12-28"
+    },
+    {
+      "name": "hann_window",
+      "group": "信号处理",
+      "model": "Qwen3-TTS / IndexTTS",
+      "issue": "https://github.com/Ascend/pytorch/issues/194",
+      "repo": "Ascend/pytorch",
+      "status": "适配受阻",
+      "note": "310P3 · CANN 9.2.0，生成窗函数时缺少 cos_ 内核。有第三方替代实现，非原生支持。",
+      "implementation": "https://github.com/green-hand-shandong/npu-fft-310p",
+      "checked": "2026-12-28"
+    },
+    {
+      "name": "aten::max.dim",
+      "group": "基础与其他",
+      "model": "TRELLIS.2-4B",
+      "issue": "https://github.com/Comfy-Org/ComfyUI/issues/17816",
+      "repo": "Comfy-Org/ComfyUI",
+      "status": "已有补丁",
+      "note": "910B2 · CANN 9.1，形状解码对 INT32 坐标做最大值归约时报 EZ1001。",
+      "implementation": "https://github.com/Comfy-Org/ComfyUI/pull/17942",
+      "checked": "2026-12-28"
+    },
+    {
+      "name": "torchvision::deform_conv2d",
+      "group": "矩阵与卷积",
+      "model": "BiRefNet",
+      "issue": "https://github.com/Comfy-Org/ComfyUI/issues/17817",
+      "repo": "Comfy-Org/ComfyUI",
+      "status": "已有补丁",
+      "note": "910B2 · ComfyUI 去背景回退 CPU；PR 提供 NPU 替代路径。",
+      "implementation": "https://github.com/Comfy-Org/ComfyUI/pull/17834",
+      "checked": "2026-12-28"
+    },
+    {
+      "name": "MXFP8 KV",
+      "group": "注意力与 KV",
+      "model": "LingBot-World v2 14B Causal Fast",
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/10254",
+      "repo": "vllm-project/vllm-omni",
+      "status": "已有补丁",
+      "note": "950DT · 从在线量化改为跨去噪步复用，PR 有 SP4、SP8 验证。",
+      "implementation": "https://github.com/vllm-project/vllm-omni/pull/12729",
+      "checked": "2026-12-28"
+    },
+    {
+      "name": "causal_conv1d_update",
+      "group": "矩阵与卷积",
+      "model": "Qwen3.5-0.8B",
+      "issue": "https://github.com/vllm-project/vllm-ascend/issues/28306",
+      "repo": "vllm-project/vllm-ascend",
+      "status": "已有补丁",
+      "note": "910B3 · vLLM-Ascend 0.30，GDN 解码缺内核回退 eager。",
+      "implementation": "https://github.com/vllm-project/vllm-ascend/pull/28320",
+      "checked": "2026-12-28"
+    },
+    {
+      "name": "_jagged_to_padded_dense_forward",
+      "group": "基础与其他",
+      "model": "verl",
+      "issue": "https://github.com/Ascend/pytorch/issues/185",
+      "repo": "Ascend/pytorch",
+      "status": "已有补丁",
+      "note": "torch_npu 2.10.0.post7 · 变长样本补齐回退 CPU。",
+      "implementation": "https://github.com/Ascend/pytorch/pull/201",
+      "checked": "2026-12-28"
+    },
+    {
+      "name": "Ref Block-Sparse Attention",
+      "group": "注意力与 KV",
+      "model": "FastH3 Omni",
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/12469",
+      "repo": "vllm-project/vllm-omni",
+      "status": "已有补丁",
+      "note": "参考图稀疏注意力与通信计算重叠。",
+      "implementation": "https://github.com/vllm-project/vllm-omni/pull/12475",
+      "checked": "2026-12-28"
+    },
+    {
+      "name": "Spatial Block-Sparse Attention",
+      "group": "注意力与 KV",
+      "model": "MiniMax-H3-Image",
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/12684",
+      "repo": "vllm-project/vllm-omni",
+      "status": "已有补丁",
+      "note": "4K 图像生成 · 局部块稀疏注意力路径。",
+      "implementation": "https://github.com/vllm-project/vllm-omni/pull/12688",
+      "checked": "2026-12-28"
+    },
+    {
+      "name": "ConvRot INT8",
+      "group": "量化",
+      "model": "Qwen-Image-2.1",
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/10368",
+      "repo": "vllm-project/vllm-omni",
+      "status": "已有补丁",
+      "note": "可选 ConvRot 量化路径，基础 INT8 已有实现。",
+      "implementation": "https://github.com/vllm-project/vllm-omni/pull/10371",
+      "checked": "2026-12-28"
+    },
+    {
+      "name": "fused_qkv_split_norm_rope",
+      "group": "归一化与激活",
+      "model": "vLLM-Omni Diffusion",
+      "issue": "https://github.com/vllm-project/vllm-omni/issues/12971",
+      "repo": "vllm-project/vllm-omni",
+      "status": "已有补丁",
+      "note": "950PR · CPU 张量误入 MindIE-SD Eagle 融合路径。",
+      "implementation": "https://github.com/vllm-project/vllm-omni/pull/13111",
+      "checked": "2026-12-28"
+    },
+    {
+      "name": "Conv3d",
+      "group": "矩阵与卷积",
+      "model": "Omni-Reason-1",
+      "issue": "https://github.com/hokindeng/omni-reason/issues/6",
+      "repo": "hokindeng/omni-reason",
+      "status": "已有复测",
+      "note": "910B3 · CANN 9.3.0.P253 已复测 VAE 编解码，不代表完整模型实测。",
+      "implementation": "https://github.com/hokindeng/omni-reason/issues/6#issuecomment-8092127613",
+      "checked": "2026-12-28"
+    }
   ]
 }

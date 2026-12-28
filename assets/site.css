@@ -670,3 +670,32 @@ nav a{flex:none}
  .onBoard .intro p{max-width:100%}
  nav{font-size:clamp(10px,2.8vw,14px);gap:3px}
 }
+
+#shortcuts{display:grid;gap:9px}
+.typeLine{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.typeLine b{font-size:13px;color:#595f6d;margin-right:8px;font-weight:550}
+#tabs a{white-space:nowrap;color:#626771;line-height:42px;font-size:14px;font-weight:550}
+#tabs a:hover,#tabs a.benchLink{color:var(--accent)}
+.opLine{line-height:1.65}
+.opActions,.leadBody .pair{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.leadBody{padding:14px 0 6px;line-height:1.65}
+.leadBody p{margin:0 0 8px}
+.opKinds button{font-size:13px;color:var(--gray);padding:5px 10px;border-radius:7px}
+.opKinds button[aria-pressed=true]{background:#fff0e7;color:var(--accent);font-weight:600}
+#activity .opKinds{gap:5px 10px}
+@media(max-width:760px){
+ .typeLine{gap:5px}.typeLine b{font-size:12px}
+ #tabs a{font-size:13px;line-height:36px}
+ .opActions{gap:5px;justify-content:end}
+ .opLine{grid-template-columns:minmax(0,1fr) minmax(88px,auto)}
+ #activity .opKinds{gap:3px}
+ .opKinds button{padding:5px 7px}
+}
+
+.opSource{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px}
+.opSource a{white-space:nowrap}
+.opActions{max-width:225px;justify-content:flex-end}
+@media(max-width:650px){
+ .opLine{grid-template-columns:minmax(0,1fr)}
+ .opActions{justify-content:flex-start;max-width:none;gap:16px}
+}

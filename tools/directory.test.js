@@ -35,3 +35,28 @@ test('one matched comparison may reverse order by metric; different workloads ne
  assert.ok(ds.total>=2);
  assert.ok(ds.items.every(g=>g.runs[0].rank===null));
 });
+
+test('model leads are opt-in and preserve the model card in a community draft',async()=>{
+ const q={query:'DreamDojo',category:'世界模型',includeLeads:true};
+ const m=(await search('search_models',q)).items.find(r=>r.lead);
+ assert.equal(m.scene,null);
+ for(const opts of [{includeLeads:false},{scene:'训练'},{experienceOnly:true},{category:'向量与重排'}])
+   assert.ok(!(await search('search_models',{...q,...opts})).items.some(r=>r.lead));
+ const request={targetType:'模型',framework:'Diffusers',target:m.name,goal:'BF16',acceptance:'对照输出',chip:'A3',source:m.url};
+ const draft=await search('prepare_adaptation',request);
+ const parsed=task(compact({...draft,number:33,user:{login:'someone'},state:'open'}));
+ assert.equal(parsed.link,m.url);
+ assert.equal(parsed.source,'社区发布');
+ await assert.rejects(search('prepare_adaptation',{...request,source:m.url.replace('.co/','.co.invalid/')}));
+});
+test('environment-specific issues precede references; patches keep both links',async()=>{
+ const op=(await search('search_operators',{})).items[0];
+ assert.equal(op.status,'适配受阻');
+ assert.ok(op.issue && op.note);
+ const patched=(await search('search_operators',{query:'TRELLIS',kind:'已有补丁'})).items[0];
+ assert.match(patched.issue,/issues\/17816/);
+ assert.match(patched.implementation,/pull\/17942/);
+ const data=require('../data/operators.json');
+ assert.deepEqual(data.cases,require('../data/operator-cases.json'));
+ for(const c of data.cases)assert.ok(c.status==='适配受阻'||c.implementation);
+});

@@ -62,7 +62,7 @@ def build(fetch):
         if not found:
             raise ValueError('No matches: ' + repo)
     records = sorted(rows.values(), key=lambda r: (r['group'] == '基础与其他', r['group'], r['name'].lower()))
-    data = dict(revisions=revisions, records=records)
+    data = dict(revisions=revisions, records=records, cases=json.loads((ROOT/'data/operator-cases.json').read_bytes()))
     (ROOT/'data/operators.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n', encoding='utf8')
     print(len(records), 'entries;', sum(len(r['sources']) for r in records), 'references')
 

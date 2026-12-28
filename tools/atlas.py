@@ -57,6 +57,19 @@ def validate(d):
             require(p["task"]["kind"] in {"适配需求", "复现需求", "优化需求"}, p)
             require(p["task"]["area"] in {"预训练", "后训练", "推理", "算子", "Agent", "训练环境", "其他"}, p)
             require(set(p["task"].get("chips", [])) <= set(d["chips"]), p)
+    lead_names = set()
+    for lead in d.get("modelLeads", []):
+        strings(lead, "name url status task note")
+        require(lead["status"] in {"待核实", "适配受阻", "已有方案", "已有补丁"}, lead)
+        require(lead["name"] not in lead_names, lead["name"])
+        lead_names.add(lead["name"])
+        require(lead["task"] in d["modelTags"][lead["name"]], lead)
+        url(lead["url"])
+        if lead["status"] != "待核实" or lead.get("proof"):
+            url(lead["proof"])
+    for labels in d.get("modelTags", {}).values():
+        require(isinstance(labels, list) and labels and len(set(labels)) == len(labels)
+                and all(isinstance(t, str) and t.strip() for t in labels), labels)
     configurations = {}
     issues = set()
     for name in ("models", "pulls", "receipts"):
@@ -101,7 +114,7 @@ def validate(d):
                             issues.add(number)
             require(key not in seen, f"Duplicate: {key}")
             seen.add(key)
-    for r in d["projects"] + d["models"]:
+    for r in d["projects"] + d["models"] + d.get("modelLeads", []):
         require(isinstance(r["chips"], list) and all(isinstance(c, str) and c for c in r["chips"]), r)
 
 
@@ -113,7 +126,7 @@ def main():
     data = json.loads(DATA.read_text(encoding="utf-8"))
     validate(data)
     if args.action == "find":
-        for kind in ["projects", "models", "pulls", "receipts", "papers"]:
+        for kind in ["projects", "models", "modelLeads", "pulls", "receipts", "papers"]:
             for r in data[kind]:
                 if all(w in json.dumps(r, ensure_ascii=False).casefold() for w in args.query.casefold().split()):
                     print(kind, r.get("name", r.get("project", r.get("date"))), r.get("status", r.get("stage", " / ".join(r.get("tags", [])))),

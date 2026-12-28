@@ -4,7 +4,7 @@ const text={type:'string',maxLength:180};
 export const metrics={ttftMs:'首字时延',tpotMs:'每 token 时延',outputTokensPerSec:'输出吞吐'};
 export const atlasTools={
   search_operators:['Find operator sources, migration references and transport components. Code presence is not device verification.',{
-    offset:{type:'integer',minimum:0,maximum:100000},repository:text,group:text,kind:{type:'string',enum:['昇腾代码','昇腾文档','迁移参考','通信组件']}
+    offset:{type:'integer',minimum:0,maximum:100000},repository:text,group:text,kind:{type:'string',enum:['适配受阻','已有补丁','已有复测','昇腾代码','昇腾文档','迁移参考','通信组件']}
   }],
   list_inference_baselines:['Public inference runs. Filter by exact model, chip, framework or metric. Rank only within each matched group; source account is not necessarily tester.',{
     offset:{type:'integer',minimum:0,maximum:100000},model:text,chip:text,framework:text,metric:{type:'string',enum:Object.keys(metrics)}
@@ -20,6 +20,8 @@ function match(q,values){
   return (q||'').trim().split(/\s+/).every(word=>hay.includes(norm(word)));
 }
 export function operators(data,a){
+  const cases=(data.cases||[]).filter(c=>(!a.kind||c.status===a.kind)&&norm(c.repo).includes(norm(a.repository))&&
+    match(a.query,[c.name,c.group,c.model,c.repo,c.note,c.status,c.issue])).map(c=>({...c,sources:[{repo:c.repo,kind:c.status,symbol:c.name,url:c.issue}]}));
   const results=[];
   for(const row of data.records){
     const sources=row.sources.filter(s=>(!a.kind||s.kind===a.kind)&&norm(s.repo).includes(norm(a.repository))&&
@@ -28,7 +30,10 @@ export function operators(data,a){
       }));
     if(sources.length)results.push({...row,sources});
   }
-  return results.filter(r=>!a.group||r.group===a.group);
+  const priority=r=>r.sources.every(s=>s.kind==='迁移参考')?0:1;
+  const order=['适配受阻','已有补丁','已有复测'];
+  cases.sort((a,b)=>order.indexOf(a.status)-order.indexOf(b.status));
+  return [...cases,...results.sort((a,b)=>priority(a)-priority(b))].filter(r=>!a.group||r.group===a.group);
 }
 export function baselines(data,a){
   const chip=norm(a.chip), exact=s=>norm(s).replace(/^deepseekv4\.0/,'deepseekv4');
@@ -49,10 +54,11 @@ function request(a){
   if(missing.length)return {missing};
   redactCheck(a);
   const link=a.source||'';
-  if(link&&!/^https:\/\/(github\.com|gitcode\.com)\/[\w.-]+\/[\w.-]+(?:\/[^\s?#]*)?(?:#[-\w]+)?$/.test(link))throw Error('Use a public GitHub/GitCode URL');
+  const modelCard=/^https:\/\/huggingface\.co\/[\w.-]+\/[\w.-]+(?:\/discussions\/[1-9]\d*)?\/?$/.test(link);
+  if(link&&!modelCard&&!/^https:\/\/(github\.com|gitcode\.com)\/[\w.-]+\/[\w.-]+(?:\/[^\s?#]*)?(?:#[-\w]+)?$/.test(link))throw Error('Use a public GitHub, GitCode or Hugging Face model URL');
   const title='[适配需求:other] '+a.targetType+'适配 · '+a.target;
   const body=['- 框架：'+a.framework,'- 卡型：'+a.chip,'- 链接：'+link,'- 领域：'+(a.targetType==='算子'?'算子':a.area||'推理'),
-    '- 来源：'+(link?'开源项目需求':'社区发布'),'','### 问题与目标',a.targetType+'：'+a.target,'目标：'+a.goal,'验收：'+a.acceptance].join('\n');
+    '- 来源：'+(/\/(issues|discussions)\/\d+/.test(link)?'开源项目需求':'社区发布'),'','### 问题与目标',a.targetType+'：'+a.target,'目标：'+a.goal,'验收：'+a.acceptance].join('\n');
   return {title,body,published:false,previewOnly:true,url:'https://github.com/vogtsw/ascend-atlas/issues/new?'+new URLSearchParams({title,body})};
 }
 export async function atlasQuery(name,args,get){

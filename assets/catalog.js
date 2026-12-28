@@ -15797,5 +15797,1378 @@ window.ATLAS = {
       ],
       "url": "https://arxiv.org/abs/2104.12369"
     }
+  ],
+  "modelTags": {
+    "Chandra-OCR-2": [
+      "视觉感知"
+    ],
+    "ChatGLM2-6B": [
+      "文本生成"
+    ],
+    "ChatGLM3-6B": [
+      "文本生成"
+    ],
+    "ChatGLM3-6B-32K": [
+      "文本生成"
+    ],
+    "Cohere-Transcribe": [
+      "语音与音频"
+    ],
+    "Cohere-Transcribe-2.0": [
+      "语音与音频"
+    ],
+    "Cohere-Transcribe-2.0-nano": [
+      "语音与音频"
+    ],
+    "DeepSeek-Coder-6.7B-Instruct": [
+      "文本生成"
+    ],
+    "DeepSeek-MoE-16B-Chat": [
+      "文本生成"
+    ],
+    "DeepSeek-R1": [
+      "文本生成"
+    ],
+    "DeepSeek-R1-0528": [
+      "文本生成"
+    ],
+    "DeepSeek-R1-Distill-Llama-70B": [
+      "文本生成"
+    ],
+    "DeepSeek-R1-Distill-Llama-8B": [
+      "文本生成"
+    ],
+    "DeepSeek-R1-Distill-Qwen-1.5B": [
+      "文本生成"
+    ],
+    "DeepSeek-R1-Distill-Qwen-14B": [
+      "文本生成"
+    ],
+    "DeepSeek-R1-Distill-Qwen-32B": [
+      "文本生成"
+    ],
+    "DeepSeek-R1-Distill-Qwen-7B": [
+      "文本生成"
+    ],
+    "DeepSeek-V2-Chat-236B": [
+      "文本生成"
+    ],
+    "DeepSeek-V3": [
+      "文本生成"
+    ],
+    "DeepSeek-V3-0324": [
+      "文本生成"
+    ],
+    "DeepSeek-V3.1": [
+      "文本生成"
+    ],
+    "DeepSeek-V3.1-Terminus": [
+      "文本生成"
+    ],
+    "DeepSeek-V3.2": [
+      "文本生成"
+    ],
+    "DeepSeek-V4": [
+      "文本生成"
+    ],
+    "DeepSeek-V4-Flash": [
+      "文本生成"
+    ],
+    "DeepSeek-V4-Flash / Pro": [
+      "文本生成"
+    ],
+    "DeepSeek-V4-Pro": [
+      "文本生成"
+    ],
+    "DeepSeek-V4.1": [
+      "文本生成"
+    ],
+    "DeepSeek-V4.1-Flash": [
+      "文本生成"
+    ],
+    "DeepSeek-V4.1（文本）": [
+      "文本生成"
+    ],
+    "DeepSeekOCR2": [
+      "视觉感知"
+    ],
+    "Dots3-Note": [
+      "视觉感知"
+    ],
+    "ERNIE-4.5-300B-A47B-PT": [
+      "文本生成"
+    ],
+    "ERNIE-5.5-Flash": [
+      "文本生成"
+    ],
+    "FLUX.2-dev": [
+      "图像生成"
+    ],
+    "FLUX.2-klein-4B": [
+      "图像生成"
+    ],
+    "FLUX.3 Image Klein": [
+      "图像生成"
+    ],
+    "Falcon-H1-34B-Instruct": [
+      "文本生成"
+    ],
+    "FireRedASR2-LLM": [
+      "语音与音频"
+    ],
+    "Fun-CosyVoice3-0.5B-2512": [
+      "语音与音频"
+    ],
+    "GLM-4-9B": [
+      "文本生成"
+    ],
+    "GLM-4.1V-9B-Thinking": [
+      "文本生成"
+    ],
+    "GLM-4.5": [
+      "文本生成"
+    ],
+    "GLM-4.6": [
+      "文本生成"
+    ],
+    "GLM-4.7": [
+      "文本生成"
+    ],
+    "GLM-4.7-Flash": [
+      "文本生成"
+    ],
+    "GLM-4V-9B": [
+      "文本生成"
+    ],
+    "GLM-5": [
+      "文本生成"
+    ],
+    "GLM-5.1": [
+      "文本生成"
+    ],
+    "GLM-5.2": [
+      "文本生成"
+    ],
+    "GLM-5.3": [
+      "文本生成"
+    ],
+    "GLM-5.3-Flash": [
+      "文本生成"
+    ],
+    "GLM-5.4": [
+      "文本生成"
+    ],
+    "GLM-5.4 Loop 5B": [
+      "文本生成"
+    ],
+    "GLM-5.5": [
+      "文本生成"
+    ],
+    "Gemma-4-12B-it": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Gemma-4-26B-A4B": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Gemma-4-26B-A4B-it": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Gemma-4-31B-it": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Gemma-4-E2B": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Gemma-4-E2B-it": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Gemma-4-E4B-it": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "GigaChat3.1-10B-A1.8B": [
+      "文本生成"
+    ],
+    "Helios-Distilled": [
+      "视频生成"
+    ],
+    "HiDream": [
+      "图像生成"
+    ],
+    "Hunyuan-A13B-Instruct": [
+      "文本生成"
+    ],
+    "HunyuanImage-3.0": [
+      "图像生成"
+    ],
+    "HunyuanImage-3.0-Instruct-Distil": [
+      "图像生成"
+    ],
+    "HunyuanVideo": [
+      "视频生成"
+    ],
+    "HunyuanVideo-1.5": [
+      "视频生成"
+    ],
+    "HunyuanVideo1.5": [
+      "视频生成"
+    ],
+    "Hy3": [
+      "文本生成"
+    ],
+    "Hy3-preview": [
+      "文本生成"
+    ],
+    "Hy4": [
+      "文本生成"
+    ],
+    "Hy4-Flash": [
+      "文本生成"
+    ],
+    "Hy4-preview": [
+      "文本生成"
+    ],
+    "Hy4.1-Flash": [
+      "文本生成"
+    ],
+    "Ideogram 4": [
+      "图像生成"
+    ],
+    "Innata-0": [
+      "具身智能"
+    ],
+    "InternVL2-40B": [
+      "多模态理解"
+    ],
+    "InternVL2-8B": [
+      "多模态理解"
+    ],
+    "InternVL2.5-78B": [
+      "多模态理解"
+    ],
+    "InternVL2.5-8B": [
+      "多模态理解"
+    ],
+    "InternVL3-8B": [
+      "多模态理解"
+    ],
+    "InternVL3.5-14B": [
+      "多模态理解"
+    ],
+    "InternVL3.5-1B": [
+      "多模态理解"
+    ],
+    "InternVL3.5-241B-A28B": [
+      "多模态理解"
+    ],
+    "InternVL3.5-30B-A3B-Instruct": [
+      "多模态理解"
+    ],
+    "InternVL3.5-38B": [
+      "多模态理解"
+    ],
+    "Kimi-K2-Instruct": [
+      "文本生成"
+    ],
+    "Kimi-K2-Thinking": [
+      "文本生成"
+    ],
+    "Kimi-K2.5": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Kimi-K2.6": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Kimi-K3": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Kimi-K3.1": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Kimi-K3.1-Pro": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Kimi-Linear-48B-A3B-Instruct": [
+      "文本生成"
+    ],
+    "Kimodo-SOMA-RP-v1.2": [
+      "视频生成"
+    ],
+    "LLaVA-NeXT-Video-34B-hf": [
+      "多模态理解"
+    ],
+    "LLaVA-NeXT-Video-7B-hf": [
+      "多模态理解"
+    ],
+    "Ling-3.0-flash": [
+      "文本生成"
+    ],
+    "Ling-3.0-tiny": [
+      "文本生成"
+    ],
+    "Ling-3.1-flash": [
+      "文本生成"
+    ],
+    "Ling-3.2-flash": [
+      "文本生成"
+    ],
+    "Ling-3.3-flash": [
+      "文本生成"
+    ],
+    "LingBot-VA": [
+      "具身智能"
+    ],
+    "Lingshu-7B": [
+      "多模态理解"
+    ],
+    "Llama-3-8B-Instruct": [
+      "文本生成"
+    ],
+    "Llama-3.1-405B": [
+      "文本生成"
+    ],
+    "Llama-3.1-70B": [
+      "文本生成"
+    ],
+    "Llama-3.1-8B": [
+      "文本生成"
+    ],
+    "Llama-3.2-11B-Vision-Instruct": [
+      "多模态理解"
+    ],
+    "Llama-3.2-1B-Instruct": [
+      "文本生成"
+    ],
+    "Llama-3.2-90B-Vision-Instruct": [
+      "多模态理解"
+    ],
+    "Llama-4-Scout-17B-16E-Instruct": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "LongCat-2.0": [
+      "文本生成"
+    ],
+    "LongCat-2.5": [
+      "文本生成"
+    ],
+    "LongCat-AudioDiT2-AR-2.5B": [
+      "语音与音频"
+    ],
+    "LongCat-Flash-560B": [
+      "文本生成"
+    ],
+    "LongCat-Flash-Lite": [
+      "文本生成"
+    ],
+    "LongCat-Next": [
+      "文本生成"
+    ],
+    "MOSS-TTS": [
+      "语音与音频"
+    ],
+    "Mellum2-12B-A2.5B-Base": [
+      "文本生成"
+    ],
+    "Meta-Llama-3-70B": [
+      "文本生成"
+    ],
+    "Meta-Llama-3-8B": [
+      "文本生成"
+    ],
+    "MiMo-7B-RL": [
+      "文本生成"
+    ],
+    "MiMo-V2-Flash": [
+      "文本生成"
+    ],
+    "MiMo-V2.5": [
+      "文本生成"
+    ],
+    "MiMo-V2.5-Pro": [
+      "文本生成"
+    ],
+    "MiMo-V2.6-Flash-RL": [
+      "文本生成"
+    ],
+    "Ming-3.0-asr-tiny": [
+      "语音与音频"
+    ],
+    "Ming-3.0-audio-flash": [
+      "语音与音频"
+    ],
+    "Ming-3.0-tts-0.5B": [
+      "语音与音频"
+    ],
+    "Ming-3.0-tts-tiny": [
+      "语音与音频"
+    ],
+    "Ming-Image-0.1-Design": [
+      "图像生成"
+    ],
+    "MiniCPM-OCR-1.0": [
+      "视觉感知"
+    ],
+    "MiniCPM-OCR-Jev": [
+      "视觉感知"
+    ],
+    "MiniCPM-V-2_6": [
+      "文本生成"
+    ],
+    "MiniCPM-V-4.5": [
+      "文本生成"
+    ],
+    "MiniCPM-V-4.6": [
+      "文本生成"
+    ],
+    "MiniCPM-V-4.7-1B": [
+      "文本生成"
+    ],
+    "MiniCPM-V-4.7-35B-A3B": [
+      "文本生成"
+    ],
+    "MiniCPM-o-4.5": [
+      "文本生成"
+    ],
+    "MiniCPM5-15B-A2.5B": [
+      "文本生成"
+    ],
+    "MiniCPM5-1B": [
+      "文本生成"
+    ],
+    "MiniCPM5-2B": [
+      "文本生成"
+    ],
+    "MiniMax-H3": [
+      "文本生成"
+    ],
+    "MiniMax-H3-Image": [
+      "图像生成"
+    ],
+    "MiniMax-M2.5": [
+      "文本生成"
+    ],
+    "MiniMax-M2.7": [
+      "文本生成"
+    ],
+    "MiniMax-M3": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "MiniMax-M3-VL": [
+      "多模态理解"
+    ],
+    "MiniMax-M3.1-Flash": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Mistral 5 Flash": [
+      "文本生成"
+    ],
+    "Mistral-7B": [
+      "文本生成"
+    ],
+    "Mistral-Large-4-1T-A52B": [
+      "文本生成"
+    ],
+    "Muse Glimmer 1.5 30B": [
+      "文本生成"
+    ],
+    "NCP-9B": [
+      "文本生成"
+    ],
+    "NVIDIA-Nemotron-3-Nano-4B-BF16": [
+      "文本生成"
+    ],
+    "NVIDIA-Nemotron-3-Super-120B-A12B-BF16": [
+      "文本生成"
+    ],
+    "NVIDIA-Nemotron-3.5-Decision-8B-BF16": [
+      "文本生成"
+    ],
+    "NeDO": [
+      "文本生成"
+    ],
+    "NemoChonk-Nano-95B-A7B-Preview": [
+      "文本生成"
+    ],
+    "Nemotron VoiceChat": [
+      "语音与音频"
+    ],
+    "Nemotron-3-Embed-1B-BF16": [
+      "向量与重排"
+    ],
+    "Olmo-3-7B-Think": [
+      "文本生成"
+    ],
+    "Ovis2.5-2B": [
+      "多模态理解"
+    ],
+    "PaddleOCR-VL": [
+      "多模态理解",
+      "视觉感知"
+    ],
+    "PaddleOCR-VL-1.8": [
+      "多模态理解",
+      "视觉感知"
+    ],
+    "Punctuation-Restoration-Small": [
+      "文本生成"
+    ],
+    "Qwen-Image": [
+      "图像生成"
+    ],
+    "Qwen-Image-2.1": [
+      "图像生成"
+    ],
+    "Qwen-Image-Edit-2509": [
+      "图像生成"
+    ],
+    "Qwen2-0.5B": [
+      "文本生成"
+    ],
+    "Qwen2-1.5B": [
+      "文本生成"
+    ],
+    "Qwen2-72B-Instruct": [
+      "文本生成"
+    ],
+    "Qwen2-7B-Instruct": [
+      "文本生成"
+    ],
+    "Qwen2-Audio-7B-Instruct": [
+      "语音与音频"
+    ],
+    "Qwen2-VL-2B-Instruct": [
+      "多模态理解"
+    ],
+    "Qwen2-VL-72B-Instruct": [
+      "多模态理解"
+    ],
+    "Qwen2-VL-7B-Instruct": [
+      "多模态理解"
+    ],
+    "Qwen2.5-0.5B-Instruct": [
+      "文本生成"
+    ],
+    "Qwen2.5-1.5B-Instruct": [
+      "文本生成"
+    ],
+    "Qwen2.5-14B-Instruct": [
+      "文本生成"
+    ],
+    "Qwen2.5-32B": [
+      "文本生成"
+    ],
+    "Qwen2.5-32B-Instruct": [
+      "文本生成"
+    ],
+    "Qwen2.5-3B-Instruct": [
+      "文本生成"
+    ],
+    "Qwen2.5-72B-Instruct": [
+      "文本生成"
+    ],
+    "Qwen2.5-7B": [
+      "文本生成"
+    ],
+    "Qwen2.5-7B-Instruct": [
+      "文本生成"
+    ],
+    "Qwen2.5-Math-RM-72B": [
+      "文本生成"
+    ],
+    "Qwen2.5-Omni-3B": [
+      "多模态理解",
+      "语音与音频"
+    ],
+    "Qwen2.5-VL-32B-Instruct": [
+      "多模态理解"
+    ],
+    "Qwen2.5-VL-3B-Instruct": [
+      "多模态理解"
+    ],
+    "Qwen2.5-VL-72B-Instruct": [
+      "多模态理解"
+    ],
+    "Qwen2.5-VL-7B-Instruct": [
+      "多模态理解"
+    ],
+    "Qwen3": [
+      "文本生成"
+    ],
+    "Qwen3-0.6B": [
+      "文本生成"
+    ],
+    "Qwen3-1.7B": [
+      "文本生成"
+    ],
+    "Qwen3-14B": [
+      "文本生成"
+    ],
+    "Qwen3-14B-Base": [
+      "文本生成"
+    ],
+    "Qwen3-235B-A22B": [
+      "文本生成"
+    ],
+    "Qwen3-235B-A22B-Instruct-2507": [
+      "文本生成"
+    ],
+    "Qwen3-30B-A3B": [
+      "文本生成"
+    ],
+    "Qwen3-30B-A3B-Base": [
+      "文本生成"
+    ],
+    "Qwen3-30B-A3B-Instruct-2507": [
+      "文本生成"
+    ],
+    "Qwen3-32B": [
+      "文本生成"
+    ],
+    "Qwen3-4B": [
+      "文本生成"
+    ],
+    "Qwen3-4B-Base": [
+      "文本生成"
+    ],
+    "Qwen3-4B-Instruct-2507": [
+      "文本生成"
+    ],
+    "Qwen3-8B": [
+      "文本生成"
+    ],
+    "Qwen3-8B-Base": [
+      "文本生成"
+    ],
+    "Qwen3-ASR-1.7B": [
+      "语音与音频"
+    ],
+    "Qwen3-Coder-30B-A3B": [
+      "文本生成"
+    ],
+    "Qwen3-Coder-30B-A3B-Instruct": [
+      "文本生成"
+    ],
+    "Qwen3-Coder-480B-A35B-Instruct": [
+      "文本生成"
+    ],
+    "Qwen3-Embedding": [
+      "向量与重排"
+    ],
+    "Qwen3-Embedding-0.6B": [
+      "向量与重排"
+    ],
+    "Qwen3-Embedding-8B": [
+      "向量与重排"
+    ],
+    "Qwen3-ForcedAligner-0.6B": [
+      "语音与音频"
+    ],
+    "Qwen3-Next": [
+      "文本生成"
+    ],
+    "Qwen3-Next-80B-A3B-Instruct": [
+      "文本生成"
+    ],
+    "Qwen3-Next-80B-A3B-Thinking": [
+      "文本生成"
+    ],
+    "Qwen3-Omni": [
+      "多模态理解",
+      "语音与音频"
+    ],
+    "Qwen3-Omni-30B-A3B-Instruct": [
+      "多模态理解",
+      "语音与音频"
+    ],
+    "Qwen3-Omni-30B-A3B-Thinking": [
+      "多模态理解",
+      "语音与音频"
+    ],
+    "Qwen3-Reranker": [
+      "向量与重排"
+    ],
+    "Qwen3-TTS": [
+      "语音与音频"
+    ],
+    "Qwen3-TTS-12Hz-1.7B-Base": [
+      "语音与音频"
+    ],
+    "Qwen3-TTS-12Hz-1.7B-CustomVoice": [
+      "语音与音频"
+    ],
+    "Qwen3-VL": [
+      "多模态理解"
+    ],
+    "Qwen3-VL-235B-A22B-Instruct": [
+      "多模态理解"
+    ],
+    "Qwen3-VL-2B-Instruct": [
+      "多模态理解"
+    ],
+    "Qwen3-VL-30B-A3B-Instruct": [
+      "多模态理解"
+    ],
+    "Qwen3-VL-32B-Instruct": [
+      "多模态理解"
+    ],
+    "Qwen3-VL-4B-Instruct": [
+      "多模态理解"
+    ],
+    "Qwen3-VL-8B-Instruct": [
+      "多模态理解"
+    ],
+    "Qwen3-VL-Embedding": [
+      "多模态理解",
+      "向量与重排"
+    ],
+    "Qwen3-VL-Reranker": [
+      "多模态理解",
+      "向量与重排"
+    ],
+    "Qwen3-VL-Reranker-2B": [
+      "多模态理解",
+      "向量与重排"
+    ],
+    "Qwen3.5-0.8B": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Qwen3.5-122B-A10B": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Qwen3.5-27B": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Qwen3.5-2B": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Qwen3.5-35B-A3B": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Qwen3.5-397B-A17B": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Qwen3.5-4B": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Qwen3.5-9B": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Qwen3.5-9B-Base": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Qwen3.5-MoE": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Qwen3.6-27B": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Qwen3.6-35B-A3B": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Qwen3.8-2.4T-A95B": [
+      "文本生成"
+    ],
+    "Qwen3.8-27B": [
+      "文本生成"
+    ],
+    "Qwen3.8-Flash-Next": [
+      "文本生成"
+    ],
+    "Qwen4-35B-A3B": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Qwen4-Exp": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Seb-9B-v2": [
+      "文本生成"
+    ],
+    "Seed-OSS-36B-Instruct": [
+      "文本生成"
+    ],
+    "SenseNova-U1.5-8B-MoT": [
+      "多模态理解",
+      "图像生成",
+      "文本生成"
+    ],
+    "SigLIP2": [
+      "视觉感知"
+    ],
+    "Step-3.7-Flash": [
+      "文本生成"
+    ],
+    "Step-5-Preview": [
+      "文本生成"
+    ],
+    "Swift-Qwen4-35B-A3B": [
+      "多模态理解",
+      "文本生成"
+    ],
+    "Unlimited-OCR": [
+      "视觉感知"
+    ],
+    "Unlimited-OCR-2": [
+      "视觉感知"
+    ],
+    "VITA-1.5": [
+      "多模态理解"
+    ],
+    "Wan2.1-T2V-1.3B": [
+      "视频生成"
+    ],
+    "Wan2.2": [
+      "视频生成"
+    ],
+    "Wan2.2-I2V-A14B": [
+      "视频生成"
+    ],
+    "Wan2.2-T2V-A14B": [
+      "视频生成"
+    ],
+    "Wan2.2-TI2V-5B": [
+      "视频生成"
+    ],
+    "Whisper-large-v3-turbo": [
+      "语音与音频"
+    ],
+    "Xing4.0-29B-A4B": [
+      "文本生成"
+    ],
+    "Xing4.1-Preview": [
+      "文本生成"
+    ],
+    "Yi-VL-34B": [
+      "多模态理解"
+    ],
+    "Yi-VL-6B": [
+      "多模态理解"
+    ],
+    "daVinci-MagiHuman": [
+      "视频生成"
+    ],
+    "gpt-oss-120b": [
+      "文本生成"
+    ],
+    "gpt-oss-20b": [
+      "文本生成"
+    ],
+    "granite-4.2-3b": [
+      "文本生成"
+    ],
+    "granite-swash-3b-a600m": [
+      "文本生成"
+    ],
+    "internlm2_5-7b-chat": [
+      "文本生成"
+    ],
+    "llava-1.5-13b-hf": [
+      "多模态理解"
+    ],
+    "llava-1.5-7b-hf": [
+      "多模态理解"
+    ],
+    "llava-v1.6-34b-hf": [
+      "多模态理解"
+    ],
+    "llava-v1.6-vicuna-13b-hf": [
+      "多模态理解"
+    ],
+    "llava-v1.6-vicuna-7b-hf": [
+      "多模态理解"
+    ],
+    "openPangu-15B-A2B": [
+      "文本生成"
+    ],
+    "openPangu-2.0-Flash": [
+      "文本生成"
+    ],
+    "openPangu-2.0-Pro": [
+      "文本生成"
+    ],
+    "openPangu-2.1-Pro": [
+      "文本生成"
+    ],
+    "openPangu-505B": [
+      "文本生成"
+    ],
+    "openPangu-505B-VL": [
+      "多模态理解"
+    ],
+    "openPangu-7B": [
+      "文本生成"
+    ],
+    "openPangu-92B": [
+      "文本生成"
+    ],
+    "openPangu-Embedded-7B-V1.1": [
+      "向量与重排"
+    ],
+    "openPangu-Pro": [
+      "文本生成"
+    ],
+    "π0.5": [
+      "具身智能"
+    ],
+    "TRELLIS.2-4B": [
+      "三维与空间"
+    ],
+    "BiRefNet": [
+      "视觉感知"
+    ],
+    "Voxtral-Mini-3B-2507": [
+      "语音与音频",
+      "多模态理解"
+    ],
+    "LingBot-World v2 14B Causal Fast": [
+      "世界模型",
+      "视频生成"
+    ],
+    "Cosmos3-Edge": [
+      "世界模型",
+      "多模态理解"
+    ],
+    "Cosmos-Transfer2.5-2B": [
+      "世界模型"
+    ],
+    "Omni-Reason-1": [
+      "视频生成"
+    ],
+    "LTX-2.3": [
+      "视频生成"
+    ],
+    "HunyuanWorld-1": [
+      "世界模型",
+      "三维与空间"
+    ],
+    "HY-WorldPlay": [
+      "世界模型",
+      "视频生成"
+    ],
+    "Matrix-Game-4.0": [
+      "世界模型",
+      "视频生成"
+    ],
+    "Cosmos-Predict2.5-2B": [
+      "世界模型"
+    ],
+    "Cosmos-Predict2.5-14B": [
+      "世界模型"
+    ],
+    "DreamDojo": [
+      "世界模型"
+    ],
+    "Genie-Envisioner-v1.0": [
+      "世界模型"
+    ],
+    "vjepa2-vitl-fpc64-256": [
+      "世界模型"
+    ],
+    "Molmo2-8B": [
+      "多模态理解"
+    ],
+    "Molmo2-4B": [
+      "多模态理解"
+    ],
+    "Janus-Pro-7B": [
+      "多模态理解",
+      "图像生成"
+    ],
+    "llava-onevision-qwen2-7b-ov-hf": [
+      "多模态理解"
+    ],
+    "Florence-2-large": [
+      "多模态理解"
+    ],
+    "openvla-7b": [
+      "具身智能"
+    ],
+    "GR00T-N1.5-3B": [
+      "具身智能"
+    ],
+    "smolvla_base": [
+      "具身智能"
+    ],
+    "HunyuanWorld-Mirror": [
+      "三维与空间"
+    ],
+    "Hunyuan3D-2": [
+      "三维与空间"
+    ],
+    "SpatialLM1.1-Qwen-0.5B": [
+      "三维与空间"
+    ],
+    "DA3NESTED-GIANT-LARGE-1.1": [
+      "三维与空间"
+    ],
+    "UltraShape": [
+      "三维与空间"
+    ],
+    "sam3": [
+      "视觉感知"
+    ],
+    "Wan2.2-S2V-14B": [
+      "视频生成"
+    ],
+    "Wan2.2-Animate-14B": [
+      "视频生成"
+    ],
+    "Voxtral-Mini-4B-Realtime-2602": [
+      "语音与音频",
+      "多模态理解"
+    ]
+  },
+  "modelLeads": [
+    {
+      "name": "TRELLIS.2-4B",
+      "url": "https://huggingface.co/microsoft/TRELLIS.2-4B",
+      "task": "三维与空间",
+      "pipeline": "image-to-3d",
+      "status": "已有补丁",
+      "chips": [
+        "910B2"
+      ],
+      "note": "ComfyUI 形状解码：INT32 坐标求最大值失败。已有转换类型的补丁，需核对网格输出。",
+      "proof": "https://github.com/Comfy-Org/ComfyUI/pull/17942",
+      "operator": "aten::max.dim"
+    },
+    {
+      "name": "BiRefNet",
+      "url": "https://huggingface.co/ZhengPeng7/BiRefNet",
+      "task": "视觉感知",
+      "pipeline": "image-segmentation",
+      "status": "已有补丁",
+      "chips": [
+        "910B2"
+      ],
+      "note": "ComfyUI 去背景时可变形卷积回退 CPU。已有 NPU 替代实现 PR，需对比遮罩边缘。",
+      "proof": "https://github.com/Comfy-Org/ComfyUI/pull/17834",
+      "operator": "deform_conv2d"
+    },
+    {
+      "name": "Voxtral-Mini-3B-2507",
+      "url": "https://huggingface.co/mistralai/Voxtral-Mini-3B-2507",
+      "task": "语音与音频",
+      "pipeline": null,
+      "status": "适配受阻",
+      "chips": [
+        "910B3"
+      ],
+      "note": "音频路径对 int64 张量调用原位余弦时报 161002，需验证浮点转换。",
+      "proof": "https://github.com/vllm-project/vllm-ascend/issues/25227",
+      "operator": "aclnnInplaceCos"
+    },
+    {
+      "name": "LingBot-World v2 14B Causal Fast",
+      "url": "https://huggingface.co/robbyant/lingbot-world-v2-14b-causal-fast-diffusers",
+      "task": "世界模型",
+      "pipeline": "image-to-video",
+      "status": "已有方案",
+      "chips": [
+        "950DT"
+      ],
+      "note": "vLLM-Omni 原有 BF16 缓存。FP8 注意力与持久化 MXFP8 页已有 SP4 / SP8 测试，尚需复验画质。",
+      "proof": "https://github.com/vllm-project/vllm-omni/pull/12729",
+      "operator": "MXFP8 KV"
+    },
+    {
+      "name": "Cosmos3-Edge",
+      "url": "https://huggingface.co/nvidia/Cosmos3-Edge",
+      "task": "世界模型",
+      "pipeline": null,
+      "status": "已有方案",
+      "chips": [
+        "A3"
+      ],
+      "note": "A3 上已有 Reasoner 视觉编码和文本推理验证，不覆盖视频生成。",
+      "proof": "https://github.com/sgl-project/sglang/pull/60434"
+    },
+    {
+      "name": "Cosmos-Transfer2.5-2B",
+      "url": "https://huggingface.co/nvidia/Cosmos-Transfer2.5-2B",
+      "task": "世界模型",
+      "pipeline": null,
+      "status": "已有方案",
+      "chips": [
+        "A3"
+      ],
+      "note": "Atlas 900 A3 单视角推理：注意力后端切换与并行经验。",
+      "proof": "https://github.com/npu-adapt/npu-adapt-experience/issues/238"
+    },
+    {
+      "name": "Omni-Reason-1",
+      "url": "https://huggingface.co/Omni-Reason/Omni-Reason-1",
+      "task": "视频生成",
+      "pipeline": null,
+      "status": "已有方案",
+      "chips": [
+        "910B3"
+      ],
+      "note": "原版 VAE 在新版 CANN 9.3.0.P253 上已有编解码复测。整网仍需分开验证。",
+      "proof": "https://github.com/hokindeng/omni-reason/issues/6#issuecomment-8092127613",
+      "operator": "Conv3d"
+    },
+    {
+      "name": "LTX-2.3",
+      "url": "https://huggingface.co/Lightricks/LTX-2.3",
+      "task": "视频生成",
+      "pipeline": "image-to-video",
+      "status": "已有方案",
+      "chips": [],
+      "note": "已有多卡部署说明，先核对权重、环境和 VAE 路径。",
+      "proof": "https://gitcode.com/Ascend-SACT/LTX-2.3-2.5-NPU"
+    },
+    {
+      "name": "HunyuanWorld-1",
+      "url": "https://huggingface.co/tencent/HunyuanWorld-1",
+      "task": "世界模型",
+      "pipeline": "image-to-3d",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：全景生成与分层三维重建。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "HY-WorldPlay",
+      "url": "https://huggingface.co/tencent/HY-WorldPlay",
+      "task": "世界模型",
+      "pipeline": "image-to-video",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：动作驱动的长视频与相机控制。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "Matrix-Game-4.0",
+      "url": "https://huggingface.co/Skywork/Matrix-Game-4.0",
+      "task": "世界模型",
+      "pipeline": "video-to-video",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：交互式视频的逐步生成。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "Cosmos-Predict2.5-2B",
+      "url": "https://huggingface.co/nvidia/Cosmos-Predict2.5-2B",
+      "task": "世界模型",
+      "pipeline": null,
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：条件视频预测。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "Cosmos-Predict2.5-14B",
+      "url": "https://huggingface.co/nvidia/Cosmos-Predict2.5-14B",
+      "task": "世界模型",
+      "pipeline": null,
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：大模型并行与视频预测。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "DreamDojo",
+      "url": "https://huggingface.co/nvidia/DreamDojo",
+      "task": "世界模型",
+      "pipeline": null,
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：动作条件下的机器人视频预测。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "Genie-Envisioner-v1.0",
+      "url": "https://huggingface.co/agibot-world/Genie-Envisioner-v1.0",
+      "task": "世界模型",
+      "pipeline": null,
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：动作条件视频生成。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "vjepa2-vitl-fpc64-256",
+      "url": "https://huggingface.co/facebook/vjepa2-vitl-fpc64-256",
+      "task": "世界模型",
+      "pipeline": "video-classification",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：视频表征与潜空间预测。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "Molmo2-8B",
+      "url": "https://huggingface.co/allenai/Molmo2-8B",
+      "task": "多模态理解",
+      "pipeline": "image-text-to-text",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：视频问答与指向定位。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "Molmo2-4B",
+      "url": "https://huggingface.co/allenai/Molmo2-4B",
+      "task": "多模态理解",
+      "pipeline": "image-text-to-text",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：多图输入和位置对齐。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "Janus-Pro-7B",
+      "url": "https://huggingface.co/deepseek-ai/Janus-Pro-7B",
+      "task": "多模态理解",
+      "pipeline": "any-to-any",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：图文理解与图像生成。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "llava-onevision-qwen2-7b-ov-hf",
+      "url": "https://huggingface.co/llava-hf/llava-onevision-qwen2-7b-ov-hf",
+      "task": "多模态理解",
+      "pipeline": "image-text-to-text",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：多图问答与视觉特征拼接。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "Florence-2-large",
+      "url": "https://huggingface.co/microsoft/Florence-2-large",
+      "task": "多模态理解",
+      "pipeline": "image-text-to-text",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：视觉定位与区域描述。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "openvla-7b",
+      "url": "https://huggingface.co/openvla/openvla-7b",
+      "task": "具身智能",
+      "pipeline": "robotics",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：视觉输入到动作解码。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "GR00T-N1.5-3B",
+      "url": "https://huggingface.co/nvidia/GR00T-N1.5-3B",
+      "task": "具身智能",
+      "pipeline": "robotics",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：多模态编码与动作头。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "smolvla_base",
+      "url": "https://huggingface.co/lerobot/smolvla_base",
+      "task": "具身智能",
+      "pipeline": "robotics",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：单步动作预测。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "HunyuanWorld-Mirror",
+      "url": "https://huggingface.co/tencent/HunyuanWorld-Mirror",
+      "task": "三维与空间",
+      "pipeline": "image-to-3d",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：多视图几何重建。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "Hunyuan3D-2",
+      "url": "https://huggingface.co/tencent/Hunyuan3D-2",
+      "task": "三维与空间",
+      "pipeline": "image-to-3d",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：图像生成网格与纹理。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "SpatialLM1.1-Qwen-0.5B",
+      "url": "https://huggingface.co/manycore-research/SpatialLM1.1-Qwen-0.5B",
+      "task": "三维与空间",
+      "pipeline": "text-generation",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：点云到三维布局。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "DA3NESTED-GIANT-LARGE-1.1",
+      "url": "https://huggingface.co/depth-anything/DA3NESTED-GIANT-LARGE-1.1",
+      "task": "三维与空间",
+      "pipeline": "depth-estimation",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：多视角深度估计。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "UltraShape",
+      "url": "https://huggingface.co/infinith/UltraShape",
+      "task": "三维与空间",
+      "pipeline": "image-to-3d",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：网格细节重建。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "sam3",
+      "url": "https://huggingface.co/facebook/sam3",
+      "task": "视觉感知",
+      "pipeline": "mask-generation",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：提示分割和掩膜精度。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "Wan2.2-S2V-14B",
+      "url": "https://huggingface.co/Wan-AI/Wan2.2-S2V-14B",
+      "task": "视频生成",
+      "pipeline": "image-to-video",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：音频驱动的视频生成。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "Wan2.2-Animate-14B",
+      "url": "https://huggingface.co/Wan-AI/Wan2.2-Animate-14B",
+      "task": "视频生成",
+      "pipeline": "video-to-video",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：人物动画与动作迁移。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "Voxtral-Mini-4B-Realtime-2602",
+      "url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "task": "语音与音频",
+      "pipeline": "automatic-speech-recognition",
+      "status": "待核实",
+      "chips": [],
+      "note": "待核对：流式语音识别与首包时延。请补充昇腾版本、卡型和最小可运行示例。"
+    }
   ]
 };
