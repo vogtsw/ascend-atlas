@@ -1,6 +1,33 @@
 {
-  "updated": "2026-12-28T04:35:45.362Z",
+  "updated": "2026-12-28T04:35:57.481Z",
   "items": [
+    {
+      "number": 61,
+      "title": "[社区提问:other] WorldinWorld 的 LingBot 变长注意力在昇腾如何校验有效序列长度？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：WorldinWorld\n- 卡型：910B3（拟验证）\n- 链接：https://github.com/Westlake-AGI-Lab/WorldinWorld/blob/3933f142f4a312f211cea7159c13e2909718dcf6/lingbot_world/wan/modules/attention.py#L53\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n西湖大学 AGI Lab 的 LingBot-World 2.0 14B 流程中，FlashAttention 分支要求 CUDA。昇腾上如何保持变长序列语义？建议先独立验证 q_lens、k_lens 与填充区域，再尝试相机轨迹样例。作者报告 A100 峰值约 72 GB，昇腾资源需求待测。"
+    },
+    {
+      "number": 60,
+      "title": "[社区提问:other] FlowDirector 视频编辑如何在昇腾上保留变长注意力的填充掩码？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：FlowDirector\n- 卡型：910B3（拟验证）\n- 链接：https://github.com/Westlake-AGI-Lab/FlowDirector/blob/cecd56e30820b279f35acaa18597f4da25fa4f42/wan/modules/attention.py#L54\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n西湖大学 AGI Lab 的 Wan2.1-T2V-1.3B 编辑路径包含 CUDA FlashAttention；SDPA 回退提示可能忽略填充掩码。能否用等长和带填充两组输入，对比有效位置输出与单步编辑结果？请附后端、精度和峰值显存。尚未在昇腾实测。"
+    },
+    {
+      "number": 59,
+      "title": "[社区提问:other] Slot3R 的 cuRoPE2D 在昇腾上能否走等价实现？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：Slot3R\n- 卡型：910B3（拟验证）\n- 链接：https://github.com/Westlake-AGI-Lab/Slot3R/blob/0046ebae9bcf4235f1316c6648e7096ab7790b2b/src/croco/models/curope/curope2d.py#L20\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n西湖大学 AGI Lab 项目源码包含 cuRoPE2D 扩展。请先核实推理时是否实际调用、是否已有可用回退，再以固定二维坐标对照旋转前后数值和张量布局，最后检查短序列位姿。仅为源码适配线索，尚无昇腾实测结论。"
+    },
     {
       "number": 58,
       "title": "[社区提问:other] HeadForcing 的 Triton KV 历史写入如何在昇腾验证？",
