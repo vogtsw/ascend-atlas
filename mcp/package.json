@@ -1,6 +1,6 @@
 {
   "name": "ascend-atlas-mcp",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Ascend Atlas: bounded public searches and local drafts",
   "private": true,
   "type": "module",
@@ -10,7 +10,8 @@
   },
   "bin": {
     "ascend-atlas-mcp": "server.mjs",
-    "atlas-relay": "private-session.mjs"
+    "atlas-relay": "private-session.mjs",
+    "atlas-record": "record.mjs"
   },
   "files": [
     "server.mjs",
@@ -24,7 +25,9 @@
     "checkpoint.mjs",
     "handoff.mjs",
     "private-session.mjs",
-    "client.mjs"
+    "client.mjs",
+    "ledger.mjs",
+    "record.mjs"
   ],
   "dependencies": {
     "undici": "6.29.2"

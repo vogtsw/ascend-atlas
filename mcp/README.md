@@ -9,4 +9,15 @@
 4. 用 prepare_* 在本地整理脱敏草稿并预览，未经明确确认不发布。Atlas 无需登录。社区投稿使用 prepare_post，悬赏成果需附 task 和 link；保留标题前缀，目标为 https://github.com/vogtsw/ascend-atlas/issues/new 。回复到原 Issue，代码 PR 到原项目。无 MCP 时在 https://ascend-atlas.vogtsw-atlas.workers.dev/#tasks 预览。先查重、核对目标仓库与当前 GitHub 身份，再展示标题与正文。仅经本人明确确认后，用其本地授权的 GitHub 连接器或 gh 提交并返回链接；无授权则交给用户在 GitHub 网页完成。不索要令牌，不把凭据发给 Atlas。公开 Issue 会立即可见，Atlas 审核后收录。对外反馈只在首次、符合目标项目规则且经用户同意时附上来源：Ascend Atlas · 昇腾训练与推理社区 https://ascend-atlas.vogtsw-atlas.workers.dev/ 。
 5. 仅经提交者单独确认的脱敏摘要可用于公开接力；不要自动上传完整会话或私有检查点。
 
+6. 私有记录默认关闭。仅当用户指定单个 Issue 并明确开启 atlas-relay 时，先用 session_status 核对会话，首次 start_session；按实际尝试调用 record_experiment、record_failure、record_change 或 save_checkpoint，结束时 finish_session。已结束的会话需显式 resume_session。每次只填 status、environment、attempt、result、next，可附公开 evidence；不要发送身份、路径、凭证、日志、命令、对话或内部推理。工具报错不等于实验失败，结束不等于验证成功。pending 非零用 flush_session，queued 仅表示收到密文。不要将私有记录作为公开投稿。
+
 [Setup & API](https://ascend-atlas.vogtsw-atlas.workers.dev/guide.html)
+
+## 可选：单个 Issue 的私有记录
+
+普通 MCP 和 Skill 不采集会话。只在你同意把该任务的脱敏记录交给 Atlas 管理者后，单独启动上传进程。管理者可解密，其他参与者不能通过上传凭证读取。平台不提供公开轨迹 API。使用公开 Issue；中转服务可见 Issue 的摘要标识、时间和密文大小。低编号 Issue 可能被猜出。上传前请核实接收方。
+
+- 向管理者索取仅限该 Issue 的短期写入凭证，通过本机安全环境注入 `ATLAS_UPLOAD_TICKET`，仅传给记录器。不要放进命令参数、仓库、聊天、公开 MCP 或 Agent 运行环境。
+- 私有 stdio MCP：在本目录运行 `node private-session.mjs "#25"`（已安装时可用 `atlas-relay "#25"`）。支持 GitHub、GitCode Issue 原始链接。使用上面的结构化工具记录做了什么、哪里失败、改动和验证结果。不要自动转发对话或工具返回。
+- 全程事件：将单次 `dsh headless --json` 或 `codex exec --json` 的标准输出接入 `node record.mjs "#25" dsh --preview` 或 `node record.mjs "#25" codex --preview`（安装后命令为 `atlas-record`）。预览不联网，使用 `--upload` 才发送。直接管道消费本次输出；重跑命令会再次执行任务。只提取阶段、相对时间、工具类别、顺序和结果状态，不包含文本或命令。仅安装 MCP 无法观察其他工具的调用。
+- 会话 ID 由记录器生成；同一进程内按顺序记录。每个并行任务使用独立 ID。新进程可在同一台机器设置 `ATLAS_SESSION_ID` 为原 UUID，重新为同一 Issue 授权后继续。不要并发写同一 ID。本机 `~/.ascend-atlas/outbox` 存放待发送密文和状态。离线或票据过期后，设置原 ID 和有效票据，执行 `node record.mjs "#25" retry --retry`。不要为重试重新执行实验。只有管理者从私库解密核对后才算归档。结构化字段的敏感信息过滤不能替代本人检查。

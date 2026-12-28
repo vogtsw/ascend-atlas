@@ -33,7 +33,7 @@ export function checkpoint(input){
   }
   redactCheck(clean);
   for(const line of [environment,attempt,result,next]){
-    if(/(?:https?:|www\.|[a-z]:[\\/]|\\\\|(?:^|\s)[~\/]\S*\/|@|BEGIN |(?:sk|xox[baprs])-[\w-]+|bearer\s|cookie|session[_ -]?id|AKIA[A-Z0-9]{16}|[a-z0-9_+/=-]{48,}|<|>|\u202e)/i.test(line))
+    if(/(?:\b(?:password|secret|access[_-]?token|api[_-]?key|authorization|private[_-]?key)\s+\S|\b(?:\d{1,3}\.){3}\d{1,3}\b|\b[\w-]+\.(?:local|internal|corp)\b|(?:^|\s)(?:\.\.?[\\/]|~[\\/]|\/\w)|https?:|www\.|[a-z]:[\\/]|\\\\|(?:^|\s)[~\/]\S*\/|@|BEGIN |(?:sk|xox[baprs])-[\w-]+|bearer\s|cookie|session[_ -]?id|AKIA[A-Z0-9]{16}|[a-z0-9_+/=-]{48,}|<|>|\u202e)/i.test(line))
       throw Error('请移除链接、路径、账号、凭据或长串数据，仅填写简短技术观察');
   }
   return clean;

@@ -1,0 +1,115 @@
+// Task-bound, write-only ledger. A queue entry is durable before network I/O.
+// The local index stores only counters, random IDs, and receipts, never event content.
+import {randomUUID,createHash} from 'node:crypto';
+import {mkdirSync,readFileSync,writeFileSync,renameSync,unlinkSync,existsSync} from 'node:fs';
+import {homedir} from 'node:os';
+import {join} from 'node:path';
+import {checkpoint,checkpointFields,issueURL} from './checkpoint.mjs';
+
+const api='https://ascend-atlas-relay.vogtsw-atlas.workers.dev/v1/checkpoints';
+const digest=x=>createHash('sha256').update(x).digest('hex');
+const uuid=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
+const read=p=>JSON.parse(readFileSync(p,'utf8'));
+function write(p,obj){
+ const tmp=p+'.'+randomUUID();
+ writeFileSync(tmp,JSON.stringify(obj),{mode:0o600,flag:'wx'});
+ renameSync(tmp,p);
+}
+const {issue:ignored,...fields}=checkpointFields;
+const toolspec={
+ start_session:'Start a private task timeline once. Do not treat a turn ending as task success.',
+ resume_session:'Continue the same locally bound timeline after a pause. Never import chat history.',
+ record_event:'Record one sanitized technical milestone.',
+ record_experiment:'Record a trial, conditions and observed result. Distinguish CPU checks from hardware.',
+ record_failure:'Record a failed attempt and next step.',
+ record_change:'Record what changed and optional public evidence.',
+ save_checkpoint:'Save a sanitized progress checkpoint.',
+ finish_session:'End this task with actual status, result, remaining limitations and next step.'
+};
+export const tools=Object.entries(toolspec).map(([name,description])=>({
+ name,description:description+' Private encrypted upload only. No logs, chat, commands, secrets, identity or hidden reasoning.',
+ inputSchema:{type:'object',properties:fields,additionalProperties:false,required:['status','environment','attempt','result','next']},
+ annotations:{readOnlyHint:false,destructiveHint:false}
+})).concat(['session_status','flush_session'].map(name=>({
+ name,description:name==='session_status'?'Local counts and receipt status only. Acceptance is not archival.':'Retry pending ciphertext for this issue and session.',
+ inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:name==='session_status',destructiveHint:false}
+})));
+
+export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),root=join(homedir(),'.ascend-atlas','outbox')}={}){
+ issue=issueURL(issue);
+ const task=digest(issue);
+ const policy=JSON.parse(Buffer.from(token.split('.')[0],'base64').toString());
+ const authorized=()=>policy.task===task&&policy.scope==='upload'&&Number.isFinite(policy.exp)&&policy.exp>Date.now()/1000;
+ if(!authorized()||typeof session!=='string'||!uuid.test(session))throw Error('Invalid task, session or expiry');
+ const dir=join(root,session);
+ mkdirSync(dir,{recursive:true,mode:0o700});
+ const index=join(dir,'state.json'), lock=join(dir,'writer');
+ function load(){
+   if(!existsSync(index))return {task,seq:0,count:0,previous:null,pending:[],closed:false};
+   const state=read(index);
+   if(state.task!==task)throw Error('Task mismatch');
+   return state;
+ }
+ const status=s=>({session,chunks:s.seq,events:s.count,closed:s.closed,pending:s.pending.length,
+   queued:s.seq>0&&!s.pending.length,receipt:s.receipt,id:s.previous,private:true,published:false});
+ async function run(kind,data,count=1,close=false){
+   // Never let two processes fork a previously recorded chain.
+   try{writeFileSync(lock,String(process.pid),{flag:'wx',mode:0o600})}
+   catch(e){
+     if(e.code!=='EEXIST')throw e;
+     const pid=Number(readFileSync(lock,'utf8'));
+     try{process.kill(pid,0);throw Error('Recorder busy')}catch(err){if(err.code!=='ESRCH')throw err}
+     unlinkSync(lock);
+     writeFileSync(lock,String(process.pid),{flag:'wx',mode:0o600});
+   }
+   try{
+    const s=load();
+    const fp=data&&digest(JSON.stringify([kind,data]));
+    const duplicate=!!fp&&s.last===fp;
+    if(data&&!duplicate){
+     if(kind==='timeline'&&data.offset!==s.count)throw Error('Timeline offset mismatch');
+     if(s.closed&&kind!=='resume_session')throw Error('Resume explicitly');
+     if((kind==='start_session'&&s.seq)||(kind==='resume_session'&&!s.seq))throw Error('Invalid lifecycle');
+     const record={id:randomUUID(),session,previous:s.previous,seq:s.seq+1,at:new Date().toISOString(),kind,data:{...data,issue}};
+     const envelope=seal(record);
+     if(envelope.box.length>16000)throw Error('Batch too large');
+     write(join(dir,record.id+'.json'),envelope);
+     s.seq++;s.count+=count;s.previous=record.id;s.last=fp;s.closed=close;
+     s.pending.push(record.id);
+     write(index,s);
+    }
+    let retries=0;
+    while(s.pending.length&&authorized()){
+     const id=s.pending[0];
+     if(!uuid.test(id))throw Error('Invalid index');
+     const path=join(dir,id+'.json'), {v,box,key,iv}=read(path);
+     try{
+       const res=await request(api,{method:'POST',redirect:'error',signal:AbortSignal.timeout(14000),
+         headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({v,box,key,iv})});
+       if(res.status===429||res.status>=500)throw Error('Transient');
+       if(res.status!==202)break;
+       const receipt=await res.json();
+       if(!receipt.queued||!uuid.test(receipt.id))break;
+       s.receipt=receipt.id;
+     }catch{
+       if(retries++>=1)break;
+       await new Promise(resolve=>setTimeout(resolve,400));
+       continue;
+     }
+     s.pending.shift();write(index,s);unlinkSync(path);
+    }
+    return {...status(s),duplicate};
+   }finally{unlinkSync(lock)}
+ }
+ return {
+  status:()=>status(load()),flush:()=>run(),
+  stream:(source,events,offset,closed)=>run('timeline',{source,events,offset},events.length,closed),
+  call:async(name,args={})=>{
+   if(!args||typeof args!=='object'||Array.isArray(args)||'issue' in args)throw Error('Task fixed at launch');
+   if(!Object.keys(args).length&&name==='session_status')return status(load());
+   if(!Object.keys(args).length&&name==='flush_session')return run();
+   if(!Object.hasOwn(toolspec,name))throw Error('Unknown operation');
+   return run(name,checkpoint({...args,issue}),1,name==='finish_session');
+  }
+ };
+}
