@@ -50,7 +50,7 @@
 .connectBody{padding-block:20px 25px}
 .connectCaption h2{font-size:20px;font-weight:600}
 .connectCaption a{font-size:13px;color:#a6d4ff;gap:5px}
-#connectHelp{color:var(--muted);margin:4px 0 15px}
+#connectHelp{color:var(--muted)}
 #connectChoices{gap:8px;flex-wrap:wrap}
 #connectChoices button{color:#bdd1eb;font-size:13px;border-radius:7px;background:#b3d5ff0d;padding:5px 13px}
 #connectChoices button:hover{background:#b3d5ff1c}
@@ -110,7 +110,7 @@
  .connectBody{padding-block:16px}
  .connectCaption h2{font-size:17px}
  .connectCaption a{font-size:12px}
- #connectHelp{font-size:13px;margin:7px 0 12px}
+
  #connectChoices{gap:5px}
  #connectChoices button{font-size:12px;padding:6px 9px}
  .connectCode{flex-direction:column;padding:12px}
@@ -158,4 +158,26 @@
 #welcome .connectCaption{gap:9px;flex-wrap:wrap}
 @media(max-width:640px){#welcome .connectModes{justify-content:flex-start;gap:28px}.agentMethods button{font-size:12px;padding:6px 9px}}
 
-#welcome .agentMethods button{transition:none}
+#welcome .agentMethods button,#connectChoices button,#skillOS button{transition:none}
+
+.connectOptions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:15px}
+#skillOS{display:flex;gap:10px;align-items:center}
+#skillOS button{font-size:12px;color:var(--muted);padding:4px 1px;border-bottom:2px solid transparent}
+#skillOS [aria-pressed=true]{color:#b4dcff;border-color:#94cafa}
+#connectHelp{margin:12px 0 0;overflow-wrap:anywhere;font-size:13px}
+#dshFields{margin-top:12px;padding:3px 14px;border:1px solid #c8ddff29;border-radius:12px;background:#030b18a6}
+#dshFields>div{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:10px;padding:7px 0;font-size:13px;color:var(--muted)}
+#dshFields>div+div{border-top:1px solid #cde3ff1a}
+#dshFields code{font:13px/1.6 Consolas,monospace;color:#d9e7ff;overflow-wrap:anywhere;user-select:all}
+#dshFields button{color:#a6d4ff;min-width:50px}
+@media(max-width:640px){
+ #dshFields>div{grid-template-columns:58px 1fr auto;gap:5px;font-size:12px}
+ #dshFields code{font-size:12px}
+ .connectOptions{margin-top:10px}
+ #connectHelp{margin-top:9px}
+}
+
+@media(max-width:540px){
+ #connectChoices.clients{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+ #connectChoices.clients button{padding-inline:2px}
+}

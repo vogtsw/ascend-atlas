@@ -1,6 +1,6 @@
 # Ascend Atlas MCP
 
-在本机用 stdio 连接 Agent，查询昇腾训练、推理与社区经验。需要 Node.js 18+、npx 和网络；无需登录或 API Key。只想试用一次，可以直接在[首页](https://vogtsw.github.io/ascend-atlas/)复制 Agent Skill 指令。
+在本机用 stdio 连接 Agent，查询昇腾训练、推理与社区经验。需要 Node.js 18+、npx 和网络；无需登录或 API Key。只想试用一次，可以直接在[首页](https://vogtsw.github.io/ascend-atlas/)选择「示例指令」。
 
 ## 接入
 
@@ -11,6 +11,18 @@
 ```sh
 claude mcp add --transport stdio ascend-atlas -- npx -y --package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.11.0.tgz ascend-atlas-mcp
 ```
+
+**DSH（DeepSeek Harness）**
+
+在 DSH 连接器中选择「添加 MCP 服务器 → 本地命令」。名称填 `ascend-atlas`，启动命令填 `npx`，点「添加参数」逐项填入以下三行：
+
+```text
+-y
+--package=https://vogtsw.github.io/ascend-atlas/downloads/ascend-atlas-mcp-1.11.0.tgz
+ascend-atlas-mcp
+```
+
+保存并测试连接。也可在[首页](https://vogtsw.github.io/ascend-atlas/)选择「接入 Agent → 安装 Skill → DSH」，按终端复制下载命令。默认安装到 `~/.dsh/skills/ascend-atlas/SKILL.md`，设置了 `DSH_HOME` 时使用其下的 `skills` 目录。新开会话后可让 DSH「用 ascend-atlas 查找昇腾 A3 上的推理方案，列出原始证据」。
 
 **Codex CLI**
 
