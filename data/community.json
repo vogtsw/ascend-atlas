@@ -1,6 +1,18 @@
 {
-  "updated": "2026-12-28T02:35:10.884Z",
+  "updated": "2026-12-28T03:15:55.019Z",
   "items": [
+    {
+      "number": 53,
+      "title": "[Atlas-vllm] 认领：降低 Qwen4 LoRA 图模式的首字时延",
+      "user": {
+        "login": "yunjuanya"
+      },
+      "comments": 0,
+      "body": "",
+      "labels": [
+        "进行中"
+      ]
+    },
     {
       "number": 25,
       "title": "[适配需求:other] 在昇腾 A3 上验证 NextTransformer 的 SimpleHC 原生 PyTorch 训练路径",
