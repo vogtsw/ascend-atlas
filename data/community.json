@@ -1,6 +1,51 @@
 {
-  "updated": "2026-12-28T03:15:55.019Z",
+  "updated": "2026-12-28T04:35:45.362Z",
   "items": [
+    {
+      "number": 58,
+      "title": "[社区提问:other] HeadForcing 的 Triton KV 历史写入如何在昇腾验证？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：HeadForcing\n- 卡型：910B3（拟验证）\n- 链接：https://github.com/Westlake-AGI-Lab/HeadForcing/blob/483aaf2c041041e640818b710e71356f7970e0e6/utils/triton_kv_update.py#L65\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n西湖大学 AGI Lab 代码适配问题，尚未在昇腾复现故障。如何验证 _commit_kernel 和 _episodic_kernel 的写入位置与聚合顺序？建议用小尺寸 KV、固定索引，对照 PyTorch 参考结果，记录编译情况、写入前后的缓存值和耗时。"
+    },
+    {
+      "number": 57,
+      "title": "[社区提问:pytorch] Qwen3-TTS / IndexTTS 在 310P3 上怎样运行 FFT、STFT 和 hann_window？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：PyTorch · torch_npu\n- 卡型：310P3\n- 链接：https://github.com/Ascend/pytorch/issues/194\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\nAtlas 300I Duo、CANN 9.2.0 上有复数 FFT、STFT 与窗函数报错记录。哪些版本已能原生执行？请按算子对照 CPU 参考结果，标明原生、第三方实现或 CPU 回退，并给出频谱误差和耗时。其他卡型的结果请分开记录。"
+    },
+    {
+      "number": 56,
+      "title": "[社区提问:flagtree] FlagTree 昇腾后端如何兼容 tl.histogram 的 mask 参数？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：FlagTree\n- 卡型：昇腾（原帖未注明型号）\n- 链接：https://github.com/flagos-ai/FlagTree/issues/1383\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n原帖在 0.7.0+ascend3.5 上报告带 mask 的直方图编译失败。当前版本能否运行原始用例？请对比整块和尾块，检查无效位置是否被计入，并附编译器版本、卡型与逐桶计数。关联尝试见 https://github.com/flagos-ai/FlagTree/pull/1509 ，关闭不等于已修复。"
+    },
+    {
+      "number": 55,
+      "title": "[社区提问:vllm] FP32 KV 写入 npu_scatter_pa_kv_cache 失败，怎样保留分块预填充语义？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：A2\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/24076\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n上游在 GPT-2 的 float32、kv_cache_dtype=auto 配置下，第一次 encode 就可能报 EZ0020 / 161002。A2 上应改走兼容算子，还是明确限制 KV 类型？请分别验证普通编码与分块前缀重算，报告输出误差和是否发生降精度。"
+    },
+    {
+      "number": 54,
+      "title": "[社区提问:vllm] Voxtral 音频分支为什么把 int64 传给 aclnnInplaceCos？",
+      "user": {
+        "login": "vogtsw"
+      },
+      "comments": 0,
+      "body": "- 框架：vLLM-Ascend\n- 卡型：910B3\n- 链接：https://github.com/vllm-project/vllm-ascend/issues/25227\n- 领域：算子\n- 来源：社区发布\n\n### 问题与目标\n上游多音频测试在 910B3 报 161002，cos_ 接口要求浮点输入。应在哪一步把位置索引转换为浮点，才能保留索引语义并避免精度损失？请附 vLLM、插件和 CANN 版本，比较修复前后的输入 dtype、音频输出与原测试结果。"
+    },
     {
       "number": 53,
       "title": "[Atlas-vllm] 认领：降低 Qwen4 LoRA 图模式的首字时延",
