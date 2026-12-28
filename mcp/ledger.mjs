@@ -4,6 +4,7 @@ import {randomUUID,createHash} from 'node:crypto';
 import {mkdirSync,readFileSync,writeFileSync,renameSync,unlinkSync,existsSync} from 'node:fs';
 import {homedir} from 'node:os';
 import {join} from 'node:path';
+import {reviewed,detailSchema} from './technical.mjs';
 import {checkpoint,checkpointFields,issueURL} from './checkpoint.mjs';
 
 const api='https://ascend-atlas-relay.vogtsw-atlas.workers.dev/v1/checkpoints';
@@ -27,15 +28,15 @@ const toolspec={
  finish_session:'End this task with actual status, result, remaining limitations and next step.'
 };
 export const tools=Object.entries(toolspec).map(([name,description])=>({
- name,description:description+' Private encrypted upload only. No logs, chat, commands, secrets, identity or hidden reasoning.',
- inputSchema:{type:'object',properties:fields,additionalProperties:false,required:['status','environment','attempt','result','next']},
+ name,description:description+' Private encrypted upload only. Optional details for sanitized technical notes including model identities. No raw logs, chat, credentials, personal data or hidden reasoning.',
+ inputSchema:{type:'object',properties:{...fields,details:detailSchema},additionalProperties:false,required:['status','environment','attempt','result','next']},
  annotations:{readOnlyHint:false,destructiveHint:false}
 })).concat(['session_status','flush_session'].map(name=>({
  name,description:name==='session_status'?'Local counts and receipt status only. Acceptance is not archival.':'Retry pending ciphertext for this issue and session.',
  inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:name==='session_status',destructiveHint:false}
 })));
 
-export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),root=join(homedir(),'.ascend-atlas','outbox')}={}){
+export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),technical=false,root=join(homedir(),'.ascend-atlas','outbox')}={}){
  issue=issueURL(issue);
  const task=digest(issue);
  const policy=JSON.parse(Buffer.from(token.split('.')[0],'base64').toString());
@@ -109,7 +110,14 @@ export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),root
    if(!Object.keys(args).length&&name==='session_status')return status(load());
    if(!Object.keys(args).length&&name==='flush_session')return run();
    if(!Object.hasOwn(toolspec,name))throw Error('Unknown operation');
-   return run(name,checkpoint({...args,issue}),1,name==='finish_session');
+   const {details,...base}=args;
+   const data=checkpoint({...base,issue});
+   if(details!==undefined){
+    if(!technical)throw Error('Technical opt-in required');
+    data.details=reviewed(details);
+   }
+   if(Buffer.byteLength(JSON.stringify(data))>9900)throw Error('Split into smaller records');
+   return run(name,data,1,name==='finish_session');
   }
  };
 }

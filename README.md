@@ -4,7 +4,7 @@
 
 这里维护开源客户端、Skill 与社区 Issue。查询、起草和查看积分无需登录 Atlas。本站不是硬件厂商的官方服务。
 
-## 接入 MCP 2.2
+## 接入 MCP 2.3
 
 旧的静态目录已停止更新。请重新配置 MCP 和 Skill，1.x 客户端的整库下载方式已停用。需要 Node.js 18.17+。在首页选择 Claude Code、DSH、Codex、Cursor、OpenCode 或 Gemini CLI，复制配置。也可在项目中构建本地客户端：
 

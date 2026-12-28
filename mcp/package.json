@@ -1,6 +1,6 @@
 {
   "name": "ascend-atlas-mcp",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Ascend Atlas: bounded public searches and local drafts",
   "private": true,
   "type": "module",
@@ -27,7 +27,8 @@
     "private-session.mjs",
     "client.mjs",
     "ledger.mjs",
-    "record.mjs"
+    "record.mjs",
+    "technical.mjs"
   ],
   "dependencies": {
     "undici": "6.29.2"

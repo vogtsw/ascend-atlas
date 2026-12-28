@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// Only whitelisted enum values, relative times and local ordinals can cross this boundary.
+// Technical projections and separately reviewed notes require explicit opt-in.
+import {readFileSync} from 'node:fs';
+import {annotate,extraKind,reviewed} from './technical.mjs';
 import {createInterface} from 'node:readline';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
@@ -21,7 +23,7 @@ const phases=new Map(Object.entries({
  'approval/asked':'approval.request','approval/decided':'approval.end','deliverables/presented':'deliverable',
  'command/run':'command.start','command/done':'command.end','agent/error':'agent.error'
 }));
-export function collector(source){
+export function collector(source,technical=false){
  if(!['dsh','codex','dsh-history'].includes(source))throw Error('Unsupported input');
  const calls=new Map();
  let origin,ordinal=0,turns=0,ends=0,errors=0,terminal=false,failed=false;
@@ -61,6 +63,7 @@ export function collector(source){
      outcome='interrupted';failed=true;
     }
    }
+   if(technical&&!kind)kind=extraKind(row,source);
    if(!kind)return;
    origin??=time;
    const event={ms:Math.max(0,time-origin),kind};
@@ -74,7 +77,7 @@ export function collector(source){
     if(outcome==='error')errors++;
    }
    if(outcome)event.outcome=outcome;
-   return event;
+   return technical?annotate(event,row,source):event;
   },
   summary(){
    return {turns,ends,toolErrors:errors,unpaired:calls.size,
@@ -82,8 +85,13 @@ export function collector(source){
   }
  };
 }
-export async function record(input,source,store){
- const parser=collector(source),counts={},hash=createHash('sha256');
+export async function record(input,source,store,{technical=false,notes}={}){
+ if(notes&&!technical)throw Error('Technical opt-in required');
+ let details=notes&&notes!=='-'?reviewed(notes):null;
+ const parser=collector(source,technical),counts={},hash=createHash('sha256');
+ const models=new Set(),tokens={};
+ let usageReports=0;
+
  let batch=[],total=0,bad=0,offset=store?.status().events||0;
  if(store?.status().closed)throw Error('Closed');
  async function flush(closed=false){
@@ -93,14 +101,25 @@ export async function record(input,source,store){
  }
  function push(event){
   hash.update(JSON.stringify(event)+'\n');
+  if(event.agentModel)models.add(event.agentModel);
+  if(event.usage){
+   usageReports++;
+   for(const [k,v] of Object.entries(event.usage))tokens[k]=(tokens[k]||0)+v;
+  }
   counts[event.kind]=(counts[event.kind]||0)+1;total++;batch.push(event);
  }
  for await(const line of createInterface({input,crlfDelay:Infinity})){
   if(!line.trim())continue;
   let row;
   try{row=JSON.parse(line)}catch{bad++;continue}
+  if(notes==='-'&&!details){
+   if(!row.notes||total||bad)throw Error('Expected reviewed notes first');
+   details=reviewed(row.notes);
+   continue;
+  }
   const event=parser.parse(row);
   if(!event)continue;
+  if(technical&&Buffer.byteLength(JSON.stringify([...batch,event]))>10000)await flush();
   push(event);
   if(batch.length>=(source==='dsh-history'?64:16)||event.kind==='turn.end'||
     source!=='dsh-history'&&(event.kind==='turn.start'||event.outcome==='error'))await flush();
@@ -108,19 +127,26 @@ export async function record(input,source,store){
  if(!total)throw Error('No recognized events');
  const summary=parser.summary();
  const closed=summary.complete&&!bad;
+ if(details){
+  await flush();
+  push({kind:'reviewed.details',details});
+ }
  push({kind:closed?'capture.end':'capture.incomplete'});
  await flush(closed);
  return {...store?.status(),preview:!store,source,counts,...summary,complete:closed,malformed:bad,
+  ...(technical?{technical:true,models:[...models],tokens,usageReports}:{}),
   total,digest:hash.digest('hex')};
 }
 async function main(){
- const [issue,source,flag]=process.argv.slice(2);
+ const [issue,source,flag,scope,file,...rest]=process.argv.slice(2);
+ if(rest.length||(scope&&scope!=='--technical')||file&&!scope)throw Error('Invalid options');
+ const options={technical:scope==='--technical',notes:file==='-'?'-':file?JSON.parse(readFileSync(file,'utf8')):null};
  issueURL(issue);
  if(!['--preview','--upload','--retry'].includes(flag))throw Error('Explicit mode required');
  const store=flag==='--preview'?null:ledger(issue,process.env.ATLAS_UPLOAD_TICKET,seal,{session:process.env.ATLAS_SESSION_ID});
  if(flag==='--retry'&&!process.env.ATLAS_SESSION_ID)throw Error('Session required');
  if(store)console.error('Atlas session:',store.status().session);
- const result=flag==='--retry'?await store.flush():await record(process.stdin,source,store);
+ const result=flag==='--retry'?await store.flush():await record(process.stdin,source,store,options);
  console.log(JSON.stringify(result));
  if(result.pending||result.complete===false)process.exitCode=2;
 }

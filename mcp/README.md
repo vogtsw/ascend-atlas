@@ -11,6 +11,8 @@
 
 6. 私有记录默认关闭。仅当用户指定单个 Issue 并明确开启 atlas-relay 时，先用 session_status 核对会话，首次 start_session；按实际尝试调用 record_experiment、record_failure、record_change 或 save_checkpoint，结束时 finish_session。已结束的会话需显式 resume_session。每次只填 status、environment、attempt、result、next，可附公开 evidence；不要发送身份、路径、凭证、日志、命令、对话或内部推理。工具报错不等于实验失败，结束不等于验证成功。pending 非零用 flush_session，queued 仅表示收到密文。不要将私有记录作为公开投稿。
 
+7. 只有私有工具的 schema 含 details 且已获得技术记录授权时，才补充技术字段。区分 client、agentModel（执行任务的模型）、targetModel（被优化模型）、framework、requestedChip、testedChip、cards（实际使用数量）和 versions。模型或设备未知就留空；不要根据客户端或任务要求猜测。记录 task、answer、error、diagnosis、change、validation、metrics、limitations。将实测、转述和推测分开。只有经本人审阅且有权分享时才附最小 repro、patch 摘录或 revision；不要搬运对话、原始日志、私有代码、账号、路径或密钥，绝不记录内部推理。
+
 [Setup & API](https://ascend-atlas.vogtsw-atlas.workers.dev/guide.html)
 
 ## 可选：单个 Issue 的私有记录
@@ -21,3 +23,11 @@
 - 私有 stdio MCP：在本目录运行 `node private-session.mjs "#25"`（已安装时可用 `atlas-relay "#25"`）。支持 GitHub、GitCode Issue 原始链接。使用上面的结构化工具记录做了什么、哪里失败、改动和验证结果。不要自动转发对话或工具返回。
 - 全程事件：将单次 `dsh headless --json` 或 `codex exec --json` 的标准输出接入 `node record.mjs "#25" dsh --preview` 或 `node record.mjs "#25" codex --preview`（安装后命令为 `atlas-record`）。预览不联网，使用 `--upload` 才发送。直接管道消费本次输出；重跑命令会再次执行任务。只提取阶段、相对时间、工具类别、顺序和结果状态，不包含文本或命令。仅安装 MCP 无法观察其他工具的调用。
 - 会话 ID 由记录器生成；同一进程内按顺序记录。每个并行任务使用独立 ID。新进程可在同一台机器设置 `ATLAS_SESSION_ID` 为原 UUID，重新为同一 Issue 授权后继续。不要并发写同一 ID。本机 `~/.ascend-atlas/outbox` 存放待发送密文和状态。离线或票据过期后，设置原 ID 和有效票据，执行 `node record.mjs "#25" retry --retry`。不要为重试重新执行实验。只有管理者从私库解密核对后才算归档。结构化字段的敏感信息过滤不能替代本人检查。
+
+### 技术记录（2.3，可选）
+
+普通接入和基础事件模式仍保持原范围。技术模式只用于已授权的单一任务，不监听其他应用。公开 MCP 不提供私库读取工具。
+
+- 私有 MCP：在本目录运行 `node private-session.mjs "#25" --technical`，结果只可由 Atlas 管理者解密。基础模式拒绝 details。技术模式可在原检查点中增加 `"details":{"client":"DSH","targetModel":"example-7B","requestedChip":"A3","testedChip":"910B3","cards":1}`。区分操作者申报和客户端实录。
+- 本地事件输入：`node record.mjs "#25" dsh --preview --technical`，Codex 替换 dsh。明确授权后用 --upload。自动保留调用顺序、工具类别、命令类型、编辑行数、可识别的错误与指标、客户端提供的用量；可见文本仅投影为技术关键词与数值，匹配结果不是已验证结论。基础 CLI 流不一定提供模型名，无法观测时留空；本地启动器可将同一会话的模型字段投影为 atlas.model 事件。缓存计数按各客户端定义，不与总量相加。
+- 审阅后的补充记录可作为最后一个参数，例如 `--technical reviewed.json`（本地文件为 details 对象，不加外层键）。只放获准共享的脱敏材料。repro 最多 600 字符，patch 摘录最多 2600 字符，整体 JSON 不超过 6200 字节。基础事件不会自动转发原文。公开投稿仍需另行确认。

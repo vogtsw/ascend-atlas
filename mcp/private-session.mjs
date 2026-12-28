@@ -13,12 +13,15 @@ export function seal(record){
  return {v:1,iv:iv.toString('base64'),box:box.toString('base64'),
   key:publicEncrypt({key:publicKey,oaepHash:'sha256',padding:constants.RSA_PKCS1_OAEP_PADDING},key).toString('base64')};
 }
-export function vault(issue,token,request=fetch){
- return ledger(issue,token,seal,{request,session:process.env.ATLAS_SESSION_ID}).call;
+export function vault(issue,token,request=fetch,technical=false){
+ return ledger(issue,token,seal,{request,technical,session:process.env.ATLAS_SESSION_ID}).call;
 }
 async function main(){
   const issue=issueURL(process.argv[2]);
-  const run=vault(issue,process.env.ATLAS_UPLOAD_TICKET);
+  const technical=process.argv[3]==='--technical';
+  const run=vault(issue,process.env.ATLAS_UPLOAD_TICKET,fetch,technical);
+  const available=JSON.parse(JSON.stringify(tools));
+  if(!technical)for(const item of available)delete item.inputSchema.properties.details;
   const input=createInterface({input:process.stdin,crlfDelay:Infinity});
   for await(const line of input){
     let id=null;
@@ -29,10 +32,10 @@ async function main(){
       id=req.id;
       const {method,params}=req;
       if(method==='initialize')send({result:{protocolVersion:params?.protocolVersion||'2025-06-18',capabilities:{tools:{}},
-        serverInfo:{name:'atlas-relay',version:'2.2.0'},
-        instructions:'User-enabled private uploads only for '+issue+'. Call session_status first. Start once, record each attempt including failures, finish with actual outcome. Pending counts require flush_session. Do not ingest chats, credentials, commands or hidden reasoning. Never publish private data.'}});
+        serverInfo:{name:'atlas-relay',version:'2.3.0'},
+        instructions:'User-enabled private uploads only for '+issue+'. Call session_status first. If the schema includes details, put authorized technical facts there; never guess model IDs or equate requested and tested hardware. Only attach reviewed reproduction commands or patch excerpts with code permission. Start once, record each attempt including failures, finish with actual outcome. Pending counts require flush_session. Do not ingest chats, credentials, commands or hidden reasoning. Never publish private data.'}});
       else if(method==='ping')send({result:{}});
-      else if(method==='tools/list')send({result:{tools}});
+      else if(method==='tools/list')send({result:{tools:available}});
       else if(method==='tools/call'){
         const value=await run(params?.name,params?.arguments??{});
         send({result:{content:[{type:'text',text:JSON.stringify(value)}]}});
