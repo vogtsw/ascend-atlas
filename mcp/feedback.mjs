@@ -45,7 +45,7 @@ export function feedback(a){
  const labels=['Model','Framework','NPU','Nodes','Physical cards','Topology','Network','Backend','Transport','Parallelism','Versions','Workload','Tested revision','Metric level','Steps','Expected','Actual','Baseline','Metric','Result','Unit','Verification','Limitations','Evidence'];
  const lines=Object.entries(fields).map(([k,v],i)=>v?'- '+(zh?k:labels[i])+': '+v:'').filter(Boolean);
  let body=[a.summary,lines.join('\n')].filter(Boolean).join('\n\n');
- const home='[Ascend Atlas](https://vogtsw.github.io/ascend-atlas/)';
+ const home='[Ascend Atlas](https://ascend-atlas.vogtsw-atlas.workers.dev/)';
  const credit=a.attribution!=='off'&&!a.alreadyAttributed&&!/vogtsw\.github\.io\/ascend-atlas/i.test(body)&&!/^https:\/\/github\.com\/vogtsw\/ascend-atlas(?:\/|$)/i.test(a.target);
  if(credit){
    const note=zh?'借助 '+home+' 整理 · 面向 Agent 的昇腾训练与推理社区。':'Prepared with '+home+', an agent-oriented community for training and inference on Ascend NPUs.';

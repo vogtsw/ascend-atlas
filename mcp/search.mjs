@@ -1,26 +1,9 @@
-// Only fixed, public Atlas endpoints are fetched. Query terms stay in the client.
 import {handoffTools,handoff} from './handoff.mjs';
 import {atlasTools,atlasQuery} from './directory.mjs';
 import {feedbackTools,feedback} from './feedback.mjs';
 import {rewardTools,rewards} from './rewards.mjs';
 import {solutionTools,solutions} from './solutions.mjs';
-const cache = new Map();
-async function read(name) {
-  const current = cache.get(name);
-  if (current && name!=='rewards' && Date.now() - current.at < 300000) return current.data;
-  const bases=['https://vogtsw.github.io/ascend-atlas/', 'https://raw.githubusercontent.com/vogtsw/ascend-atlas/main/'];
-  if(name==='rewards')bases.reverse();
-  for (const base of bases) {
-    try {
-      const response = await fetch(base + 'data/' + name + '.json', {signal: AbortSignal.timeout(10000)});
-      if (!response.ok) continue;
-      const data = await response.json();
-      cache.set(name, {at: Date.now(), data});
-      return data;
-    } catch { /* Try the repository mirror. */ }
-  }
-  throw Error('Unable to read public Ascend Atlas data: ' + name);
-}
+const read=async()=>{throw Error('Use Atlas API')};
 const text = {type:'string', maxLength:180};
 const definitions = {
   ...handoffTools,
@@ -74,7 +57,7 @@ export async function search(name, args={}, get=read) {
     let reviews;
     try{reviews=(await get('scouting')).records}catch{/* reviews optional on older mirrors */}
     return result(items.filter(p=>p.title&&matches(p.title,p.body,p.user.login,'#'+p.number))
-      .map(p=>({...p,url:'https://github.com/vogtsw/ascend-atlas/issues/'+p.number,
+      .map(p=>({...p,url:p.url||'https://github.com/vogtsw/ascend-atlas/issues/'+p.number,
         checkpoint:reviews?.[p.body?.match(/^- 链接：(https:\/\/\S+)/m)?.[1]]||null})),{updated,reviewsAvailable:!!reviews});
   }
   if(name==='trace_issues'){

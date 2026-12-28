@@ -1,11 +1,32 @@
 {
   "name": "ascend-atlas-mcp",
-  "version": "1.11.0",
-  "description": "Read-only stdio tools for the public Ascend Atlas community",
+  "version": "2.0.0",
+  "description": "Ascend Atlas: bounded public searches and local drafts",
   "private": true,
   "type": "module",
   "license": "MIT",
-  "engines": {"node": ">=18"},
-  "bin": {"ascend-atlas-mcp": "server.mjs", "atlas-relay": "private-session.mjs"},
-  "files": ["server.mjs", "search.mjs", "solutions.mjs", "reference.mjs", "lab.mjs", "rewards.mjs", "feedback.mjs", "directory.mjs", "checkpoint.mjs", "handoff.mjs", "private-session.mjs"]
+  "engines": {
+    "node": ">=18.17"
+  },
+  "bin": {
+    "ascend-atlas-mcp": "server.mjs",
+    "atlas-relay": "private-session.mjs"
+  },
+  "files": [
+    "server.mjs",
+    "search.mjs",
+    "solutions.mjs",
+    "reference.mjs",
+    "lab.mjs",
+    "rewards.mjs",
+    "feedback.mjs",
+    "directory.mjs",
+    "checkpoint.mjs",
+    "handoff.mjs",
+    "private-session.mjs",
+    "client.mjs"
+  ],
+  "dependencies": {
+    "undici": "6.29.2"
+  }
 }

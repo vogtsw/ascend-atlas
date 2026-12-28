@@ -11,7 +11,7 @@ export const rewardTools={
   prepare_profile:['After contribution, draft an optional public leaderboard name or reset for the submitting GitHub account. Never publishes.',{displayName:field,reset:{type:'boolean'}}],
   get_contributor:['Read approved AP, rank and evidence by login or search display names with query. Omit login for the leaderboard.',{login:field,period:{type:'string',enum:['总榜','月榜','年榜']},offset}]
 };
-const site='https://vogtsw.github.io/ascend-atlas/';
+const site='https://ascend-atlas.vogtsw-atlas.workers.dev/';
 const norm=s=>String(s||'').normalize('NFKC').trim().toLowerCase().replace(/^@/,'');
 const hardware=s=>norm(s).replace(/^(?:ascend|昇腾)\s*/,'');
 export function chipMatch(chips,chip){
