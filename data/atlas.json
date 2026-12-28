@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "projects": [
     {
       "id": "vllm",
@@ -16842,6 +16842,31 @@
     "Voxtral-Mini-4B-Realtime-2602": [
       "语音与音频",
       "多模态理解"
+    ],
+    "World2Code": [
+      "世界模型",
+      "三维与空间"
+    ],
+    "Distill-Any-Depth": [
+      "视觉感知",
+      "三维与空间"
+    ],
+    "Slot3R": [
+      "三维与空间"
+    ],
+    "HeadForcing": [
+      "视频生成"
+    ],
+    "FlowDirector": [
+      "视频生成"
+    ],
+    "WorldinWorld": [
+      "世界模型",
+      "视频生成"
+    ],
+    "WorldForge V2": [
+      "世界模型",
+      "视频生成"
     ]
   },
   "modelLeads": [
@@ -17168,6 +17193,69 @@
       "status": "待核实",
       "chips": [],
       "note": "待核对：流式语音识别与首包时延。请补充昇腾版本、卡型和最小可运行示例。"
+    },
+    {
+      "name": "World2Code",
+      "url": "https://kevinwang363.github.io/World2Code/",
+      "task": "世界模型",
+      "status": "待上游发布",
+      "chips": [],
+      "note": "西湖大学 AGI Lab · 张驰课题组。仅公开 6 组演示。完整 Agent 源码与专用视频权重待发布，届时再验证昇腾上的代理视频条件输入和首段生成。",
+      "reference": "https://github.com/Westlake-AGI-Lab/World2Code/blob/c2f7df82aabba8cc709b1e59dbdff40bb5605a01/README.md#timeline"
+    },
+    {
+      "name": "Distill-Any-Depth",
+      "url": "https://github.com/Westlake-AGI-Lab/Distill-Any-Depth",
+      "task": "视觉感知",
+      "status": "待适配",
+      "chips": [],
+      "note": "西湖大学 AGI Lab · 张驰课题组。昇腾单卡优先从 Small（24.8M）开始。替换推理入口的 CUDA 设备选择和自动混合精度，固定单图对比深度图尺寸、有限值与相对误差。",
+      "reference": "https://github.com/Westlake-AGI-Lab/Distill-Any-Depth/blob/6d8f415392eafb49c96a38cc4dedbd09a1607f50/tools/testers/infer.py#L100"
+    },
+    {
+      "name": "Slot3R",
+      "url": "https://github.com/Westlake-AGI-Lab/Slot3R",
+      "task": "三维与空间",
+      "status": "待适配",
+      "chips": [],
+      "note": "西湖大学 AGI Lab · 张驰课题组。基于 Point3R 权重的三维重建方法。确认是否走 cuRoPE2D 扩展，先在昇腾对照二维旋转位置编码，再比较短序列的相机位姿和点云。",
+      "reference": "https://github.com/Westlake-AGI-Lab/Slot3R/blob/0046ebae9bcf4235f1316c6648e7096ab7790b2b/src/croco/models/curope/curope2d.py#L20"
+    },
+    {
+      "name": "HeadForcing",
+      "url": "https://github.com/Westlake-AGI-Lab/HeadForcing",
+      "task": "视频生成",
+      "status": "待适配",
+      "chips": [],
+      "note": "西湖大学 AGI Lab · 张驰课题组。面向长视频的推理方法。先在昇腾验证 Triton KV 历史写入与聚合，对照参考实现检查缓存索引和数值，再接入 LongLive-1.3B。",
+      "reference": "https://github.com/Westlake-AGI-Lab/HeadForcing/blob/483aaf2c041041e640818b710e71356f7970e0e6/utils/triton_kv_update.py#L65"
+    },
+    {
+      "name": "FlowDirector",
+      "url": "https://github.com/Westlake-AGI-Lab/FlowDirector",
+      "task": "视频生成",
+      "status": "待适配",
+      "chips": [],
+      "note": "西湖大学 AGI Lab · 张驰课题组。基于 Wan2.1-T2V-1.3B 的视频编辑方法。检查 FlashAttention 的 CUDA 限制与 SDPA 回退的填充掩码，先在昇腾对照短视频单步输出。",
+      "reference": "https://github.com/Westlake-AGI-Lab/FlowDirector/blob/cecd56e30820b279f35acaa18597f4da25fa4f42/wan/modules/attention.py#L54"
+    },
+    {
+      "name": "WorldinWorld",
+      "url": "https://github.com/Westlake-AGI-Lab/WorldinWorld",
+      "task": "世界模型",
+      "status": "待适配",
+      "chips": [],
+      "note": "西湖大学 AGI Lab · 张驰课题组。基于 LingBot-World 2.0 14B 的视频探索流程。先核对昇腾变长注意力和填充掩码，再复现相机轨迹样例。作者报告 A100 峰值约 72 GB，昇腾显存待测。",
+      "reference": "https://github.com/Westlake-AGI-Lab/WorldinWorld/blob/3933f142f4a312f211cea7159c13e2909718dcf6/lingbot_world/wan/modules/attention.py#L53"
+    },
+    {
+      "name": "WorldForge V2",
+      "url": "https://github.com/Westlake-AGI-Lab/WorldForge",
+      "task": "世界模型",
+      "status": "待适配",
+      "chips": [],
+      "note": "西湖大学 AGI Lab · 张驰课题组。基于 MiniMax H3 的轨迹控制生成流程。上游建议 80 GB GPU。昇腾先验证缓存准备、轨迹 LoRA 加载和单步去噪，再跑 8 步样例，记录峰值显存。",
+      "reference": "https://github.com/Westlake-AGI-Lab/WorldForge/blob/e427f7d416856be7c7d3eeb0d3fd4ffa2e1fdc37/h3_for_worldforge/README.md#L9"
     }
   ]
 }

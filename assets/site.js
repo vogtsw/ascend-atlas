@@ -745,7 +745,7 @@ function taskCard(p) {
  if(p.issue){
    body=`<p>${esc(p.task.accept)}</p>`;
    if(question)body+=reviewTags(p);
-   const source=p.link?ext(p.link,community.taskSource(p.link)+' 原帖'):'';
+   const source=p.link?ext(p.link,community.taskSource(p.link)+(/^https:\/\/github\.com\/[^/]+\/[^/]+\/blob\//.test(p.link)?' 源码':' 原帖')):'';
    const action=question?'参与讨论':p.stage==='已完成'?'查看成果':p.stage==='进行中'?'加入协作':'讨论 / 认领';
    actions=source+ext(repo+'/issues/'+p.issue,action+' · '+p.comments+' 条回复','accent');
  }else{
@@ -1014,10 +1014,11 @@ function troubleshooting(section){
 }
 function leadInfo(m){
  return `<div class="leadBody"><p>${esc(m.note)}</p>
- <div class="pair">${ext(m.url,'模型卡'+(m.pipeline?' · '+m.pipeline:''))}
+ <div class="pair">${ext(m.url,m.reference?'项目主页':'模型卡'+(m.pipeline?' · '+m.pipeline:''))}
+ ${m.reference?ext(m.reference,m.status==='待上游发布'?'上游发布计划':'适配入口'):''}
  ${m.proof?ext(m.proof,'适配资料'):''}
  ${m.operator?'<a class="accent" href="'+esc(route('operators',{q:m.operator}))+'">相关算子 →</a>':''}
- <button class="accent" data-adapt="模型" data-target="${esc(m.name)}" data-source="${esc(m.proof||m.url)}">申请模型适配</button>
+ <button class="accent" data-adapt="模型" data-target="${esc(m.name)}" data-source="${esc(m.proof||m.reference||m.url)}">申请模型适配</button>
  <button class="accent" data-run="new" data-name="${esc(m.name)}">补充方案</button></div></div>`;
 }
 function leadGroup(m,open){

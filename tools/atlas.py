@@ -60,12 +60,14 @@ def validate(d):
     lead_names = set()
     for lead in d.get("modelLeads", []):
         strings(lead, "name url status task note")
-        require(lead["status"] in {"待核实", "适配受阻", "已有方案", "已有补丁"}, lead)
+        require(lead["status"] in {"待核实", "待适配", "待上游发布", "适配受阻", "已有方案", "已有补丁"}, lead)
         require(lead["name"] not in lead_names, lead["name"])
         lead_names.add(lead["name"])
         require(lead["task"] in d["modelTags"][lead["name"]], lead)
         url(lead["url"])
-        if lead["status"] != "待核实" or lead.get("proof"):
+        if lead["status"] in {"待适配", "待上游发布"} or lead.get("reference"):
+            url(lead["reference"])
+        if lead["status"] in {"适配受阻", "已有方案", "已有补丁"} or lead.get("proof"):
             url(lead["proof"])
     for labels in d.get("modelTags", {}).values():
         require(isinstance(labels, list) and labels and len(set(labels)) == len(labels)
