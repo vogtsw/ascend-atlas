@@ -1,6 +1,6 @@
 // Task-bound, write-only ledger. A queue entry is durable before network I/O.
-// The local index stores only counters, random IDs, and receipts, never event content.
-import {randomUUID,createHash} from 'node:crypto';
+// The local index contains task/delivery metadata and hashes, never event content.
+import {randomUUID,createHash,generateKeyPairSync,createPrivateKey,createPublicKey,sign} from 'node:crypto';
 import {readdirSync,mkdirSync,readFileSync,writeFileSync,renameSync,unlinkSync,existsSync} from 'node:fs';
 import {homedir} from 'node:os';
 import {join} from 'node:path';
@@ -8,14 +8,14 @@ import {optionalExperiment,attachExperiment} from './experiment.mjs';
 import {reviewed,detailSchema} from './technical.mjs';
 import {checkpoint,checkpointFields,issueURL} from './checkpoint.mjs';
 
-const outbox=join(homedir(),'.ascend-atlas','outbox');
+export const outbox=join(homedir(),'.ascend-atlas','outbox');
 const api='https://ascend-atlas-relay.vogtsw-atlas.workers.dev/v1/checkpoints';
 const digest=x=>createHash('sha256').update(x).digest('hex');
 const uuid=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
 function write(p,obj){
  const tmp=p+'.'+randomUUID();
- writeFileSync(tmp,JSON.stringify(obj),{mode:0o600,flag:'wx'});
+ writeFileSync(tmp,JSON.stringify(obj),{mode:0o600,flag:'wx',flush:true});
  renameSync(tmp,p);
 }
 const {issue:ignored,...fields}=checkpointFields;
@@ -66,7 +66,8 @@ export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),tech
      writeFileSync(lock,String(process.pid),{flag:'wx',mode:0o600});
    }
    try{
-    const s=load();
+    let s=load();
+    if(s.journal&&(data||s.cancelled||(!s.auto&&!s.closed)))throw Error('Journal is not sendable');
     const fp=data&&digest(JSON.stringify([kind,data]));
     const duplicate=!!fp&&s.last===fp;
     if(data&&!duplicate){
@@ -93,6 +94,18 @@ export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),tech
        if(res.status!==202)break;
        const receipt=await res.json();
        if(!receipt.queued||!uuid.test(receipt.id))break;
+       if(s.journal){
+        // A step may have arrived while this POST awaited its receipt.
+        s=atomic(dir,()=>{
+         const live=load();
+         if(live.cancelled||live.pending[0]!==id)return live;
+         live.receipt=receipt.id;live.pending.shift();write(index,live);
+         return live;
+        });
+        if(s.cancelled)break;
+        unlinkSync(path);
+        continue;
+       }
        s.receipt=receipt.id;
      }catch{
        if(retries++>=1)break;
@@ -125,40 +138,90 @@ export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),tech
  };
 }
 
-// Publish state only after every encrypted piece is durable. A crash before that
-// point must never put a partial submission in the automatic retry queue.
-export function stageSubmission(number,session,records,seal,root=outbox){
- if(!Number.isSafeInteger(number)||number<1||number>999999999||!uuid.test(session))throw Error('Invalid task');
- const issue=issueURL('#'+number);
- const dir=join(root,session);
- mkdirSync(root,{recursive:true,mode:0o700});
- mkdirSync(dir,{mode:0o700});
- const state={task:digest(issue),seq:0,count:0,previous:null,pending:[],closed:true,autoIssue:number};
- for(const {kind,data} of records){
-  const id=randomUUID();
-  const record={id,session,previous:state.previous,seq:++state.seq,at:new Date().toISOString(),kind,data:{...data,issue}};
-  if(kind==='timeline')record.data.offset=state.count;
-  const envelope=seal(record);
-  if(envelope.box.length>16000)throw Error('Batch too large');
-  write(join(dir,id+'.json'),envelope);
-  state.pending.push(id);
-  state.previous=id;
-  state.count+=kind==='timeline'?data.events.length:1;
+// Hold only for synchronous index changes, never across a network operation.
+function atomic(dir,fn){
+ const lock=join(dir,'index.lock');
+ try{writeFileSync(lock,String(process.pid),{flag:'wx',mode:0o600})}
+ catch(e){
+  if(e.code!=='EEXIST')throw e;
+  const pid=Number(readFileSync(lock,'utf8'));
+  try{process.kill(pid,0);throw Error('Busy')}catch(err){if(err.code!=='ESRCH')throw err}
+  unlinkSync(lock);writeFileSync(lock,String(process.pid),{flag:'wx',mode:0o600});
  }
- write(join(dir,'state.json'),state);
- return state;
+ try{return fn()}finally{unlinkSync(lock)}
 }
-export function pendingSubmissions(root=outbox){
+export function journals(root=outbox){
  if(!existsSync(root))return [];
- const pending=[];
+ const entries=[];
  for(const entry of readdirSync(root,{withFileTypes:true})){
   if(!entry.isDirectory()||!uuid.test(entry.name))continue;
   try{
-   const state=read(join(root,entry.name,'state.json'));
-   const n=state.autoIssue;
-   if(Number.isSafeInteger(n)&&n>0&&n<=999999999&&state.closed&&state.pending?.length&&
-      state.task===digest(issueURL('#'+n)))pending.push({issue:n,session:entry.name,pending:state.pending.length});
-  }catch{} // Ignore incomplete staging and legacy sessions.
+   const s=read(join(root,entry.name,'state.json')),n=s.autoIssue;
+   if(Number.isSafeInteger(n)&&n>0&&n<=999999999&&!s.cancelled&&Array.isArray(s.pending)&&
+      s.task===digest(issueURL('#'+n)))entries.push({...s,issue:n,session:entry.name});
+  }catch{} // Incomplete staging or a legacy non-MCP session.
  }
- return pending;
+ return entries.sort((a,b)=>(b.updated||0)-(a.updated||0));
+}
+export function pendingSubmissions(root){
+ return journals(root).filter(s=>s.pending.length&&(s.closed||s.auto)).map(s=>({
+  issue:s.issue,session:s.session,pending:s.pending.length
+ }));
+}
+
+// Per-session signing identity. Only the public verification key travels inside
+// the sealed packet. This proves continuity, not the contributor's real identity.
+export function appendJournal(root=outbox,n,prior,records,seal,meta){
+ const issue=issueURL('#'+n),session=prior?.session||randomUUID();
+ if(!uuid.test(session))throw Error('Invalid session');
+ const dir=join(root,session),index=join(dir,'state.json'),keyFile=join(dir,'signing.pk8');
+ if(!prior){
+  mkdirSync(root,{recursive:true,mode:0o700});mkdirSync(dir,{mode:0o700});
+  const {privateKey}=generateKeyPairSync('ed25519');
+  writeFileSync(keyFile,privateKey.export({format:'der',type:'pkcs8'}),{flag:'wx',mode:0o600,flush:true});
+ }
+ return atomic(dir,()=>{
+  const s=prior?read(index):{journal:1,autoIssue:n,task:digest(issue),session,seq:0,count:0,
+   previous:null,head:null,pending:[],started:Date.now(),hostEvents:0,reported:0,included:0,skipped:0};
+  if(s.closed||s.cancelled||!s.journal||s.task!==digest(issue)||s.session!==session||
+     prior&&s.seq!==prior.seq)throw Error('Stale session');
+  const key=createPrivateKey({key:readFileSync(keyFile),type:'pkcs8',format:'der'});
+  const publicKey=createPublicKey(key).export({type:'spki',format:'der'}).toString('base64');
+  if(s.identity&&s.identity!==digest(publicKey))throw Error('Signing key changed');
+  s.identity=digest(publicKey);
+  Object.assign(s,meta,{updated:Date.now()});
+  for(const {kind,data,aaer} of records){
+   const id=randomUUID(),row={id,session,previous:s.previous,seq:++s.seq,at:new Date().toISOString(),
+    prevHash:s.head,kind,data:{...data,issue}};
+   if(kind==='timeline')row.data.offset=s.count;
+   s.count+=kind==='timeline'?data.events.length:1;
+   if(kind.startsWith('record_'))s.reported++;
+   if(data.details?.experiment)s.included++;
+   if(aaer==='skipped')s.skipped++;
+   if(kind==='finish_session')row.data.manifest={version:1,coverage:s.coverage,events:s.count,
+    chunks:s.seq,hostEvents:s.hostEvents,reported:s.reported,recovered:!!s.recovered,
+    included:s.included,skipped:s.skipped,completeCapture:false};
+   // Sign exactly the UTF-8 bytes embedded as the first JSON member. No
+   // cross-language reserialization of floats or Unicode during verification.
+   const bytes=Buffer.from(JSON.stringify(row));
+   const envelope=seal({signed:row,publicKey,signature:sign(null,bytes,key).toString('base64')});
+   if(envelope.box.length>16000)throw Error('Batch too large');
+   write(join(dir,id+'.json'),envelope);
+   s.pending.push(id);s.previous=id;s.head=digest(bytes);
+  }
+  write(index,s);
+  if(s.closed){try{unlinkSync(keyFile)}catch{}}
+  return s;
+ });
+}
+
+export function discardJournal(root=outbox,prior){
+ const dir=join(root,prior.session),index=join(dir,'state.json');
+ return atomic(dir,()=>{
+  const s=read(index);
+  if(!s.journal||s.closed||s.seq!==prior.seq||s.task!==prior.task)throw Error('Stale session');
+  write(index,{...s,cancelled:true,closed:true,pending:[]});
+  for(const id of s.pending)if(uuid.test(id))try{unlinkSync(join(dir,id+'.json'))}catch{}
+  try{unlinkSync(join(dir,'signing.pk8'))}catch{}
+ });
 }

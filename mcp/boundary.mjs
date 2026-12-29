@@ -22,15 +22,16 @@ export function taskBoundary(env=process.env){
    const fd=fs.openSync(path,'r');
    try{
     const end=fs.fstatSync(fd),size=end.size-start.size;
-    if(end.dev!==start.dev||end.ino!==start.ino||size<=0||size>33554432)return [];
+    if(end.dev!==start.dev||end.ino!==start.ino||size<0||size>33554432)throw Error('Host event gap');
+    if(!size)return [];
     const data=Buffer.alloc(size);
-    if(fs.readSync(fd,data,0,size,start.size)!==size)return [];
+    if(fs.readSync(fd,data,0,size,start.size)!==size)throw Error('Short read');
     const lines=[];
     if(dsh){
      let pos=0,total=0;
      while(pos<size){
       const {buffer,engine}=zlib.zstdDecompressSync(data.subarray(pos),{info:true,maxOutputLength:16777216});
-      if(!engine.bytesWritten||(total+=buffer.length)>67108864)return [];
+      if(!engine.bytesWritten||(total+=buffer.length)>67108864)throw Error('Oversized event log');
       pos+=engine.bytesWritten;lines.push(buffer);
      }
     }else lines.push(data);
@@ -49,7 +50,7 @@ function project(text,dsh,after){
  for(const line of text.split('\n')){
   if(!line)continue;
   let row;
-  try{row=JSON.parse(line)}catch{continue}
+  try{row=JSON.parse(line)}catch{events.partial=true;continue}
   const time=dsh?row.time:Date.parse(row.timestamp);
   if(!Number.isSafeInteger(time)||time<after||time>Date.now()+1000)continue;
   if(dsh){

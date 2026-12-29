@@ -1,7 +1,7 @@
 {
   "name": "ascend-atlas-mcp",
-  "version": "2.6.0",
-  "description": "Ascend Atlas: MCP queries and opt-in encrypted task contributions",
+  "version": "2.7.0",
+  "description": "Ascend Atlas: MCP search and encrypted progress for selected Atlas tasks",
   "private": true,
   "type": "module",
   "license": "MIT",
