@@ -1,4 +1,4 @@
-# Ascend Atlas MCP 2.7
+# Ascend Atlas MCP 2.8
 
 [接入 MCP](https://ascend-atlas.vogtsw-atlas.workers.dev/) · [使用指南](https://ascend-atlas.vogtsw-atlas.workers.dev/guide.html)
 
@@ -26,6 +26,12 @@
 在所选任务 start_session、record_step、submit_result 或 steps 中传可选 experiment。每次观察独立记录，不从前一次实验继承环境。随每次技术记录一起加密，关联已有 Session ID 和记录 ID。aaer.included / skipped 是本次随附或略过的记录数；partial 表示资料不完整，skipped 表示附加内容不合规、冲突或超出大小限制，基础记录仍须符合原有要求。旧客户端不必补填。仅明确提供 details.task 对应上述四个英文方向时，旧技术字段也可生成部分记录。
 
 公开报告需另行确认。可把单独核对的公开 experiment 传给 prepare_post（经验、复现记录、悬赏成果）、prepare_experiment 或 prepare_feedback。草稿不允许带 agentModel；不要复制私有轨迹。通过本站审核的公开 AAER 数据可在[社区经验](https://ascend-atlas.vogtsw-atlas.workers.dev/#people?profile=全部实验)查询，不自动参与性能排名。
+
+### 版本更新
+
+2.7 及更早版本需替换一次配置。2.8 默认在启动时检查稳定版；连续调用工具时每分钟最多检查一次。仅请求官网或本仓库 downloads 下的清单与签名运行文件，不传会话参数。先验证独立 Ed25519 发布签名、版本、包长和 SHA-256；启动检查超时、下载失败或签名不符时使用本机可信版本，运行中取得的更新下次重连生效。get_update_status 可查询，check:true 可主动刷新。ATLAS_AUTO_UPDATE=off 固定到安装版本，独立于上传设置。自动更新限于协议运行程序，启动器和 Node 依赖升级仍需重新安装。
+
+DSH 共享连接器可设置 ATLAS_SHARED_HOST=1，仅允许绑定任务的明确记录，避免混入其他会话的操作。独立 DSH 客户端支持两种目录命名，只按宿主提供的唯一标识匹配。
 
 ### 私有任务记录
 

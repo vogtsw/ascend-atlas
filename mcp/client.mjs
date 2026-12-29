@@ -3,21 +3,10 @@ import {tools as catalogTools} from './search.mjs';
 import {localExperimentTools,localExperiment} from './experiment.mjs';
 export const tools=[...catalogTools,...localExperimentTools];
 const base='https://ascend-atlas.vogtsw-atlas.workers.dev';
-import {EnvHttpProxyAgent,fetch} from 'undici';
-import {execFileSync} from 'node:child_process';
-function systemProxy(){
- if(process.platform!=='win32'||process.env.HTTPS_PROXY||process.env.https_proxy||process.env.HTTP_PROXY||process.env.http_proxy)return;
- try{
-  const ps=process.env.SystemRoot+'/System32/WindowsPowerShell/v1.0/powershell.exe';
-  const value=execFileSync(ps,['-NoProfile','-NonInteractive','-Command',"[System.Net.WebRequest]::GetSystemWebProxy().GetProxy([uri]'"+base+"').AbsoluteUri"],{stdio:['ignore','pipe','ignore'],encoding:'utf8',windowsHide:true,timeout:3500}).trim();
-  const proxy=new URL(value);
-  if(proxy.origin!==base&&['http:','https:'].includes(proxy.protocol))return proxy.href;
- }catch{}
-}
-const dispatcher=new EnvHttpProxyAgent({httpsProxy:systemProxy()});
-export const atlasFetch=(url,options)=>fetch(url,{...options,dispatcher});
+import {atlasFetch} from './transport.mjs';
+export {atlasFetch};
 async function remote(name,args){
- const res=await fetch(base+'/api/v1/tools',{dispatcher,method:'POST',redirect:'error',headers:{'content-type':'application/json'},body:JSON.stringify({name,args}),signal:AbortSignal.timeout(25000)});
+ const res=await atlasFetch(base+'/api/v1/tools',{method:'POST',redirect:'error',headers:{'content-type':'application/json'},body:JSON.stringify({name,args}),signal:AbortSignal.timeout(25000)});
  if(!res.ok)throw Error(res.status===429?'查询过快，请稍后重试':'查询失败，请核对参数 ('+res.status+')');
  return res.json()
 }

@@ -15,7 +15,7 @@ export function modelLabels(client,id){
  const dsh=client==='dsh';
  const cwd=join(dsh?process.env.DSH_HOME||join(homedir(),'.dsh'):process.env.CODEX_HOME||join(homedir(),'.codex'),'sessions');
  try{
-  const pattern=dsh?'*/session-'+id.replace(/^session-/,'')+'/session.v4.jsonl.zstd':'*/*/*/rollout-*-'+id+'.jsonl';
+  const pattern=dsh?['*/session-','*/'].map(p=>p+id.replace(/^session-/,'')+'/session.v4.jsonl.zstd'):'*/*/*/rollout-*-'+id+'.jsonl';
   const files=fs.globSync(pattern,{cwd});
   if(files.length!==1)return [];
   const path=join(cwd,files[0]);
@@ -31,7 +31,7 @@ export function modelLabels(client,id){
    for(const line of lines){
     if(!line.trim())continue;
     const item=JSON.parse(line);
-    if(dsh&&item.type==='session')verified=item.id===id;
+    if(dsh&&item.type==='session')verified=typeof item.id==='string'&&item.id.replace(/^session-/,'')===id.replace(/^session-/,'');
     if(!dsh&&item.type==='session_meta')verified=item.payload?.id===id;
     const model=dsh?(item.type==='assistant/message'&&item.data?.message?.source?.model):
       (item.type==='turn_context'&&item.payload?.model);

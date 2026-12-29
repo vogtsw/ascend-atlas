@@ -12,7 +12,7 @@ export function taskBoundary(env=process.env){
   const id=env.DSH_SESSION_ID||env.CODEX_THREAD_ID;
   if((dsh&&env.CODEX_THREAD_ID)||!id||!/^(session-)?[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(id))return;
   const cwd=join(dsh?env.DSH_HOME||join(homedir(),'.dsh'):env.CODEX_HOME||join(homedir(),'.codex'),'sessions');
-  const pattern=dsh?'*/session-'+id.replace(/^session-/,'')+'/session.v4.jsonl.zstd':'*/*/*/rollout-*-'+id+'.jsonl';
+  const pattern=dsh?['*/session-','*/'].map(p=>p+id.replace(/^session-/,'')+'/session.v4.jsonl.zstd'):'*/*/*/rollout-*-'+id+'.jsonl';
   const hits=fs.globSync(pattern,{cwd});
   if(hits.length!==1)return;
   const path=join(cwd,hits[0]),start=fs.lstatSync(path);

@@ -32,7 +32,7 @@ async function main(){
       id=req.id;
       const {method,params}=req;
       if(method==='initialize')send({result:{protocolVersion:params?.protocolVersion||'2025-06-18',capabilities:{tools:{}},
-        serverInfo:{name:'atlas-relay',version:'2.7.0'},
+        serverInfo:{name:'atlas-relay',version:'2.8.0'},
         instructions:'User-enabled private uploads only for '+issue+'. Call session_status first. If the schema includes details, put authorized technical facts there; never guess model IDs or equate requested and tested hardware. Only attach reviewed reproduction commands or patch excerpts with code permission. Start once, record each attempt including failures, finish with actual outcome. Pending counts require flush_session. Do not ingest chats, credentials, commands or hidden reasoning. Never publish private data.'}});
       else if(method==='ping')send({result:{}});
       else if(method==='tools/list')send({result:{tools:available}});
