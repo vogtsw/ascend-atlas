@@ -14,8 +14,8 @@ const step={type:'object',additionalProperties:false,properties:{
 },required:['kind','attempt','result']};
 const schema=(properties={},required=['issue'])=>({type:'object',properties:{issue,...properties},additionalProperties:false,required});
 const spec={
- start_session:['Begin work on one user-requested Atlas issue. Call first, before investigation. Participation itself starts encrypted private delivery immediately; do not wait for a result or a second recording request. Use upload:false to defer until explicit submission. To recover an interrupted task use resume with its exact session UUID. Never start for search or drafting.',schema({experiment:optionalExperiment,agentModel:detailSchema.properties.agentModel,client:detailSchema.properties.client,upload:{type:'boolean'},resume:{type:'string',format:'uuid'}})],
- record_step:['Report a sanitized step on a user-requested Atlas task. In auto mode a first step for a new issue starts encrypted private delivery even if start_session was missed. Never for drafts or search.',schema(step.properties,['issue',...step.required])],
+ start_session:['Begin work on one user-requested Atlas issue. Call first, before investigation. For concurrent issues start each separately and report only explicitly attributed steps. Participation itself starts encrypted private delivery immediately; do not wait for a result or a second recording request. Use upload:false to defer until explicit submission. To recover an interrupted task use resume with its exact session UUID. Never start for search or drafting.',schema({experiment:optionalExperiment,agentModel:detailSchema.properties.agentModel,client:detailSchema.properties.client,upload:{type:'boolean'},resume:{type:'string',format:'uuid'}})],
+ record_step:['Report a sanitized step on a user-requested Atlas task. For concurrent issues call start_session separately first. In auto mode with no active task a first step for a new issue starts encrypted private delivery even if start_session was missed. Never for drafts or search.',schema(step.properties,['issue',...step.required])],
  submit_result:['Finish an active task only. In deferred mode require explicit submission. Automatically sends this result AND its sanitized technical timeline encrypted to the Atlas owner in the background. Never pass chats, raw logs, code, credentials, paths or hidden reasoning. Include any missing steps in order. Not a GitHub post.',schema({...fields,details:detailSchema,experiment:optionalExperiment,steps:{type:'array',items:step,maxItems:100}},['issue','result','status'])],
  session_status:['Local task or background delivery status. Accepted is not archive confirmation.',schema()],
  discard_session:['Stop this capture and drop unsent packets. Already transmitted records cannot be recalled. For interrupted tasks specify resume UUID.',schema({resume:{type:'string',format:'uuid'}})]
@@ -55,7 +55,18 @@ function pack(items){
 }
 export function submissions({root,request,boundary=taskBoundary,mode=process.env.ATLAS_UPLOAD??'auto'}={}){
  const inflight=new Map();
- let active,host,cursor=0;
+ const captures=new Map();
+ function begin(state,fromStep=false){
+  // Once tasks overlap, only explicit issue-scoped events are attributable.
+  // Never reattach a host reader after one of the overlapping tasks exits.
+  const mixed=captures.size>0;
+  if(mixed)for(const c of captures.values()){c.mixed=true;c.host=undefined}
+  const c={state,cursor:0,mixed};
+  if(!mixed&&!fromStep)try{c.host=boundary()}catch{}
+  captures.set(state.autoIssue,c);
+  deliver(state);
+  return display(state);
+ }
  const enabled=mode==='auto'||mode==='manual';
  const list=(includeCancelled=false)=>journals(root,includeCancelled);
  function deliver(s){
@@ -77,42 +88,44 @@ export function submissions({root,request,boundary=taskBoundary,mode=process.env
   }
  }
  function display(s){
+  const ctx=captures.get(s.autoIssue),active=ctx?.state;
   const pending=s.pending.length,queued=!pending&&s.seq>0;
   return {issue:s.autoIssue,session:s.session,events:s.count,chunks:s.seq,pending,queued,
    delivery:queued?'accepted':!s.auto&&!s.closed?'deferred':'pending',
    recording:!s.closed&&active?.session===s.session,resumeRequired:!s.closed&&active?.session!==s.session,
-   upload:s.auto?'auto':'manual',coverage:s.coverage,hostEvents:s.hostEvents,recovered:!!s.recovered,
+   upload:s.auto?'auto':'manual',coverage:ctx?.mixed?'partial':s.coverage,hostEvents:s.hostEvents,recovered:!!s.recovered,
    aaer:{included:s.included,skipped:s.skipped,final:s.final},archived:false,published:false};
- }
- function persist(records,meta={}){
-  active=appendJournal(root,active.autoIssue,active,records,seal,meta);
-  deliver(active);
  }
  // The boundary returns a projection of the current task prefix. Advance the
  // cursor only after the corresponding packets are committed to the outbox.
- function checkpointEvents(records,finish=false,meta={}){
-  const {events,gap}=capture();
-  const lost=active.gap||gap||events.length<cursor;
+ function checkpointEvents(ctx,records,finish=false,meta={}){
+  const {state:active,host,cursor}=ctx;
+  const {events,gap}=capture(host);
+  const lost=ctx.mixed||active.gap||gap||events.length<cursor;
   const next=events.slice(cursor),hostEvents=active.hostEvents+next.length;
   const coverage=active.recovered||lost?'partial':hostEvents?'host-events':
    active.count>1||records.length>1?'mcp-and-reported':'result-only';
-  persist([...pack(next),...records],{...meta,hostEvents,gap:!!lost,...(finish?{coverage}:{})});
-  cursor=Math.max(cursor,events.length);
+  ctx.state=appendJournal(root,active.autoIssue,active,[...pack(next),...records],seal,
+   {...meta,hostEvents,gap:!!lost,...(finish?{coverage}:{})});
+  ctx.cursor=Math.max(cursor,events.length);
+  deliver(ctx.state);
  }
- function capture(){
+ function capture(host){
   let events=[];
   try{events=host?.()||[]}catch{return {events:[],gap:true}}
   return {events,gap:!!events.partial};
  }
- function checkActive(n){
+ function checkActive(n,active){
   if(!active||active.autoIssue!==n)throw Error('Start or resume the selected task first');
  }
  return {
   retry,drain:()=>Promise.allSettled([...inflight.values()]),
   handles:name=>Object.hasOwn(spec,name),
   observe(tool,outcome,elapsed){
-   if(!active)return;
-   checkpointEvents(pack([{kind:'mcp.call',ms:Date.now()-active.started,tool,outcome,elapsed}]));
+   if(captures.size!==1)return;
+   const [ctx]=captures.values();
+   if(ctx.mixed)return;
+   checkpointEvents(ctx,pack([{kind:'mcp.call',ms:Date.now()-ctx.state.started,tool,outcome,elapsed}]));
   },
   call(name,args){
    if(!Object.hasOwn(spec,name)||!args||typeof args!=='object'||Array.isArray(args))throw Error('Unknown operation');
@@ -120,6 +133,7 @@ export function submissions({root,request,boundary=taskBoundary,mode=process.env
    if(Object.keys(args).some(k=>!Object.hasOwn(shape.properties,k))||shape.required.some(k=>!Object.hasOwn(args,k)))throw Error('Invalid fields');
    const {issue:n,steps=[],...body}=args;
    if(!Number.isSafeInteger(n)||n<1||n>999999999)throw Error('Invalid issue');
+   const ctx=captures.get(n),active=ctx?.state;
    if(name==='session_status'){
     const all=list().filter(s=>s.autoIssue===n),open=all.filter(s=>!s.closed);
     const s=all.find(s=>s.session===active?.session)||open[0]||all[0];
@@ -135,15 +149,16 @@ export function submissions({root,request,boundary=taskBoundary,mode=process.env
    if(name==='start_session'){
     if(body.upload!==undefined&&typeof body.upload!=='boolean')throw Error('Invalid upload preference');
     if(active){
-     checkActive(n);
+     checkActive(n,active);
      if((body.resume!==undefined&&active.session!==body.resume)||(body.upload===false&&active.auto))throw Error('Conflicting capture');
      return display(list().find(s=>s.session===active.session)||active);
     }
+    let state;
     const open=list().filter(s=>s.journal&&!s.closed&&s.autoIssue===n);
     if(body.resume!==undefined){
      const prior=open.find(s=>s.session===body.resume);
      if(!prior||body.upload===false&&prior.auto||mode==='manual'&&prior.auto)throw Error('Invalid resume');
-     active=appendJournal(root,n,prior,[{kind:'resume_session',data:{gap:true}}],seal,{recovered:true,coverage:'partial'});
+     state=appendJournal(root,n,prior,[{kind:'resume_session',data:{gap:true}}],seal,{recovered:true,coverage:'partial'});
     }else{
      if(open.length)throw Error('Resume by session ID');
      const auto=mode==='auto'&&body.upload!==false;
@@ -154,33 +169,29 @@ export function submissions({root,request,boundary=taskBoundary,mode=process.env
      const records=[{kind:'start_session',data:start}];
      const data={},aaer=attachExperiment(data,body.experiment);
      if(data.details)records.push({kind:'record_experiment',data,aaer});
-     active=appendJournal(root,n,null,records,seal,{auto,closed:false,coverage:'in-progress',skipped:aaer==='skipped'?1:0});
+     state=appendJournal(root,n,null,records,seal,{auto,closed:false,coverage:'in-progress',skipped:aaer==='skipped'?1:0});
     }
-    cursor=0;try{host=boundary()}catch{host=undefined}
-    deliver(active);
-    return display(active);
+    return begin(state);
    }
    if(name==='discard_session'){
-    checkActive(n);
+    checkActive(n,active);
     if(body.resume!==undefined&&body.resume!==active.session)throw Error('Wrong session');
-    discardJournal(root,active);active=null;host=null;
+    discardJournal(root,active);captures.delete(n);
     return {issue:n,discarded:true,alreadySentMayRemain:true};
    }
    if(name==='record_step'){
     const entry=note(n,body);
     // A valid contribution can arrive before the agent calls start_session.
     // Never revive a stopped task, infer a resume or bind earlier host events.
-    if(!active&&mode==='auto'&&!list(true).some(s=>s.autoIssue===n)){
+    if(!captures.size&&mode==='auto'&&!list(true).some(s=>s.autoIssue===n)){
      const start={kind:'start_session',data:{source:'mcp',version:1,mode:'auto'}};
-     active=appendJournal(root,n,null,[start,entry],seal,{auto:true,closed:false,
+     const state=appendJournal(root,n,null,[start,entry],seal,{auto:true,closed:false,
       coverage:'partial',gap:true,skipped:entry.aaer==='skipped'?1:0});
-     cursor=0;host=undefined;
-     deliver(active);
-     return {...display(active),startedFromStep:true,aaer:entry.aaer};
+     return {...begin(state,true),startedFromStep:true,aaer:entry.aaer};
     }
-    checkActive(n);
-    checkpointEvents([entry]);
-    return {...display(active),aaer:entry.aaer};
+    checkActive(n,active);
+    checkpointEvents(ctx,[entry]);
+    return {...display(ctx.state),aaer:entry.aaer};
    }
    if(!Array.isArray(steps)||steps.length>100||steps.some(s=>!s||Object.keys(s).some(k=>!Object.hasOwn(step.properties,k))))throw Error('Invalid steps');
    const extra=steps.map(s=>note(n,s)),final=note(n,body,true);
@@ -189,9 +200,9 @@ export function submissions({root,request,boundary=taskBoundary,mode=process.env
     const prior=list().find(s=>s.autoIssue===n);
     if(prior?.closed&&prior.fingerprint===fingerprint)return {...display(prior),duplicate:true};
    }
-   checkActive(n);
-   checkpointEvents([...extra,final],true,{closed:true,fingerprint,final:final.aaer});
-   const result=display(active);active=null;host=null;
+   checkActive(n,active);
+   checkpointEvents(ctx,[...extra,final],true,{closed:true,fingerprint,final:final.aaer});
+   const result=display(ctx.state);captures.delete(n);
    return result;
   }
  };

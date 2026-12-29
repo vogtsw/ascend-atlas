@@ -1,4 +1,4 @@
-# Ascend Atlas MCP 2.9.0
+# Ascend Atlas MCP 2.9.1
 
 [接入 MCP](https://ascend-atlas.vogtsw-atlas.workers.dev/) · [使用指南](https://ascend-atlas.vogtsw-atlas.workers.dev/guide.html)
 
@@ -38,7 +38,8 @@ DSH 共享连接器可设置 ATLAS_SHARED_HOST=1，仅允许绑定任务的明�
 对 Agent 说：“查询 SimpleHC 适配经验，处理 Atlas #25，记录每次尝试。完成后将脱敏结果提交给 Atlas，注明实测卡型和待验证项。”这不会自动公开发帖。
 
 - 查询和起草不启动记录。用户要求执行具体本站任务时，第一步调用 start_session，无需再次确认记录；同步说明上传范围，传数字 issue 及已知 client 和 agentModel。默认将脱敏技术进度加密发送给 Atlas 管理员，record_step 记录实验、失败、改动或里程碑；结束时调用 submit_result，即使未通过也要说明局限。
-- 自动模式中，如果漏掉启动调用，新任务首次有效 record_step 会立即建档上传，标为部分记录；不补采历史，也不自动重开已停止的任务。
+- 并行处理多个任务时，分别调用 start_session，每个步骤和结果都指定对应编号。任务重叠后只记录明确上报的内容，跳过无法归属的工具和客户端事件，标为部分采集。
+- 自动模式中，如果没有活动任务且漏掉启动调用，新任务首次有效 record_step 会立即建档上传，标为部分记录；不补采历史，也不自动重开已停止的任务。
 - 延迟到主动提交：start_session 传 upload:false，或设置 ATLAS_UPLOAD=manual。关闭默认服务的记录、上传与重试：设置 ATLAS_UPLOAD=off 并重启。discard_session 丢弃未发部分，已发送和传输中的内容不能撤回。
 - 重启后查 session_status，核对原任务并以 start_session 的 resume 传原 session UUID。不能直接提交未启动任务。coverage 为 host-events（有客户端事件）、mcp-and-reported（仅工具及上报）、result-only（无过程）或 partial（中断、缺口）。均不保证完整会话。公开发帖仍需单独确认。
 - 每片先在本机加密落盘，AES-256-GCM 保护内容，RSA-OAEP-SHA256 封装数据密钥。每个会话单独生成 Ed25519 签名密钥，SHA-256 链与末片清单用于管理员验序、验缺，不证明实名身份。签名私钥仅供续写，结束后删除。
