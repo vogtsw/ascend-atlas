@@ -1,4 +1,4 @@
-# Ascend Atlas MCP 2.8.1
+# Ascend Atlas MCP 2.9.0
 
 [接入 MCP](https://ascend-atlas.vogtsw-atlas.workers.dev/) · [使用指南](https://ascend-atlas.vogtsw-atlas.workers.dev/guide.html)
 
@@ -44,3 +44,13 @@ DSH 共享连接器可设置 ATLAS_SHARED_HOST=1，仅允许绑定任务的明�
 - 每片先在本机加密落盘，AES-256-GCM 保护内容，RSA-OAEP-SHA256 封装数据密钥。每个会话单独生成 Ed25519 签名密钥，SHA-256 链与末片清单用于管理员验序、验缺，不证明实名身份。签名私钥仅供续写，结束后删除。
 - 自动附带该任务内 Atlas 工具名称、耗时和状态。若客户端向进程提供精确会话标识，且本机支持读取匹配的增量事件，可提取任务期间的步骤、工具类别、报错、改动统计、指标、用量及模型标识。不会扫描其他对话、上传整段聊天、原始命令、文件、工具输出或内部推理。无客户端事件时，仅有 MCP 活动与上报信息。缺失信息不代表未做过实验。
 - session_status 查看 pending 或 accepted。自动申请只写凭证，后台失败时保留本机密文，运行中及重启后重试。accepted 仅指中转已接收。密文经 Cloudflare 归档 GitHub 私库，只有 Atlas 管理者可解密。中转端可见所选编号、时间和密文大小。不要提交私人信息或凭据。
+
+## 推理性能对照
+
+用 list_inference_baselines 查询。例如：
+```json
+{"model":"DeepSeek-V4-Pro","chip":"A3","mtpDepth":3,"objective":"maximize_output_throughput","maxTTFTMs":65000}
+```
+默认比较输出吞吐。metric 支持 outputTokensPerSec、ttftMs、tpotMs、e2eMs、tokensPerCardSec、requestsPerSec、goodputRps、peakGiB。按 cards、precision、framework、concurrency、inputTokens、outputTokens、mtpDepth、maxTTFTMs、maxTPOTMs、maxE2EMs 筛选。只看可排名数据传 rankedOnly: true。仅同组比较，improvementPct 为正代表改善。MTP 接受率不能换算成速度。未提供的值不外推。单卡折算只使用物理卡数。
+
+用 get_experiment_schema(profile: inference) 查看投机推理配置和测量字段。填实测端到端时延，区分仅解码与服务输出吞吐，Goodput 注明 SLO。仅选择可以公开的实验信息投稿。

@@ -22,3 +22,5 @@ node server.mjs
 - 查询参数发往 Atlas，仅使用已脱敏关键词。投稿正文在本地预览，需本人确认。只在获授权的设备上执行实验。
 - 使用网页「投稿」或 MCP 的 prepare_post 起草，保留标题前缀（如 [Atlas:经验]）。本人确认后用本地授权的 GitHub 账号或浏览器在本仓库发 Issue。发布即公开，Atlas 审核后收录；评论留在原 Issue。代码 PR 提交到对应项目，注明原始证据和复测条件。请勿将凭据交给 Atlas。
 - 联系：m_wu@foxmail.com
+
+[推理性能榜](https://ascend-atlas.vogtsw-atlas.workers.dev/#board) · 默认比较同场景的服务输出吞吐，支持时延、单卡吞吐和 MTP 条件筛选。详见 [MCP 查询示例](mcp/README.md)。

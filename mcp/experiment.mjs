@@ -11,7 +11,7 @@ const extensions={
    sourceMemory:choice('HBM','Host'),targetMemory:choice('HBM','Host'),direction:choice('Pull','Push'),
    senderPageKiB:positive,receiverPageKiB:positive,senderGiB:number,receiverGiB:number,
    fabricMemory:flag,kvLayout:label,blockSize:positive,kvHeads:positive,payloadBytes:positive},
- inference:{inputTokens:positive,outputTokens:positive,concurrency:positive,prefillTP:positive,decodeTP:positive,decodeDP:positive,
+ inference:{speculation:label,mtpDepth:positive,sloTTFTMs:positive,sloTPOTMs:positive,sloE2EMs:positive,inputTokens:positive,outputTokens:positive,concurrency:positive,prefillTP:positive,decodeTP:positive,decodeDP:positive,
    backend:label,direction:choice('Pull','Push'),actualNetwork:label,kvLayout:label,cache:choice('cold','warm','disabled')},
  training:{algorithm:label,steps:positive,sequenceLength:positive,globalBatch:positive,microBatch:positive,optimizer:label,dp:positive,tp:positive,pp:positive}
 };
@@ -30,6 +30,9 @@ const common={
 export const metricMap={
  kernelMs:['Operator','ms'],tflops:['Operator','TFLOPS'],kvBytes:['Transfer','bytes'],bandwidth:['Transfer','GB/s'],transferMs:['Transfer','ms'],
  peakGiB:['Runtime','GiB'],compileMs:['Runtime','ms'],registrationMs:['Runtime','ms'],
+ e2eMs:['End-to-End','ms'],outputTokensPerSec:['End-to-End','tokens/s'],requestsPerSec:['End-to-End','requests/s'],
+ goodputRps:['End-to-End','requests/s'],acceptancePct:['Runtime','%'],meanAcceptedTokens:['Runtime','tokens'],
+ decodeTokensPerSec:['Runtime','tokens/s'],decodeSpeedup:['Runtime','x'],extraGiB:['Runtime','GiB'],
  ttftMs:['End-to-End','ms'],tpotMs:['End-to-End','ms'],tokensPerSec:['End-to-End','tokens/s'],tokensPerCardSec:['End-to-End','tokens/s/card'],
  stepMs:['End-to-End','ms'],loss:['Quality','loss'],maxAbsError:['Quality','absolute'],accuracy:['Quality','%']
 };
@@ -68,10 +71,12 @@ export function validateExperiment(input){
   record.measurements=[];
   for(const m of input.measurements){
    const [level,unit]=metricMap[m.metric],key=m.metric+':'+m.statistic;
-   if(seen.has(key)||m.level&&m.level!==level||m.unit&&m.unit!==unit||m.metric==='accuracy'&&m.value>100)return invalid('metric, level, unit or duplicate');
+   if(seen.has(key)||m.level&&m.level!==level||m.unit&&m.unit!==unit||['accuracy','acceptancePct'].includes(m.metric)&&m.value>100)return invalid('metric, level, unit or duplicate');
    seen.add(key);record.measurements.push({...m,level,unit});
   }
  }
+ if(input.mtpDepth&&input.speculation&&input.speculation!=='MTP')return invalid('mtpDepth needs MTP');
+ if(input.measurements?.some(m=>m.metric==='goodputRps')&&!input.sloTTFTMs&&!input.sloTPOTMs&&!input.sloE2EMs)return invalid('Goodput requires an explicit SLO');
  const fail=input.firstFailedStage;
  if(fail&&input.checks?.[fail]&&input.checks[fail]!=='failed'||input.outcome==='passed'&&(fail||Object.values(input.checks||{}).includes('failed')))return invalid('Contradictory stage or outcome');
  const required=['chip','cards','framework','frameworkVersion','cann','outcome'];
@@ -100,7 +105,7 @@ const probes={
 const defaults={
  operator:'从目标模型实际执行中获取 Shape、布局和精度；先对照参考结果，再同步计时，分开测 Prefill 和 Decode。',
  communication:'对照请求与实际网络，使用相同内存类型做最小传输并校验内容，再逐级放大。',
- inference:'固定输入输出长度、缓存和并发，对照输出一致性，分别测首字延迟与吞吐。',
+ inference:'固定输入输出长度、缓存、并发和投机配置，先验正确性。分别测输出吞吐、TTFT、TPOT、E2E，记录实际卡数与 MTP 深度、接受率。',
  training:'固定批量、序列长度和随机种子，先核对一步损失与梯度，再测稳态步时。'
 };
 function compare(left,right){
@@ -134,6 +139,7 @@ export function localExperiment(name,a){
    if(!profile.enum.includes(a.profile))return invalid('profile');
    return {schemaVersion:'0.1',schema:{type:'object',properties:fields(a.profile),required:['profile'],additionalProperties:false},
     recommended:['chip','cards','framework','frameworkVersion','cann','outcome',...minimum[a.profile]],metricMap,
+    ...(a.profile==='inference'?{suggestedMetrics:['outputTokensPerSec','ttftMs','tpotMs','e2eMs','tokensPerCardSec','requestsPerSec','goodputRps','peakGiB'],speculativeFields:['speculation','mtpDepth','acceptancePct','meanAcceptedTokens','decodeSpeedup','extraGiB'],guidance:'Report correctness, output only (not input, total or decode-only), measured E2E, physical card count and explicit Goodput SLO. Omit missing measurements.'}:{}),
     note:'只填已知技术事实。chip 为实测，requestedChip 为目标。失败时标首次失败阶段，未执行填 not_run。指标自动补齐层级和单位。'};
  }
  if(name==='compare_experiments')return compare(a.left,a.right);
