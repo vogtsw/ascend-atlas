@@ -1,5 +1,7 @@
 import {search as local} from './search.mjs';
-export {tools} from './search.mjs';
+import {tools as catalogTools} from './search.mjs';
+import {localExperimentTools,localExperiment} from './experiment.mjs';
+export const tools=[...catalogTools,...localExperimentTools];
 const base='https://ascend-atlas.vogtsw-atlas.workers.dev';
 import {EnvHttpProxyAgent,fetch} from 'undici';
 import {execFileSync} from 'node:child_process';
@@ -20,6 +22,7 @@ async function remote(name,args){
  return res.json()
 }
 export async function search(name,args={}){
+ if(localExperimentTools.some(t=>t.name===name))return localExperiment(name,args);
  if(!name.startsWith('prepare_')&&name!=='estimate_resources')return remote(name,args);
  // Only look up a record ID, never forward draft text.
  const get=async k=>{

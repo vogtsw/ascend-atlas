@@ -1,3 +1,4 @@
+import {optionalExperiment,publicBlock} from './experiment.mjs';
 import {handoffTools,handoff} from './handoff.mjs';
 import {atlasTools,atlasQuery} from './directory.mjs';
 import {feedbackTools,feedback} from './feedback.mjs';
@@ -7,7 +8,7 @@ const read=async()=>{throw Error('Use Atlas API')};
 const text = {type:'string', maxLength:180};
 const definitions = {
   prepare_post:['Draft a public Atlas GitHub issue locally. For bounty results include task ID and a public evidence URL. No upload or login.',{
-    kind:{type:'string',enum:['提问','任务','经验','适配需求','复现记录','论文','悬赏成果']},title:{type:'string',maxLength:120},body:{type:'string',maxLength:3000},task:text,link:{type:'string',maxLength:350}
+    experiment:optionalExperiment,kind:{type:'string',enum:['提问','任务','经验','适配需求','复现记录','论文','悬赏成果']},title:{type:'string',maxLength:120},body:{type:'string',maxLength:3000},task:text,link:{type:'string',maxLength:350}
   }],
   ...handoffTools,
   ...atlasTools,
@@ -51,7 +52,8 @@ export async function search(name, args={}, get=read) {
       if(!/^https:\/\/\S+$/.test(link)||u.username||u.password)throw Error('需要公开 HTTPS 链接');
     }
     if(kind==='悬赏成果'&&(!link||!task||!/^[\w.-]+$/.test(task)))throw Error('请提供任务 ID 和公开证据');
-    return {published:false,title:'[Atlas:'+kind+'] '+title.trim(),body:[kind==='悬赏成果'&&'- 任务：'+task,link&&'- 链接：'+link,'\n'+body.trim()].filter(Boolean).join('\n').trim()};
+    if(args.experiment&&!['经验','复现记录','悬赏成果'].includes(kind))throw Error('AAER requires an experience, trial or bounty result');
+    return {published:false,title:'[Atlas:'+kind+'] '+title.trim(),body:[kind==='悬赏成果'&&'- 任务：'+task,link&&'- 链接：'+link,'\n'+body.trim()].filter(Boolean).join('\n').trim()+(args.experiment?publicBlock(args.experiment):'')};
   }
   if(name==='prepare_feedback')return feedback(args);
   if(Object.hasOwn(rewardTools,name))return rewards(name,args,get);
@@ -87,7 +89,7 @@ export async function search(name, args={}, get=read) {
       .sort((a,b)=>b.updated.localeCompare(a.updated));
     return result(rows,{incomplete:!!(issues.failed?.length||progress.failed?.length)});
   }
-  const {date,projects,models,papers,receipts,modelTags={},modelLeads=[]}=await get('atlas');
+  const {date,projects,models,papers,receipts,modelTags={},modelLeads=[],modelAliases={},modelTasks={},modelSeries={}}=await get('atlas');
   if(name==='search_papers')return result(papers.filter(p=>matches(p.title,p.tags,p.date,p.url))
     .sort((a,b)=>b.date.localeCompare(a.date)),{date});
   if(name==='search_frameworks')return result(projects.filter(p=>hardware(p)&&matches(p.id,p.name,p.alias,p.group,p.summary,p.detail)),{date});
@@ -99,13 +101,13 @@ export async function search(name, args={}, get=read) {
     if(!hardware(m)||(args.scene&&args.scene!==scene)||(args.experienceOnly&&!m.topic))continue;
     if(args.framework&&![p.id,p.name].some(f=>normalize(f)===normalize(args.framework)))continue;
     if(args.category&&!modelTags[m.name]?.includes(args.category))continue;
-    if(!matches(m.name,modelTags[m.name],m.route,m.note,m.topic,m.chips,m.url,p.id,p.name,scene))continue;
+    if(!matches(m.name,modelAliases[m.name],modelTasks[m.name],modelSeries[m.name],m.revisionLabel,modelTags[m.name],m.route,m.note,m.topic,m.chips,m.url,p.id,p.name,scene))continue;
     rows.push({...m,categories:modelTags[m.name]||[],scene,framework:p.name,receipts:receipts.filter(r=>r.config===m.id)});
   }
   if(args.includeLeads&&!args.framework&&!args.experienceOnly&&!args.scene){
     for(const m of modelLeads){
       const categories=modelTags[m.name]||[];
-      if(hardware(m)&&(!args.category||categories.includes(args.category))&&matches(m.name,m.pipeline,m.status,categories,m.note,m.operator,m.url))
+      if(hardware(m)&&(!args.category||categories.includes(args.category))&&matches(m.name,modelAliases[m.name],modelTasks[m.name],modelSeries[m.name],m.pipeline,m.status,categories,m.note,m.operator,m.url))
         rows.push({...m,categories,lead:true,scene:null,framework:null,receipts:[]});
     }
   }

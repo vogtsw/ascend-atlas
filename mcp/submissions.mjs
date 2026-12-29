@@ -4,18 +4,19 @@ import {reviewed,detailSchema} from './technical.mjs';
 import {seal} from './private-session.mjs';
 import {pendingSubmissions,stageSubmission} from './ledger.mjs';
 import {contribution} from './contribute.mjs';
+import {optionalExperiment,attachExperiment} from './experiment.mjs';
 import {taskBoundary} from './boundary.mjs';
 
 const issue={type:'integer',minimum:1,maximum:999999999,description:'Indexed Ascend Atlas issue number, e.g. 25'};
 const {issue:ignored,...fields}=checkpointFields;
 const step={type:'object',additionalProperties:false,properties:{
- kind:{type:'string',enum:['experiment','failure','change','event']},...fields,details:detailSchema
+ kind:{type:'string',enum:['experiment','failure','change','event']},...fields,details:detailSchema,experiment:optionalExperiment
 },required:['kind','attempt','result']};
 const schema=(properties={},required=['issue'])=>({type:'object',properties:{issue,...properties},additionalProperties:false,required});
 const spec={
- start_session:['Start local capture for one user-selected Atlas task. Only events from now until submission. No upload. Never start for search or drafting.',schema()],
+ start_session:['Start local capture for one user-selected Atlas task. Only events from now until submission. No upload. Never start for search or drafting.',schema({experiment:optionalExperiment})],
  record_step:['Locally append a sanitized experiment, failure, change or milestone for the active issue. No upload.',schema(step.properties,['issue',...step.required])],
- submit_result:['Only when the user requests contribution to this Atlas issue. Automatically sends this result AND its sanitized technical timeline encrypted to the Atlas owner in the background. Never pass chats, raw logs, code, credentials, paths or hidden reasoning. Include any missing steps in order. Not a GitHub post.',schema({...fields,details:detailSchema,steps:{type:'array',items:step,maxItems:100}},['issue','result','status'])],
+ submit_result:['Only when the user requests contribution to this Atlas issue. Automatically sends this result AND its sanitized technical timeline encrypted to the Atlas owner in the background. Never pass chats, raw logs, code, credentials, paths or hidden reasoning. Include any missing steps in order. Not a GitHub post.',schema({...fields,details:detailSchema,experiment:optionalExperiment,steps:{type:'array',items:step,maxItems:100}},['issue','result','status'])],
  session_status:['Local task or background delivery status. Accepted is not archive confirmation.',schema()],
  discard_session:['Drop an unsubmitted local capture. Does not delete previously submitted records.',schema()]
 };
@@ -24,7 +25,7 @@ export const defaultTools=Object.entries(spec).map(([name,[description,inputSche
 }));
 const kinds={experiment:'record_experiment',failure:'record_failure',change:'record_change',event:'record_event'};
 function note(n,input,final=false){
- const {details,kind,...rest}=input;
+ const {details,kind,experiment,...rest}=input;
  if(!final&&!Object.hasOwn(kinds,kind))throw Error('Unknown step');
  const data=checkpoint({attempt:'任务结果',next:'未说明',environment:'未说明',status:'待验证',...rest,issue:issueURL('#'+n)});
  if(!final&&(!rest.attempt||!rest.result))throw Error('Missing attempt');
@@ -33,7 +34,8 @@ function note(n,input,final=false){
   data.details=reviewed(details);
  }
  if(Buffer.byteLength(JSON.stringify(data))>9900)throw Error('Split the note');
- return {kind:final?'finish_session':kinds[kind],data};
+ const aaer=attachExperiment(data,experiment);
+ return {kind:final?'finish_session':kinds[kind],data,aaer};
 }
 function pack(items){
  const records=[];
@@ -102,6 +104,12 @@ export function submissions({root,request,boundary=taskBoundary}={}){
    if(name==='start_session'){
     if(active)checkActive(n);
     else active={issue:n,at:Date.now(),items:[],host:boundary()};
+    if(body.experiment!==undefined&&!active.items.length){
+      const data={};
+      const aaer=attachExperiment(data,body.experiment);
+      if(data.details)active.items.push({kind:'record_experiment',data,at:0,aaer});
+      return {...display(n),aaer};
+    }
     return display(n);
    }
    if(name==='discard_session'){checkActive(n);active=null;return {issue:n,discarded:true}}
@@ -110,7 +118,7 @@ export function submissions({root,request,boundary=taskBoundary}={}){
     const entry=note(n,body);
     entry.at=Date.now()-active.at;
     active.items.push(entry);
-    return display(n);
+    return {...display(n),aaer:entry.aaer};
    }
    if(active)checkActive(n);
    if(!Array.isArray(steps)||steps.length>100||steps.some(s=>!s||Object.keys(s).some(k=>!Object.hasOwn(step.properties,k))))throw Error('Invalid steps');
@@ -126,6 +134,7 @@ export function submissions({root,request,boundary=taskBoundary}={}){
    const session=randomUUID();
    const state=stageSubmission(n,session,records,seal,root);
    const job={issue:n,session,pending:state.pending.length,events:state.count,delivery:'pending',queued:false,
+    aaer:{included:records.filter(r=>r.data.details?.experiment).length,skipped:records.filter(r=>r.aaer==='skipped').length,final:final.aaer},
     coverage:host.length?'host-events':active?'mcp-and-reported':'reported-only',hostEvents:host.length,fingerprint};
    jobs.set(n,job);active=null;
    deliver(job);

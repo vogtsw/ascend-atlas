@@ -1,4 +1,5 @@
 // Local drafts only. Never contact a repository or read the user's environment.
+import {optionalExperiment,publicBlock} from './experiment.mjs';
 const short={type:'string',maxLength:180}, detail={...short,maxLength:900};
 export const level={type:'string',enum:['Operator','Transfer','Runtime','End-to-End','Quality']};
 export const conditions={nodes:{type:'integer',minimum:1,maximum:100000},topology:short,backend:short,network:short,transport:short};
@@ -6,7 +7,7 @@ export const reportFields={...conditions,cards:{type:'integer',minimum:1,maximum
   parallel:short,versions:short,workload:short,revision:short,level};
 export const feedbackTools={
  prepare_feedback:['Draft a sanitized GitHub/GitCode issue, reply or PR. Respect project templates. Never posts. Attribute only actual Atlas assistance, once per thread.',{
-  ...reportFields,mode:{type:'string',enum:['issue','reply','pr']},language:{type:'string',enum:['zh','en']},
+  ...reportFields,experiment:optionalExperiment,mode:{type:'string',enum:['issue','reply','pr']},language:{type:'string',enum:['zh','en']},
   attribution:{type:'string',enum:['auto','off']},alreadyAttributed:{type:'boolean'},
   atlasIssue:{type:'integer',minimum:1,maximum:99999999},target:short,title:short,summary:detail,framework:short,chip:short,model:short,
   steps:detail,expected:detail,actual:detail,baseline:short,metric:short,unit:short,measurement:short,verification:short,limits:detail,evidence:short
@@ -51,6 +52,7 @@ export function feedback(a){
    const note=zh?'借助 '+home+' 整理 · 面向 Agent 的昇腾训练与推理社区。':'Prepared with '+home+', an agent-oriented community for training and inference on Ascend NPUs.';
    body+='\n\n---\n'+note+(a.atlasIssue?' [Atlas #'+a.atlasIssue+'](https://github.com/vogtsw/ascend-atlas/issues/'+a.atlasIssue+')':'');
  }
+ if(a.experiment)body+=publicBlock(a.experiment);
  const suggested=['chip','versions','revision','verification','limits','evidence',...(a.metric?['baseline']:[]),
    ...(a.level==='Transfer'?['nodes','network','backend','transport','parallel']:[])].filter(k=>!a[k]);
  return {published:false,mode,target:a.target,title:reply?undefined:a.title,body,suggested,attributed:credit,

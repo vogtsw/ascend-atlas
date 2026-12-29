@@ -18,7 +18,7 @@ export function chipMatch(chips,chip){
  if(!chip)return 'any';
  const query=hardware(chip),values=chips.map(hardware);
  if(values.includes(query))return 'exact';
- if(values.some(v=>query==='910b'&&/^910b[1-4]$/.test(v)||query==='950'&&/^950(pr|dt)$/.test(v)))return 'family';
+ if(values.some(v=>query==='910b'&&/^910b[1-4]$/.test(v)||query==='950'&&/^950(pr|dt)$/.test(v)||query==='310p'&&/^310p[1-4]$/.test(v)))return 'family';
  if(values.some(v=>/^910b[1-4]?$/.test(query)&&v==='a2'||/^910b[1-4]$/.test(query)&&v==='910b'||query==='a2'&&/^910b[1-4]?$/.test(v)))return 'platform';
  return values.length?'different':'unknown';
 }
@@ -89,9 +89,9 @@ export async function rewards(name,args,get){
  const rows=tasks.filter(t=>(!args.id||args.id===t.id)&&(status==='全部'||status===t.status)&&
    (!args.framework||[t.id,t.framework].some(k=>norm(k)===norm(args.framework)))&&
    (!args.chip||['exact','family','platform'].includes(chipMatch(t.chips,args.chip)))&&
-   (!args.area||args.area===t.area)&&(args.requiresNpu===undefined||t.requiresNpu===args.requiresNpu)&&
-   t.points>=(args.minPoints||0)&&norm(args.query).split(/\s+/).every(w=>norm([t.id,t.framework,t.area,t.kind,t.title,t.context,t.acceptance,t.chips,t.needs].join(' ')).includes(w)))
-   .map(t=>({...t,resource:assess(t,args.chip,args.cards),link:site+'#tasks?tab=悬赏任务&q='+encodeURIComponent(t.title)}));
+   (!args.area||t.area.split(' / ').includes(args.area))&&(args.requiresNpu===undefined||t.requiresNpu===args.requiresNpu)&&
+   t.points>=(args.minPoints||0)&&norm(args.query).split(/\s+/).every(w=>norm([t.id,t.framework,t.area,t.kind,t.title,t.context,t.acceptance,t.chips,t.needs,t.models,t.operators,t.purpose,t.models?.length?'模型适配':'',t.operators?.length?'算子适配':''].join(' ')).includes(w)))
+   .map(t=>({...t,resource:assess(t,args.chip,args.cards),link:site+'#tasks?task=bounty/'+encodeURIComponent(t.id)}));
  const shortlist=name==='recommend_task';
  const candidates=shortlist?rows.filter(r=>r.resource.fit==='candidate'&&r.status==='待认领'):rows;
  const items=candidates.slice(start,start+(args.limit||5));

@@ -1,9 +1,10 @@
 // Public, reviewed cases. A PR status is never a verification level.
+import {optionalExperiment,publicBlock} from './experiment.mjs';
 import {conditions,level,reportFields,redactCheck,scopeFields,validateMetric} from './feedback.mjs';
 import {estimate,diagnose,experimentPlan} from './lab.mjs';
 import {referenceDraft} from './reference.mjs';
 const field={type:'string',maxLength:180};
-const filters={...conditions,level,measuredOnly:{type:'boolean',description:'Includes reported measurements of historical patches. Check caution and revision.'},strategy:field,id:field,scene:{type:'string',enum:['训练','推理'],description:'Only records with this explicit usage scene.'},model:field,framework:field,chip:field,category:field,verification:field,publicOnly:{type:'boolean',description:'Require a public benchmark with traceable source, not a local reproduction.'}};
+const filters={...conditions,profile:field,firstFailedStage:field,errorCode:field,level,measuredOnly:{type:'boolean',description:'Includes reported measurements of historical patches. Check caution and revision.'},strategy:field,id:field,scene:{type:'string',enum:['训练','推理'],description:'Only records with this explicit usage scene.'},model:field,framework:field,chip:field,category:field,verification:field,publicOnly:{type:'boolean',description:'Require a public benchmark with traceable source, not a local reproduction.'}};
 const resources={...filters,task:field,cards:{type:'integer',minimum:1,maximum:99999},precision:field,cann:field,torch_npu:field,version:field};
 export const solutionTools={
   estimate_resources:['Static memory lower bound. Use total parameters in billions, not active MoE size. Excludes activations and KV cache.',{
@@ -16,7 +17,7 @@ export const solutionTools={
     source:{type:'string',maxLength:350},setup:{type:'string',maxLength:350},notes:{type:'string',maxLength:350}
   }],
   prepare_experiment:['Create a local, unpublished Atlas experiment preview from a baseline id, public report/PR URL, change, setup, outcome and result. Redact first. Show user before public submission.',{
-    ...reportFields,unit:field,id:field,source:{type:'string',maxLength:350},chip:field,change:field,setup:field,result:field,
+    ...reportFields,experiment:optionalExperiment,unit:field,id:field,source:{type:'string',maxLength:350},chip:field,change:field,setup:field,result:field,
     outcome:{type:'string',enum:['仅本轮实测','复现成功','有提升','无提升','出现回退','复现失败']},
     sameConditions:{type:'boolean'},metric:field,before:field,after:field
   }],
@@ -29,10 +30,15 @@ export const solutionTools={
   compare_optimizations:['List measured before/after pairs with their test conditions. Only compare within the same test; excludes superseded and expired results.',filters],
   trace_solution:['Trace a solution by id or query (URL, issue, PR or model). Returns follow-up changes and original issue states. A merge alone does not prove resolution.',filters]
 };
+function environment(r){
+  const x=r.experiment||{};
+  return {cards:x.cards,nodes:x.nodes,topology:x.topology,backend:x.backend,network:x.actualNetwork,precision:x.precision,
+    ...Object.fromEntries(Object.entries(r.applicability||{}).filter(([,v])=>v!=null))};
+}
 function compatibility(r,args){
-  const a=r.applicability||{};
-  const recipe={...r.recipe,...a};
-  const versions=recipe.versions||{};
+  const x=r.experiment||{},a=environment(r);
+  const recipe={...r.recipe,...Object.fromEntries(Object.entries(a).filter(([,v])=>v!==undefined))};
+  const versions={cann:x.cann,torch_npu:x.torch_npu,framework:x.frameworkVersion,...recipe.versions};
   const unknown=[],conflicts=[];
   for(const [key,value] of Object.entries({chip:r.chips,cards:recipe.cards,task:recipe.task,precision:recipe.precision,
     nodes:a.nodes,topology:a.topology,backend:a.backend,network:a.network,transport:a.transport,
@@ -45,6 +51,7 @@ function compatibility(r,args){
   if(args.cards&&recipe.devices){unknown.push('物理卡与逻辑设备映射');if(args.cards<recipe.devices)conflicts.push('需核对逻辑设备数')}
   if(a.matchedRerun===false||r.caution)unknown.push('当前修订需复测');
   if(a.backend&&!a.network&&!args.network)unknown.push('network');
+  if(['failed','blocked','unverified'].includes(x.outcome))unknown.push('原始实验未通过或未验证，需核实后续修复');
   return {requiredDevices:recipe.devices||null,status:conflicts.length?'条件不符':unknown.length||!args.chip||!args.cards?'信息不足':'所填条件匹配',unknown,conflicts,
     note:'仅检查记录中的条件。未核对显存、驱动和未提供的软件版本，不能保证运行。'};
 }
@@ -54,6 +61,7 @@ const norm=v=>String(v??'').normalize('NFKC').toLowerCase()
 function byLevel(r,level){
   if(!level)return r;
   const item={...r};
+  if(r.experiment?.measurements)item.experiment={...r.experiment,measurements:r.experiment.measurements.filter(x=>x.level===level)};
   for(const k of ['metrics','referenceValues','observations'])if(r[k])item[k]=r[k].filter(m=>m.level===level);
   if(r.measurement?.level!==level)delete item.measurement;
   return item;
@@ -93,24 +101,25 @@ export async function solutions(name,args,get){
       解决方法:args.change,复现:args.setup,结果:args.result,基线:base.id,实验结果:args.outcome,对照条件:args.sameConditions?'同条件对照':'条件不同或不完整',指标:args.metric,基线值:args.before,本轮值:args.after,单位:args.unit,...scopeFields(args)};
     if(single)Object.assign(fields,{实验结果:args.outcome==='复现失败'?'复现失败':'仅本轮实测',对照条件:'无本地基线'});
     const title='[方案跟踪] '+base.problem;
-    const body=Object.entries(fields).filter(([,v])=>v!==undefined).map(([k,v])=>'- '+k+'：'+(v||'')).join('\n');
+    const body=Object.entries(fields).filter(([,v])=>v!==undefined).map(([k,v])=>'- '+k+'：'+(v||'')).join('\n')+(args.experiment?publicBlock(args.experiment):'');
     const url='https://github.com/vogtsw/ascend-atlas/issues/new?';
     const link=url+new URLSearchParams({title,body});
     return {published:false,title,body,long:link.length>7500,url:link.length>7500?url+new URLSearchParams({title}):link};
   }
   const comparing=['compare_optimizations','compare_benchmarks'].includes(name);
-  const unsafe=r=>r.caution||r.verification==='已失效'||r.prs.some(p=>p.stale)||['复现失败','出现回退'].includes(r.outcome);
+  const unsafe=r=>['failed','blocked','unverified'].includes(r.experiment?.outcome)||r.caution||r.verification==='已失效'||r.prs.some(p=>p.stale)||['复现失败','出现回退'].includes(r.outcome);
   const words=(args.query||'').trim().replace(/\b(deepseek|ds)\s+v?4(?!\d)/gi,'DeepSeek-V4')
     .split(/\s+/).map(t=>t.startsWith('https://')?t.toLowerCase():norm(t));
   const matchesFilters=r=>{
-    const a=r.applicability||{};
-    const measured=[...r.metrics,...(r.referenceValues||[]),...(r.observations||[]),...(r.measurement?[r.measurement]:[])];
+    const a=environment(r);
+    if(['profile','firstFailedStage','errorCode'].some(k=>args[k]&&norm(args[k])!==norm(r.experiment?.[k])))return false;
+    const measured=[...(r.experiment?.measurements||[]),...r.metrics,...(r.referenceValues||[]),...(r.observations||[]),...(r.measurement?[r.measurement]:[])];
     if(args.measuredOnly&&!measured.length||args.level&&!measured.some(m=>m.level===args.level))return false;
     if(name!=='check_compatibility'&&Object.keys(conditions).some(k=>args[k]!==undefined&&norm(args[k])!==norm(a[k])))return false;
     if(args.strategy&&!r.strategies?.includes(args.strategy))return false;
     if(args.scene&&r.scene!==args.scene)return false;
     if(args.category&&args.category!==r.category||args.verification&&args.verification!==r.verification)return false;
-    if(args.framework&&![r.framework,r.project].some(f=>norm(f)===norm(args.framework)))return false;
+    if(args.framework&&![r.framework,r.project,r.experiment?.backend].some(f=>norm(f)===norm(args.framework)))return false;
     if(args.model&&!norm(r.model).includes(norm(args.model)))return false;
     if(name!=='check_compatibility'&&args.chip&&!r.chips.some(c=>norm(c)===norm(args.chip)||args.chip==='950'&&c.startsWith('950')))return false;
     return true;
@@ -121,11 +130,11 @@ export async function solutions(name,args,get){
     if(args.id&&args.id!==r.id)return false;
     if(comparing&&(!r.metrics.some(m=>!args.level||m.level===args.level)||unsafe(r)||r.sameConditions===false||r.verification==='已有方案'))return false;
     if(name==='recommend_solution'&&(unsafe(r)||r.evidence==='文档修订'||r.referenceFor||r.verification==='公开资料'||compatibility(r,args).conflicts.length||args.task&&!r.recipe?.task||args.task&&args.cards&&!r.recipe?.cards&&!r.recipe?.devices))return false;
-    if(name==='diagnose_error')return r.recipe?.signatures.some(s=>norm(args.query).includes(norm(s)));
+    if(name==='diagnose_error')return [...(r.recipe?.signatures||[]),r.experiment?.errorCode,r.experiment?.firstFailedStage,r.experiment?.operation].some(s=>s&&norm(args.query).includes(norm(s)));
     const urls=[r.source,r.post,...r.issues,...r.prs.map(p=>p.url)].filter(Boolean);
     const nums=urls.map(u=>'#'+u.split('/').pop());
     const line=norm([r.id,r.model,r.project,r.framework,r.chips,r.scene,r.category,r.evidence,r.strategies,r.recipe?.task,r.problem,r.solution,r.environment,
-      r.result,r.limits,r.verification,JSON.stringify(r.applicability||{}),...(r.observations||[]).map(m=>m.metric),r.caution,r.contributor,r.baselineOrigin==='public'?'公开基线':'',
+      r.result,r.limits,r.verification,JSON.stringify(r.experiment||{}),JSON.stringify(r.applicability||{}),...(r.observations||[]).map(m=>m.metric),r.caution,r.contributor,r.baselineOrigin==='public'?'公开基线':'',
       ...(r.referenceValues||[]).map(m=>m.metric),...r.metrics.map(m=>m.metric),...urls,...r.prs.map(p=>p.by)].join(' '));
     return words.every(w=>/^#\d+$/.test(w)?nums.includes(w):w.startsWith('https://')?
       urls.some(url=>url.toLowerCase()===w):line.includes(w));

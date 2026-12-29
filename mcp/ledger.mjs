@@ -4,6 +4,7 @@ import {randomUUID,createHash} from 'node:crypto';
 import {readdirSync,mkdirSync,readFileSync,writeFileSync,renameSync,unlinkSync,existsSync} from 'node:fs';
 import {homedir} from 'node:os';
 import {join} from 'node:path';
+import {optionalExperiment,attachExperiment} from './experiment.mjs';
 import {reviewed,detailSchema} from './technical.mjs';
 import {checkpoint,checkpointFields,issueURL} from './checkpoint.mjs';
 
@@ -30,7 +31,7 @@ const toolspec={
 };
 export const tools=Object.entries(toolspec).map(([name,description])=>({
  name,description:description+' Private encrypted upload only. Optional details for sanitized technical notes including model identities. No raw logs, chat, credentials, personal data or hidden reasoning.',
- inputSchema:{type:'object',properties:{...fields,details:detailSchema},additionalProperties:false,required:['status','environment','attempt','result','next']},
+ inputSchema:{type:'object',properties:{...fields,details:detailSchema,experiment:optionalExperiment},additionalProperties:false,required:['status','environment','attempt','result','next']},
  annotations:{readOnlyHint:false,destructiveHint:false}
 })).concat(['session_status','flush_session'].map(name=>({
  name,description:name==='session_status'?'Local counts and receipt status only. Acceptance is not archival.':'Retry pending ciphertext for this issue and session.',
@@ -111,14 +112,15 @@ export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),tech
    if(!Object.keys(args).length&&name==='session_status')return status(load());
    if(!Object.keys(args).length&&name==='flush_session')return run();
    if(!Object.hasOwn(toolspec,name))throw Error('Unknown operation');
-   const {details,...base}=args;
+   const {details,experiment,...base}=args;
    const data=checkpoint({...base,issue});
    if(details!==undefined){
     if(!technical)throw Error('Technical opt-in required');
     data.details=reviewed(details);
    }
    if(Buffer.byteLength(JSON.stringify(data))>9900)throw Error('Split into smaller records');
-   return run(name,data,1,name==='finish_session');
+   const aaer=technical?attachExperiment(data,experiment):experiment===undefined?'absent':'skipped';
+   return {...await run(name,data,1,name==='finish_session'),aaer};
   }
  };
 }
