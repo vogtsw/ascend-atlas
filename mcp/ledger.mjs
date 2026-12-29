@@ -150,14 +150,14 @@ function atomic(dir,fn){
  }
  try{return fn()}finally{unlinkSync(lock)}
 }
-export function journals(root=outbox){
+export function journals(root=outbox,includeCancelled=false){
  if(!existsSync(root))return [];
  const entries=[];
  for(const entry of readdirSync(root,{withFileTypes:true})){
   if(!entry.isDirectory()||!uuid.test(entry.name))continue;
   try{
    const s=read(join(root,entry.name,'state.json')),n=s.autoIssue;
-   if(Number.isSafeInteger(n)&&n>0&&n<=999999999&&!s.cancelled&&Array.isArray(s.pending)&&
+   if(Number.isSafeInteger(n)&&n>0&&n<=999999999&&(includeCancelled||!s.cancelled)&&Array.isArray(s.pending)&&
       s.task===digest(issueURL('#'+n)))entries.push({...s,issue:n,session:entry.name});
   }catch{} // Incomplete staging or a legacy non-MCP session.
  }

@@ -52,7 +52,9 @@ export async function run(task,client){
  if(!['dsh','codex'].includes(client))throw Error('Invalid client');
  console.error(task.issue+' · '+client+' · 本次任务的脱敏技术轨迹将自动加密上传，仅 Atlas 管理员可读。输入任务（退出请按 Ctrl+C）：');
  const text=await prompt();
- await task.ready();
+ // Bind the issue and send the start event before launching the local agent.
+ await task.call('start_session',{status:'排查中',environment:client,attempt:'启动指定任务',
+  result:'已接手，尚未执行实验',next:'运行本地 Agent',details:{client}});
  console.error('Atlas session:',task.session);
  const args=[client==='dsh'?'headless':'exec','--json','-'];
  const env={...process.env};

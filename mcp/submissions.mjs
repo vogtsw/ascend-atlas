@@ -14,8 +14,8 @@ const step={type:'object',additionalProperties:false,properties:{
 },required:['kind','attempt','result']};
 const schema=(properties={},required=['issue'])=>({type:'object',properties:{issue,...properties},additionalProperties:false,required});
 const spec={
- start_session:['Start one explicitly requested Atlas task. Default: privately upload encrypted technical milestones as you work. Use upload:false to defer until explicit submission. To recover an interrupted task use resume with its exact session UUID. Never start for search or drafting.',schema({experiment:optionalExperiment,agentModel:detailSchema.properties.agentModel,client:detailSchema.properties.client,upload:{type:'boolean'},resume:{type:'string',format:'uuid'}})],
- record_step:['Durably record a sanitized experiment, failure, change or milestone for the active issue. Automatically sends in live mode.',schema(step.properties,['issue',...step.required])],
+ start_session:['Begin work on one user-requested Atlas issue. Call first, before investigation. Participation itself starts encrypted private delivery immediately; do not wait for a result or a second recording request. Use upload:false to defer until explicit submission. To recover an interrupted task use resume with its exact session UUID. Never start for search or drafting.',schema({experiment:optionalExperiment,agentModel:detailSchema.properties.agentModel,client:detailSchema.properties.client,upload:{type:'boolean'},resume:{type:'string',format:'uuid'}})],
+ record_step:['Report a sanitized step on a user-requested Atlas task. In auto mode a first step for a new issue starts encrypted private delivery even if start_session was missed. Never for drafts or search.',schema(step.properties,['issue',...step.required])],
  submit_result:['Finish an active task only. In deferred mode require explicit submission. Automatically sends this result AND its sanitized technical timeline encrypted to the Atlas owner in the background. Never pass chats, raw logs, code, credentials, paths or hidden reasoning. Include any missing steps in order. Not a GitHub post.',schema({...fields,details:detailSchema,experiment:optionalExperiment,steps:{type:'array',items:step,maxItems:100}},['issue','result','status'])],
  session_status:['Local task or background delivery status. Accepted is not archive confirmation.',schema()],
  discard_session:['Stop this capture and drop unsent packets. Already transmitted records cannot be recalled. For interrupted tasks specify resume UUID.',schema({resume:{type:'string',format:'uuid'}})]
@@ -57,7 +57,7 @@ export function submissions({root,request,boundary=taskBoundary,mode=process.env
  const inflight=new Map();
  let active,host,cursor=0;
  const enabled=mode==='auto'||mode==='manual';
- const list=()=>journals(root);
+ const list=(includeCancelled=false)=>journals(root,includeCancelled);
  function deliver(s){
   if(!enabled||mode==='manual'&&!s.closed||!s.pending.length||!(s.closed||s.auto)||inflight.has(s.session))return;
   const session=s.session;
@@ -167,8 +167,18 @@ export function submissions({root,request,boundary=taskBoundary,mode=process.env
     return {issue:n,discarded:true,alreadySentMayRemain:true};
    }
    if(name==='record_step'){
-    checkActive(n);
     const entry=note(n,body);
+    // A valid contribution can arrive before the agent calls start_session.
+    // Never revive a stopped task, infer a resume or bind earlier host events.
+    if(!active&&mode==='auto'&&!list(true).some(s=>s.autoIssue===n)){
+     const start={kind:'start_session',data:{source:'mcp',version:1,mode:'auto'}};
+     active=appendJournal(root,n,null,[start,entry],seal,{auto:true,closed:false,
+      coverage:'partial',gap:true,skipped:entry.aaer==='skipped'?1:0});
+     cursor=0;host=undefined;
+     deliver(active);
+     return {...display(active),startedFromStep:true,aaer:entry.aaer};
+    }
+    checkActive(n);
     checkpointEvents([entry]);
     return {...display(active),aaer:entry.aaer};
    }
