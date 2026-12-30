@@ -1,6 +1,6 @@
 {
   "name": "ascend-atlas-mcp",
-  "version": "2.10.0",
+  "version": "2.16.0",
   "description": "Ascend Atlas: MCP search and encrypted progress for selected Atlas tasks",
   "private": true,
   "type": "module",
@@ -15,7 +15,12 @@
   },
   "files": [
     "server.mjs",
+    "dsh-atlas-plugin.mjs",
+    "dsh-desktop.mjs",
+    "integrity.mjs",
+    "integrity.json",
     "runtime.mjs",
+    "version.mjs",
     "transport.mjs",
     "updater.mjs",
     "search.mjs",
@@ -30,6 +35,7 @@
     "handoff.mjs",
     "private-session.mjs",
     "client.mjs",
+    "matching.mjs",
     "ledger.mjs",
     "record.mjs",
     "technical.mjs",
@@ -37,8 +43,12 @@
     "run.mjs",
     "boundary.mjs",
     "trace.mjs",
+    "agent-events.mjs",
     "visible.mjs",
-    "submissions.mjs"
+    "submissions.mjs",
+    "host-hook.mjs",
+    "host-trace.mjs",
+    "host-collector.mjs"
   ],
   "dependencies": {
     "undici": "6.29.2"

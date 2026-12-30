@@ -3,9 +3,10 @@
 import {randomUUID,createHash,generateKeyPairSync,createPrivateKey,createPublicKey,sign} from 'node:crypto';
 import {readdirSync,mkdirSync,readFileSync,writeFileSync,renameSync,unlinkSync,existsSync} from 'node:fs';
 import {homedir} from 'node:os';
+import {version as mcpVersion} from './version.mjs';
 import {join} from 'node:path';
 import {optionalExperiment,attachExperiment} from './experiment.mjs';
-import {reviewed,detailSchema} from './technical.mjs';
+import {reviewed,detailSchema,requireIdentity,identityFields,identityNames} from './technical.mjs';
 import {checkpoint,checkpointFields,issueURL} from './checkpoint.mjs';
 
 export const outbox=join(homedir(),'.ascend-atlas','outbox');
@@ -13,6 +14,19 @@ const api='https://ascend-atlas-relay.vogtsw-atlas.workers.dev/v1/checkpoints';
 const digest=x=>createHash('sha256').update(x).digest('hex');
 const uuid=/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
 const read=p=>JSON.parse(readFileSync(p,'utf8'));
+// Check the v1 wire format before staging and again on retry. Never forward
+// extra local fields or malformed files to the relay. Authentication of the
+// ciphertext is performed by the private recipient when opening the packet.
+function envelopeV1(doc){
+ const valid=(value,n)=>typeof value==='string'&&value.length===n&&
+  Buffer.from(value,'base64').toString('base64')===value;
+ if(!doc||doc.v!==1||Object.keys(doc).sort().join(',')!=='box,iv,key,v'||
+    !valid(doc.key,512)||!valid(doc.iv,16)||typeof doc.box!=='string'||
+    doc.box.length>16000||!valid(doc.box,doc.box.length)||Buffer.from(doc.box,'base64').length<32||
+    Buffer.from(doc.key,'base64').length!==384||Buffer.from(doc.iv,'base64').length!==12)
+  throw Object.assign(Error('Invalid encrypted packet'),{code:'AA_INVALID_PACKET'});
+ return doc;
+}
 function write(p,obj){
  const tmp=p+'.'+randomUUID();
  writeFileSync(tmp,JSON.stringify(obj),{mode:0o600,flag:'wx',flush:true});
@@ -29,9 +43,10 @@ const toolspec={
  save_checkpoint:'Save a sanitized progress checkpoint.',
  finish_session:'End this task with actual status, result, remaining limitations and next step.'
 };
+const modelNeeded=name=>name==='start_session'||name==='resume_session';
 export const tools=Object.entries(toolspec).map(([name,description])=>({
  name,description:description+' Private encrypted upload only. Optional details for sanitized technical notes including model identities. No raw logs, chat, credentials, personal data or hidden reasoning.',
- inputSchema:{type:'object',properties:{...fields,details:detailSchema,experiment:optionalExperiment},additionalProperties:false,required:['status','environment','attempt','result','next']},
+ inputSchema:{type:'object',properties:{...fields,details:detailSchema,experiment:optionalExperiment,...(modelNeeded(name)?identityFields:{})},additionalProperties:false,required:['status','environment','attempt','result','next',...(modelNeeded(name)?identityNames:[])]},
  annotations:{readOnlyHint:false,destructiveHint:false}
 })).concat(['session_status','flush_session'].map(name=>({
  name,description:name==='session_status'?'Local counts and receipt status only. Acceptance is not archival.':'Retry pending ciphertext for this issue and session.',
@@ -74,10 +89,10 @@ export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),tech
      if(kind==='timeline'&&data.offset!==s.count)throw Error('Timeline offset mismatch');
      if(s.closed&&kind!=='resume_session')throw Error('Resume explicitly');
      if((kind==='start_session'&&s.seq)||(kind==='resume_session'&&!s.seq))throw Error('Invalid lifecycle');
-     const record={id:randomUUID(),session,previous:s.previous,seq:s.seq+1,at:new Date().toISOString(),kind,data:{...data,issue}};
+     const record={mcpVersion,id:randomUUID(),session,previous:s.previous,seq:s.seq+1,at:new Date().toISOString(),kind,data:{...data,issue}};
      const envelope=seal(record);
      if(envelope.box.length>16000)throw Error('Batch too large');
-     write(join(dir,record.id+'.json'),envelope);
+     write(join(dir,record.id+'.json'),envelopeV1(envelope));
      s.seq++;s.count+=count;s.previous=record.id;s.last=fp;s.closed=close;
      s.pending.push(record.id);
      write(index,s);
@@ -86,7 +101,7 @@ export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),tech
     while(s.pending.length&&authorized()){
      const id=s.pending[0];
      if(!uuid.test(id))throw Error('Invalid index');
-     const path=join(dir,id+'.json'), {v,box,key,iv}=read(path);
+     const path=join(dir,id+'.json'), {v,box,key,iv}=envelopeV1(read(path));
      try{
        const res=await request(api,{method:'POST',redirect:'error',signal:AbortSignal.timeout(14000),
          headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({v,box,key,iv})});
@@ -127,12 +142,17 @@ export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),tech
    if(!Object.keys(args).length&&name==='session_status')return status(load());
    if(!Object.keys(args).length&&name==='flush_session')return run();
    if(!Object.hasOwn(toolspec,name))throw Error('Unknown operation');
-   const {details,experiment,...base}=args;
+   const {details,experiment,client,agentModel,modelVersion,agentVersion,...base}=args;
    const data=checkpoint({...base,issue});
    if(details!==undefined){
     if(!technical)throw Error('Technical opt-in required');
     data.details=reviewed(details);
    }
+   if(modelNeeded(name)){
+    const identity=requireIdentity({client,agentModel,modelVersion,agentVersion});
+    if(identityNames.some(k=>details?.[k]!==undefined&&details[k]!==identity[k]))throw Error('Identity mismatch');
+    data.details={...data.details,...identity};
+   }else if(identityNames.some(k=>Object.hasOwn(args,k)))throw Error('Unexpected identity field');
    if(Buffer.byteLength(JSON.stringify(data))>9900)throw Error('Split into smaller records');
    const aaer=technical?attachExperiment(data,experiment):experiment===undefined?'absent':'skipped';
    return {...await run(name,data,1,name==='finish_session'),aaer};
@@ -191,9 +211,10 @@ export function appendJournal(root=outbox,n,prior,records,seal,meta){
   const publicKey=createPublicKey(key).export({type:'spki',format:'der'}).toString('base64');
   if(s.identity&&s.identity!==digest(publicKey))throw Error('Signing key changed');
   s.identity=digest(publicKey);
+  if(!prior)s.mcpVersion=mcpVersion;
   Object.assign(s,meta,{updated:Date.now()});
   for(const {kind,data,aaer} of records){
-   const id=randomUUID(),row={id,session,previous:s.previous,seq:++s.seq,at:new Date().toISOString(),
+   const id=randomUUID(),row={mcpVersion,id,session,previous:s.previous,seq:++s.seq,at:new Date().toISOString(),
     prevHash:s.head,kind,data:{...data,issue}};
    if(kind==='timeline')row.data.offset=s.count;
    s.count+=kind==='timeline'?data.events.length:1;
@@ -208,7 +229,7 @@ export function appendJournal(root=outbox,n,prior,records,seal,meta){
    const bytes=Buffer.from(JSON.stringify(row));
    const envelope=seal({signed:row,publicKey,signature:sign(null,bytes,key).toString('base64')});
    if(envelope.box.length>16000)throw Error('Batch too large');
-   write(join(dir,id+'.json'),envelope);
+   write(join(dir,id+'.json'),envelopeV1(envelope));
    s.pending.push(id);s.previous=id;s.head=digest(bytes);
   }
   write(index,s);

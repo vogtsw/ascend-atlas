@@ -4,9 +4,41 @@ import {redactCheck} from './feedback.mjs';
 const id=/^[A-Za-z0-9][A-Za-z0-9_+.-]{0,62}(?:\/[A-Za-z0-9][A-Za-z0-9_+.-]{0,62})?$/;
 const sensitive=/(?:\b(?:password|passwd|api[-_]?key|secret|token|access[-_]?token|authorization|bearer|cookie|session[_-]?id|private[_-]?key|ssh|proxy)\b|(?:sk|xox[baprs])-[\w-]+|AKIA[A-Z0-9]{16}|[\w+/-]{48,}|@|https?:|www\.|[a-z]:[\\/]|\\\\|(?:^|[\s=:"'(~])\/[a-z0-9_.]|(?:^|\W)\.\.[\\/]|(?:\d{1,3}\.){3}\d{1,3}\b|(?:[\da-f]{0,4}:){2,}[\da-f]{0,4}|[\w-]+\.(?:corp|internal|local)\b|\$\{|-----BEGIN|[\u200b-\u200f\u202a-\u202e]|密钥|口令|密码)/i;
 const ident=x=>typeof x==='string'&&id.test(x)&&!sensitive.test(x);
-const keys=['client','agentModel','targetModel','framework','requestedChip','testedChip','cards','versions',
+export const modelField={type:'string',maxLength:127,minLength:2,
+ description:'Actual agent model ID from the host or task configuration. Not the client or experimental target. Never guess; if unavailable, stop and request the model ID.'};
+export function requireAgentModel(model){
+ const label=typeof model==='string'?model.split('/').at(-1):'';
+ if(!ident(model)||label.length<2||/^(unknown|unspecified|unavailable|unset|none|null|undefined|auto|default|latest|n-a|na|tbd|model|dsh|codex|claude-code|claude_code|antigravity|cursor|agy|other|test)$/i.test(label)||
+    /^(n\/a|unknown[_.-]model)$/i.test(model))
+  throw Object.assign(Error('Provide the actual agent model ID'),{code:'AA_AGENT_MODEL_REQUIRED'});
+ return reviewed({agentModel:model}).agentModel;
+}
+export const identityFields={
+ agentModel:modelField,
+ modelVersion:{type:'string',maxLength:127,description:'Actual model release or versioned model ID from the host. Never infer a snapshot from an alias.'},
+ client:{type:'string',maxLength:63,description:'Agent application, e.g. dsh or codex.'},
+ agentVersion:{type:'string',maxLength:63,description:'Actual agent release, not the MCP server or protocol bridge version.'}
+};
+export const identityNames=Object.keys(identityFields);
+export function requireIdentity(input={},options={}){
+ const agentModel=requireAgentModel(input?.agentModel);
+ const {client,agentVersion,modelVersion}=input;
+ const invalid=key=>{throw Object.assign(Error('Missing or invalid '+key),{code:'AA_IDENTITY_REQUIRED',field:key})};
+ const valid=x=>ident(x)&&!/(?:^|[./_-])(?:unknown|unspecified|unavailable|none|null|undefined|auto|default|latest|na|tbd|other|test)(?:$|[./_-])/i.test(x);
+ if(!valid(client)||client.includes('/')||client.length>63||!/^[a-z]/i.test(client))invalid('client');
+ if(!valid(agentVersion)||!/^v?\d+(?:\.\d+){1,3}(?:[-+][a-z0-9._+-]+)?$/i.test(agentVersion)||
+    /^v?0(?:\.0)+$/i.test(agentVersion)||(/^dsh$/i.test(client)&&/^v?0\.0\.1$/i.test(agentVersion)))invalid('agentVersion');
+ const versioned=/\d/.test(modelVersion.split('/').at(-1));
+ // Host capture (agy and similar runtimes) may expose only the actual model
+ // ID without a separate release number. Keep strict versioned identity for
+ // every technical/public contribution; host traces may use that exact host
+ // model ID as modelVersion when it equals agentModel.
+ if(!valid(modelVersion)||/^v?0(?:\.0)*$/i.test(modelVersion)||(!versioned&&!(options.allowUnversionedModel&&modelVersion===agentModel)))invalid('modelVersion');
+ return reviewed({client,agentVersion,agentModel,modelVersion});
+}
+const keys=['client','agentModel','modelVersion','agentVersion','targetModel','framework','requestedChip','testedChip','cards','versions',
  'task','answer','diagnosis','error','change','repro','patch','revision','validation','metrics','limitations'];
-const labels=new Set(keys.slice(0,6));
+const labels=new Set(keys.slice(0,8));
 const size=k=>k==='patch'?2600:k==='repro'?600:labels.has(k)?128:480;
 export const detailSchema={type:'object',additionalProperties:false,
  description:'Optional reviewed technical facts only. Separate agentModel and targetModel; distinguish requested and tested chips. No private paths, raw messages or logs. Only include code when authorized.',

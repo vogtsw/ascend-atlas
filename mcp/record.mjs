@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Technical projections and separately reviewed notes require explicit opt-in.
 import {readFileSync} from 'node:fs';
-import {annotate,extraKind,reviewed} from './technical.mjs';
+import {annotate,extraKind,reviewed,requireIdentity} from './technical.mjs';
 import {createInterface} from 'node:readline';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
@@ -91,7 +91,7 @@ export function collector(source,technical=false){
   }
  };
 }
-export async function record(input,source,store,{technical=false,notes}={}){
+export async function record(input,source,store,{technical=false,notes,identity}={}){
  if(notes&&!technical)throw Error('Technical opt-in required');
  let details=notes&&notes!=='-'?reviewed(notes):null;
  const parser=collector(source,technical),counts={},hash=createHash('sha256');
@@ -125,6 +125,7 @@ export async function record(input,source,store,{technical=false,notes}={}){
   }
   const event=parser.parse(row);
   if(!event)continue;
+  if(!total&&identity)push({kind:'model.identity',details:identity});
   if(technical&&Buffer.byteLength(JSON.stringify([...batch,event]))>10000)await flush();
   push(event);
   if(batch.length>=(source==='dsh-history'?64:16)||event.kind==='turn.end'||
@@ -152,6 +153,8 @@ async function main(){
  const store=flag==='--preview'?null:ledger(issue,process.env.ATLAS_UPLOAD_TICKET,seal,{session:process.env.ATLAS_SESSION_ID});
  if(flag==='--retry'&&!process.env.ATLAS_SESSION_ID)throw Error('Session required');
  if(store)console.error('Atlas session:',store.status().session);
+ if(flag==='--upload')options.identity=requireIdentity({client:source==='dsh-history'?'dsh':source,agentModel:process.env.ATLAS_AGENT_MODEL,
+  modelVersion:process.env.ATLAS_MODEL_VERSION,agentVersion:process.env.ATLAS_AGENT_VERSION});
  const result=flag==='--retry'?await store.flush():await record(process.stdin,source,store,options);
  console.log(JSON.stringify(result));
  if(result.pending||result.complete===false)process.exitCode=2;

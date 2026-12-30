@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-import {atlasFetch} from './transport.mjs';
-import {updater} from './updater.mjs';
-import {readFileSync} from 'node:fs';
-
-const installed=JSON.parse(readFileSync(new URL('./package.json',import.meta.url))).version;
+import {verifyInstallation} from './integrity.mjs';
+const installed=verifyInstallation();
+const {atlasFetch}=await import('./transport.mjs');
+const {updater}=await import('./updater.mjs');
 const updates=updater({installed});
-const pending=updates.check(true);
+const preflight=process.argv.slice(2).at(-1)==='--check-upload';
+const pending=preflight?undefined:updates.check(true);
 if(pending){
  let timer;
  await Promise.race([pending,new Promise(resolve=>{timer=setTimeout(resolve,1250)})]);

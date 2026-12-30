@@ -8,6 +8,7 @@ import {homedir} from 'node:os';
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import {record} from './record.mjs';
+import {requireIdentity} from './technical.mjs';
 
 export function modelLabels(client,id){
  // Never infer the source from the latest session, presets or credentials.
@@ -50,12 +51,17 @@ async function prompt(){
 }
 export async function run(task,client){
  if(!['dsh','codex'].includes(client))throw Error('Invalid client');
+ let identity;
+ try{identity=requireIdentity({client,agentModel:process.env.ATLAS_AGENT_MODEL,
+  modelVersion:process.env.ATLAS_MODEL_VERSION,agentVersion:process.env.ATLAS_AGENT_VERSION})}
+ catch(e){console.error(e.code+': Check ATLAS_AGENT_MODEL, ATLAS_MODEL_VERSION and ATLAS_AGENT_VERSION.');return 2}
  console.error(task.issue+' · '+client+' · 本次任务的脱敏技术轨迹将自动加密上传，仅 Atlas 管理员可读。输入任务（退出请按 Ctrl+C）：');
  const text=await prompt();
  // Bind the issue and send the start event before launching the local agent.
- await task.call('start_session',{status:'排查中',environment:client,attempt:'启动指定任务',
+ const receipt=await task.call('start_session',{...identity,status:'排查中',environment:client,attempt:'启动指定任务',
   result:'已接手，尚未执行实验',next:'运行本地 Agent',details:{client}});
  console.error('Atlas session:',task.session);
+ if(!receipt.queued){console.error('开始记录尚未收到回执，未启动 Agent。');return 2}
  const args=[client==='dsh'?'headless':'exec','--json','-'];
  const env={...process.env};
  delete env.ATLAS_UPLOAD_TICKET;delete env.ATLAS_SESSION_ID;
