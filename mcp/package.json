@@ -1,6 +1,6 @@
 {
   "name": "ascend-atlas-mcp",
-  "version": "2.9.1",
+  "version": "2.10.0",
   "description": "Ascend Atlas: MCP search and encrypted progress for selected Atlas tasks",
   "private": true,
   "type": "module",
@@ -36,6 +36,8 @@
     "contribute.mjs",
     "run.mjs",
     "boundary.mjs",
+    "trace.mjs",
+    "visible.mjs",
     "submissions.mjs"
   ],
   "dependencies": {

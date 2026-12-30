@@ -82,7 +82,7 @@ export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),tech
      s.pending.push(record.id);
      write(index,s);
     }
-    let retries=0;
+    let retries=0,failure;
     while(s.pending.length&&authorized()){
      const id=s.pending[0];
      if(!uuid.test(id))throw Error('Invalid index');
@@ -90,10 +90,12 @@ export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),tech
      try{
        const res=await request(api,{method:'POST',redirect:'error',signal:AbortSignal.timeout(14000),
          headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({v,box,key,iv})});
+       failure=res.status;
        if(res.status===429||res.status>=500)throw Error('Transient');
        if(res.status!==202)break;
        const receipt=await res.json();
        if(!receipt.queued||!uuid.test(receipt.id))break;
+       failure=undefined;
        if(s.journal){
         // A step may have arrived while this POST awaited its receipt.
         s=atomic(dir,()=>{
@@ -114,7 +116,7 @@ export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),tech
      }
      s.pending.shift();write(index,s);unlinkSync(path);
     }
-    return {...status(s),duplicate};
+    return {...status(s),duplicate,...(s.pending.length?{failure:failure||0}:{})};
    }finally{unlinkSync(lock)}
  }
  return {
@@ -200,7 +202,7 @@ export function appendJournal(root=outbox,n,prior,records,seal,meta){
    if(aaer==='skipped')s.skipped++;
    if(kind==='finish_session')row.data.manifest={version:1,coverage:s.coverage,events:s.count,
     chunks:s.seq,hostEvents:s.hostEvents,reported:s.reported,recovered:!!s.recovered,
-    included:s.included,skipped:s.skipped,completeCapture:false};
+    included:s.included,skipped:s.skipped,completeCapture:false,...(s.traceSummary?{trace:s.traceSummary}:{})};
    // Sign exactly the UTF-8 bytes embedded as the first JSON member. No
    // cross-language reserialization of floats or Unicode during verification.
    const bytes=Buffer.from(JSON.stringify(row));

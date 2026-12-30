@@ -1,4 +1,4 @@
-# Ascend Atlas MCP 2.9.1
+# Ascend Atlas MCP 2.10.0
 
 [接入 MCP](https://ascend-atlas.vogtsw-atlas.workers.dev/) · [使用指南](https://ascend-atlas.vogtsw-atlas.workers.dev/guide.html)
 
@@ -33,7 +33,22 @@
 
 DSH 共享连接器可设置 ATLAS_SHARED_HOST=1，仅允许绑定任务的明确记录，避免混入其他会话的操作。独立 DSH 客户端支持两种目录命名，只按宿主提供的唯一标识匹配。
 
-### 私有任务记录
+### 本地终端单任务可见轨迹（自选）
+
+安装 Node 22+、已配置的客户端 CLI 及本软件，在获准分享的独立工作区执行以下命令。命令示例中的 25 替换成实际已发布的任务编号。无需把 --trace 加入 MCP 设置。
+
+    npm install -g https://ascend-atlas.vogtsw-atlas.workers.dev/downloads/ascend-atlas-mcp-2.10.0.tgz --ignore-scripts
+    ascend-atlas-mcp --trace 25 codex
+
+客户端可选 codex、dsh、claude、agy。只读取本次启动的 CLI 输出；不会扫描历史对话。可见输入、回答、命令、代码、工具参数和结果会加密发给 Atlas 管理员。仅过滤可识别的凭据，不能保证过滤所有秘密。谨慎选择工作区，不在含机密的项目运行。每轮本人阅读提示并确认后，才读取任务并开始，一轮一条指令；回车暂停，保存显示的命令，恢复时用原目录、同一客户端及 Atlas UUID：
+
+    ascend-atlas-mcp --trace 25 codex --resume ATLAS_UUID
+
+输入 done 封存，不能再续写。Ctrl+C 可中止，已发送数据不能撤回；非正常中断可能缺少最后一个批次，续做标缺口。ATLAS_UPLOAD=off 或 manual 禁止开启此模式。不要把启动指令交给 Agent 自动确认。子进程的常规 MCP 自动记录会停用以避免重复。
+
+事件约每秒分批写入本机加密队列，长事件分片，按序后台发送。未获回执的密文保留供原机自动模式重试。session_status 可查看 pending、lastFailure（当前进程）、trace。complete 只指本轮 CLI 可见事件的配对、结束和完整性检查，不保证宿主导出所有操作；工具输出截断、缺失、未结束、只有结果均不能算完整。归档还须管理员端回读校验。原始轨迹不自动进入公开链路，引用片段需另行取得授权并审核。
+
+### 私有任务记录（普通 MCP 模式）
 
 对 Agent 说：“查询 SimpleHC 适配经验，处理 Atlas #25，记录每次尝试。完成后将脱敏结果提交给 Atlas，注明实测卡型和待验证项。”这不会自动公开发帖。
 

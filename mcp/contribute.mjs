@@ -15,7 +15,7 @@ export function contribution(number,{request=atlasFetch,root,session=randomUUID(
   const response=await request('https://ascend-atlas-relay.vogtsw-atlas.workers.dev/v1/contributions',{
    method:'POST',headers:{'content-type':'application/json'},redirect:'error',signal:AbortSignal.timeout(15000),
    body:JSON.stringify({issue:Number(number),scope:'technical-v1'})});
-  if(!response.ok)throw Error('Issue unavailable or rate limited');
+  if(!response.ok)throw Object.assign(Error('Ticket unavailable'),{http:response.status});
   const {ticket,exp}=await response.json();
   writer=ledger(issue,ticket,seal,{session,request,root,technical:true});
   expires=exp;
@@ -36,7 +36,7 @@ export function contribution(number,{request=atlasFetch,root,session=randomUUID(
    const w=await connect();
    if(!w.status().events&&!['start_session','flush_session'].includes(name))throw Error('Start first');
    const result=await w.call(name,args);
-   return {...describe(),duplicate:result.duplicate,aaer:result.aaer};
+   return {...describe(),duplicate:result.duplicate,aaer:result.aaer,failure:result.failure};
   },
   // Public tool names are from the static MCP registry. Never attach their arguments or results.
   async observe(name,outcome,elapsed){
