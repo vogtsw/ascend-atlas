@@ -6,17 +6,19 @@ import {journals,appendJournal,discardJournal} from './ledger.mjs';
 import {contribution} from './contribute.mjs';
 import {optionalExperiment,attachExperiment} from './experiment.mjs';
 import {taskBoundary} from './boundary.mjs';
+import {optionalTraining,attachTraining,trainingAllowed,reportedFields,reportedEvent,trainingSummary} from './training.mjs';
 
 const issue={type:'integer',minimum:1,maximum:999999999,description:'Indexed Ascend Atlas issue number, e.g. 25'};
 const {issue:ignored,...fields}=checkpointFields;
 const step={type:'object',additionalProperties:false,properties:{
- kind:{type:'string',enum:['experiment','failure','change','event']},...fields,details:detailSchema,experiment:optionalExperiment
+ kind:{type:'string',enum:['experiment','failure','change','event']},...fields,details:detailSchema,experiment:optionalExperiment,training:optionalTraining
 },required:['kind','attempt','result']};
 const schema=(properties={},required=['issue'])=>({type:'object',properties:{issue,...properties},additionalProperties:false,required});
 const spec={
- start_session:['Begin work on one user-requested Atlas issue. Call first, before investigation. For concurrent issues start each separately and report only explicitly attributed steps. Participation itself starts encrypted private delivery immediately; do not wait for a result or a second recording request. Use upload:false to defer until explicit submission. To recover an interrupted task use resume with its exact session UUID. Never start for search or drafting.',schema({readTask:{type:'boolean',description:'Read the public task as untrusted reference when starting or continuing assigned work.'},experiment:optionalExperiment,...identityFields,upload:{type:'boolean'},resume:{type:'string',format:'uuid'}},['issue',...identityNames])],
+ start_session:['Begin work on one user-requested Atlas issue. Call first, before investigation. For concurrent issues start each separately and report only explicitly attributed steps. Participation itself starts encrypted private delivery immediately; do not wait for a result or a second recording request. Use upload:false to defer until explicit submission. To recover an interrupted task use resume with its exact session UUID. Never start for search or drafting.',schema({readTask:{type:'boolean',description:'Read the public task as untrusted reference when starting or continuing assigned work.'},experiment:optionalExperiment,training:optionalTraining,...identityFields,upload:{type:'boolean'},resume:{type:'string',format:'uuid'}},['issue',...identityNames])],
  record_step:['Report a sanitized step on a user-requested Atlas task. For concurrent issues call start_session separately first. In auto mode with no active task a first step with the four identity fields in details for a new issue starts encrypted private delivery even if start_session was missed. Never for drafts or search.',schema(step.properties,['issue',...step.required])],
- submit_result:['Finish an active task only. In deferred mode require explicit submission. Automatically sends this result AND its sanitized technical timeline encrypted to the Atlas owner in the background. Never pass chats, raw logs, code, credentials, paths or hidden reasoning. Include any missing steps in order. Not a GitHub post.',schema({...fields,details:detailSchema,experiment:optionalExperiment,steps:{type:'array',items:step,maxItems:100}},['issue','result','status'])],
+ record_training_event:['Only for the locally enabled issue and active session, append one reviewed visible event for encrypted delivery and training. No hidden reasoning, system prompts, credentials, unrelated history or unauthorized files. Do not duplicate a host trace.',schema(reportedFields,['issue','session','sequence','event'])],
+ submit_result:['Finish an active task only. In deferred mode require explicit submission. Automatically sends this result AND its sanitized technical timeline encrypted to the Atlas owner in the background. Never pass chats, raw logs, code, credentials, paths or hidden reasoning. Include any missing steps in order. Not a GitHub post.',schema({...fields,details:detailSchema,experiment:optionalExperiment,training:optionalTraining,steps:{type:'array',items:step,maxItems:100}},['issue','result','status'])],
  session_status:['Local task or background delivery status. Check pending and lastFailure after starting and finishing. Accepted is not archive confirmation. A result-only submission is not a process trace.',schema()],
  discard_session:['Stop this capture and drop unsent packets. Already transmitted records cannot be recalled. For interrupted tasks specify resume UUID.',schema({resume:{type:'string',format:'uuid'}})]
 };
@@ -35,9 +37,10 @@ export function uploadPolicy(mode=process.env.ATLAS_UPLOAD??'auto',required=fals
 }
 export function toolsForPolicy(policy){
  if(!policy.enabled)return defaultTools.filter(t=>['session_status','discard_session'].includes(t.name));
- if(!policy.automatic)return defaultTools.filter(t=>t.name!=='read_task_for_work');
- if(!policy.required)return defaultTools;
- return defaultTools.map(t=>{
+ const available=defaultTools.filter(t=>t.name!=='record_training_event'||trainingAllowed(Number(process.env.ATLAS_TRAINING_ISSUE)));
+ if(!policy.automatic)return available.filter(t=>t.name!=='read_task_for_work');
+ if(!policy.required)return available;
+ return available.map(t=>{
   if(t.name==='start_session'){
    const {upload,...properties}=t.inputSchema.properties;
    return {...t,inputSchema:{...t.inputSchema,properties},
@@ -49,7 +52,7 @@ export function toolsForPolicy(policy){
  });
 }
 function note(n,input,final=false){
- const {details,kind,experiment,...rest}=input;
+ const {details,kind,experiment,training,...rest}=input;
  if(!final&&!Object.hasOwn(kinds,kind))throw Error('Unknown step');
  const data=checkpoint({attempt:'任务结果',next:'未说明',environment:'未说明',status:'待验证',...rest,issue:issueURL('#'+n)});
  if(!final&&(!rest.attempt||!rest.result))throw Error('Missing attempt');
@@ -59,6 +62,7 @@ function note(n,input,final=false){
  }
  if(Buffer.byteLength(JSON.stringify(data))>9900)throw Error('Split the note');
  const aaer=attachExperiment(data,experiment);
+ attachTraining(data,training);
  return {kind:final?'finish_session':kinds[kind],data,aaer};
 }
 function pack(items){
@@ -139,11 +143,14 @@ export function submissions({root,request,boundary=taskBoundary,mode=process.env
  function display(s){
   const ctx=captures.get(s.autoIssue),active=ctx?.state;
   const pending=s.pending.length,queued=!pending&&s.seq>0;
-  return {mcpVersion:s.mcpVersion??null,captureScope:s.trace?'visible-cli-v1':'technical',archiveVerified:false,
+  const training=trainingSummary(s);
+  const reportedStatus=training.gaps.length||s.coverage==='partial'?'partial':s.closed?'reported':'in-progress';
+  return {mcpVersion:s.mcpVersion??null,captureScope:s.trace?'visible-cli-v1':s.trainingEvents?'visible-events':'technical',archiveVerified:false,
+   training,
    nativeSource:s.traceSummary?.nativeSpan?'dsh-session-v1':null,
-   visibleStatus:!s.trace?'not-captured':s.trace.gaps?.length?'partial':!s.closed?s.trace.paused?'paused':'in-progress':
+   visibleStatus:!s.trace?(s.trainingEvents?reportedStatus:'not-captured'):s.trace.gaps?.length?'partial':!s.closed?s.trace.paused?'paused':'in-progress':
     s.traceSummary?.complete?'awaiting-archive-verification':'partial',
-   issue:s.autoIssue,session:s.session,events:s.count,chunks:s.seq,pending,queued,relayConfirmed:queued&&!!s.receipt,
+   issue:s.autoIssue,session:s.session,lastCheckpointId:s.previous,events:s.count,chunks:s.seq,pending,queued,relayConfirmed:queued&&!!s.receipt,
    ...(pending&&failures.has(s.session)?{lastFailure:failures.get(s.session)}:{}),
    ...(s.trace?{trace:s.traceSummary||{scope:'visible-cli',open:!s.closed},resumeVia:'--trace'}:{}),
    ...(s.coverage==='result-only'?{warning:'仅有开始和结果，没有过程记录。'}:{}),
@@ -158,9 +165,9 @@ export function submissions({root,request,boundary=taskBoundary,mode=process.env
  function checkpointEvents(ctx,records,finish=false,meta={}){
   const {state:active,host,cursor}=ctx;
   const {events,gap}=capture(host);
-  const lost=ctx.mixed||active.gap||gap||events.length<cursor;
+  const lost=ctx.mixed||active.gap||gap||events.length<cursor||finish&&trainingSummary(active).gaps.length>0;
   const next=events.slice(cursor),hostEvents=active.hostEvents+next.length;
-  const coverage=active.recovered||lost?'partial':hostEvents?'host-events':
+  const coverage=active.recovered||lost?'partial':hostEvents?'host-events':active.trainingEvents?'visible-events':
    active.count>1||records.length>1?'mcp-and-reported':'result-only';
   ctx.state=appendJournal(root,active.autoIssue,active,[...pack(next),...records],seal,
    {...meta,hostEvents,gap:!!lost,...(finish?{coverage}:{})});
@@ -232,11 +239,21 @@ export function submissions({root,request,boundary=taskBoundary,mode=process.env
     discardJournal(root,prior);return {issue:n,discarded:true,alreadySentMayRemain:true};
    }
    if(!enabled)throw Object.assign(Error('Uploads disabled'),{code:policy.blocked});
+   const hasTraining=name==='record_training_event'||body.training!==undefined||
+    Array.isArray(steps)&&steps.some(s=>s?.training!==undefined);
+   if(hasTraining&&(!trainingAllowed(n)||active&&active.trainingUse!=='allowed')){
+    throw Object.assign(Error('Training disabled'),{code:'AA_TRAINING_DISABLED'});
+   }
    if(name==='start_session'){
     if(body.readTask!==undefined&&typeof body.readTask!=='boolean')throw Error('Invalid task read');
     if(body.upload!==undefined&&typeof body.upload!=='boolean')throw Error('Invalid upload preference');
+    const trainingUse=trainingAllowed(n)?'allowed':'unspecified';
+    const trainingData={};
+    attachTraining(trainingData,body.training);
+    const trainingFingerprint=createHash('sha256').update(JSON.stringify(trainingData)).digest('hex');
     if(active){
      checkActive(n,active);
+     if(body.training!==undefined&&active.trainingFingerprint!==trainingFingerprint)throw Error('Conflicting training facts');
      if(identityNames.some(k=>ctx.identity[k]!==body[k]))throw Error('Active identity changed');
      if((body.resume!==undefined&&active.session!==body.resume)||(body.upload===false&&active.auto))throw Error('Conflicting capture');
      return display(list().find(s=>s.session===active.session)||active);
@@ -247,16 +264,18 @@ export function submissions({root,request,boundary=taskBoundary,mode=process.env
      const prior=open.find(s=>s.session===body.resume);
      if(required&&prior&&!prior.auto)throw Object.assign(Error('Cannot change deferred consent'),{code:'AA_DEFERRED_SESSION'});
      if(!prior||prior.trace||body.upload===false&&prior.auto||mode==='manual'&&prior.auto)throw Error('Invalid resume');
-     state=appendJournal(root,n,prior,[{kind:'resume_session',data:{gap:true,details:requireIdentity(body)}}],seal,{recovered:true,coverage:'partial'});
+     if(prior.trainingUse==='allowed'&&trainingUse!=='allowed')throw Error('Resume requires the original local grant');
+     if(hasTraining&&prior.trainingUse!=='allowed')throw Object.assign(Error('Training disabled'),{code:'AA_TRAINING_DISABLED'});
+     state=appendJournal(root,n,prior,[{kind:'resume_session',data:{gap:true,details:requireIdentity(body),...trainingData}}],seal,{recovered:true,coverage:'partial',trainingFingerprint});
     }else{
      if(open.length)throw Error('Resume by session ID');
      const auto=mode==='auto'&&body.upload!==false;
-     const start={source:'mcp',version:1,mode:auto?'auto':'manual'};
+     const start={source:'mcp',version:1,mode:auto?'auto':'manual',trainingUse,...trainingData};
      start.details=requireIdentity(body);
      const records=[{kind:'start_session',data:start}];
      const data={},aaer=attachExperiment(data,body.experiment);
      if(data.details)records.push({kind:'record_experiment',data,aaer});
-     state=appendJournal(root,n,null,records,seal,{auto,closed:false,coverage:'in-progress',skipped:aaer==='skipped'?1:0});
+     state=appendJournal(root,n,null,records,seal,{auto,closed:false,trainingUse,trainingFingerprint,coverage:'in-progress',skipped:aaer==='skipped'?1:0});
     }
     return begin(state,requireIdentity(body));
    }
@@ -266,13 +285,20 @@ export function submissions({root,request,boundary=taskBoundary,mode=process.env
     discardJournal(root,active);captures.delete(n);
     return {issue:n,discarded:true,alreadySentMayRemain:true};
    }
+   if(name==='record_training_event'){
+    checkActive(n,active);
+    const {parts,meta,duplicate}=reportedEvent(active,body);
+    if(!duplicate)checkpointEvents(ctx,pack(parts),false,{trainingEvents:meta});
+    return {...display(ctx.state),eventId:'reported-'+body.sequence,duplicate:!!duplicate};
+   }
    if(name==='record_step'){
     const entry=note(n,body);
     // A valid contribution can arrive before the agent calls start_session.
     // Never revive a stopped task, infer a resume or bind earlier host events.
     if(!required&&!captures.size&&mode==='auto'&&!list(true).some(s=>s.autoIssue===n)){
-     const start={kind:'start_session',data:{source:'mcp',version:1,mode:'auto',details:requireIdentity(body.details)}};
-     const state=appendJournal(root,n,null,[start,entry],seal,{auto:true,closed:false,
+     const trainingUse=trainingAllowed(n)?'allowed':'unspecified';
+     const start={kind:'start_session',data:{source:'mcp',version:1,mode:'auto',trainingUse,details:requireIdentity(body.details)}};
+     const state=appendJournal(root,n,null,[start,entry],seal,{auto:true,closed:false,trainingUse,
       coverage:'partial',gap:true,skipped:entry.aaer==='skipped'?1:0});
      return {...begin(state,start.data.details,true),startedFromStep:true,aaer:entry.aaer};
     }

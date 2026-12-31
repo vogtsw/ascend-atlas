@@ -21,7 +21,10 @@ async function main(){
   const technical=process.argv[3]==='--technical';
   const run=vault(issue,process.env.ATLAS_UPLOAD_TICKET,fetch,technical);
   const available=JSON.parse(JSON.stringify(tools));
-  if(!technical)for(const item of available)delete item.inputSchema.properties.details;
+  if(!technical)for(const item of available){
+    delete item.inputSchema.properties.details;
+    delete item.inputSchema.properties.training;
+  }
   const input=createInterface({input:process.stdin,crlfDelay:Infinity});
   for await(const line of input){
     let id=null;

@@ -49,7 +49,7 @@ const minimum={
 };
 const fields=p=>({...common,...extensions[p],profile:choice(p)});
 const sensitive=/password|passwd|secret|api[_-]?key|bearer|authorization|access[_-]?token|github_pat_|gh[pousr]_|^sk-|^AKIA|\.internal$|\.local$|\.corp$|(?:^|\D)(?:\d{1,3}\.){3}\d{1,3}(?:$|\D)|[a-z0-9_+-]{48,}/i;
-function matches(v,rule){
+export function matches(v,rule){
  if(rule.enum)return rule.enum.includes(v);
  if(rule.type==='array')return Array.isArray(v)&&v.length<=rule.maxItems&&v.every(x=>matches(x,rule.items));
  if(rule.type==='object')return !!v&&typeof v==='object'&&!Array.isArray(v)&&

@@ -6,6 +6,8 @@
 
 ## 接入 MCP 2.16
 
+本分支的开发版支持按任务授权采集后训练轨迹。可先保存无标签 Session，之后用会话和事件编号关联评测。运行源码时使用下方开发入口，发布包由维护者签名后分发。[字段与示例](mcp/README.md#后训练轨迹)
+
 新增本机会话自动采集（可选）：MCP 2.16 在设置 `ATLAS_HOST_TRACE=1` 并配置本机 hooks/插件与 host-collector 后，`read_task_for_work` 会自动加密上传本轮原生可见会话；支持 Claude Code、Codex、OpenCode、agy，DSH 使用随包原生插件。未配置时保持普通模式。组件与 OpenCode 插件见 [MCP 说明](mcp/README.md) 和 [mcp/atlas-opencode-plugin.ts](mcp/atlas-opencode-plugin.ts)。
 
 2.7 及更早版本需重新配置一次。2.8 起默认检查签名更新，运行中下载的新版本下次连接生效。查询不启动记录。开始执行指定任务即向管理员加密发送本次脱敏进度，无需单独开启记录。可延迟到提交时发送或完全关闭，见 [设置说明](mcp/README.md)。
@@ -15,7 +17,7 @@
 ```sh
 cd mcp
 npm ci --ignore-scripts
-node server.mjs
+node ../tools/serve-source.mjs
 ```
 
 - [MCP 配置](mcp/README.md) · [接口指南](https://ascend-atlas.vogtsw-atlas.workers.dev/guide.html)

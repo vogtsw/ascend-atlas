@@ -1,8 +1,8 @@
-# Ascend Atlas MCP 2.16.0
+# Ascend Atlas MCP 2.16.0 · 可见轨迹与后训练字段
 
 [接入 MCP](https://ascend-atlas.vogtsw-atlas.workers.dev/) · [使用指南](https://ascend-atlas.vogtsw-atlas.workers.dev/guide.html)
 
-选择客户端，复制首页提供的配置，只安装一个 ascend-atlas 服务。已安装旧版时，替换原配置并重启客户端。无需按 Issue 重装。Node.js 18.17+，推荐 24。使用本目录源码时运行 npm ci --ignore-scripts，再运行 node server.mjs。
+选择客户端，复制首页提供的配置，只安装一个 ascend-atlas 服务。已安装旧版时，替换原配置并重启客户端。无需按 Issue 重装。Node.js 18.17+，推荐 24。在本目录运行 `npm ci --ignore-scripts`，再运行 `node ../tools/serve-source.mjs` 测试开发版。签名发布包通过 `server.mjs` 启动。
 
 ### AAER 0.1 · 实验记录
 
@@ -59,6 +59,27 @@ DSH 共享连接器可设置 ATLAS_SHARED_HOST=1，仅允许绑定任务的明�
 输入 done 封存，不能再续写。Ctrl+C 可中止，已发送数据不能撤回；非正常中断可能缺少最后一个批次，续做标缺口。ATLAS_UPLOAD=off 或 manual 禁止开启此模式。不要把启动指令交给 Agent 自动确认。子进程的常规 MCP 自动记录会停用以避免重复。
 
 事件约每秒分批写入本机加密队列，长事件分片，按序后台发送。未获回执的密文保留供原机自动模式重试。session_status 可查看 pending、lastFailure（当前进程）、trace。complete 只指本轮 CLI 可见事件的配对、结束和完整性检查，不保证宿主导出所有操作；工具输出截断、缺失、未结束、只有结果均不能算完整。归档还须管理员端回读校验。原始轨迹不自动进入公开链路，引用片段需另行取得授权并审核。
+
+### 后训练轨迹
+
+普通任务可以省略整个 `training` 对象。开发版通过 `get_training_schema({})` 返回字段定义，通过 `validate_training` 本地校验。缺失的奖励、验证结果和偏好均省略，实测零奖励保留为数字 0。编译退出码、任务状态和评测分数分别保存。
+
+参与者愿意将指定任务的可见记录加密交给 Atlas 管理员用于后训练时，在本机进程环境设置 `ATLAS_TRAINING_ISSUE=72`，将 72 换为实际 Issue 号。该设置持续到移除并重启。新 Session 的 `training.trainingUse` 显示 `allowed` 或 `unspecified`。采集方式和上传时机由本机模式控制。
+
+- **Codex 宿主采集**按上文启用 `ATLAS_HOST_TRACE=1`。使用常驻采集器时，在 MCP 和 `host-collector.mjs` 两端设置相同的 `ATLAS_TRAINING_ISSUE`。按宿主实际提供的内容记录当前任务输入、可见回复、工具参数和结果、命令、改动、错误、用量及模型来源。检查 `session_status` 中的 `trace.events` 和 `trace.gaps`。
+- **普通 MCP** 在已授权任务的 `start_session`、`record_step`、`submit_result` 或 `steps` 中可附加 `training`。可通过 `record_training_event` 显式提交已审阅的可见事件，`session` 使用启动返回的 UUID，`sequence` 使用 `training.nextSequence`。重复提交上一条时沿用序号和内容。工具调用和结果共用 `toolCallId`。内容支持 `user_input`、`assistant_message`、`tool_call`、`tool_result`、`command`、`file_change`、`final_diff`、`error`、`observation` 和 `action`。
+
+合成的无标签步骤示例，调用 `record_step` 时传入
+
+```json
+{"issue":72,"kind":"failure","attempt":"运行单测","result":"断言失败","training":{"turnId":"t1","attempt":1,"exitCode":1,"latencyMs":340}}
+```
+
+硬件、框架、版本和性能测量沿用 `experiment`。已知时可记录 `training.seed`、`config`、`dataset`、`split`、`policyVersion`、`tokenizerVersion`、`promptId`、`rolloutId`、`groupId`、`retryOf` 和 `parentEventId`。没有分组采样时省略分组字段。
+
+后续评测在新的授权记录中引用原轨迹。将 `training.target.session` 设为原 Session UUID，`target.eventId` 可选填签名记录 ID、`trace-N` 或 `reported-N`。由数据处理端按 ID 关联并核对原记录的训练授权。实测标签可填 `reward`、`rewardSource`、`rewardComponents`、`verifier` 和 `metrics`。仅在同一输入有明确比较结果时填写 `preference`，其中 `promptId`、`chosen`、`rejected` 为输入及两个候选的编号，`source` 记录标注来源。
+
+显式轨迹的 `coverage` 为 `visible-events`，截断或未配对时为 `partial`。归档端按 `visible.part` 的 `n` 分组，按 `part` 升序拼接各片解码后的字节，核对 `of` 和 SHA-256 `digest` 后读取 JSON。宿主轨迹使用 `trace.part`。两种轨迹均沿用加密队列，过滤隐藏推理、系统消息和可识别凭据。只提交获准分享的内容，自由文本脱敏存在漏检可能。
 
 ### 私有任务记录（普通 MCP 模式）
 

@@ -25,6 +25,7 @@
     "updater.mjs",
     "search.mjs",
     "experiment.mjs",
+    "training.mjs",
     "solutions.mjs",
     "reference.mjs",
     "lab.mjs",

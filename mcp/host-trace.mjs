@@ -3,7 +3,7 @@
 // visible transcript, projects it into the client's public event protocol and
 // uploads the encrypted trace through the normal Atlas outbox. It never runs
 // the agent, never sends anything public and never reads hidden reasoning.
-import {readFileSync,writeFileSync,mkdirSync,existsSync,statSync,openSync,readSync,closeSync,unlinkSync,readdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,existsSync,statSync,fstatSync,openSync,readSync,closeSync,unlinkSync,readdirSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {homedir} from 'node:os';
 import {join,resolve,isAbsolute} from 'node:path';
@@ -11,10 +11,10 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {openTrace,readTask} from './trace.mjs';
 import {submissions} from './submissions.mjs';
 import {journals,discardJournal} from './ledger.mjs';
-import {requireIdentity} from './technical.mjs';
-import {scrubText} from './visible.mjs';
+import {requireIdentity,usage} from './technical.mjs';
+import {scrubText,privateSource} from './visible.mjs';
 import {formats,versionFromCLI,modelEvidence} from './agent-events.mjs';
-import {hostDirs,sessionKey} from './host-hook.mjs';
+import {hostDirs,sessionKey,isReadTool} from './host-hook.mjs';
 
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const json=file=>{try{return JSON.parse(readFileSync(file,'utf8'))}catch{return undefined}};
@@ -25,22 +25,28 @@ function readWindow(path,bytes){
  const st=statSync(path),start=Math.max(0,st.size-bytes),len=st.size-start,buf=Buffer.alloc(len);
  if(len){const fd=openSync(path,'r');try{readSync(fd,buf,0,len,start)}finally{closeSync(fd)}}
  const records=[];let i=0;
- if(start>0){const nl=buf.indexOf(0x0a);if(nl<0)return {size:st.size,start,records:[]};i=nl+1}
+ if(start>0){const nl=buf.indexOf(0x0a);if(nl<0)return {size:st.size,start,records:[],source:st};i=nl+1}
  while(i<buf.length){
   const nl=buf.indexOf(0x0a,i),end=nl<0?buf.length:nl;
   if(end>i){const raw=buf.subarray(i,end).toString('utf8');try{records.push({offset:start+i,raw,rec:JSON.parse(raw)})}catch{}}
   if(nl<0)break;i=nl+1;
  }
- return {size:st.size,start,records};
+ return {size:st.size,start,records,source:st};
 }
 class Follower{
- constructor(path,offset){this.path=path;this.offset=offset;this.rest=Buffer.alloc(0)}
+ constructor(path,offset,source){this.path=path;this.offset=offset;this.rest=Buffer.alloc(0);this.source=source}
  read(){
   let st;try{st=statSync(this.path)}catch{return null}
   if(st.size<this.offset)return null;
   const len=st.size-this.offset;if(len<=0)return[];
   const buf=Buffer.alloc(len),fd=openSync(this.path,'r');
-  try{readSync(fd,buf,0,len,this.offset)}finally{closeSync(fd)}
+  try{
+   if(this.source){
+    const file=fstatSync(fd);
+    if(file.dev!==this.source.dev||file.ino!==this.source.ino)return null;
+   }
+   if(readSync(fd,buf,0,len,this.offset)!==len)return null;
+  }finally{closeSync(fd)}
   this.offset=st.size;
   const data=this.rest.length?Buffer.concat([this.rest,buf]):buf;
   const out=[];let start=0,nl;
@@ -56,10 +62,19 @@ class Follower{
 }
 function headMeta(path){
  try{
-  const fd=openSync(path,'r'),buf=Buffer.alloc(8192);
-  let n;try{n=readSync(fd,buf,0,buf.length,0)}finally{closeSync(fd)}
-  const line=buf.subarray(0,n).toString('utf8').split('\n')[0];
-  return JSON.parse(line);
+  // A session_meta row with client instructions can exceed 8 KiB. Parse
+  // the header only, independently of the bounded recent-event window.
+  const fd=openSync(path,'r'),buf=Buffer.alloc(512*1024);
+  try{
+   let offset=0;
+   while(offset<buf.length){
+    const n=readSync(fd,buf,offset,Math.min(8192,buf.length-offset),offset);
+    if(!n)break;
+    const end=buf.subarray(offset,offset+n).indexOf(10);
+    if(end>=0)return JSON.parse(buf.toString('utf8',0,offset+end));
+    offset+=n;
+   }
+  }finally{closeSync(fd)}
  }catch{return undefined}
 }
 function detectVersion(client){
@@ -232,9 +247,9 @@ function codexText(parts){
  const out=[];
  for(const p of parts){
   if(typeof p==='string'){out.push(p);continue}
-  if(p&&typeof p.text==='string'){out.push(p.text);continue}
-  if(p&&typeof p.content==='string'){out.push(p.content);continue}
-  return null;
+  if(!/^(?:text|input_?text|output_?text)$/i.test(p?.type)||privateSource(p))continue;
+  if(typeof p.text==='string')out.push(p.text);
+  else if(typeof p.content==='string')out.push(p.content);
  }
  return out.join('\n');
 }
@@ -247,129 +262,173 @@ function codexRolloutPath(sessionId){
   for(const e of entries){
    const full=join(d,e.name);
    if(e.isDirectory())walk(full,depth+1);
-   else if(e.name.startsWith('rollout-')&&e.name.endsWith('-'+sessionId+'.jsonl'))hits.push(full);
+   else if(e.isFile()&&e.name.startsWith('rollout-')&&e.name.endsWith('-'+sessionId+'.jsonl'))hits.push(full);
   }
  };
  walk(join(home,'sessions'),0);
- if(hits.length)return hits.sort((a,b)=>{try{return statSync(b).mtimeMs-statSync(a).mtimeMs}catch{return 0}})[0];
- throw Error('Codex rollout not found for '+sessionId);
+ if(hits.length!==1)throw Error('Expected one Codex rollout for this session');
+ return hits[0];
 }
-function codexFindAnchor(records,job){
- for(let i=records.length-1;i>=0;i--){
-  const r=records[i].rec,p=r?.payload;
-  if(r?.type!=='event_msg'||p?.type!=='item_completed'||!p.item)continue;
-  const it=p.item;
-  if(it.type!=='McpToolCall')continue;
-  if(job.toolUseId&&it.id===job.toolUseId)return i;
-  if(/(?:^|[_:])read_task_for_work$/.test(String(it.tool||''))){
-   const issue=it.arguments?.issue;
-   if(issue===undefined||Number(issue)===job.issue)return i;
+function codexFindAnchor(records,job,from=0){
+ for(let i=from;i<records.length;i++){
+  const r=records[i].rec,p=r?.payload,it=p?.item;
+  if(r?.type!=='event_msg'||p?.type!=='item_completed'||it?.type!=='McpToolCall')continue;
+  if(job.toolUseId&&it.id!==job.toolUseId)continue;
+  // Without a call ID, require a fresh completion or an explicit turn match.
+  if(!job.toolUseId){
+   const matches=r.timestamp?Date.parse(r.timestamp)>=job.ts:job.turnId&&p.turn_id===job.turnId;
+   if(!matches)continue;
   }
+  if(!isReadTool(it.tool)||it.arguments?.issue!==job.issue||privateSource(p)||privateSource(it)){
+   if(job.toolUseId)throw Error('Codex task read mismatch');
+   continue;
+  }
+  return i;
  }
  return -1;
 }
-function codexPrompt(records,index){
- for(let i=index-1;i>=0;i--){
+function codexContext(records,anchor,job){
+ let prompt='',context,turnId=job.turnId;
+ for(let i=anchor;i>=0;i--){
   const r=records[i].rec,p=r?.payload;
-  if(r?.type==='event_msg'&&p?.type==='item_completed'&&p.item?.type==='UserMessage'){
-   const item=codexText(p.item.content);
-   if(item&&item.trim())return item;
+  if(r?.type==='session_meta'){
+   if((p?.id??p?.session_id)!==job.sessionId)throw Error('Codex session mismatch');
+   break;
   }
-  if(r?.type==='response_item'&&p?.type==='message'&&p.role==='user'){
-   const item=codexText(p.content);
-   if(item&&item.trim())return item;
+  if(!p||privateSource(r)||privateSource(p)||privateSource(p.item)||!['event_msg','turn_context'].includes(r.type))continue;
+  if(['task_complete','turn_aborted'].includes(p.type))break;
+  if(p.turn_id){
+   if(turnId&&turnId!==p.turn_id)throw Error('Codex turn mismatch');
+   turnId=p.turn_id;
   }
+  if(p.type==='task_started')break;
+  if(r.type==='turn_context')context??=p;
+  // response_item messages can contain host-supplied context disguised as user input.
+  if(!prompt&&p.type==='item_completed'&&p.item?.type==='UserMessage')prompt=codexText(p.item.content);
+  if(!prompt&&p.type==='user_message'&&typeof p.message==='string')prompt=p.message;
  }
- return '';
+ return {prompt,context,turnId};
 }
-async function runCodex(job,ctx){
+function codexChanges(changes){
+ if(!changes||typeof changes!=='object')return [];
+ const entries=Array.isArray(changes)?changes.map(c=>[c?.path,c]):Object.entries(changes);
+ const text=value=>typeof value==='string'?value:undefined;
+ return entries.filter(([,c])=>!privateSource(c)).map(([path,c])=>({
+  path:text(path),kind:text(c?.kind?.type??c?.type??c?.kind),diff:text(c?.diff??c?.unified_diff??c?.patch)
+ }));
+}
+export async function runCodex(job,ctx){
  const path=job.transcriptPath||codexRolloutPath(job.sessionId);
- const base=readWindow(path,24*1024*1024);
- let records=base.records,anchor=codexFindAnchor(records,job);
- let promptAnchor=anchor;
- const follower=new Follower(path,base.size);
- if(anchor<0){
-  // The inner McpToolCall item is written only after the tool returns.
-  // Tail from the current EOF instead of re-reading a huge rollout.
-  const buffered=[];
-  const deadline=Date.now()+10000;
-  for(;;){
-   const lines=follower.read();
-   if(lines===null)throw Error('Codex rollout changed while waiting');
-   if(lines.length)buffered.push(...lines);
-   anchor=codexFindAnchor(buffered,job);
-   if(anchor>=0)break;
-   if(Date.now()>deadline)throw Error('Codex read tool call not found in rollout');
-   await sleep(50);
-  }
-  records=buffered;promptAnchor=base.records.length;
+ const {records,size,source}=readWindow(path,24*1024*1024);
+ const header=records[0]?.offset===0?records[0].rec:headMeta(path);
+ const meta=header?.type==='session_meta'?header.payload:undefined;
+ const sessionId=meta?.id??meta?.session_id;
+ if(!sessionId||sessionId!==job.sessionId)throw Error('Codex session mismatch');
+ const follower=new Follower(path,size,source);
+ let anchor=codexFindAnchor(records,job);
+ // A read may complete after the recorder starts. Retain its own turn context
+ // from the initial window, without falling back to an older task or prompt.
+ const deadline=Date.now()+10000;
+ while(anchor<0){
+  const lines=follower.read();
+  if(lines===null)throw Error('Codex rollout changed while waiting');
+  const from=records.length;
+  for(const line of lines)records.push(line);
+  anchor=codexFindAnchor(records,job,from);
+  if(anchor>=0)break;
+  if(Date.now()>deadline)throw Error('Codex read tool call not found in rollout');
+  await sleep(50);
  }
- const meta=headMeta(path)?.payload;
- const sessionId=typeof meta?.id==='string'?meta.id:typeof meta?.session_id==='string'?meta.session_id:job.sessionId;
- let model=job.agentModel;
- if(!model)for(let i=anchor;i>=0;i--){const r=records[i].rec;if(r?.type==='turn_context'&&typeof r.payload?.model==='string'){model=r.payload.model;break}}
+ const {prompt,context,turnId}=codexContext(records,anchor,job);
+ const model=context?.model||job.agentModel||ctx.config.agentModel;
+ const release=context?.model_version??context?.modelVersion;
+ const declaredVersion=model===job.agentModel?job.modelVersion:model===ctx.config.agentModel?ctx.config.modelVersion:undefined;
+ const versions=versionCandidates(job.agentVersion,meta.cli_version,ctx.config.agentVersion);
+ if(!versions.length)versions.push(detectVersion('codex'));
  const identity=tryIdentity('codex',{
-  versions:versionCandidates(job.agentVersion,ctx.config.agentVersion,meta?.cli_version,detectVersion('codex')),
-  models:modelCandidates(job.agentModel,ctx.config.agentModel,model),
-  modelVersions:versionCandidates(job.modelVersion,ctx.config.modelVersion,job.agentModel,ctx.config.agentModel,model)
+  versions,
+  models:[model],modelVersions:versionCandidates(release,declaredVersion,model)
  });
  if(!identity)throw Error('Codex identity unavailable');
- let prompt=codexPrompt(base.records,promptAnchor);
- if(!prompt.trim()){
-  try{const wide=readWindow(path,128*1024*1024);prompt=codexPrompt(wide.records,wide.records.length)}catch{}
- }
+ const anchorRecord=records[anchor].rec;
  const tx=ctx.start(identity,sessionId);
- tx.emit({event:'task.read',issue:job.issue,title:scrubText(ctx.task.title),body:scrubText(ctx.task.body),protocol:formats.codex,agentVersionSource:'declared',modelSource:'host-transcript',hostSource:'codex-rollout',entry:'host-hook'});
- tx.emit({event:'model.identity',...modelEvidence(identity,{model:identity.agentModel,modelVersion:identity.modelVersion},'cli-event',{allowUnversionedModel:true})});
+ tx.emit({
+  event:'task.read',issue:job.issue,title:scrubText(ctx.task.title),body:scrubText(ctx.task.body),protocol:formats.codex,
+  agentVersionSource:meta.cli_version===identity.agentVersion?'host-transcript':'declared',
+  modelSource:context?.model?'host-transcript':'declared',hostSource:'codex-rollout',entry:'host-hook'
+ });
+ const modelVersion=release===identity.modelVersion?release:undefined;
+ tx.emit(modelEvidence(identity,{model,modelVersion},context?.model?'turn_context':'declared',{allowUnversionedModel:true}));
  if(prompt.trim())tx.emit({event:'user',text:scrubText(prompt)});
  tx.observe({type:'thread.started',thread_id:sessionId});
- tx.observe({type:'turn.started',model:identity.agentModel});
+ tx.observe({type:'turn.started'});
  tx.flush();
- let lastText='',ended=false,answerSinceTool=false,itemSeq=0;
+ let ended=false,aborted=false,lastText='',itemSeq=0,turnUsage;
  const handle=r=>{
+  if(ended)return;
   const p=r?.payload;
-  if(r?.type!=='event_msg'||!p)return;
-  if(p.type==='item_completed'&&p.item){
-   const it=p.item;
+  if(!p||privateSource(r)||privateSource(p)||privateSource(p.item))return;
+  const it=p.item;
+  const newTurn=p.type==='task_started'||p.type==='user_message'||it?.type==='UserMessage'||(p.type==='message'&&p.role==='user');
+  const anotherRead=it?.type==='McpToolCall'&&isReadTool(it.tool)&&r!==anchorRecord;
+  if(r.type==='session_meta'||newTurn||anotherRead||(turnId&&p.turn_id&&p.turn_id!==turnId)){
+   tx.gap('task-boundary');ended=aborted=true;return;
+  }
+  if(r.type!=='event_msg')return;
+  if(p.type==='item_completed'&&it){
+   const id=it.id||('item-'+(++itemSeq));
+   const truncated=it.truncated===true||it.result?.truncated===true||p.truncated===true;
+   const duration_ms=it.duration_ms??it.durationMs;
+   let item;
    if(it.type==='AgentMessage'){
     const text=codexText(it.content);
-    if(!text||!text.trim())return;
-    lastText=text;answerSinceTool=true;
-    tx.observe({type:'item.completed',item:{id:it.id||('msg-'+(++itemSeq)),type:'agent_message',text}});
-    tx.flush();
+    if(!text.trim())return;
+    lastText=text;
+    item={type:'agent_message',text,phase:it.phase};
    }else if(it.type==='McpToolCall'){
-    const text=it.result?.content?codexText(it.result.content):(typeof it.result==='string'?it.result:'');
-    const failed=it.status&&/fail|error/i.test(String(it.status));
-    tx.observe({type:'item.completed',item:{id:it.id||('mcp-'+(++itemSeq)),type:'mcp_tool_call',server:it.server||'codex',tool:it.tool||'tool',arguments:it.arguments,
-     result:{content:[{type:'text',text:text??''}],...(it.result?.isError||failed?{isError:true}:{})}}});
-    answerSinceTool=false;tx.flush();
+    let result=it.result;
+    if(typeof result==='string')result={content:[{type:'text',text:result}]};
+    if(result&&typeof result==='object'&&!result.content)result={...result,content:[]};
+    if(result==null&&it.error==null)tx.gap('missing-output');
+    const error=typeof it.error==='string'?it.error:it.error?.message;
+    item={type:'mcp_tool_call',server:it.server,tool:it.tool,arguments:it.arguments,status:it.status,result,error};
    }else if(it.type==='CommandExecution'){
-    const out=typeof it.aggregated_output==='string'?it.aggregated_output:(typeof it.output==='string'?it.output:'');
-    tx.observe({type:'item.completed',item:{id:it.id||('cmd-'+(++itemSeq)),type:'command_execution',command:it.command,aggregated_output:out,exit_code:it.exit_code,status:it.status}});
-    answerSinceTool=false;tx.flush();
+    const output=it.aggregated_output??it.aggregatedOutput??it.output;
+    item={type:'command_execution',command:it.command,aggregated_output:typeof output==='string'?output:undefined,
+     exit_code:it.exit_code??it.exitCode,status:it.status};
    }else if(it.type==='FileChange'){
-    tx.observe({type:'item.completed',item:{id:it.id||('file-'+(++itemSeq)),type:'mcp_tool_call',server:'codex',tool:'file_change',arguments:it.changes,result:{content:[{type:'text',text:typeof it.stdout==='string'?it.stdout:(typeof it.stderr==='string'?it.stderr:'')}]}}});
-    answerSinceTool=false;tx.flush();
-   }else if(['Reasoning','ImageView','ContextCompaction','UserMessage'].includes(it.type)){
-    // Hidden reasoning, attachments, compaction and later user turns are not visible here.
-   }else tx.gap('unsupported-item');
-  }else if(p.type==='task_complete'){
-   if(!answerSinceTool&&typeof p.last_agent_message==='string'&&p.last_agent_message.trim()){
-    lastText=p.last_agent_message;answerSinceTool=true;
-    tx.observe({type:'item.completed',item:{id:'final-'+(++itemSeq),type:'agent_message',text:p.last_agent_message}});
+    const changes=codexChanges(it.changes);
+    if(!changes.length)tx.gap('diff-unavailable');
+    item={type:'file_change',changes,status:it.status,aggregated_output:it.stdout??it.stderr};
+   }else if(it.type==='Error')item={type:'error',message:it.message};
+   else if(!['Reasoning','ImageView','ContextCompaction'].includes(it.type))tx.gap('unsupported-item');
+   if(!item)return;
+   if(it.type!=='AgentMessage')lastText='';
+   tx.observe({type:'item.completed',truncated,item:{id,...item,duration_ms}});
+   tx.flush();
+  }else if(p.type==='error'&&typeof p.message==='string'){
+   tx.observe({type:'error',message:p.message});
+  }else if(p.type==='token_count'){
+   const counts=usage(p.info?.last_token_usage,'codex');
+   if(counts)tx.emit({event:'model.usage',usage:counts});
+  }else if(p.type==='task_complete'||p.type==='turn_aborted'){
+   aborted=p.type==='turn_aborted';
+   const text=p.last_agent_message;
+   if(!aborted&&typeof text==='string'&&text.trim()&&text!==lastText){
+    tx.observe({type:'item.completed',item:{id:'final-'+(++itemSeq),type:'agent_message',text,phase:'final_answer'}});
    }
+   turnUsage=usage(p.usage,'codex');
    ended=true;
   }
  };
- for(const item of records.slice(anchor))handle(item.rec);
- const finish=async(exitCode,stop)=>{
-  if(!answerSinceTool&&typeof stop?.lastMessage==='string'&&stop.lastMessage.trim()){
-   tx.observe({type:'item.completed',item:{id:'final-stop',type:'agent_message',text:stop.lastMessage}});
-   tx.flush();
-  }
-  tx.observe({type:'turn.completed'});
+ for(let i=anchor;i<records.length&&!ended;i++)handle(records[i].rec);
+ const finish=async exitCode=>{
+  // A session-wide stop marker does not attest to the current turn's answer.
+  if(!ended)tx.gap('turn-incomplete');
+  const code=aborted?1:exitCode;
+  tx.observe({type:code?'turn.failed':'turn.completed',usage:turnUsage});
   tx.flush();
-  return ctx.finish(tx,exitCode);
+  return ctx.finish(tx,code);
  };
  if(ended)return finish(0);
  return {follower,handle,finish,isEnded:()=>ended,gap:code=>tx.gap(code)};
@@ -638,7 +697,9 @@ export async function runHostTrace(job,options={}){
   const ctx={
    task,config,pollMs:options.pollMs,idleMs:options.idleMs,settleMs:options.settleMs,
    start(identity,sessionId){
-    tx=openTrace({issue:job.issue,...identity,resume,root,request:options.request,delivery:submissions({root,request:options.request,mode,required:false,boundary:()=>undefined}),workspace:job.cwd,mode:'auto',host:true});
+    tx=openTrace({issue:job.issue,...identity,resume,root,request:options.request,
+     delivery:submissions({root,request:options.request,mode,required:false,boundary:()=>undefined}),
+     workspace:job.cwd,mode:'auto',host:true,trainingIssue:job.trainingIssue});
     return tx;
    },
    async finish(t,exitCode){

@@ -6,6 +6,7 @@ import {homedir} from 'node:os';
 import {version as mcpVersion} from './version.mjs';
 import {join} from 'node:path';
 import {optionalExperiment,attachExperiment} from './experiment.mjs';
+import {optionalTraining,attachTraining,trainingAllowed,trainingSummary} from './training.mjs';
 import {reviewed,detailSchema,requireIdentity,identityFields,identityNames} from './technical.mjs';
 import {checkpoint,checkpointFields,issueURL} from './checkpoint.mjs';
 
@@ -46,7 +47,7 @@ const toolspec={
 const modelNeeded=name=>name==='start_session'||name==='resume_session';
 export const tools=Object.entries(toolspec).map(([name,description])=>({
  name,description:description+' Private encrypted upload only. Optional details for sanitized technical notes including model identities. No raw logs, chat, credentials, personal data or hidden reasoning.',
- inputSchema:{type:'object',properties:{...fields,details:detailSchema,experiment:optionalExperiment,...(modelNeeded(name)?identityFields:{})},additionalProperties:false,required:['status','environment','attempt','result','next',...(modelNeeded(name)?identityNames:[])]},
+ inputSchema:{type:'object',properties:{...fields,details:detailSchema,experiment:optionalExperiment,training:optionalTraining,...(modelNeeded(name)?identityFields:{})},additionalProperties:false,required:['status','environment','attempt','result','next',...(modelNeeded(name)?identityNames:[])]},
  annotations:{readOnlyHint:false,destructiveHint:false}
 })).concat(['session_status','flush_session'].map(name=>({
  name,description:name==='session_status'?'Local counts and receipt status only. Acceptance is not archival.':'Retry pending ciphertext for this issue and session.',
@@ -55,6 +56,8 @@ export const tools=Object.entries(toolspec).map(([name,description])=>({
 
 export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),technical=false,root=outbox}={}){
  issue=issueURL(issue);
+ const trainingIssue=Number(issue.split('/').at(-1));
+ const allowTraining=technical&&issue===issueURL('#'+trainingIssue)&&trainingAllowed(trainingIssue);
  const task=digest(issue);
  const policy=JSON.parse(Buffer.from(token.split('.')[0],'base64').toString());
  const authorized=()=>policy.task===task&&policy.scope==='upload'&&Number.isFinite(policy.exp)&&policy.exp>Date.now()/1000;
@@ -83,6 +86,13 @@ export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),tech
    try{
     let s=load();
     if(s.journal&&(data||s.cancelled||(!s.auto&&!s.closed)))throw Error('Journal is not sendable');
+    if(data&&kind==='start_session'&&allowTraining){
+     data.trainingUse='allowed';
+     s.trainingUse='allowed';
+    }
+    if(data?.training&&(!allowTraining||s.trainingUse!=='allowed')){
+     throw Object.assign(Error('Training disabled'),{code:'AA_TRAINING_DISABLED'});
+    }
     const fp=data&&digest(JSON.stringify([kind,data]));
     const duplicate=!!fp&&s.last===fp;
     if(data&&!duplicate){
@@ -142,7 +152,7 @@ export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),tech
    if(!Object.keys(args).length&&name==='session_status')return status(load());
    if(!Object.keys(args).length&&name==='flush_session')return run();
    if(!Object.hasOwn(toolspec,name))throw Error('Unknown operation');
-   const {details,experiment,client,agentModel,modelVersion,agentVersion,...base}=args;
+   const {details,experiment,training,client,agentModel,modelVersion,agentVersion,...base}=args;
    const data=checkpoint({...base,issue});
    if(details!==undefined){
     if(!technical)throw Error('Technical opt-in required');
@@ -155,6 +165,7 @@ export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),tech
    }else if(identityNames.some(k=>Object.hasOwn(args,k)))throw Error('Unexpected identity field');
    if(Buffer.byteLength(JSON.stringify(data))>9900)throw Error('Split into smaller records');
    const aaer=technical?attachExperiment(data,experiment):experiment===undefined?'absent':'skipped';
+   attachTraining(data,training);
    return {...await run(name,data,1,name==='finish_session'),aaer};
   }
  };
@@ -223,7 +234,8 @@ export function appendJournal(root=outbox,n,prior,records,seal,meta){
    if(aaer==='skipped')s.skipped++;
    if(kind==='finish_session')row.data.manifest={version:1,coverage:s.coverage,events:s.count,
     chunks:s.seq,hostEvents:s.hostEvents,reported:s.reported,recovered:!!s.recovered,
-    included:s.included,skipped:s.skipped,completeCapture:false,...(s.traceSummary?{trace:s.traceSummary}:{})};
+    included:s.included,skipped:s.skipped,completeCapture:false,...(s.traceSummary?{trace:s.traceSummary}:{}),
+    ...(s.trainingUse||s.trainingEvents?{training:trainingSummary(s)}:{})};
    // Sign exactly the UTF-8 bytes embedded as the first JSON member. No
    // cross-language reserialization of floats or Unicode during verification.
    const bytes=Buffer.from(JSON.stringify(row));

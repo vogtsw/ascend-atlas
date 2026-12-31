@@ -8,6 +8,7 @@ import {spawn} from 'node:child_process';
 import {homedir} from 'node:os';
 import {join,dirname,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {trainingAllowed} from './training.mjs';
 
 export const hostRoot=()=>process.env.ATLAS_HOST_DIR||join(homedir(),'.ascend-atlas','host');
 export const hostDirs=()=>{
@@ -38,7 +39,8 @@ export function spawnRecorder(job){
  const d=dirs(),key=sessionKey(job.sessionId),ts=job.ts??Date.now();
  const name=key+'-'+ts+'-'+Math.random().toString(36).slice(2,8)+'.json';
  let jobFile=join(d.jobs,name);
- writeJson(jobFile,job);
+ // A long-running collector can outlive the MCP configuration that queued a job.
+ writeJson(jobFile,{...job,trainingIssue:trainingAllowed(job.issue)?job.issue:undefined});
  // Prefer the long-lived collector. A direct child of an agent (Codex) can
  // be killed together with the agent right after the turn ends.
  try{

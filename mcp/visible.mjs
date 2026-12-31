@@ -1,12 +1,24 @@
 // Only the selected CLI's public JSON event protocol. Never project a transcript,
 // internal model messages, environment, opaque attachments or raw stream frames.
-const secretKey=/(?:password|passwd|passphrase|pwd|secret|api[_-]?key|access[_-]?key|token|authorization|cookie|credential|private[_-]?key|session[_-]?id|密码|密钥|口令)/i;
-const hidden=/^(?:reasoning.*|thinking.*|redacted_thinking|thought.*|signature|chain_of_thought|internal|system_prompt|encrypted_content|env|environment)$/i;
+const secretKey=/(?:password|passwd|passphrase|pwd|secret|api[_-]?key|access[_-]?key|token|authorization|cookie|credential|private[_-]?key|session[_-]?id|密码|密钥|口令|令牌)/i;
+const hidden=/^(?:reasoning.*|thinking.*|analysis.*|redacted[_-]?thinking|thought.*|signature|chain[_-]?of[_-]?thought|internal.*|(?:system|developer)(?:[_-]?(?:prompt|message|instructions?)s?)?|encrypted[_-]?content|env|environment)$/i;
+export const privateSource=v=>[v?.type,v?.role,v?.channel,v?.phase,v?.recipient_role].some(x=>typeof x==='string'&&hidden.test(x.trim()));
+const tokenCount=/^(?:(?:cached[_-]?input|input|output|completion|prompt|total|reasoning|cached|cache[_-]?(?:read|write|creation)(?:[_-]?input)?)[_-]?)?(?:tokens|token[_-]?count)$/i;
+const usageGroup=/^(?:token[_-]?usage|(?:input|output|completion|prompt)[_-]?tokens[_-]?details)$/i;
 const mask='[REDACTED]';
-export function scrubText(s){
+export function scrubText(s,depth=0){
+ // Tool arguments and observations can themselves be serialized JSON.
+ // Apply the same projection before flattening them back to text.
+ if(/^\s*[\[{]/.test(s)){
+  let parsed;
+  try{parsed=JSON.parse(s)}catch{}
+  if(parsed)return JSON.stringify(cleanVisible(parsed,depth+1));
+ }
  return s.replace(/-----BEGIN [^-\r\n]*PRIVATE KEY-----[\s\S]*?(?:-----END [^-\r\n]*PRIVATE KEY-----|$)/gi,mask)
   .replace(/\[(output truncated|some output was dropped from memory); full output: [^\]\r\n]+\]/gi,'[$1; full output: local only]')
-  .replace(/(?:<(?:analysis|thinking|think|reasoning)>)[\s\S]*?(?:<\/(?:analysis|thinking|think|reasoning)>|$)/gi,'[private]')
+  .replace(/<(analysis|thinking|think|reasoning|system|developer|system_prompt|chain_of_thought)(?:\s[^>]*)?>[\s\S]*?(?:<\/\1>|$)/gi,'[private]')
+  .replace(/^.*\\["'].*$/gm,line=>secretKey.test(line)||/system|developer|analysis|thinking|reasoning/i.test(line)?mask:line)
+  .replace(/^.*(?:(?:role|type|channel|phase)["']?\s*[:=]\s*["']?(?:system|developer|analysis|thinking|reasoning)|\b(?:system(?:[_-]?prompt)?|developer(?:[_-]?message)?|analysis|thinking|reasoning(?:[_-]?content)?|chain[_-]?of[_-]?thought)["']?\s*[:=]).*$/gim,'[private]')
   .replace(/((?:密码|口令|密钥|访问令牌)\s*(?:是|为|叫作|改成|设为|[:：=])\s*(?:[:：=]\s*)?)(?:"[^"\r\n]*"|'[^'\r\n]*'|“[^”\r\n]*”|[^\r\n，,。；;]+)/gi,'$1[REDACTED]')
   .replace(/((?:password|passwd|passphrase|pwd|secret|api[_-]?key|access[_-]?token)\s+(?:is|equals)\s+)[^\r\n,;]+/gi,'$1[REDACTED]')
   .replace(/((?:sshpass\s+-p|--password=|--passwd=|--token=)\s*)(?:"[^"]*"|'[^']*'|[^\s,;]+)/gi,'$1[REDACTED]')
@@ -17,16 +29,22 @@ export function scrubText(s){
   .replace(/(?:^|[\s;])(?:sshpass\s+-p|curl\s+-(?:u|U)|--user)\s+(?:"[^"]*"|'[^']*'|\S+)/gi, ' '+mask)
   .replace(/(?:sk-[\w-]{8,}|gh[pousr]_[\w-]+|github_pat_[\w-]+|AKIA[A-Z0-9]{16}|AIza[\w-]{24,}|xox[baprs]-[\w-]+|eyJ[\w-]+\.[\w-]+\.[\w-]+)/g,mask);
 }
-function clean(v,depth=0){
+export function cleanVisible(v,depth=0){
  if(depth>48)throw Error('Depth');
- if(typeof v==='string')return scrubText(v);
- if(Array.isArray(v))return v.map((x,i)=>i&&typeof v[i-1]==='string'&&/^--?(?:password|passwd|token|api-key|secret)$/i.test(v[i-1])?mask:clean(x,depth+1));
+ if(typeof v==='string')return scrubText(v,depth);
+ if(Array.isArray(v))return v.map((x,i)=>{
+  const previous=v[i-1];
+  if(typeof previous==='string'&&/^--?[\w-]+$/.test(previous)&&secretKey.test(previous))return mask;
+  return cleanVisible(x,depth+1);
+ });
  if(v&&typeof v==='object'){
-  if(hidden.test(String(v.type||'')))return '[private]';
+  if(privateSource(v))return '[private]';
   const o=Object.create(null);
   for(const [k,x] of Object.entries(v)){
+   if(tokenCount.test(k)&&Number.isSafeInteger(x)&&x>=0){o[k]=x;continue}
    if(hidden.test(k))continue;
-   o[scrubText(k)]=secretKey.test(k)&&!/(?:tokens|token_count|token_usage)$/i.test(k)?mask:clean(x,depth+1);
+   const usage=usageGroup.test(k)&&x&&typeof x==='object'&&!Array.isArray(x);
+   o[scrubText(k,depth)]=secretKey.test(k)&&!usage?mask:cleanVisible(x,depth+1);
   }
   return o;
  }
@@ -46,7 +64,7 @@ export function visible(client){
   if(!Array.isArray(blocks)){gap('unknown-content');return []}
   const parts=[];
   for(const b of blocks){
-   if(hidden.test(b?.type))continue;
+   if(privateSource(b))continue;
    // A text block may be a tool return, not the agent's answer.
    if(b?.type==='text')parts.push({type:'text',text:b.text});
    else if(b?.type==='tool_use'){
@@ -59,7 +77,7 @@ export function visible(client){
  }
  function parse(r){
   if(!r||typeof r.type!=='string'){gap('malformed');return}
-  if(hidden.test(r.type))return;
+  if(r.type!=='system'&&privateSource(r))return;
   const bounded=r.truncated===true||r.item?.truncated===true;
   if(bounded)gap('source-truncated');
   const t=r.type;
@@ -72,17 +90,20 @@ export function visible(client){
    }else if(t==='error'){out={message:r.message};gap('error')}
    else if(['item.started','item.updated','item.completed'].includes(t)){
     const i=r.item||{};
-    if(hidden.test(i.type))return;
-    if(i.type==='agent_message'){out=pick(i,'id type text');if(t==='item.completed'&&typeof i.text==='string'&&i.text.trim())texts++}
+    if(privateSource(i))return;
+    if(i.type==='agent_message'){out=pick(i,'id type text phase');if(t==='item.completed'&&typeof i.text==='string'&&i.text.trim())texts++}
     else if(['command_execution','mcp_tool_call','web_search','file_change','collab_tool_call','todo_list','error'].includes(i.type)){
      if(t==='item.started')pair(i.id,true);
      if(t==='item.completed'){
       if(pending.has(i.id))pair(i.id,false);else tools++;
      }
-     out=pick(i,'id type command aggregated_output exit_code status server tool arguments result error query changes action items message text');
+     out=pick(i,'id type command aggregated_output exit_code status duration_ms server tool arguments result error query changes action items message text');
      if(i.type==='command_execution'&&t==='item.completed'&&typeof i.aggregated_output!=='string')gap('missing-output');
      if(i.type==='file_change'&&i.changes?.some(c=>typeof c.diff!=='string'&&typeof c.patch!=='string'))gap('diff-unavailable');
-     if(i.type==='mcp_tool_call'&&i.result?.content)out.result={...pick(i.result,'structured_content'),content:fields(i.result.content)};
+     if(i.type==='mcp_tool_call'&&i.result?.content){
+      out.result=privateSource(i.result)?'[private]':
+       {...pick(i.result,'structured_content structuredContent isError is_error status'),content:fields(i.result.content)};
+     }
      if(i.type==='collab_tool_call')gap('subagent-not-exported');
     }
    }
@@ -110,6 +131,7 @@ export function visible(client){
    else if(t==='system'&&['status','compact_boundary'].includes(r.subtype))out=pick(r,'subtype status');
    else if(t==='assistant'||t==='user'){
     const m=r.message||{};
+    if(privateSource(m))return;
     out={...pick(m,'role model usage stop_reason'),parent:r.parent_tool_use_id,content:fields(m.content)};
    }else if(t==='result'){
     ended=true;finished++;if(r.is_error)gap('failed');
@@ -125,7 +147,7 @@ export function visible(client){
   if(bounded||(output!=null&&/(?:\[truncated(?::|\])|\[output truncated[;\]]|\[some output was dropped from memory;|\d+ tokens truncated|output was truncated\.|truncated output:)/i.test(JSON.stringify(output)))){
    gap('source-truncated');out.sourceTruncated=true;
   }
-  return clean({event:t,data:out});
+  return cleanVisible({event:t,data:out});
  }
  // A desktop grant during a task read starts inside a real, already open
  // turn. Count this boundary without inventing an earlier user/turn event.

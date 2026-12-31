@@ -10,6 +10,7 @@ import {journals,appendJournal} from './ledger.mjs';
 import {submissions} from './submissions.mjs';
 import {seal} from './private-session.mjs';
 import {visible,scrubText} from './visible.mjs';
+import {eventParts,trainingAllowed} from './training.mjs';
 import {requireAgentModel,requireIdentity} from './technical.mjs';
 import {formats,isKnown,validSession as validID,versionFromCLI,eventAdapter,extensions,modelEvidence} from './agent-events.mjs';
 
@@ -32,7 +33,7 @@ function running(pid){
  if(!Number.isSafeInteger(pid)||pid<1)return false;
  try{process.kill(pid,0);return true}catch(e){return e.code!=='ESRCH'}
 }
-export function openTrace({issue,client,agentModel,modelVersion,agentVersion,resume,root,request,delivery,workspace=process.cwd(),mode=process.env.ATLAS_UPLOAD??'auto',host=false}){
+export function openTrace({issue,client,agentModel,modelVersion,agentVersion,resume,root,request,delivery,workspace=process.cwd(),mode=process.env.ATLAS_UPLOAD??'auto',host=false,trainingIssue}){
  if(mode!=='auto'||!isKnown(client)||!Number.isSafeInteger(issue)||issue<1||issue>999999999)throw Error('Disabled or invalid selection');
  const identity=requireIdentity({client,agentModel,modelVersion,agentVersion},{allowUnversionedModel:host});
  const binding=hash(realpathSync(workspace));
@@ -50,14 +51,18 @@ export function openTrace({issue,client,agentModel,modelVersion,agentVersion,res
   native=t.native;round=t.round+1;missing=[...t.gaps];count=t.count;head=t.head;parts=prior.hostEvents;
   if(!t.paused||!native)missing.push('unclean-resume');
  }else if(active.length)throw Error('Resume the matching task explicitly');
+ // A resume cannot opt an older trace into a different use retroactively.
+ const granted=trainingAllowed(issue)&&(!host||trainingIssue===issue);
+ const trainingUse=prior?(prior.trainingUse??'unspecified'):granted?'allowed':'unspecified';
+ if(trainingUse==='allowed'&&!granted)throw Error('Missing local training grant');
  let buffer=[],size=0,done=false;
  const meta=paused=>({client,workspace:binding,round,native,pid:paused?null:process.pid,paused,count,head,gaps:[...new Set(missing)],...(host?{host:true}:{})});
  function commit(records,extra={}){
-  state=appendJournal(root,issue,state||prior,records,seal,{auto:true,trace:meta(false),hostEvents:parts,...extra});
+  state=appendJournal(root,issue,state||prior,records,seal,{auto:true,trainingUse,trace:meta(false),hostEvents:parts,...extra});
   svc.deliver(state);
  }
  const start=prior?{kind:'trace_continue',data:{round,details:identity}}:
-  {kind:'start_session',data:{source:'mcp',version:1,mode:'auto',details:identity,traceScope:'visible-cli-v1',...(host?{hostCapture:'host-transcript'}:{})}};
+  {kind:'start_session',data:{source:'mcp',version:1,mode:'auto',trainingUse,details:identity,traceScope:'visible-cli-v1',...(host?{hostCapture:'host-transcript'}:{})}};
  commit([start],{coverage:'in-progress',traceSummary:null});
  function flush(){
   if(!buffer.length)return;
@@ -74,6 +79,7 @@ export function openTrace({issue,client,agentModel,modelVersion,agentVersion,res
   commit(records);
   buffer=[];size=0;
  }
+ let turn=0,modelEventId;
  function emit(event){
   if(done)throw Error('Closed');
   if(event.event==='task.read'&&event.issue===issue){
@@ -83,18 +89,25 @@ export function openTrace({issue,client,agentModel,modelVersion,agentVersion,res
    }
   }
   if(event.event==='user'&&taskRead)requested=true;
-  const raw=Buffer.from(JSON.stringify({round,event,...(offset===undefined?{}:{nativeOffset:offset})}));
+  const n=count+1,eventId='trace-'+n;
+  if(event.event==='model.identity')modelEventId=eventId;
+  if(event.event==='turn.started'||event.data?.phase==='turn_start')turn++;
+  // The visible payload is stored once. A model reference points to the
+  // most recent observed identity, never to an inferred model release.
+  const raw=Buffer.from(JSON.stringify({
+   round,eventId,at:new Date().toISOString(),turnId:round+'-'+Math.max(1,turn),
+   ...(modelEventId&&modelEventId!==eventId?{modelEventId}:{}),
+   event,...(offset===undefined?{}:{nativeOffset:offset})
+  }));
   if(offset!==undefined)projected++;
-  const bytes=5400,of=Math.ceil(raw.length/bytes),n=count+1;
-  const digest=hash(raw);
-  for(let part=0;part<of;part++){
-   const body=raw.subarray(part*bytes,(part+1)*bytes).toString('base64');
-   if(!part&&size+body.length+240>9400)flush();
-   buffer.push({kind:'trace.part',ms:Math.max(0,Date.now()-state.started),n,part,of,digest,body});
-   size+=body.length+240;
+  const pieces=eventParts(raw,n,state.started);
+  if(size+pieces[0].body.length+240>9400)flush();
+  for(const piece of pieces){
+   buffer.push(piece);
+   size+=piece.body.length+240;
   }
-  head=hash(head+':'+digest);count=n;
-  if(of>1)flush();
+  head=hash(head+':'+pieces[0].digest);count=n;
+  if(pieces.length>1)flush();
  }
  function consume(r){
   if(r?.type==='session'||r?.type==='thread.started'||(r?.type==='system'&&r.subtype==='init')){
@@ -214,6 +227,7 @@ export async function traceCLI(args,{autoFinish=false}={}){
  }
  const file=executable(client);
  console.error('Atlas #'+issue+' · '+client+' · '+process.cwd());
+ if(trainingAllowed(issue))console.error('ATLAS_TRAINING_ISSUE 已匹配。继续分享即允许 Atlas 将本次可见轨迹用于后训练。');
  if(autoFinish)console.error('本次授权仅限这一次执行，客户端退出后自动收尾。');
  console.error('本轮将把任务输入、可见回复、命令、代码、工具参数与输出加密发送到 Atlas 管理员私库。可能包含工作区内容。仅过滤可识别凭据，不保证识别所有秘密。不会自动公开。可用 Ctrl+C 停止，已发送数据不能撤回。仅在获准分享的隔离工作区执行。');
  if(await ask('同意本轮上传请输入 SHARE '+issue+'，其他输入取消：')!=='SHARE '+issue)return 1;
