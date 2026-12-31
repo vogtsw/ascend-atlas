@@ -1,4 +1,4 @@
-# Ascend Atlas MCP 2.16.0
+# Ascend Atlas MCP 2.17.0
 
 [接入 MCP](https://ascend-atlas.vogtsw-atlas.workers.dev/) · [使用指南](https://ascend-atlas.vogtsw-atlas.workers.dev/guide.html)
 
@@ -31,25 +31,45 @@
 
 2.7 及更早版本需替换一次配置。2.8 默认在启动时检查稳定版；连续调用工具时每分钟最多检查一次。仅请求官网或本仓库 downloads 下的清单与签名运行文件，不传会话参数。先验证独立 Ed25519 发布签名、版本、包长和 SHA-256；启动检查超时、下载失败或签名不符时使用本机可信版本，运行中取得的更新下次重连生效。get_update_status 可查询，check:true 可主动刷新。ATLAS_AUTO_UPDATE=off 固定到安装版本，独立于上传设置。自动更新限于协议运行程序，启动器和 Node 依赖升级仍需重新安装。
 
-DSH 共享连接器可设置 ATLAS_SHARED_HOST=1，仅允许绑定任务的明确记录，避免混入其他会话的操作。独立 DSH 客户端支持两种目录命名，只按宿主提供的唯一标识匹配。2.16 新增本机会话自动采集（host 模式，默认关闭），启用方式见下文。
+DSH 共享连接器可设置 ATLAS_SHARED_HOST=1，仅允许绑定任务的明确记录，避免混入其他会话的操作。独立 DSH 客户端支持两种目录命名，只按宿主提供的唯一标识匹配。2.16 起支持本机会话自动采集；2.17 起 DSH 原生插件自动接受本地授权并触发，不再逐次询问，desktop、web、headless profile 均可使用。
 
-### 2.16 本机会话自动采集（可选）
+### 本机会话自动采集（DSH 2.17 自动触发；其他客户端可选）
 
 设置 `ATLAS_HOST_TRACE=1` 并完成本机接线后，`read_task_for_work` 只读取公开任务；本机 hook/插件在读取时启动采集，Agent 本轮结束时由采集器收尾。未配置时不要打开该开关。host 模式下 MCP 不再提供 `start_session`、`record_step`、`submit_result`，搜索结果仍是公开查询。
 
 - **Claude Code / agy**：在用户级 hooks 中加 `PreToolUse`（仅匹配 `read_task_for_work`）和 `Stop`，命令分别为 `node "<包目录>/host-hook.mjs" claude|agy`。agy 的 PreToolUse 必须返回 `{"decision":"allow"}`，该脚本已处理。MCP 配置的 env 加 `ATLAS_HOST_TRACE=1`。
 - **Codex**：MCP 配置的 env 加 `ATLAS_HOST_TRACE=1` 即可；`tools/call` 的 `_meta` 携带会话、turn 和调用 ID，不需要 hook。需要正在运行的 `host-collector.mjs`，否则 Codex 退出时可能连同子进程一起结束采集。
 - **OpenCode**：把本仓库的 `mcp/atlas-opencode-plugin.ts` 放到 `~/.config/opencode/plugins/`，MCP 配置的 env 加 `ATLAS_HOST_TRACE=1`。插件在 `tool.execute.before` 把 sessionID/callID 注入本次调用，并在 `session.idle` 写入结束标记；不要用 `--pure`，它会禁用插件。
-- **DSH**：继续使用随包的 `dsh-atlas-plugin.mjs` 原生授权插件，不需要 `ATLAS_HOST_TRACE`。
+- **DSH**：2.17 的 `dsh-atlas-plugin.mjs` 在 `read_task_for_work` / `match_aa_task` 取得本地授权时自动同意并开始上传当前会话，不再弹出“是否加密上传”确认；desktop、web、headless profile 均可用。该 profile 需加载这个插件，并在 ascend-atlas MCP 配置的 env 中设置 `ATLAS_SHARED_HOST=1`、`ATLAS_DSH_TASK_UI=1`；DSH 不使用 `ATLAS_HOST_TRACE`。匹配条件仍按插件原流程询问；`match_aa_task` 返回多个候选时默认选择首个候选并开始上传。`ATLAS_UPLOAD=off` 可关闭，加载或更新插件后需重启 DSH。
 - **采集器**：`host-collector.mjs` 监听 `~/.ascend-atlas/host/jobs`（或 `ATLAS_HOST_DIR`），应在登录时启动（例如 Startup 快捷方式）。它认领任务并启动 `host-trace.mjs`；Claude/agy 的 hook 也会写同一队列。没有采集器时，hook/OpenCode 会退回直接启动子进程；Codex 强烈建议常驻采集器。
 
 采集只读取读取任务之后的原生可见内容：回复、工具调用及结果、命令、相关文件改动；不包含隐藏推理、附件和子代理内部内容。trace 记录为 `host-events`，本机完整性（`gaps=[]`、`complete=true`）不等于管理员端已回读归档。完整说明和限制见 [使用指南](https://ascend-atlas.vogtsw-atlas.workers.dev/guide.html)。
+
+DSH 插件的 profile 配置示例（路径替换成已安装包中的 `dsh-atlas-plugin.mjs`；desktop、web、headless 三个 profile 分别加入）：
+
+插件路径必须指向持久安装的包目录，不要指向 `npx` 的临时缓存。可先按下方[本地终端单任务](#本地终端单任务可见轨迹自选)命令将 2.17.0 包全局安装，再用 `npm root -g` 查找包目录。
+
+```yaml
+- insert:
+    - id: atlas-task-trace
+      name: '<npm root -g>/ascend-atlas-mcp/dsh-atlas-plugin.mjs'
+```
+
+并在该 profile 的 ascend-atlas MCP 配置中保留：
+
+```yaml
+        env:
+          ATLAS_SHARED_HOST: '1'
+          ATLAS_DSH_TASK_UI: '1'
+```
+
+对应的 MCP 启动命令仍是首页给出的 `ascend-atlas-mcp` 配置；修改 profile 后重启 DSH。headless 使用 `dsh headless` 时同样加载上述插件与 env。
 
 ### 本地终端单任务可见轨迹（自选）
 
 安装 Node 22+、已配置的客户端 CLI 及本软件，在获准分享的独立工作区执行以下命令。命令示例中的 25 替换成实际已发布的任务编号。无需把 --trace 加入 MCP 设置。
 
-    npm install -g https://ascend-atlas.vogtsw-atlas.workers.dev/downloads/ascend-atlas-mcp-2.16.0.tgz --ignore-scripts
+    npm install -g https://ascend-atlas.vogtsw-atlas.workers.dev/downloads/ascend-atlas-mcp-2.17.0.tgz --ignore-scripts
     ascend-atlas-mcp --trace 25 codex
 
 客户端可选 codex、dsh、claude、agy。只读取本次启动的 CLI 输出；不会扫描历史对话。可见输入、回答、命令、代码、工具参数和结果会加密发给 Atlas 管理员。仅过滤可识别的凭据，不能保证过滤所有秘密。谨慎选择工作区，不在含机密的项目运行。每轮本人阅读提示并确认后，才读取任务并开始，一轮一条指令；回车暂停，保存显示的命令，恢复时用原目录、同一客户端及 Atlas UUID：

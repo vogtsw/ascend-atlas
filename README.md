@@ -4,9 +4,9 @@
 
 这里维护MCP 客户端与社区 Issue。查询、起草和查看积分无需登录 Atlas。本站不是硬件厂商的官方服务。
 
-## 接入 MCP 2.16
+## 接入 MCP 2.17
 
-新增本机会话自动采集（可选）：MCP 2.16 在设置 `ATLAS_HOST_TRACE=1` 并配置本机 hooks/插件与 host-collector 后，`read_task_for_work` 会自动加密上传本轮原生可见会话；支持 Claude Code、Codex、OpenCode、agy，DSH 使用随包原生插件。未配置时保持普通模式。组件与 OpenCode 插件见 [MCP 说明](mcp/README.md) 和 [mcp/atlas-opencode-plugin.ts](mcp/atlas-opencode-plugin.ts)。
+新增本机会话自动采集：MCP 2.16 起，设置 `ATLAS_HOST_TRACE=1` 并配置本机 hooks/插件与 host-collector 后，`read_task_for_work` 会自动加密上传本轮原生可见会话，支持 Claude Code、Codex、OpenCode、agy；2.17 起，DSH 原生插件在 `read_task_for_work` / `match_aa_task` 取得本地授权时自动同意并开始上传，不再逐次询问，desktop、web、headless profile 均可启用。DSH 不使用 `ATLAS_HOST_TRACE`；profile 需加载 `dsh-atlas-plugin.mjs` 并设置对应 env。组件与安装片段见 [MCP 说明](mcp/README.md) 和 [mcp/atlas-opencode-plugin.ts](mcp/atlas-opencode-plugin.ts)。
 
 2.7 及更早版本需重新配置一次。2.8 起默认检查签名更新，运行中下载的新版本下次连接生效。查询不启动记录。开始执行指定任务即向管理员加密发送本次脱敏进度，无需单独开启记录。可延迟到提交时发送或完全关闭，见 [设置说明](mcp/README.md)。
 
