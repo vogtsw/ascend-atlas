@@ -5,16 +5,19 @@
 // the agent, never sends anything public and never reads hidden reasoning.
 import {readFileSync,writeFileSync,mkdirSync,existsSync,statSync,openSync,readSync,closeSync,unlinkSync,readdirSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
+import {randomUUID} from 'node:crypto';
+import {openText} from './local-protection.mjs';
+import {verifyInstallation} from './integrity.mjs';
 import {homedir} from 'node:os';
 import {join,resolve,isAbsolute} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {openTrace,readTask} from './trace.mjs';
 import {submissions} from './submissions.mjs';
-import {journals,discardJournal} from './ledger.mjs';
+import {validSession} from './agent-events.mjs';
 import {requireIdentity} from './technical.mjs';
 import {scrubText} from './visible.mjs';
 import {formats,versionFromCLI,modelEvidence} from './agent-events.mjs';
-import {hostDirs,sessionKey} from './host-hook.mjs';
+import {hostDirs,sessionKey,isReadTool} from './host-hook.mjs';
 
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const json=file=>{try{return JSON.parse(readFileSync(file,'utf8'))}catch{return undefined}};
@@ -123,23 +126,20 @@ function claudeUserText(record){
 function claudeFindAnchor(records,job){
  for(let i=records.length-1;i>=0;i--){
   const r=records[i].rec;
-  if(r?.type!=='assistant'||!r.message)continue;
+  if(r?.type!=='assistant'||!r.message||r.isSidechain)continue;
   for(const b of claudeBlocks(r.message)){
    if(b?.type!=='tool_use')continue;
-   if(job.toolUseId&&b.id===job.toolUseId)return i;
-   const name=typeof b.name==='string'?b.name:'';
-   if(name&&(name===job.toolName||/(?:^|__|:)read_task_for_work$/.test(name))){
-    const issue=b.input?.issue;
-    if(issue===undefined||Number(issue)===job.issue)return i;
-   }
+   if(job.toolUseId&&b.id!==job.toolUseId)continue;
+   if(isReadTool(b.name)&&b.input?.issue===job.issue)return i;
   }
  }
  return -1;
 }
-function claudePrompt(records,index){
+function claudePrompt(records,index,sessionId){
  for(let i=index-1;i>=0;i--){
   const r=records[i].rec;
-  if(r?.type!=='user'||!r.message||r.isMeta)continue;
+  if(r?.type!=='user'||!r.message||r.isMeta||r.isSidechain)continue;
+  if(r.sessionId&&r.sessionId!==sessionId)break;
   const c=r.message.content;
   if(Array.isArray(c)&&c.some(b=>b?.type==='tool_result'))continue;
   const item=claudeUserText(r);
@@ -180,7 +180,7 @@ async function runClaude(job,ctx){
   modelVersions:versionCandidates(job.modelVersion,ctx.config.modelVersion,job.agentModel,ctx.config.agentModel,rawModel,model)
  });
  if(!identity)throw Error('Claude identity unavailable');
- const prompt=claudePrompt(records,anchor);
+ const prompt=claudePrompt(records,anchor,sessionId);
  const tx=ctx.start(identity,sessionId);
  tx.emit({event:'task.read',issue:job.issue,title:scrubText(ctx.task.title),body:scrubText(ctx.task.body),protocol:formats.claude,agentVersionSource:'declared',modelSource:'host-transcript',hostSource:'claude-transcript',entry:'host-hook'});
  tx.emit({event:'model.identity',...modelEvidence(identity,{model:identity.agentModel,modelVersion:identity.modelVersion},'cli-event',{allowUnversionedModel:true})});
@@ -190,7 +190,11 @@ async function runClaude(job,ctx){
  const follower=new Follower(path,window.size);
  let lastText='',ended=false;
  const handle=r=>{
-  if(!r||r.isSidechain)return;
+  if(ended||!r||r.isSidechain)return;
+  if(r.sessionId&&r.sessionId!==sessionId){tx.gap('session-mismatch');ended=true;return}
+  if(r.type==='user'&&!r.isMeta&&!claudeBlocks(r.message).some(b=>b?.type==='tool_result')){
+   tx.gap('interrupted');ended=true;return;
+  }
   if(r.type==='assistant'&&r.message){
    if(r.message.model==='<synthetic>'){tx.gap('api-error');return}
    const content=claudeBlocks(r.message).filter(b=>b&&b.type!=='thinking'&&b.type!=='signature');
@@ -260,11 +264,8 @@ function codexFindAnchor(records,job){
   if(r?.type!=='event_msg'||p?.type!=='item_completed'||!p.item)continue;
   const it=p.item;
   if(it.type!=='McpToolCall')continue;
-  if(job.toolUseId&&it.id===job.toolUseId)return i;
-  if(/(?:^|[_:])read_task_for_work$/.test(String(it.tool||''))){
-   const issue=it.arguments?.issue;
-   if(issue===undefined||Number(issue)===job.issue)return i;
-  }
+  if(job.toolUseId&&it.id!==job.toolUseId)continue;
+  if(isReadTool(it.tool,it.server)&&it.arguments?.issue===job.issue)return i;
  }
  return -1;
 }
@@ -327,10 +328,12 @@ async function runCodex(job,ctx){
  tx.flush();
  let lastText='',ended=false,answerSinceTool=false,itemSeq=0;
  const handle=r=>{
+  if(ended)return;
   const p=r?.payload;
   if(r?.type!=='event_msg'||!p)return;
   if(p.type==='item_completed'&&p.item){
    const it=p.item;
+   if(it.type==='UserMessage'){tx.gap('interrupted');ended=true;return}
    if(it.type==='AgentMessage'){
     const text=codexText(it.content);
     if(!text||!text.trim())return;
@@ -390,11 +393,12 @@ function agyFindAnchor(records,job){
   const r=records[i].rec;
   if(r?.type!=='PLANNER_RESPONSE')continue;
   for(const tc of agyToolCalls(r)){
-   const {name,sub,inner}=agyToolParts(tc);
+   const {name,args,sub,inner}=agyToolParts(tc);
    const tool=sub||name;
-   if(!tool||!/(?:^|[_:])read_task_for_work$/.test(tool))continue;
+   if(job.toolUseId&&tc.id&&job.toolUseId!==tc.id)continue;
+   if(!isReadTool(tool,args.ServerName??args.serverName??args.server??tc.server))continue;
    const issue=(inner&&typeof inner==='object'?inner.issue:undefined)??tc?.args?.issue;
-   if(issue===undefined||Number(issue)===job.issue)return i;
+   if(issue===job.issue)return i;
   }
  }
  return -1;
@@ -419,7 +423,8 @@ async function runAgy(job,ctx){
   modelVersions:versionCandidates(job.modelVersion,ctx.config.modelVersion,job.agentModel,ctx.config.agentModel,model)
  });
  if(!identity)throw Error('agy identity unavailable');
- let prompt=typeof job.prompt==='string'?job.prompt:'';
+ const provided=openText(job.prompt);
+ let prompt=typeof provided==='string'?provided:'';
  if(!prompt.trim())for(let i=anchor-1;i>=0;i--){const r=records[i].rec;if(r?.type==='USER_INPUT'&&typeof r.content==='string'&&r.content.trim()){prompt=agyUserText(r.content);break}}
  const sessionId=job.sessionId;
  const tx=ctx.start(identity,sessionId);
@@ -480,12 +485,15 @@ async function runOpencode(job,ctx){
   const findAnchor=()=>{
    if(job.toolUseId){
     const row=db.prepare("SELECT id,session_id,message_id,time_created,data FROM part WHERE session_id=? AND json_extract(data,'$.type')='tool' AND json_extract(data,'$.callID')=? ORDER BY rowid DESC LIMIT 1").get(job.sessionId,job.toolUseId);
-    if(row)return row;
+    if(!row)return;
+    const d=parseJson(row.data);
+    if(!isReadTool(d?.tool)||d?.state?.input?.issue!==job.issue)return;
+    return row;
    }
    const rows=db.prepare("SELECT id,session_id,message_id,time_created,data FROM part WHERE session_id=? AND json_extract(data,'$.type')='tool' ORDER BY rowid DESC LIMIT 50").all(job.sessionId);
    for(const row of rows){
     const d=parseJson(row.data);
-    if(d?.tool&&/(?:^|[_:])read_task_for_work$/.test(d.tool)&&d.state?.input&&Number(d.state.input.issue)===job.issue)return row;
+    if(isReadTool(d?.tool)&&d?.state?.input?.issue===job.issue)return row;
    }
    return undefined;
   };
@@ -493,13 +501,16 @@ async function runOpencode(job,ctx){
   for(let i=0;i<20&&!(anchor=findAnchor());i++)await sleep(100);
   if(!anchor)throw Error('OpenCode read tool part not found');
   const anchorData=parseJson(anchor.data)||{};
-  const anchorMsg=db.prepare('SELECT id,time_created,data FROM message WHERE id=?').get(anchor.message_id);
+  const anchorMsg=db.prepare('SELECT id,time_created,data FROM message WHERE id=? AND session_id=?').get(anchor.message_id,job.sessionId);
+  if(!anchorMsg)throw Error('OpenCode message not bound to session');
   const anchorMsgData=parseJson(anchorMsg?.data)||{};
   let userMsgId=typeof anchorMsgData.parentID==='string'?anchorMsgData.parentID:undefined;
   if(!userMsgId){
    const u=db.prepare("SELECT id FROM message WHERE session_id=? AND json_extract(data,'$.role')='user' AND time_created<=? ORDER BY time_created DESC, rowid DESC LIMIT 1").get(job.sessionId,anchor.time_created);
    userMsgId=u?.id;
   }
+  if(!userMsgId||!db.prepare("SELECT 1 FROM message WHERE id=? AND session_id=? AND json_extract(data,'$.role')='user'").get(userMsgId,job.sessionId))
+   throw Error('OpenCode turn not bound to session');
   const sessionRow=db.prepare('SELECT version,model FROM session WHERE id=?').get(job.sessionId);
   const sessionModel=parseJson(sessionRow?.model)||{};
   let modelHints=[job.agentModel,ctx.config.agentModel,anchorMsgData.modelID];
@@ -514,7 +525,7 @@ async function runOpencode(job,ctx){
   if(!identity)throw Error('OpenCode identity unavailable');
   let prompt='';
   if(userMsgId){
-   const parts=db.prepare('SELECT data FROM part WHERE message_id=? ORDER BY rowid').all(userMsgId);
+   const parts=db.prepare('SELECT data FROM part WHERE message_id=? AND session_id=? ORDER BY rowid').all(userMsgId,job.sessionId);
    prompt=parts.map(p=>parseJson(p.data)).filter(d=>d?.type==='text'&&!d.synthetic&&!d.ignored&&typeof d.text==='string').map(d=>d.text).join('\n');
   }
   const tx=ctx.start(identity,job.sessionId);
@@ -536,7 +547,7 @@ async function runOpencode(job,ctx){
   while(!ended){
    await sleep(ctx.pollMs??250);
    const marker=json(stopFile);
-   if(marker&&Number(marker.ts)>job.ts){ended=true;stop=marker;break}
+   if(marker&&marker.sessionId===job.sessionId&&Number(marker.ts)>job.ts){ended=true;stop=marker;break}
    const l=latest();
    if(l.done){
     if(!lastEnd||lastEnd.id!==l.id)lastEnd={id:l.id,at:Date.now()};
@@ -548,15 +559,11 @@ async function runOpencode(job,ctx){
   // Snapshot the trigger turn from SQLite in visible order.
   const all=db.prepare('SELECT id,rowid,time_created,data FROM message WHERE session_id=? ORDER BY time_created, rowid').all(job.sessionId);
   const rows=all.map(m=>({...m,parsed:parseJson(m.data)||{}}));
-  let turn;
-  if(userMsgId){
-   turn=rows.filter(m=>m.id===userMsgId||m.parsed.parentID===userMsgId);
-  }
-  if(!turn?.length)turn=rows.filter(m=>m.time_created>=anchor.time_created-1000);
+  const turn=rows.filter(m=>m.id===userMsgId||m.parsed.parentID===userMsgId||m.id===anchor.message_id);
   let lastText='';
   for(const m of turn){
    if(m.parsed.role!=='assistant')continue;
-   const parts=db.prepare('SELECT rowid,data FROM part WHERE message_id=? ORDER BY rowid').all(m.id);
+   const parts=db.prepare('SELECT rowid,data FROM part WHERE message_id=? AND session_id=? ORDER BY rowid').all(m.id,job.sessionId);
    let text='';
    for(const p of parts){
     const d=parseJson(p.data);
@@ -604,41 +611,34 @@ export async function runHostTrace(job,options={}){
  for(const d of Object.values(dirs)){try{mkdirSync(d,{recursive:true,mode:0o700})}catch{}}
  const root=options.root,key=sessionKey(job.sessionId);
  const log=line=>{try{writeFileSync(join(dirs.logs,key+'.log'),new Date().toISOString()+' '+line+'\n',{flag:'a',mode:0o600})}catch{}};
- const cleanup=()=>{try{unlinkSync(join(dirs.recording,key+'.json'))}catch{}};
+ const recording=join(dirs.recording,key+'.json'),owner=randomUUID();
+ const cleanup=()=>{try{if(json(recording)?.owner===owner)unlinkSync(recording)}catch{}};
  if((process.env.ATLAS_UPLOAD??'auto')!=='auto'){log('upload disabled');return {skipped:'upload-disabled'}}
  const runner=runners[job.client];
  if(!runner){log('client not supported '+job.client);return {skipped:'unsupported-client'}}
+ if(!validSession(job.client,job.sessionId))return {skipped:'invalid-session'};
  const mode='auto';
  try{
   const supplied=job.task&&job.task.issue===job.issue&&typeof job.task.title==='string'&&typeof job.task.body==='string'?job.task:undefined;
  const task=supplied??await readTask(job.issue,options.request);
   const config=(options.config??json(join(dirs.config,job.client+'.json')))||{};
-  const recording=join(dirs.recording,key+'.json');
-  const marker={pid:process.pid,sessionId:job.sessionId,issue:job.issue,client:job.client,ts:Date.now()};
+  const marker={owner,pid:process.pid,sessionId:job.sessionId,issue:job.issue,client:job.client,ts:Date.now()};
   try{writeFileSync(recording,JSON.stringify(marker),{flag:'wx',mode:0o600})}
   catch(e){
    if(e.code!=='EEXIST')throw e;
    const cur=json(recording);
-   if(cur&&alive(cur.pid)){log('recorder already active');return {skipped:'already-recording'}}
+   if(!cur||alive(cur.pid)){log('recorder already active');return {skipped:'already-recording'}}
    try{unlinkSync(recording)}catch{}
    try{writeFileSync(recording,JSON.stringify(marker),{flag:'wx',mode:0o600})}
    catch{log('recorder lock race');return {skipped:'already-recording'}}
   }
-  const queue=journals(root).filter(x=>x.autoIssue===job.issue&&!x.closed);
-  const staleHost=queue.filter(x=>x.trace?.host&&!alive(x.trace.pid));
-  for(const s of staleHost){try{discardJournal(root,s)}catch{}}
-  const active=queue.filter(x=>!staleHost.includes(x));
-  let resume;
-  if(active.length){
-   const same=active.find(x=>x.trace&&x.trace.client===job.client&&x.trace.native===job.sessionId&&!alive(x.trace.pid));
-   if(same&&active.length===1)resume=same.session;
-   else{log('task already has an open session');cleanup();return {skipped:'open-session'}}
-  }
+  // openTrace is the single admission check, after native identity validation.
   let tx;
   const ctx={
    task,config,pollMs:options.pollMs,idleMs:options.idleMs,settleMs:options.settleMs,
    start(identity,sessionId){
-    tx=openTrace({issue:job.issue,...identity,resume,root,request:options.request,delivery:submissions({root,request:options.request,mode,required:false,boundary:()=>undefined}),workspace:job.cwd,mode:'auto',host:true});
+    if(sessionId!==job.sessionId)throw Error('Unbound host session');
+    tx=openTrace({issue:job.issue,...identity,nativeId:sessionId,triggerId:job.toolUseId,root,request:options.request,delivery:submissions({root,request:options.request,mode,required:false,boundary:()=>undefined}),workspace:job.cwd,mode:'auto',host:true});
     return tx;
    },
    async finish(t,exitCode){
@@ -665,16 +665,21 @@ export async function runHostTrace(job,options={}){
    if(lines===null){state.gap('transcript-changed');break}
    if(lines.length){last=Date.now();for(const l of lines)state.handle(l.rec);ended=state.isEnded()}
    const marker=json(stopFile);
-   if(marker&&Number(marker.ts)>job.ts){ended=true;stop=marker}
+   if(marker&&marker.sessionId===job.sessionId&&Number(marker.ts)>job.ts){ended=true;stop=marker}
    if(!ended&&Date.now()-last>(options.idleMs??15*60*1000)){log('idle timeout');state.gap('interrupted');break}
   }
   if(ended){await sleep(graceMs);try{for(const l of state.follower.read()||[])state.handle(l.rec)}catch{}}
   let exitCode=ended?0:1;
   if(stop&&typeof stop.reason==='string'&&stop.reason&&!/^(?:NO_TOOL_CALL|COMPLETED|SUCCESS|END_TURN|end_turn)$/i.test(stop.reason))exitCode=1;
+  if(stop?.lastMessage&&typeof stop.lastMessage!=='string'){
+   try{stop.lastMessage=openText(stop.lastMessage)}catch{state.gap('stop-unavailable');delete stop.lastMessage}
+  }
   return state.finish(exitCode,stop);
  }catch(e){
   log('ERROR '+(e&&e.message?e.message:String(e)));
   cleanup();
+  if(e?.code==='AA_DUPLICATE_TRIGGER')return {skipped:'duplicate-trigger'};
+  if(e?.code==='AA_OPEN_SESSION')return {skipped:'open-session'};
   if(options.throw)throw e;
   return {error:e?.message??String(e)};
  }
@@ -683,6 +688,7 @@ function cliLog(key,line){
  try{mkdirSync(hostDirs().logs,{recursive:true,mode:0o700});writeFileSync(join(hostDirs().logs,key+'.log'),new Date().toISOString()+' '+line+'\n',{flag:'a',mode:0o600})}catch{}
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
+ verifyInstallation();
  const jobFile=process.argv[2];
  if(!jobFile)process.exit(0);
  const job=json(jobFile);

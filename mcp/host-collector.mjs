@@ -13,6 +13,8 @@ import {join,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+import {verifyInstallation} from './integrity.mjs';
+verifyInstallation();
 const startedAt=Date.now();
 const root=process.env.ATLAS_HOST_DIR||join(homedir(),'.ascend-atlas','host');
 const dirs={

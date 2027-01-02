@@ -32,13 +32,31 @@ function running(pid){
  if(!Number.isSafeInteger(pid)||pid<1)return false;
  try{process.kill(pid,0);return true}catch(e){return e.code!=='ESRCH'}
 }
-export function openTrace({issue,client,agentModel,modelVersion,agentVersion,resume,root,request,delivery,workspace=process.cwd(),mode=process.env.ATLAS_UPLOAD??'auto',host=false}){
+export function openTrace({issue,nativeId,triggerId,client,agentModel,modelVersion,agentVersion,resume,root,request,delivery,workspace=process.cwd(),mode=process.env.ATLAS_UPLOAD??'auto',host=false}){
  if(mode!=='auto'||!isKnown(client)||!Number.isSafeInteger(issue)||issue<1||issue>999999999)throw Error('Disabled or invalid selection');
  const identity=requireIdentity({client,agentModel,modelVersion,agentVersion},{allowUnversionedModel:host});
  const binding=hash(realpathSync(workspace));
- const active=journals(root).filter(x=>x.autoIssue===issue&&!x.closed);
+ // Only a validated host hook or the DSH grant for this exact turn may
+ // start independently. Keep explicit CLI pause/resume exclusive.
+ const bound=nativeId!==undefined;
+ const grant=bound&&!host&&client==='dsh';
+ if(bound&&(!validID(client,nativeId)||resume!==undefined||(!host&&!grant)))throw Error('Invalid native binding');
+ const trigger=bound&&typeof triggerId==='string'&&triggerId.length>0?
+  hash(JSON.stringify([client,issue,nativeId,triggerId])):undefined;
+ const entries=journals(root,!!trigger).filter(x=>x.autoIssue===issue);
+ if(trigger&&entries.some(x=>x.trace?.trigger===trigger))
+  throw Object.assign(Error('Trigger already captured'),{code:'AA_DUPLICATE_TRIGGER'});
+ const active=entries.filter(x=>{
+  if(x.closed||x.cancelled)return false;
+  const t=x.trace;
+  if(!bound||!(t?.host||t?.grant)||!validID(t.client,t.native)||t.paused)return true;
+  // Independent native sessions own independent journals. Never discard
+  // another recorder's outbox or resume a previous user's unfinished turn.
+  if(t.client!==client||t.native!==nativeId)return false;
+  return running(t.pid)||!trigger||!t.trigger;
+ });
  const svc=delivery??submissions({root,request,mode,boundary:()=>undefined});
- let state,prior,round=1,missing=[],count=0,parts=0,head='',native;
+ let state,prior,round=1,missing=[],count=0,parts=0,head='',native=nativeId;
  const stream=visible(extensions.includes(client)?'dsh':client);
  let taskRead=false,requested=false,offset;
  let projected=0;
@@ -49,9 +67,10 @@ export function openTrace({issue,client,agentModel,modelVersion,agentVersion,res
   if(t.native&&!validID(client,t.native))throw Error('Invalid CLI id');
   native=t.native;round=t.round+1;missing=[...t.gaps];count=t.count;head=t.head;parts=prior.hostEvents;
   if(!t.paused||!native)missing.push('unclean-resume');
- }else if(active.length)throw Error('Resume the matching task explicitly');
+ }else if(active.length)throw Object.assign(Error('Resume the matching task explicitly'),{code:'AA_OPEN_SESSION'});
  let buffer=[],size=0,done=false;
- const meta=paused=>({client,workspace:binding,round,native,pid:paused?null:process.pid,paused,count,head,gaps:[...new Set(missing)],...(host?{host:true}:{})});
+ const meta=paused=>({client,workspace:binding,round,native,
+  ...(grant?{grant:true}:{}),...(trigger?{trigger}:{}),pid:paused?null:process.pid,paused,count,head,gaps:[...new Set(missing)],...(host?{host:true}:{})});
  function commit(records,extra={}){
   state=appendJournal(root,issue,state||prior,records,seal,{auto:true,trace:meta(false),hostEvents:parts,...extra});
   svc.deliver(state);

@@ -209,7 +209,8 @@ export function desktop({root,request,now=Date.now,version=installedVersion,chec
  }
  function begin(session,task,identity,workspace,resume,boundary,criteria){
   const {issue}=task;
-  const tx=openTrace({issue,...identity,resume,workspace,root,request,delivery});
+  const tx=openTrace({issue,...identity,resume,workspace,root,request,delivery,
+   ...(boundary?{nativeId:session.id,triggerId:JSON.stringify([boundary.turn,boundary.callId])}:{})});
   const start=session.seq;
   const a={issue,tx,bound:session.id,start,next:start,until:start,turns:0,ends:0,agentVersion:identity.agentVersion,at:now(),turn:null,skip:new Set(),allow:new Set(),outputFlags:new Map(),label:'正在记录'};
   if(boundary)Object.assign(a,{boundary,turn:boundary.turn,job:{},prompt:true,answer:false,calls:0,label:'任务读取后正在记录'});
@@ -249,7 +250,6 @@ export function desktop({root,request,now=Date.now,version=installedVersion,chec
   if(!choice)return;
   const task=match?await readTask(choice.issue,request):choice;
   if(!nowValid()||typeof task.body!=='string'||version()!==identity.agentVersion)return;
-  if(journals(root).some(s=>s.autoIssue===choice.issue&&!s.closed))return;
   try{
    begin(session,task,identity,workspace,undefined,{callId:marker.callId,turn:marker.turn,step:marker.step},criteria);
    return {selectedIssue:task.issue,publicReference:task,recording:true,delivery:'check-session-status',

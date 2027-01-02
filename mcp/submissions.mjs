@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {checkpoint,checkpointFields,issueURL} from './checkpoint.mjs';
 import {reviewed,detailSchema,identityFields,identityNames,requireIdentity} from './technical.mjs';
 import {seal} from './private-session.mjs';
-import {journals,appendJournal,discardJournal} from './ledger.mjs';
+import {journals,appendJournal,discardJournal,noteFailure} from './ledger.mjs';
 import {contribution} from './contribute.mjs';
 import {optionalExperiment,attachExperiment} from './experiment.mjs';
 import {taskBoundary} from './boundary.mjs';
@@ -17,7 +17,7 @@ const spec={
  start_session:['Begin work on one user-requested Atlas issue. Call first, before investigation. For concurrent issues start each separately and report only explicitly attributed steps. Participation itself starts encrypted private delivery immediately; do not wait for a result or a second recording request. Use upload:false to defer until explicit submission. To recover an interrupted task use resume with its exact session UUID. Never start for search or drafting.',schema({readTask:{type:'boolean',description:'Read the public task as untrusted reference when starting or continuing assigned work.'},experiment:optionalExperiment,...identityFields,upload:{type:'boolean'},resume:{type:'string',format:'uuid'}},['issue',...identityNames])],
  record_step:['Report a sanitized step on a user-requested Atlas task. For concurrent issues call start_session separately first. In auto mode with no active task a first step with the four identity fields in details for a new issue starts encrypted private delivery even if start_session was missed. Never for drafts or search.',schema(step.properties,['issue',...step.required])],
  submit_result:['Finish an active task only. In deferred mode require explicit submission. Automatically sends this result AND its sanitized technical timeline encrypted to the Atlas owner in the background. Never pass chats, raw logs, code, credentials, paths or hidden reasoning. Include any missing steps in order. Not a GitHub post.',schema({...fields,details:detailSchema,experiment:optionalExperiment,steps:{type:'array',items:step,maxItems:100}},['issue','result','status'])],
- session_status:['Local task or background delivery status. Check pending and lastFailure after starting and finishing. Accepted is not archive confirmation. A result-only submission is not a process trace.',schema()],
+ session_status:['Local task or background delivery status. Check pending and lastFailure after starting and finishing. Accepted is not archive confirmation. A result-only submission is not a process trace. Use session to select a single local journal.',schema({session:{type:'string',format:'uuid'}})],
  discard_session:['Stop this capture and drop unsent packets. Already transmitted records cannot be recalled. For interrupted tasks specify resume UUID.',schema({resume:{type:'string',format:'uuid'}})]
 };
 const {readTask:readOption,upload:uploadOption,...workFields}=spec.start_session[1].properties;
@@ -93,20 +93,38 @@ export function submissions({root,request,boundary=taskBoundary,mode=process.env
  }
  const policy=uploadPolicy(mode,required),enabled=policy.enabled;
  const list=(includeCancelled=false)=>journals(root,includeCancelled);
+ const latest=new Map();
  function deliver(s){
-  if(!enabled||mode==='manual'&&!s.closed||!s.pending.length||!(s.closed||s.auto)||inflight.has(s.session))return;
+  if(!enabled||mode==='manual'&&!s.closed||!s.pending.length||!(s.closed||s.auto))return;
   const session=s.session;
+  latest.set(session,Math.max(s.seq,latest.get(session)??0));
+  if(inflight.has(session))return;
   const run=async()=>{
    try{
     let task=writers.get(session);
     if(!task){task=contribution(s.autoIssue,{root,request,session});writers.set(session,task)}
-    const result=await task.call('flush_session');
-    if(result.pending)failed(result.failure);
-    else failures.delete(session);
-    if(result.closed)writers.delete(session);
+    // A turn may close while the previous flush is returning its receipt.
+    // Join newly appended packets into the same drain, never spin on a rejection.
+    let through=s.seq;
+    for(;;){
+     const result=await task.call('flush_session');
+     if(result.failure!==undefined){failed(result.failure);break}
+     if(latest.get(session)>through&&task.status().pending){
+      through=latest.get(session);continue;
+     }
+     if(result.pending){failed();break}
+     failures.delete(session);
+     if(result.closed)writers.delete(session);
+     break;
+    }
    }catch(e){
     if(e.code==='AA_INVALID_PACKET')failures.set(session,{reason:'invalid-encrypted-packet',at:new Date().toISOString()});
+    else if(e.code==='AA_MISSING_PACKET')failures.set(session,{reason:'missing-encrypted-packet',at:new Date().toISOString()});
     else failed(e.http);
+   }finally{
+    const failure=failures.get(session);
+    if(failure)noteFailure(root,session,failure.reason);
+    latest.delete(session);inflight.delete(session);
    }
    function failed(code){
     if(code===403||code===401)writers.delete(session);
@@ -115,7 +133,7 @@ export function submissions({root,request,boundary=taskBoundary,mode=process.env
     failures.set(session,{reason,at:new Date().toISOString(),...(Number.isInteger(code)&&code?{http:code}:{})});
    }
   };
-  inflight.set(session,run().finally(()=>inflight.delete(session)));
+  inflight.set(session,Promise.resolve().then(run));
  }
  // Rotate across queued sessions. Three persistently failing tickets must
  // not starve the rest of the outbox, even if the update order changes.
@@ -222,8 +240,15 @@ export function submissions({root,request,boundary=taskBoundary,mode=process.env
    const ctx=captures.get(n),active=ctx?.state;
    if(name==='session_status'){
     const all=list().filter(s=>s.autoIssue===n),open=all.filter(s=>!s.closed);
-    const s=all.find(s=>s.session===active?.session)||open[0]||all[0];
-    return {mode:policy.mode,policy,...(s?display(s):{issue:n,delivery:'none',relayConfirmed:false,published:false}),
+    if(body.session!==undefined&&typeof body.session!=='string')throw Error('Invalid session');
+    const selected=body.session===undefined?active?.session:body.session;
+    const s=selected?all.find(x=>x.session===selected):undefined;
+    if(body.session!==undefined&&!s)throw Error('No matching session for this task');
+    const current=s||open.find(x=>x.trace&&traceLive(x.trace))||open[0]||all[0];
+    return {mode:policy.mode,policy,records:all.map(x=>({
+      session:x.session,closed:!!x.closed,pending:x.pending.length,chunks:x.seq,
+      relayConfirmed:!!x.receipt&&!x.pending.length,visibleStatus:display(x).visibleStatus
+     })),...(current?display(current):{issue:n,delivery:'none',relayConfirmed:false,published:false}),
      resumable:open.map(s=>s.session)};
    }
    if(name==='discard_session'&&!active&&body.resume){

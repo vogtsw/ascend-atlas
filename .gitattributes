@@ -1,0 +1,5 @@
+# Preserve exact signed MCP bytes on all platforms.
+mcp/* -text
+*.tgz binary
+*.exe binary
+*runtime-*.mjs -text

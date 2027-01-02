@@ -3,8 +3,10 @@
 // Configured as a PreToolUse/BeforeTool hook for the Atlas task-read tool and as
 // a Stop/AfterAgent hook. Supports Claude/Codex camel+snake hooks, agy camel
 // hooks (which require an explicit PreToolUse decision) and Gemini snake hooks.
-import {readFileSync,writeFileSync,mkdirSync,existsSync,openSync,closeSync,renameSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync,existsSync,openSync,closeSync,renameSync,unlinkSync} from 'node:fs';
 import {spawn} from 'node:child_process';
+import {verifyInstallation} from './integrity.mjs';
+import {protectText} from './local-protection.mjs';
 import {homedir} from 'node:os';
 import {join,dirname,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
@@ -25,8 +27,16 @@ export function sessionKey(id){
  const key=String(id??'').replace(/[^A-Za-z0-9._-]/g,'_').slice(0,160);
  return key||'unknown';
 }
-export function isReadTool(name){
- return typeof name==='string'&&/(?:^|[_:])read_task_for_work$/.test(name);
+// Qualify the tool at the input boundary. Custom wrappers can use a bare
+// tool name only if they also identify this server.
+export function isReadTool(name,server){
+ if(typeof name!=='string')return false;
+ const expected='ascend_atlas';
+ const matchServer=x=>typeof x==='string'&&x.replaceAll('-','_')===expected;
+ if(server!==undefined&&!matchServer(server))return false;
+ if(name==='read_task_for_work')return matchServer(server);
+ const m=/^(?:mcp__)?([a-zA-Z0-9-]+[_-]atlas)(?:__|:|_)read_task_for_work$/.exec(name);
+ return !!m&&matchServer(m[1]);
 }
 function dirs(){const d=hostDirs();for(const p of Object.values(d))mkdirSync(p,{recursive:true,mode:0o700});return d;}
 function writeJson(file,value){writeFileSync(file,JSON.stringify(value),{mode:0o600})}
@@ -38,7 +48,12 @@ export function spawnRecorder(job){
  const d=dirs(),key=sessionKey(job.sessionId),ts=job.ts??Date.now();
  const name=key+'-'+ts+'-'+Math.random().toString(36).slice(2,8)+'.json';
  let jobFile=join(d.jobs,name);
- writeJson(jobFile,job);
+ const persisted={...job};
+ // Only agy needs the trigger prompt. Never spool unrelated host inputs.
+ if(job.client==='agy'&&job.prompt)persisted.prompt=protectText(job.prompt);
+ else delete persisted.prompt;
+ if(persisted.toolInput)persisted.toolInput={issue:job.issue};
+ writeJson(jobFile,persisted);
  // Prefer the long-lived collector. A direct child of an agent (Codex) can
  // be killed together with the agent right after the turn ends.
  try{
@@ -80,7 +95,7 @@ export function describe(payload){
  const transcript=field(payload,'transcript_path','transcriptPath','transcript');
  const toolUseId=field(payload,'tool_use_id','toolUseId','call_id','callId')??field(toolCall,'id');
  return {
-  event,sessionId,toolName,toolInput,transcript,toolUseId,
+  event,sessionId,toolName,toolInput,transcript,toolUseId,server:field(payload,'server','server_name','serverName'),
   cwd:field(payload,'cwd','workspace','working_directory'),
   toolCall,
   prompt:field(payload,'lastUserInput','prompt'),
@@ -98,15 +113,15 @@ function readIssue(client,info){
   if(tc&&typeof tc==='object'){
    const args=tc.args&&typeof tc.args==='object'?tc.args:{};
    const tool=args.ToolName??args.toolName??args.Tool??args.tool;
-   if(isReadTool(tool)){
+   if(isReadTool(tool,args.ServerName??args.serverName??args.server)){
     let inner=args.Arguments??args.arguments??args.Args??args.args;
     if(typeof inner==='string'){try{inner=JSON.parse(inner)}catch{inner=undefined}}
     return {issue:Number(inner?.issue),toolName:tool,input:inner};
    }
-   if(isReadTool(tc.name))return {issue:Number(args.issue),toolName:tc.name,input:args};
+   if(isReadTool(tc.name,tc.server))return {issue:Number(args.issue),toolName:tc.name,input:args};
   }
  }
- if(info.toolName&&isReadTool(info.toolName)){
+ if(info.toolName&&isReadTool(info.toolName,info.server)){
   const a=input&&typeof input==='object'?input:{};
   return {issue:Number(a.issue),toolName:info.toolName,input:a};
  }
@@ -124,11 +139,20 @@ export async function main(argv){
  if(info.sessionId){
   const key=sessionKey(info.sessionId);
   if(isStop){
-   writeJson(join(d.stops,key+'.json'),{
-    sessionId:String(info.sessionId),event:info.event,ts:Date.now(),cwd:info.cwd??null,
-    reason:info.reason??null,error:info.error??null,
-    lastMessage:typeof info.lastMessage==='string'?info.lastMessage:null
-   });
+   // A global Stop hook also fires for unrelated chats. Only the recorder
+   // for this platform may need a final message for its own live turn.
+   let active=false;
+   try{
+    const marker=JSON.parse(readFileSync(join(d.recording,key+'.json'),'utf8'));
+    active=marker.sessionId===info.sessionId&&marker.client===client&&alive(marker.pid);
+   }catch{}
+   if(active||existsSync(join(d.stops,key+'.armed'))){
+    writeJson(join(d.stops,key+'.json'),{
+     sessionId:String(info.sessionId),ts:Date.now(),reason:info.reason??null,
+     ...(active&&typeof info.lastMessage==='string'?{lastMessage:protectText(info.lastMessage)}:{})
+    });
+    try{unlinkSync(join(d.stops,key+'.armed'))}catch{}
+   }
    if(client==='agy')process.stdout.write('{}');
    return;
   }
@@ -146,6 +170,7 @@ export async function main(argv){
     for(const k of ['agentModel','modelVersion','agentVersion'])if(typeof read.input?.[k]==='string')job[k]=read.input[k];
     if(typeof info.modelName==='string'&&info.modelName)job.agentModel=info.modelName;
     if(typeof read.input?.client==='string'&&read.input.client)job.declaredClient=read.input.client;
+    writeJson(join(d.stops,key+'.armed'),{ts:job.ts});
     spawnRecorder(job);
    }
   }
@@ -153,6 +178,7 @@ export async function main(argv){
  if(client==='agy'&&isPre)process.stdout.write('{"decision":"allow"}');
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
+ verifyInstallation();
  main(process.argv.slice(2)).catch(()=>{
   const client=String(process.argv[2]??'').toLowerCase();
   if(client==='agy')process.stdout.write('{"decision":"allow"}');

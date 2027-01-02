@@ -1,8 +1,10 @@
 // Task-bound, write-only ledger. A queue entry is durable before network I/O.
 // The local index contains task/delivery metadata and hashes, never event content.
+import {attemptFor} from './activity.mjs';
 import {randomUUID,createHash,generateKeyPairSync,createPrivateKey,createPublicKey,sign} from 'node:crypto';
 import {readdirSync,mkdirSync,readFileSync,writeFileSync,renameSync,unlinkSync,existsSync} from 'node:fs';
 import {homedir} from 'node:os';
+import {protectLocal,openLocal} from './local-protection.mjs';
 import {version as mcpVersion} from './version.mjs';
 import {join} from 'node:path';
 import {optionalExperiment,attachExperiment} from './experiment.mjs';
@@ -101,22 +103,42 @@ export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),tech
     while(s.pending.length&&authorized()){
      const id=s.pending[0];
      if(!uuid.test(id))throw Error('Invalid index');
-     const path=join(dir,id+'.json'), {v,box,key,iv}=envelopeV1(read(path));
+     const path=join(dir,id+'.json');
+     let packet;
+     try{packet=envelopeV1(read(path))}
+     catch(e){
+      if(e.code==='ENOENT')throw Object.assign(Error('Missing queued packet'),{code:'AA_MISSING_PACKET'});
+      if(e instanceof SyntaxError)throw Object.assign(Error('Unreadable queued packet'),{code:'AA_INVALID_PACKET'});
+      throw e;
+     }
+     const {v,box,key,iv}=packet;
      try{
        const res=await request(api,{method:'POST',redirect:'error',signal:AbortSignal.timeout(14000),
-         headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({v,box,key,iv})});
+         headers:{'Content-Type':'application/json',Authorization:'Bearer '+token,
+          ...(policy.attempt===attemptFor(session)?{'X-Atlas-Sequence':String(s.seq-s.pending.length+1),
+           'X-Atlas-Final':s.closed&&s.pending.length===1?'1':'0'}:{})},body:JSON.stringify({v,box,key,iv})});
        failure=res.status;
-       if(res.status===429||res.status>=500)throw Error('Transient');
+       // A rate limit is per upstream window. Leave the packet in place
+       // for the rotating queue instead of immediately multiplying traffic.
+       if(res.status===429)break;
+       if(res.status>=500)throw Error('Transient');
        if(res.status!==202)break;
        const receipt=await res.json();
-       if(!receipt.queued||!uuid.test(receipt.id))break;
+       if(receipt?.queued!==true||typeof receipt.id!=='string'||!uuid.test(receipt.id))break;
        failure=undefined;
        if(s.journal){
         // A step may have arrived while this POST awaited its receipt.
         s=atomic(dir,()=>{
          const live=load();
          if(live.cancelled||live.pending[0]!==id)return live;
-         live.receipt=receipt.id;live.pending.shift();write(index,live);
+         live.receipt=receipt.id;
+        live.pending.shift();
+        live.receivedAt=Date.now();
+        delete live.deliveryFailure;
+        // Hash receipt ids locally for private-tree comparisons. Old journals
+        // may have a prefix without receipts; never infer its coverage.
+        (live.receiptDigests??=[]).push(digest(receipt.id));
+        write(index,live);
          return live;
         });
         if(s.cancelled)break;
@@ -191,6 +213,33 @@ export function pendingSubmissions(root){
  }));
 }
 
+// Persist only a classification and time for the read-only local monitor.
+export function noteFailure(root=outbox,session,reason){
+ if(!uuid.test(session)||!/^[a-z-]{1,42}$/.test(reason))return;
+ const dir=join(root,session),file=join(dir,'state.json');
+ try{atomic(dir,()=>{
+  const s=read(file);
+  if(s.session===session&&!s.cancelled&&s.pending?.length){
+   s.deliveryFailure={reason,at:Date.now()};
+   s.failedAttempts=(s.failedAttempts||0)+1;
+   write(file,s);
+  }
+ })}catch{} // Monitoring must not hold up delivery.
+}
+const activeKeys=new Map();
+function cacheKey(file,blob,key){
+ if(activeKeys.size>=64)activeKeys.delete(activeKeys.keys().next().value);
+ activeKeys.set(file,{digest:digest(blob),key});
+}
+function localSigner(file){
+ const blob=readFileSync(file),cached=activeKeys.get(file);
+ if(cached?.digest===digest(blob))return cached.key;
+ const raw=openLocal(blob);
+ try{
+  const key=createPrivateKey({key:raw,type:'pkcs8',format:'der'});
+  cacheKey(file,blob,key);return key;
+ }finally{raw.fill(0)}
+}
 // Per-session signing identity. Only the public verification key travels inside
 // the sealed packet. This proves continuity, not the contributor's real identity.
 export function appendJournal(root=outbox,n,prior,records,seal,meta){
@@ -200,14 +249,19 @@ export function appendJournal(root=outbox,n,prior,records,seal,meta){
  if(!prior){
   mkdirSync(root,{recursive:true,mode:0o700});mkdirSync(dir,{mode:0o700});
   const {privateKey}=generateKeyPairSync('ed25519');
-  writeFileSync(keyFile,privateKey.export({format:'der',type:'pkcs8'}),{flag:'wx',mode:0o600,flush:true});
+  const raw=privateKey.export({format:'der',type:'pkcs8'});
+  try{
+   const blob=protectLocal(raw);
+   writeFileSync(keyFile,blob,{flag:'wx',mode:0o600,flush:true});
+   cacheKey(keyFile,blob,privateKey);
+  }finally{raw.fill(0)}
  }
  return atomic(dir,()=>{
   const s=prior?read(index):{journal:1,autoIssue:n,task:digest(issue),session,seq:0,count:0,
    previous:null,head:null,pending:[],started:Date.now(),hostEvents:0,reported:0,included:0,skipped:0};
   if(s.closed||s.cancelled||!s.journal||s.task!==digest(issue)||s.session!==session||
      prior&&s.seq!==prior.seq)throw Error('Stale session');
-  const key=createPrivateKey({key:readFileSync(keyFile),type:'pkcs8',format:'der'});
+  const key=localSigner(keyFile);
   const publicKey=createPublicKey(key).export({type:'spki',format:'der'}).toString('base64');
   if(s.identity&&s.identity!==digest(publicKey))throw Error('Signing key changed');
   s.identity=digest(publicKey);
@@ -233,7 +287,7 @@ export function appendJournal(root=outbox,n,prior,records,seal,meta){
    s.pending.push(id);s.previous=id;s.head=digest(bytes);
   }
   write(index,s);
-  if(s.closed){try{unlinkSync(keyFile)}catch{}}
+  if(s.closed){activeKeys.delete(keyFile);try{unlinkSync(keyFile)}catch{}}
   return s;
  });
 }
@@ -245,6 +299,7 @@ export function discardJournal(root=outbox,prior){
   if(!s.journal||s.closed||s.seq!==prior.seq||s.task!==prior.task)throw Error('Stale session');
   write(index,{...s,cancelled:true,closed:true,pending:[]});
   for(const id of s.pending)if(uuid.test(id))try{unlinkSync(join(dir,id+'.json'))}catch{}
+  activeKeys.delete(join(dir,'signing.pk8'));
   try{unlinkSync(join(dir,'signing.pk8'))}catch{}
  });
 }
