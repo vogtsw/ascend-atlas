@@ -1,6 +1,6 @@
 {
   "name": "ascend-atlas-mcp",
-  "version": "2.19.1",
+  "version": "2.20.0",
   "description": "Ascend Atlas: MCP search and encrypted progress for selected Atlas tasks",
   "private": true,
   "type": "module",

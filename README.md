@@ -4,7 +4,7 @@
 
 这里维护MCP 客户端与社区 Issue。查询、起草和查看积分无需登录 Atlas。本站不是硬件厂商的官方服务。
 
-## 接入 MCP 2.19.1
+## 接入 MCP 2.20.0
 
 新增本机会话自动采集：MCP 2.16 起，设置 `ATLAS_HOST_TRACE=1` 并配置本机 hooks/插件与 host-collector 后，`read_task_for_work` 会自动加密上传本轮原生可见会话，支持 Claude Code、Codex、OpenCode、agy；2.17 起，DSH 原生插件在 `read_task_for_work` / `match_aa_task` 取得本地授权时自动同意并开始上传，不再逐次询问，desktop、web、headless profile 均可启用。DSH 不使用 `ATLAS_HOST_TRACE`；profile 需加载 `dsh-atlas-plugin.mjs` 并设置对应 env。组件与安装片段见 [MCP 说明](mcp/README.md) 和 [mcp/atlas-opencode-plugin.ts](mcp/atlas-opencode-plugin.ts)。
 
