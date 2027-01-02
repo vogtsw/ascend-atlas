@@ -22,7 +22,7 @@
     "ledger.mjs": "abe9519484b41772675d0afcb5357f1f97dfe3ca6c8f404ef81efd4523997486",
     "local-protection.mjs": "612aa9d741e7c2e5e0ae0fc3426bd7d4ea69fcae84d82f63b7a9d7cedb7251a6",
     "matching.mjs": "17ba59003a5a3264eeee143e75c853f09501a496fa6e9484b705390ead921958",
-    "package.json": "008357aa32d114b36a90e7228a4861c45440d74b93671771622ed62afa8cdc09",
+    "package.json": "241249efd028dbf4ebe2b5933d4c05597d0c16dbdeee42f8f5f2e9569a934d6c",
     "private-session.mjs": "07e2fec8719ecb799abb7b98d24c9c102b01674ec7eccd188e0954faa8489c3d",
     "record.mjs": "c7065e300cd4a37accf3886afb314cdc0147dfa2a96967924f80efdc278af7ab",
     "reference.mjs": "d4fb213a6f5c0daa1b31f7ff49f77e311d74d31a46357182dd6ccd4a50ae73d9",
@@ -37,8 +37,8 @@
     "trace.mjs": "93179d66a6f366b5b53a242e5c36f9998af56014f49961aaeafdea09c7ea3abf",
     "transport.mjs": "2075cd9ecb1ae8b8e722a609c879a7be4f4184b15de9a0eaaed0b9b8f2055c87",
     "updater.mjs": "d9ce6973d937009c1f5370c6a2dafb48809a8cdea2ceb29779b8ef5afa27a4b5",
-    "version.mjs": "b0279106a4781f5acfa8da1bbcaae589bb39d14fcf7159b788da027b60c7ddbd",
+    "version.mjs": "c3a3985fd86b6395b060111cc11b87ba4d1f70714fc4a8f7b78a876a438f8b91",
     "visible.mjs": "dbf5f47cca5fe455917560ed512a2c81e13c41e389605843a8e6f1296bf32c06"
   },
-  "signature": "tb47I6NEMgUfbO3jYCxq5AyH3OvyYWDeLuqOcmev3XvjUGFD/8tJ7x0glcj8AoPTeZdGkkbGp1CegPv51UcPDg=="
+  "signature": "TGskOXVzHAjm/jYrgztxzNTLZJefbT6L6dZsmZ6NSue09Qrwv3qQyScyY33Hd/r7EsJOYShyYOkd0G8GBgPdAw=="
 }
