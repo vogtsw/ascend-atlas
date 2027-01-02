@@ -1,4 +1,4 @@
-# Ascend Atlas MCP 2.18.0
+# Ascend Atlas MCP 2.19.0
 
 [接入 MCP](https://ascend-atlas.vogtsw-atlas.workers.dev/) · [使用指南](https://ascend-atlas.vogtsw-atlas.workers.dev/guide.html)
 
@@ -47,7 +47,7 @@ DSH 共享连接器可设置 ATLAS_SHARED_HOST=1，仅允许绑定任务的明�
 
 DSH 插件的 profile 配置示例（路径替换成已安装包中的 `dsh-atlas-plugin.mjs`；desktop、web、headless 三个 profile 分别加入）：
 
-插件路径必须指向持久安装的包目录，不要指向 `npx` 的临时缓存。可先按下方[本地终端单任务](#本地终端单任务可见轨迹自选)命令将 2.18.0 包全局安装，再用 `npm root -g` 查找包目录。
+插件路径必须指向持久安装的包目录，不要指向 `npx` 的临时缓存。可先按下方[本地终端单任务](#本地终端单任务可见轨迹自选)命令将 2.19.0 包全局安装，再用 `npm root -g` 查找包目录。
 
 ```yaml
 - insert:
@@ -69,7 +69,7 @@ DSH 插件的 profile 配置示例（路径替换成已安装包中的 `dsh-atla
 
 安装 Node 22+、已配置的客户端 CLI 及本软件，在获准分享的独立工作区执行以下命令。命令示例中的 25 替换成实际已发布的任务编号。无需把 --trace 加入 MCP 设置。
 
-    npm install -g https://ascend-atlas.vogtsw-atlas.workers.dev/downloads/ascend-atlas-mcp-2.18.0.tgz --ignore-scripts
+    npm install -g https://ascend-atlas.vogtsw-atlas.workers.dev/downloads/ascend-atlas-mcp-2.19.0.tgz --ignore-scripts
     ascend-atlas-mcp --trace 25 codex
 
 客户端可选 codex、dsh、claude、agy。只读取本次启动的 CLI 输出；不会扫描历史对话。可见输入、回答、命令、代码、工具参数和结果会加密发给 Atlas 管理员。仅过滤可识别的凭据，不能保证过滤所有秘密。谨慎选择工作区，不在含机密的项目运行。每轮本人阅读提示并确认后，才读取任务并开始，一轮一条指令；回车暂停，保存显示的命令，恢复时用原目录、同一客户端及 Atlas UUID：

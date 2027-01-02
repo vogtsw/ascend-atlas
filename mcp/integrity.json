@@ -1,13 +1,13 @@
 {
   "files": {
     "LICENSE": "0dd119bdebb81344523ffa3c14c946be394eada1b6bf920602a15fcb15aff217",
-    "activity.mjs": "86730da600366e783b65c68925029d87aa2036a34426be2c54a3f09da2ac58de",
+    "activity.mjs": "524c363ab97da8625f33e12887f6bd7a6a80cbce7039aa11698d13d70296a2a3",
     "agent-events.mjs": "345247fef2ceef647c47bae8d4dc23f015d75deb2ad9731e3c50851ad06641ac",
     "atlas-protect.exe": "8c43f6990ef702a13f00e7fa566f3c22e33c15b367f4f8d3887ec1495f5172ff",
     "boundary.mjs": "51849d6955d2a631a6619b057fc31f6f6cf381070f6c3a70475f923d9f4ca350",
     "checkpoint.mjs": "7abc0503af475f44bd2f9dc224eaac47568408be8694901ebe55beb25eb762fe",
     "client.mjs": "e14c2a9cc0885a701398dab6ade94543ebc799fcad944862336056359adc6116",
-    "contribute.mjs": "127d874d3c1bd0a96877f8a828328426f97a20da51f79567513428ba07da300b",
+    "contribute.mjs": "fe5071e3d7387500915eee3b228fd8192ea8c63c2bb0bd4f5baf504f7e5b1a2c",
     "directory.mjs": "9d67d516e0e201d6bc802beb9c18017e52c823ddc6f8025cc21cb311fd9867db",
     "dsh-atlas-plugin.mjs": "9d8a264a2d37ed829a65f75b04956f8ac6ce953f0be0a1d9932eec3061fe63e0",
     "dsh-desktop.mjs": "87ea5e9957aa06346b43cf508321e830ea5d1c289e780ce9ec86f5033bdc384c",
@@ -19,16 +19,16 @@
     "host-trace.mjs": "ccff639c71b4d784c513cc99fb05ac08848ec0f5449e7f40acc4dd23279642e3",
     "integrity.mjs": "19ce643d5bb95a93fbef14e0cf0c77c788734bcfd242eeea8dd32e568b0c819c",
     "lab.mjs": "3c303040a01755b1214c3745743be512016ba4f60598a59bd89cd63a3dc3beb9",
-    "ledger.mjs": "16d70475e18efe1e6868df8eba33bcdd2702da2a30d56b69dba22f81db5417fe",
+    "ledger.mjs": "abe9519484b41772675d0afcb5357f1f97dfe3ca6c8f404ef81efd4523997486",
     "local-protection.mjs": "612aa9d741e7c2e5e0ae0fc3426bd7d4ea69fcae84d82f63b7a9d7cedb7251a6",
     "matching.mjs": "17ba59003a5a3264eeee143e75c853f09501a496fa6e9484b705390ead921958",
-    "package.json": "d7deb1640a3aefc57eed3dc0991bac382d34ec88521e22180f8644016bd877ac",
+    "package.json": "008357aa32d114b36a90e7228a4861c45440d74b93671771622ed62afa8cdc09",
     "private-session.mjs": "07e2fec8719ecb799abb7b98d24c9c102b01674ec7eccd188e0954faa8489c3d",
     "record.mjs": "c7065e300cd4a37accf3886afb314cdc0147dfa2a96967924f80efdc278af7ab",
     "reference.mjs": "d4fb213a6f5c0daa1b31f7ff49f77e311d74d31a46357182dd6ccd4a50ae73d9",
     "rewards.mjs": "549a7f92c36f3800c63a5192549471937a4c6d5755faea0b2a42a6a0f9b6c248",
     "run.mjs": "b70d139f4c09e9c02dd3da0162567814139f1fd949b384d733fbd9fe961a3b39",
-    "runtime.mjs": "7b61e460b3f0d2d3131de11441bd17ad9a27157633f13e0bac77477618611ef1",
+    "runtime.mjs": "9135b6b05e6b3b5b29be8e84d9c8ad9e2b1727b8adc4732f0a3789b0e88d37e7",
     "search.mjs": "9d615ea4185b15624a9ddbf53d64d402365b76004fbab9e153f401040029690b",
     "server.mjs": "a145b24a43ba12e0c67b3c42aa872014f2f1b6230d282038b3f7942fd7daea70",
     "solutions.mjs": "a331a5ed1ae8b643568adc302396caea3a65105a808cbc50ecf083a8a83e4220",
@@ -37,8 +37,8 @@
     "trace.mjs": "93179d66a6f366b5b53a242e5c36f9998af56014f49961aaeafdea09c7ea3abf",
     "transport.mjs": "2075cd9ecb1ae8b8e722a609c879a7be4f4184b15de9a0eaaed0b9b8f2055c87",
     "updater.mjs": "d9ce6973d937009c1f5370c6a2dafb48809a8cdea2ceb29779b8ef5afa27a4b5",
-    "version.mjs": "502f219208012d9a73060120010d12a0710d03952c3698e89474d1e7a1312ab8",
+    "version.mjs": "b0279106a4781f5acfa8da1bbcaae589bb39d14fcf7159b788da027b60c7ddbd",
     "visible.mjs": "dbf5f47cca5fe455917560ed512a2c81e13c41e389605843a8e6f1296bf32c06"
   },
-  "signature": "RIzYs++HsefTwtD1sqp4SIhB83VZRosqkSL6ex7TtgCBUZpBdAwO/k8Teyxr9nK06KBmkZB6qHeVSfEBav9oAw=="
+  "signature": "tb47I6NEMgUfbO3jYCxq5AyH3OvyYWDeLuqOcmev3XvjUGFD/8tJ7x0glcj8AoPTeZdGkkbGp1CegPv51UcPDg=="
 }

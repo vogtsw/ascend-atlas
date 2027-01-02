@@ -1,6 +1,6 @@
 // Task-bound, write-only ledger. A queue entry is durable before network I/O.
 // The local index contains task/delivery metadata and hashes, never event content.
-import {attemptFor} from './activity.mjs';
+import {attemptFor,platform,mcpSource,validTask} from './activity.mjs';
 import {randomUUID,createHash,generateKeyPairSync,createPrivateKey,createPublicKey,sign} from 'node:crypto';
 import {readdirSync,mkdirSync,readFileSync,writeFileSync,renameSync,unlinkSync,existsSync} from 'node:fs';
 import {homedir} from 'node:os';
@@ -91,7 +91,7 @@ export function ledger(issue,token,seal,{request=fetch,session=randomUUID(),tech
      if(kind==='timeline'&&data.offset!==s.count)throw Error('Timeline offset mismatch');
      if(s.closed&&kind!=='resume_session')throw Error('Resume explicitly');
      if((kind==='start_session'&&s.seq)||(kind==='resume_session'&&!s.seq))throw Error('Invalid lifecycle');
-     const record={mcpVersion,id:randomUUID(),session,previous:s.previous,seq:s.seq+1,at:new Date().toISOString(),kind,data:{...data,issue}};
+     const record={mcpVersion,mcpSource,platform,id:randomUUID(),session,previous:s.previous,seq:s.seq+1,at:new Date().toISOString(),kind,data:{...data,issue}};
      const envelope=seal(record);
      if(envelope.box.length>16000)throw Error('Batch too large');
      write(join(dir,record.id+'.json'),envelopeV1(envelope));
@@ -201,7 +201,7 @@ export function journals(root=outbox,includeCancelled=false){
   if(!entry.isDirectory()||!uuid.test(entry.name))continue;
   try{
    const s=read(join(root,entry.name,'state.json')),n=s.autoIssue;
-   if(Number.isSafeInteger(n)&&n>0&&n<=999999999&&(includeCancelled||!s.cancelled)&&Array.isArray(s.pending)&&
+   if(validTask(n)&&(includeCancelled||!s.cancelled)&&Array.isArray(s.pending)&&
       s.task===digest(issueURL('#'+n)))entries.push({...s,issue:n,session:entry.name});
   }catch{} // Incomplete staging or a legacy non-MCP session.
  }
@@ -265,10 +265,11 @@ export function appendJournal(root=outbox,n,prior,records,seal,meta){
   const publicKey=createPublicKey(key).export({type:'spki',format:'der'}).toString('base64');
   if(s.identity&&s.identity!==digest(publicKey))throw Error('Signing key changed');
   s.identity=digest(publicKey);
-  if(!prior)s.mcpVersion=mcpVersion;
+  if(!prior)Object.assign(s,{mcpVersion,mcpSource,platform});
+  if(s.mcpSource&&s.mcpSource!==mcpSource)throw Error('MCP channel mismatch');
   Object.assign(s,meta,{updated:Date.now()});
   for(const {kind,data,aaer} of records){
-   const id=randomUUID(),row={mcpVersion,id,session,previous:s.previous,seq:++s.seq,at:new Date().toISOString(),
+   const id=randomUUID(),row={mcpVersion,mcpSource,platform,id,session,previous:s.previous,seq:++s.seq,at:new Date().toISOString(),
     prevHash:s.head,kind,data:{...data,issue}};
    if(kind==='timeline')row.data.offset=s.count;
    s.count+=kind==='timeline'?data.events.length:1;

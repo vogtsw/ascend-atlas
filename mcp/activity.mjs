@@ -4,7 +4,9 @@ import {createHash,randomUUID} from 'node:crypto';
 import {mkdirSync,openSync,readFileSync,writeFileSync,closeSync} from 'node:fs';
 import {join} from 'node:path';
 import {homedir} from 'node:os';
-const platform='ascend';
+export const platform='ascend';
+export const mcpSource=platform+'-atlas-mcp';
+export const validTask=n=>Number.isSafeInteger(n)&&n>0&&n<=999999999;
 export const attemptFor=session=>createHash('sha256').update('atlas-attempt/v1:'+platform+':'+session).digest('hex');
 export const dateLabel=now=>new Date(now+8*3600000).toISOString().slice(0,10);
 export function dayKey(root,now=Date.now()){

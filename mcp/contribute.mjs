@@ -1,5 +1,5 @@
 // Contribution is selected by the local process, never by a tool argument.
-import {attemptFor} from './activity.mjs';
+import {attemptFor,mcpSource} from './activity.mjs';
 import {randomUUID} from 'node:crypto';
 import {ledger,tools} from './ledger.mjs';
 import {seal} from './private-session.mjs';
@@ -15,7 +15,7 @@ export function contribution(number,{request=atlasFetch,root,session=randomUUID(
   if(writer&&expires>Date.now()/1000+45)return writer;
   const response=await request('https://ascend-atlas-relay.vogtsw-atlas.workers.dev/v1/contributions',{
    method:'POST',headers:{'content-type':'application/json'},redirect:'error',signal:AbortSignal.timeout(15000),
-   body:JSON.stringify({attempt:attemptFor(session),issue:Number(number),scope:'technical-v1'})});
+   body:JSON.stringify({mcpSource,attempt:attemptFor(session),issue:Number(number),scope:'technical-v1'})});
   if(!response.ok)throw Object.assign(Error('Ticket unavailable'),{http:response.status});
   const {ticket,exp}=await response.json();
   writer=ledger(issue,ticket,seal,{session,request,root,technical:true});

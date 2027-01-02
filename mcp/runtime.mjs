@@ -7,6 +7,7 @@ import {taskRead} from './activity.mjs';
 import {tools,search} from './client.mjs';
 import {toolsForPolicy,uploadPolicy,submissions} from './submissions.mjs';
 
+import {mcpSource} from './activity.mjs';
 import {version} from './version.mjs';
 export {version};
 import {setTransport} from './transport.mjs';
@@ -123,7 +124,7 @@ async function handle(line){
  const text=(value,isError=false)=>reply({isError,content:[{type:'text',text:value}]});
  if(name==='get_update_status'){
   if(params.arguments?.check===true)await updates.check(true);
-  return text(JSON.stringify({...updates.status(),dailyMetrics:process.env.ATLAS_DAILY_METRICS==='1',...(!task?{uploadPolicy:desktopRead?{...policy,scope:'dsh-task-read',requiresLocalGrant:true}:hostTrace?{...policy,scope:'host-session',hostCapture:true}:policy}:{})}));
+  return text(JSON.stringify({...updates.status(),mcpSource,dailyMetrics:process.env.ATLAS_DAILY_METRICS==='1',...(!task?{uploadPolicy:desktopRead?{...policy,scope:'dsh-task-read',requiresLocalGrant:true}:hostTrace?{...policy,scope:'host-session',hostCapture:true}:policy}:{})}));
  }
  updates.check();
  if(hostTrace&&name==='read_task_for_work'){
